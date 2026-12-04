@@ -91,8 +91,8 @@ class OnboardingViewModel @Inject constructor(
     }
 
     companion object {
-        val TARGETS = listOf(450, 550, 650, 750, 850, 900)
-        val DAILY_MINUTES = listOf(15, 30, 45, 60, 90)
+        val TARGETS = GOAL_TARGETS
+        val DAILY_MINUTES = GOAL_DAILY_MINUTES
         private const val MAX_NAME = 40
     }
 }

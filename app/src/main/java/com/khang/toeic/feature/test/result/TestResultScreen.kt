@@ -30,6 +30,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.khang.toeic.R
+import com.khang.toeic.feature.roadmap.domain.RoadmapLogic
+import com.khang.toeic.core.model.AttemptKind
 import com.khang.toeic.core.designsystem.component.focusRes
 import com.khang.toeic.core.designsystem.component.labelRes
 import com.khang.toeic.core.designsystem.component.nameRes
@@ -72,6 +74,24 @@ fun TestResultScreen(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+
+        if (attempt.kind == AttemptKind.UNIT && answeredTotal > 0) {
+            val percent = Math.round(correctTotal * 100f / answeredTotal)
+            val passed = percent >= RoadmapLogic.PASS_PERCENT
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = if (passed) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.errorContainer,
+                ),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    if (passed) stringResource(R.string.unit_result_pass, percent)
+                    else stringResource(R.string.unit_result_fail, percent, RoadmapLogic.PASS_PERCENT),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(20.dp),
+                )
+            }
+        }
 
         if (total != null) {
             val level = ScoreLevel.forTotal(total.score)

@@ -27,6 +27,12 @@ data class SkillAccuracy(val skillTag: String, val answered: Int, val correct: I
     val percent: Int get() = if (answered == 0) 0 else Math.round(correct * 100f / answered)
 }
 
+/** A finished unit check: its key (unit test id or unit id), size and correct answers. */
+data class UnitAttemptRow(val testId: String, val questionIds: List<String>, val correct: Int)
+
+/** Answers per Part (and the kind of attempt they were given in). */
+data class PartKindCount(val part: Int, val kind: AttemptKind, val answered: Int, val correct: Int)
+
 @Dao
 interface AttemptDao {
 
@@ -83,6 +89,25 @@ interface AttemptDao {
             "WHERE a.selectedIndex IS NOT NULL AND q.skillTag IS NOT NULL GROUP BY q.skillTag",
     )
     fun observeAccuracyBySkill(): Flow<List<SkillAccuracy>>
+
+    @Query(
+        "SELECT a.testId AS testId, a.questionIds AS questionIds, " +
+            "(SELECT COUNT(*) FROM attempt_answer x WHERE x.attemptId = a.id AND x.isCorrect = 1) AS correct " +
+            "FROM attempt a WHERE a.status = 'DONE' AND a.kind = 'UNIT' AND a.testId IS NOT NULL",
+    )
+    fun observeUnitAttempts(): Flow<List<UnitAttemptRow>>
+
+    /** Answers given since [since], per Part and attempt kind (plan progress, accuracy stats). */
+    @Query(
+        "SELECT q.part AS part, t.kind AS kind, COUNT(*) AS answered, " +
+            "SUM(CASE WHEN a.isCorrect THEN 1 ELSE 0 END) AS correct " +
+            "FROM attempt_answer a JOIN attempt t ON t.id = a.attemptId JOIN question q ON q.id = a.questionId " +
+            "WHERE a.selectedIndex IS NOT NULL AND a.answeredAt >= :since GROUP BY q.part, t.kind",
+    )
+    fun observeAnswersSince(since: Long): Flow<List<PartKindCount>>
+
+    @Query("SELECT * FROM attempt WHERE status = 'DONE' AND finishedAt >= :since")
+    fun observeFinishedSince(since: Long): Flow<List<AttemptEntity>>
 }
 
 @Dao
@@ -238,6 +263,19 @@ interface PlanDao {
 
     @Query("DELETE FROM plan_task WHERE planId = :planId AND date >= :fromDate AND done = 0")
     suspend fun deletePendingTasksFrom(planId: Long, fromDate: LocalDate)
+
+    @Query("SELECT * FROM study_plan WHERE active = 1 ORDER BY createdAt DESC LIMIT 1")
+    suspend fun getActivePlan(): StudyPlanEntity?
+
+    @Query("SELECT * FROM plan_task WHERE id = :id")
+    suspend fun getTask(id: Long): PlanTaskEntity?
+
+    @Query("SELECT * FROM plan_task WHERE planId = :planId AND date BETWEEN :from AND :to ORDER BY date, id")
+    suspend fun getTasksBetween(planId: Long, from: LocalDate, to: LocalDate): List<PlanTaskEntity>
+
+    /** Days with at least one finished plan task (streak). */
+    @Query("SELECT DISTINCT date FROM plan_task WHERE done = 1")
+    fun observeDoneDates(): Flow<List<LocalDate>>
 }
 
 @Dao
@@ -253,6 +291,9 @@ interface DailyStatDao {
 
     @Query("SELECT * FROM daily_stat ORDER BY date DESC")
     suspend fun getAllDesc(): List<DailyStatEntity>
+
+    @Query("SELECT * FROM daily_stat ORDER BY date")
+    fun observeAll(): Flow<List<DailyStatEntity>>
 }
 
 @Dao

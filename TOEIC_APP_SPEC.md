@@ -215,10 +215,10 @@ Các mốc (level) cố định:
 
 Mốc S&W: 0–90 / 100–120 / 130–150 / 160–180 / 190–200 (gắn mô tả năng lực tương tự ETS proficiency level, viết bằng lời của mình).
 
-- [ ] Màn **Lộ trình**: hiển thị các level dạng bản đồ/timeline, level hiện tại, level mục tiêu, % hoàn thành mỗi level.
-- [ ] Mỗi level gồm các **Unit** (bài học): lý thuyết ngữ pháp/chiến thuật → bộ từ vựng → bài luyện → mini test cuối unit (≥70% để mở unit kế tiếp; có thể bỏ qua khóa nếu muốn).
-- [ ] **Kế hoạch học tự sinh** (xem 6.5): từ điểm hiện tại, mục tiêu, ngày thi, số phút/ngày → danh sách nhiệm vụ mỗi ngày (vd. "Ôn 20 thẻ từ · 15 câu Part 5 · 1 đoạn Part 3 · 1 bài dictation").
-- [ ] Tự điều chỉnh kế hoạch theo kết quả (Part yếu được tăng tỉ trọng), ngày bỏ lỡ được dồn hợp lý (không dồn quá 150% thời lượng/ngày).
+- [x] Màn **Lộ trình**: hiển thị các level dạng bản đồ/timeline, level hiện tại, level mục tiêu, % hoàn thành mỗi level.
+- [x] Mỗi level gồm các **Unit** (bài học): lý thuyết ngữ pháp/chiến thuật → bộ từ vựng → bài luyện → mini test cuối unit (≥70% để mở unit kế tiếp; có thể bỏ qua khóa nếu muốn).
+- [x] **Kế hoạch học tự sinh** (xem 6.5): từ điểm hiện tại, mục tiêu, ngày thi, số phút/ngày → danh sách nhiệm vụ mỗi ngày (vd. "Ôn 20 thẻ từ · 15 câu Part 5 · 1 đoạn Part 3 · 1 bài dictation").
+- [x] Tự điều chỉnh kế hoạch theo kết quả (Part yếu được tăng tỉ trọng), ngày bỏ lỡ được dồn hợp lý (không dồn quá 150% thời lượng/ngày).
 
 ### 5.3 Luyện tập theo Part — Listening & Reading (P0)
 
@@ -288,13 +288,13 @@ Mốc S&W: 0–90 / 100–120 / 130–150 / 160–180 / 190–200 (gắn mô t�
 
 ### 5.11 Thống kê & động lực (P0 cho thống kê cơ bản)
 
-- [ ] Dashboard: điểm ước tính hiện tại (cập nhật theo bài gần nhất, xem 6.3), biểu đồ điểm theo thời gian, độ chính xác từng Part (radar/bar), thời gian học mỗi ngày (heatmap kiểu GitHub), số từ đã thuộc, số câu đã làm.
-- [ ] **Streak** ngày học liên tục (≥ 1 nhiệm vụ hoặc ≥ 10 phút/ngày), mục tiêu hằng ngày, XP. (P1: huy hiệu thành tích)
-- [ ] **Dự đoán**: với tốc độ hiện tại, ước tính ngày đạt mục tiêu.
+- [x] Dashboard: điểm ước tính hiện tại (cập nhật theo bài gần nhất, xem 6.3), biểu đồ điểm theo thời gian, độ chính xác từng Part (radar/bar), thời gian học mỗi ngày (heatmap kiểu GitHub), số từ đã thuộc, số câu đã làm.
+- [x] **Streak** ngày học liên tục (≥ 1 nhiệm vụ hoặc ≥ 10 phút/ngày), mục tiêu hằng ngày, XP. (P1: huy hiệu thành tích)
+- [x] **Dự đoán**: với tốc độ hiện tại, ước tính ngày đạt mục tiêu.
 
 ### 5.12 Cài đặt & tiện ích (P0/P1)
 
-- [ ] Nhắc học hằng ngày (giờ tùy chọn, WorkManager + notification; xin quyền `POST_NOTIFICATIONS`). (P0)
+- [x] Nhắc học hằng ngày (giờ tùy chọn, WorkManager + notification; xin quyền `POST_NOTIFICATIONS`). (P0)
 - [ ] Theme sáng/tối/theo hệ thống, cỡ chữ. (P0)
 - [ ] Giọng TTS ưu tiên, tốc độ mặc định, kiểm tra TTS engine có giọng tiếng Anh chưa (hướng dẫn cài nếu thiếu). (P0)
 - [ ] Bật/tắt AI, nhập & kiểm tra **Claude API key**, chọn model, giới hạn số lần gọi/ngày. (P1)
@@ -613,11 +613,11 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 
 ### Giai đoạn 5 — Lộ trình, Kế hoạch học, Thống kê, Streak, Nhắc học
 
-- [ ] `roadmap.json` (level → unit), màn Lộ trình, mở khóa unit, unit test.
-- [ ] `PlanGenerator` (6.5) + unit test; thẻ "Hôm nay" trên Trang chủ; tự tạo lại kế hoạch.
-- [ ] Ghi `daily_stat`, streak, XP; Dashboard thống kê với Vico (điểm theo thời gian, độ chính xác Part, heatmap).
-- [ ] Điểm ước tính hiện tại (6.3), dự đoán ngày đạt mục tiêu.
-- [ ] Nhắc học hằng ngày (WorkManager + notification, xin quyền).
+- [x] `roadmap.json` (level → unit), màn Lộ trình, mở khóa unit, unit test.
+- [x] `PlanGenerator` (6.5) + unit test; thẻ "Hôm nay" trên Trang chủ; tự tạo lại kế hoạch.
+- [x] Ghi `daily_stat`, streak, XP; Dashboard thống kê với Vico (điểm theo thời gian, độ chính xác Part, heatmap).
+- [x] Điểm ước tính hiện tại (6.3), dự đoán ngày đạt mục tiêu.
+- [x] Nhắc học hằng ngày (WorkManager + notification, xin quyền).
 - **Xong khi:** mở app mỗi ngày thấy nhiệm vụ phù hợp; streak & biểu đồ đúng.
 
 ### Giai đoạn 6 — Nghe chuyên sâu: Dictation & Shadowing
@@ -758,6 +758,15 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | 2026-12-04 | Sổ từ = mọi từ có thẻ; lọc Trong sổ / Mới / Đang học / Đã thuộc (interval ≥ 21 ngày) / Chưa học; tìm bằng FTS (Anh/Việt không dấu). Xóa khỏi sổ (mất lịch ôn) chỉ ở màn chi tiết từ, có hỏi lại | Tránh xóa nhầm khi lướt danh sách |
 | 2026-12-04 | Ngữ pháp: bài tập = câu Part 5 có đúng `skillTag` + đoạn Part 6 chứa câu đó (giữ nguyên đoạn), ưu tiên chưa làm, ~10 câu; độ chính xác theo `skillTag` tính trên mọi lần trả lời (thi + luyện) | Dùng lại kho câu sẵn có, không cần bộ bài tập riêng |
 | 2026-12-04 | Bài giảng Markdown hiển thị bằng renderer tự viết (heading, đoạn, list, quote, bảng cuộn ngang, **đậm**/*nghiêng* lồng nhau, `code`); thêm 3 bài tự viết (mệnh đề quan hệ, V-ing/to V, từ nối) → nội dung v2 | Không thêm thư viện; mọi `skillTag` ngữ pháp trong kho câu đều có bài giảng |
+| 2026-12-04 | Unit hoàn thành khi bài kiểm tra unit (attempt kind UNIT, testId = `unitTestId` hoặc id unit) đạt ≥ 70 %; trạng thái DONE tính từ kết quả, `unit_progress` chỉ lưu unit tự mở khóa. Mở: unit dưới level hiện tại, unit đầu tiên từ level hiện tại, unit sau unit DONE, unit tự mở. Unit không có đề riêng → bài kiểm tra ghép từ các `practice` của unit, chế độ Thi | Không trùng dữ liệu; vẫn kiểm tra được unit chưa có đề viết sẵn |
+| 2026-12-04 | Kiểm tra unit và phiên luyện không có điểm quy đổi nhưng vẫn lưu số câu đúng (L/R raw) → lịch sử hiện "x/y" thay vì 0/y | Số câu ít, điểm quy đổi vô nghĩa |
+| 2026-12-04 | Kế hoạch: tạo 28 ngày tới; mỗi ngày chia phút theo 6.5 (S/W 10 % → ôn câu sai nếu có, không thì sang Listening vì GĐ7 chưa có); Part yếu nhất (≥ 5 câu) +10 % cho nhóm của nó, mạnh nhất −10 %; Part nghe yếu nhất xuất hiện gấp đôi. Mỗi ngày thứ 7 có mini test; full test chỉ khi kho có đề FULL. Ước lượng chi phí 30 phút/điểm (~50 giờ/100 điểm) để cảnh báo "khó đạt" — chỉ hiện khi đã có điểm | Đơn giản, chạy được với kho nội dung nhỏ; không cảnh báo sai khi chưa biết trình độ |
+| 2026-12-04 | Tạo lại kế hoạch khi: đổi mục tiêu/ngày thi/phút mỗi ngày, có test có điểm mới, ≥ 3 ngày bỏ lỡ (ngày có nhiệm vụ mà không làm và học < 10 phút, xét tối đa 7 ngày), hoặc hết nhiệm vụ cho hôm nay. Phút chưa làm của ngày bỏ lỡ (tối đa 2 ngày) dồn sang các ngày tới, mỗi ngày ≤ 150 % | Theo 6.5; tránh dồn quá tải |
+| 2026-12-04 | Nhiệm vụ tự đánh dấu xong từ dữ liệu hôm nay: thẻ đã ôn, số câu đã làm theo Part (mọi phiên), số câu làm lại trong phiên ôn câu sai, mini/full test đã nộp; vẫn tick tay được. Mục tiêu thẻ từ không vượt số thẻ có thể học hôm nay (đến hạn + mới còn được phép) | Không bắt người dùng tick lại việc đã làm |
+| 2026-12-04 | Streak: ngày có ≥ 1 nhiệm vụ xong hoặc học ≥ 10 phút; hôm nay chưa học chưa làm mất streak | Theo 5.11 |
+| 2026-12-04 | Điểm "hiện tại" (6.3) làm tròn 5; luyện tập 14 ngày chỉ được tính khi cả Nghe và Đọc có ≥ 10 câu (khoảng ±60). Dự đoán ngày đạt mục tiêu = hồi quy tuyến tính các bài có điểm trong 120 ngày, cần ≥ 2 bài cách nhau ≥ 7 ngày, tăng < 0,05 điểm/ngày coi như chưa tiến bộ | Tránh dự đoán từ dữ liệu quá ít |
+| 2026-12-04 | Nhắc học: WorkManager periodic 24 h có initial delay tới giờ chọn (đổi giờ → CANCEL_AND_REENQUEUE); worker bỏ qua nếu hôm nay đã "active". Xin `POST_NOTIFICATIONS` khi bật; WorkManager khởi tạo qua `Configuration.Provider` (HiltWorkerFactory) | Một job duy nhất, không nhắc khi đã học |
+| 2026-12-04 | Thống kê đặt ở Cá nhân (và chạm vào thẻ điểm/streak ở Trang chủ); biểu đồ Vico (đường điểm, cột độ chính xác P1–P7), heatmap tự vẽ 18 tuần. Cá nhân có thêm "Kế hoạch học" (mục tiêu, ngày thi, phút/ngày — dùng chung component với onboarding) | Theo sơ đồ màn hình mục 10 |
 
 ### 14.3 Tiến độ
 
@@ -768,7 +777,7 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | GĐ2 Test engine + Placement | ✅ Xong (2026-12-04) | 35 unit + 13 instrumented test pass; đã làm trọn placement trên emulator (ra kết quả, resume sau khi kill app); còn thử trên điện thoại thật |
 | GĐ3 Luyện Part + Lỗi sai | ✅ Xong (2026-12-04) | 46 unit + 15 instrumented test pass; đã thử trên emulator: luyện Part 5/Part 3, sổ lỗi sai (nhóm theo Part/kỹ năng), làm lại câu sai, bookmark + ghi chú, tra từ + thêm sổ từ. Kho từ mẫu còn nhỏ nên nhiều từ chưa tra được |
 | GĐ4 Từ vựng + Ngữ pháp | ✅ Xong (2026-12-04) | 62 unit + 19 instrumented test pass (ôn thẻ qua nhiều ngày bằng đồng hồ giả lập); đã thử trên emulator: học từ mới, 4 kiểu bài + trộn, sổ từ + tìm không dấu, chi tiết từ, thẻ đến hạn ở Trang chủ, bài giảng ngữ pháp → bài tập → độ chính xác. Mini-game + phát âm (P1) để sau |
-| GĐ5 Lộ trình + Thống kê       | ⬜              |         |
+| GĐ5 Lộ trình + Thống kê | ✅ Xong (2026-12-04) | 89 unit + 25 instrumented test pass (kế hoạch, tự tick, bỏ lỡ 3 ngày, unit DONE/mở khóa). Đã thử trên emulator: thẻ Hôm nay + tự cập nhật tiến độ, Lộ trình/Unit/kiểm tra unit, Thống kê (Vico + heatmap), đổi kế hoạch ở Cá nhân, xin quyền + thông báo nhắc học hiện đúng giờ. Kho câu mẫu nhỏ nên một số nhiệm vụ (vd. 12 câu Part 5) chưa đủ câu |
 | GĐ6 Dictation + Shadowing     | ⬜              |         |
 | GĐ7 Speaking + Writing + AI   | ⬜              |         |
 | GĐ8 Cài đặt + Backup + Polish | ⬜              |         |

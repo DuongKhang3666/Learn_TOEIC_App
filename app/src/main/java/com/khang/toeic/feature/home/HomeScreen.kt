@@ -1,6 +1,16 @@
 package com.khang.toeic.feature.home
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.Icon
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.painterResource
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.khang.toeic.feature.vocab.study.StudyKind
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,15 +48,54 @@ fun HomeScreen(
     onResume: (attemptId: Long) -> Unit,
     onOpenResult: (attemptId: Long) -> Unit,
     onOpenMistakes: () -> Unit,
-    onReviewVocab: () -> Unit,
+    onStudyVocab: (StudyKind) -> Unit,
+    onOpenRoadmap: () -> Unit,
+    onOpenStats: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val event by viewModel.event.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    val resources = LocalResources.current
+    LifecycleResumeEffect(Unit) {
+        viewModel.refresh()
+        onPauseOrDispose { }
+    }
+    LaunchedEffect(event) {
+        val e = event ?: return@LaunchedEffect
+        viewModel.eventHandled()
+        when (e) {
+            is HomeEvent.OpenAttempt -> onResume(e.attemptId)
+            is HomeEvent.OpenTest -> onStartTest(e.testId)
+            is HomeEvent.OpenVocab -> onStudyVocab(e.kind)
+            HomeEvent.OpenMistakes -> onOpenMistakes()
+            HomeEvent.NothingToDo -> snackbar.showSnackbar(resources.getString(R.string.today_nothing))
+        }
+    }
     if (state.loading) return
 
+    Box(modifier.fillMaxSize()) {
+    HomeContent(state, viewModel, onStartTest, onResume, onOpenResult, onOpenMistakes, onStudyVocab, onOpenRoadmap, onOpenStats)
+    SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
+    }
+}
+
+@Composable
+private fun HomeContent(
+    state: HomeUiState,
+    viewModel: HomeViewModel,
+    onStartTest: (testId: String) -> Unit,
+    onResume: (attemptId: Long) -> Unit,
+    onOpenResult: (attemptId: Long) -> Unit,
+    onOpenMistakes: () -> Unit,
+    onStudyVocab: (StudyKind) -> Unit,
+    onOpenRoadmap: () -> Unit,
+    onOpenStats: () -> Unit,
+) {
+
     Column(
-        modifier
+        Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
@@ -57,20 +106,23 @@ fun HomeScreen(
             else stringResource(R.string.home_greeting, state.displayName),
             style = MaterialTheme.typography.headlineMedium,
         )
+        StreakRow(state, onOpenStats)
 
         state.inProgress?.let { ResumeCard(it, state.inProgressTitle, onResume) }
 
+        state.today?.let { TodayCard(it, viewModel::open, viewModel::setDone) }
+
         val latest = state.latestScored
-        val total = latest?.total
+        val total = state.currentScore ?: latest?.total
         if (latest != null && total != null) {
             val level = ScoreLevel.forTotal(total.score)
             Card(
-                onClick = { onOpenResult(latest.id) },
+                onClick = onOpenStats,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(stringResource(R.string.home_score_title), style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.home_score_now), style = MaterialTheme.typography.labelLarge)
                     Text("≈ ${total.score}", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
                     Text(stringResource(R.string.result_range, total.low, total.high), style = MaterialTheme.typography.bodyMedium)
                     Text(
@@ -103,7 +155,7 @@ fun HomeScreen(
                         Text(stringResource(R.string.home_vocab_title), style = MaterialTheme.typography.titleMedium)
                         Text(stringResource(R.string.home_vocab_body, state.dueCards), style = MaterialTheme.typography.bodyMedium)
                     }
-                    Button(onClick = onReviewVocab) { Text(stringResource(R.string.home_vocab_action)) }
+                    Button(onClick = { onStudyVocab(StudyKind.REVIEW) }) { Text(stringResource(R.string.home_vocab_action)) }
                 }
             }
         }
@@ -120,14 +172,18 @@ fun HomeScreen(
             }
         }
 
-        Card(
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.home_title), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.home_today_soon), style = MaterialTheme.typography.bodyMedium)
+        Card(onClick = onOpenRoadmap, modifier = Modifier.fillMaxWidth()) {
+            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(painterResource(R.drawable.ic_route), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Column(Modifier.weight(1f).padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(stringResource(R.string.roadmap_title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.home_roadmap_body), style = MaterialTheme.typography.bodyMedium)
+                }
+                Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null)
             }
+        }
+        if (latest != null) {
+            TextButton(onClick = { onOpenResult(latest.id) }) { Text(stringResource(R.string.home_last_result)) }
         }
     }
 }

@@ -1,7 +1,9 @@
 package com.khang.toeic.core.data
 
 import com.khang.toeic.core.model.AttemptKind
+import com.khang.toeic.core.model.PracticeSpec
 import com.khang.toeic.core.model.QuestionGroup
+import com.khang.toeic.core.model.RoadmapUnit
 import com.khang.toeic.core.model.SessionMode
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
@@ -77,6 +79,41 @@ class PracticeLauncher @Inject constructor(
         return attempts.start(null, AttemptKind.PRACTICE, SessionMode.PRACTICE, groups)
     }
 
+    /** A plan task: [count] questions of [part], unseen first. */
+    suspend fun startPlanPractice(part: Int, count: Int): Long? =
+        startPart(part, PracticeFilter(questionCount = count.coerceAtLeast(1)))
+
+    /** Practice from a roadmap unit, within its difficulty range. */
+    suspend fun startUnitPractice(spec: PracticeSpec, random: Random = Random.Default): Long? {
+        val groups = unitGroups(spec, random)
+        if (groups.isEmpty()) return null
+        return attempts.start(null, AttemptKind.PRACTICE, SessionMode.PRACTICE, groups, partFilter = spec.part)
+    }
+
+    /**
+     * End-of-unit check for a unit without a written unit test: its practice specs, as an exam
+     * (no answers shown until the end). Recorded as a UNIT attempt keyed by the unit id.
+     */
+    suspend fun startUnitCheck(unit: RoadmapUnit, random: Random = Random.Default): Long? {
+        val groups = unit.practice.flatMap { unitGroups(it, random) }.distinctBy { it.id }.sortedBy { it.part }
+        if (groups.isEmpty()) return null
+        return attempts.start(unit.id, AttemptKind.UNIT, SessionMode.EXAM, groups)
+    }
+
+    /** Spec count = questions for Parts 1, 2, 5 and question groups for the others. */
+    private suspend fun unitGroups(spec: PracticeSpec, random: Random): List<QuestionGroup> {
+        val pool = questions.getPracticeGroups(spec.part).filter { it.difficulty in spec.difficultyMin..spec.difficultyMax }
+        val perQuestion = spec.part in SINGLE_QUESTION_PARTS
+        val selected = PracticeSelector.select(
+            pool,
+            PracticeFilter(questionCount = if (perQuestion) spec.count else null),
+            stats.getAnsweredQuestionIds(),
+            mistakes.getOpenIds().toSet(),
+            random,
+        )
+        return if (perQuestion) selected else selected.take(spec.count)
+    }
+
     private fun List<QuestionGroup>.takeQuestions(max: Int): List<QuestionGroup> {
         var count = 0
         return takeWhile { g -> (count < max).also { count += g.questions.size } }
@@ -85,5 +122,6 @@ class PracticeLauncher @Inject constructor(
     private companion object {
         const val MAX_REDO = 30
         const val GRAMMAR_COUNT = 10
+        val SINGLE_QUESTION_PARTS = setOf(1, 2, 5)
     }
 }

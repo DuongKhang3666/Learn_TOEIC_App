@@ -87,9 +87,9 @@ interface AttemptRepository {
 
     /**
      * Marks the attempt DONE, stores the score, updates the mistake notebook and today's stats
-     * in one transaction.
+     * in one transaction. With [scaled] false only the raw counts are kept (practice, unit checks).
      */
-    suspend fun finish(attemptId: Long, elapsedMs: Long, score: TestScore?): Attempt
+    suspend fun finish(attemptId: Long, elapsedMs: Long, score: TestScore?, scaled: Boolean = true): Attempt
 
     suspend fun discard(attemptId: Long)
 }
@@ -169,11 +169,11 @@ class DefaultAttemptRepository @Inject constructor(
     override suspend fun saveProgress(attemptId: Long, currentIndex: Int, elapsedMs: Long, interrupted: Boolean) =
         attemptDao.updateProgress(attemptId, currentIndex, elapsedMs, interrupted)
 
-    override suspend fun finish(attemptId: Long, elapsedMs: Long, score: TestScore?): Attempt = db.withTransaction {
+    override suspend fun finish(attemptId: Long, elapsedMs: Long, score: TestScore?, scaled: Boolean): Attempt = db.withTransaction {
         val attempt = checkNotNull(attemptDao.getById(attemptId)) { "attempt $attemptId not found" }
         check(attempt.status == AttemptStatus.IN_PROGRESS) { "attempt $attemptId already finished" }
         val now = clock.millis()
-        val total = score?.total
+        val total = score?.total?.takeIf { scaled }
         val finished = attempt.copy(
             finishedAt = now,
             status = AttemptStatus.DONE,
@@ -183,8 +183,8 @@ class DefaultAttemptRepository @Inject constructor(
             listeningTotal = score?.listening?.total,
             readingRaw = score?.reading?.correct,
             readingTotal = score?.reading?.total,
-            listeningScaled = score?.listening?.estimate?.score,
-            readingScaled = score?.reading?.estimate?.score,
+            listeningScaled = score?.listening?.estimate?.score?.takeIf { scaled },
+            readingScaled = score?.reading?.estimate?.score?.takeIf { scaled },
             estLow = total?.low,
             estHigh = total?.high,
         )

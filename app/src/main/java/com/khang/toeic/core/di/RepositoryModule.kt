@@ -26,6 +26,10 @@ import com.khang.toeic.core.data.RoadmapRepository
 import com.khang.toeic.core.data.SwTaskRepository
 import com.khang.toeic.core.data.TestRepository
 import com.khang.toeic.core.data.VocabRepository
+import com.khang.toeic.core.data.DefaultLearningProgressRepository
+import com.khang.toeic.core.data.DefaultStudyPlanRepository
+import com.khang.toeic.core.data.LearningProgressRepository
+import com.khang.toeic.core.data.StudyPlanRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -47,4 +51,6 @@ interface RepositoryModule {
     @Binds fun vocabNotebook(impl: DefaultVocabNotebookRepository): VocabNotebookRepository
     @Binds fun vocabStudy(impl: DefaultVocabStudyRepository): VocabStudyRepository
     @Binds fun practiceStats(impl: DefaultPracticeStatsRepository): PracticeStatsRepository
+    @Binds fun learningProgress(impl: DefaultLearningProgressRepository): LearningProgressRepository
+    @Binds fun studyPlan(impl: DefaultStudyPlanRepository): StudyPlanRepository
 }

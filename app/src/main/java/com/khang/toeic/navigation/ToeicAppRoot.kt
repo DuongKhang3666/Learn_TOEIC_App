@@ -37,9 +37,11 @@ import com.khang.toeic.feature.test.result.TestResultScreen
 import com.khang.toeic.feature.test.review.ReviewScreen
 import com.khang.toeic.feature.test.session.TestSessionScreen
 import com.khang.toeic.feature.vocab.VocabScreen
+import com.khang.toeic.feature.roadmap.RoadmapScreen
+import com.khang.toeic.feature.roadmap.UnitScreen
+import com.khang.toeic.feature.stats.StatsScreen
 import com.khang.toeic.feature.vocab.detail.WordDetailScreen
 import com.khang.toeic.feature.vocab.list.VocabListScreen
-import com.khang.toeic.feature.vocab.study.StudyKind
 import com.khang.toeic.feature.vocab.study.StudyMode
 import com.khang.toeic.feature.vocab.study.VocabStudyScreen
 
@@ -58,6 +60,9 @@ private val FULL_SCREEN_ROUTES = listOf(
     WordDetailRoute::class,
     GrammarRoute::class,
     GrammarLessonRoute::class,
+    RoadmapRoute::class,
+    UnitRoute::class,
+    StatsRoute::class,
 )
 
 private fun NavDestination?.isFullScreen(): Boolean =
@@ -102,9 +107,27 @@ fun ToeicAppRoot(startDestination: Any) {
                     onResume = { navController.navigate(TestSessionRoute(attemptId = it)) },
                     onOpenResult = { navController.navigate(TestResultRoute(it)) },
                     onOpenMistakes = { navController.navigate(MistakesRoute) },
-                    onReviewVocab = { navController.navigate(VocabStudyRoute(StudyKind.REVIEW, StudyMode.FLIP)) },
+                    onStudyVocab = { navController.navigate(VocabStudyRoute(it, StudyMode.FLIP)) },
+                    onOpenRoadmap = { navController.navigate(RoadmapRoute) },
+                    onOpenStats = { navController.navigate(StatsRoute) },
                 )
             }
+            composable<RoadmapRoute> {
+                RoadmapScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenUnit = { navController.navigate(UnitRoute(it)) },
+                )
+            }
+            composable<UnitRoute> {
+                UnitScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenGrammar = { navController.navigate(GrammarLessonRoute(it)) },
+                    onOpenVocab = { navController.navigate(VocabListRoute(it)) },
+                    onOpenAttempt = { navController.navigate(TestSessionRoute(attemptId = it)) },
+                    onOpenTest = { navController.navigate(TestSessionRoute(testId = it)) },
+                )
+            }
+            composable<StatsRoute> { StatsScreen(onBack = { navController.popBackStack() }) }
             composable<PracticeRoute> {
                 PracticeScreen(
                     onOpenPart = { navController.navigate(PracticeSetupRoute(it)) },
@@ -169,7 +192,11 @@ fun ToeicAppRoot(startDestination: Any) {
             }
             composable<WordDetailRoute> { WordDetailScreen(onBack = { navController.popBackStack() }) }
             composable<ProfileRoute> {
-                ProfileScreen(onOpenDebugData = { navController.navigate(DebugDataRoute) })
+                ProfileScreen(
+                    onOpenDebugData = { navController.navigate(DebugDataRoute) },
+                    onOpenStats = { navController.navigate(StatsRoute) },
+                    onOpenRoadmap = { navController.navigate(RoadmapRoute) },
+                )
             }
             composable<DebugDataRoute> { DebugDataScreen() }
 

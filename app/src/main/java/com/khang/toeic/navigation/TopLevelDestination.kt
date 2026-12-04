@@ -45,6 +45,9 @@ data class TestSessionRoute(
 @Serializable data class WordDetailRoute(val vocabId: String)
 @Serializable data object GrammarRoute
 @Serializable data class GrammarLessonRoute(val topicId: String)
+@Serializable data object RoadmapRoute
+@Serializable data class UnitRoute(val unitId: String)
+@Serializable data object StatsRoute
 
 enum class TopLevelDestination(
     val route: Any,

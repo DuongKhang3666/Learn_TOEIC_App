@@ -123,6 +123,7 @@ fun TestSessionScreen(
 private fun sessionTitle(state: TestSessionUiState): String = when {
     state.title.isNotBlank() -> state.title
     state.kind == AttemptKind.REVIEW_MISTAKES -> stringResource(R.string.session_title_mistakes)
+    state.kind == AttemptKind.UNIT -> stringResource(R.string.kind_unit)
     state.partFilter != null -> stringResource(R.string.session_title_part, state.partFilter)
     else -> stringResource(R.string.kind_practice)
 }

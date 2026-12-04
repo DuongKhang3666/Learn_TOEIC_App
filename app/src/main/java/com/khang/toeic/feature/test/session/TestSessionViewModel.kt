@@ -509,14 +509,11 @@ class TestSessionViewModel @Inject constructor(
         viewModelScope.launch {
             val scored = s.pages.filter { !(s.listeningSkipped && it.isListening) }.map { it.group }
             val method = if (kind == AttemptKind.PLACEMENT) ScoringMethod.IRT else ScoringMethod.TABLE
-            // A scaled score only means something for real tests, not a handful of practice questions.
-            val score = if (s.isExam) {
-                AttemptScorer.score(scored, _state.value.answers, method)
-                    .takeIf { it.listening != null || it.reading != null }
-            } else {
-                null
-            }
-            attempts.finish(attemptId, elapsedBase, score)
+            val score = AttemptScorer.score(scored, _state.value.answers, method)
+                .takeIf { it.listening != null || it.reading != null }
+            // A scaled score only means something for real tests, not a handful of practice questions
+            // or a short unit check (scored as a percentage instead); those keep the raw counts.
+            attempts.finish(attemptId, elapsedBase, score, scaled = s.isExam && kind != AttemptKind.UNIT)
             _state.update { it.copy(finishedAttemptId = attemptId) }
         }
     }

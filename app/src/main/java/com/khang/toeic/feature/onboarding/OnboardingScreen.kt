@@ -92,8 +92,6 @@ private val DATE: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 private fun GoalStep(state: OnboardingUiState, viewModel: OnboardingViewModel) {
-    var showDatePicker by rememberSaveable { mutableStateOf(false) }
-
     Text(stringResource(R.string.onboarding_welcome), style = MaterialTheme.typography.headlineMedium)
     Text(stringResource(R.string.onboarding_intro), style = MaterialTheme.typography.bodyMedium)
 
@@ -106,76 +104,20 @@ private fun GoalStep(state: OnboardingUiState, viewModel: OnboardingViewModel) {
         modifier = Modifier.fillMaxWidth(),
     )
 
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.onboarding_target), style = MaterialTheme.typography.titleMedium)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OnboardingViewModel.TARGETS.forEach { target ->
-                FilterChip(
-                    selected = state.targetScore == target,
-                    onClick = { viewModel.setTarget(target) },
-                    label = { Text(if (target == 900) "900+" else "$target") },
-                )
-            }
-        }
-    }
-
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.onboarding_exam_date), style = MaterialTheme.typography.titleMedium)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { showDatePicker = true }) {
-                Text(state.examDate?.format(DATE) ?: stringResource(R.string.onboarding_pick_date))
-            }
-            if (state.examDate != null) {
-                TextButton(onClick = { viewModel.setExamDate(null) }) { Text(stringResource(R.string.onboarding_clear_date)) }
-            }
-        }
-    }
-
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.onboarding_daily), style = MaterialTheme.typography.titleMedium)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OnboardingViewModel.DAILY_MINUTES.forEach { minutes ->
-                FilterChip(
-                    selected = state.dailyMinutes == minutes,
-                    onClick = { viewModel.setDailyMinutes(minutes) },
-                    label = { Text(stringResource(R.string.onboarding_minutes, minutes)) },
-                )
-            }
-        }
-    }
+    GoalFields(
+        targetScore = state.targetScore,
+        examDate = state.examDate,
+        dailyMinutes = state.dailyMinutes,
+        onTarget = viewModel::setTarget,
+        onExamDate = viewModel::setExamDate,
+        onDailyMinutes = viewModel::setDailyMinutes,
+    )
 
     Spacer(Modifier.padding(4.dp))
     Button(onClick = viewModel::next, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.onboarding_next))
     }
-
-    if (showDatePicker) {
-        val today = LocalDate.now()
-        val pickerState = rememberDatePickerState(
-            initialSelectedDateMillis = state.examDate?.toEpochMillis(),
-            selectableDates = object : SelectableDates {
-                override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis >= today.toEpochMillis()
-                override fun isSelectableYear(year: Int) = year >= today.year
-            },
-        )
-        DatePickerDialog(
-            onDismissRequest = { showDatePicker = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    pickerState.selectedDateMillis?.let {
-                        viewModel.setExamDate(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate())
-                    }
-                    showDatePicker = false
-                }) { Text(stringResource(R.string.ok)) }
-            },
-            dismissButton = { TextButton(onClick = { showDatePicker = false }) { Text(stringResource(R.string.cancel)) } },
-        ) {
-            DatePicker(state = pickerState)
-        }
-    }
 }
-
-private fun LocalDate.toEpochMillis(): Long = atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
 
 @Composable
 private fun PlacementStep(minutes: Int, hasPlacement: Boolean, onStart: () -> Unit, onLater: () -> Unit) {

@@ -1,0 +1,258 @@
+package com.khang.toeic.feature.stats
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.khang.toeic.R
+import com.khang.toeic.core.data.DayStat
+import com.khang.toeic.core.designsystem.component.BackTopBar
+import com.khang.toeic.core.designsystem.component.nameRes
+import com.khang.toeic.core.scoring.ScoreLevel
+import com.khang.toeic.feature.roadmap.domain.Forecast
+import com.khang.toeic.feature.roadmap.domain.PartAccuracy
+import com.khang.toeic.feature.roadmap.domain.ScoredResult
+import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
+import com.patrykandpatrick.vico.compose.cartesian.axis.HorizontalAxis
+import com.patrykandpatrick.vico.compose.cartesian.axis.VerticalAxis
+import com.patrykandpatrick.vico.compose.cartesian.data.CartesianChartModelProducer
+import com.patrykandpatrick.vico.compose.cartesian.data.CartesianLayerRangeProvider
+import com.patrykandpatrick.vico.compose.cartesian.data.CartesianValueFormatter
+import com.patrykandpatrick.vico.compose.cartesian.data.columnSeries
+import com.patrykandpatrick.vico.compose.cartesian.data.lineSeries
+import com.patrykandpatrick.vico.compose.cartesian.layer.rememberColumnCartesianLayer
+import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLineCartesianLayer
+import com.patrykandpatrick.vico.compose.cartesian.rememberCartesianChart
+import com.patrykandpatrick.vico.compose.common.ProvideVicoTheme
+import com.patrykandpatrick.vico.compose.m3.common.rememberM3VicoTheme
+import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.temporal.TemporalAdjusters
+
+@Composable
+fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel()) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    Scaffold(topBar = { BackTopBar(stringResource(R.string.stats_title), onBack) }) { padding ->
+        if (state.loading) return@Scaffold
+        ProvideVicoTheme(rememberM3VicoTheme()) {
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(padding)
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                ScoreCard(state)
+                Counters(state)
+                Section(stringResource(R.string.stats_score_chart)) { ScoreChart(state.scores) }
+                Section(stringResource(R.string.stats_accuracy_chart)) { AccuracyChart(state.partAccuracy) }
+                Section(stringResource(R.string.stats_heatmap)) { Heatmap(state.days, state.today) }
+            }
+        }
+    }
+}
+
+private val DATE: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
+private val SHORT_DATE: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM")
+
+@Composable
+private fun ScoreCard(state: StatsUiState) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.home_score_now), style = MaterialTheme.typography.labelLarge)
+            val current = state.current
+            if (current == null) {
+                Text(stringResource(R.string.stats_no_score), style = MaterialTheme.typography.bodyMedium)
+            } else {
+                Text("≈ ${current.score}", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.result_range, current.low, current.high), style = MaterialTheme.typography.bodyMedium)
+                val level = ScoreLevel.forTotal(current.score)
+                Text(stringResource(R.string.level_label, level.index, stringResource(level.nameRes)), style = MaterialTheme.typography.titleMedium)
+            }
+            state.target?.let { Text(stringResource(R.string.home_target, it), style = MaterialTheme.typography.bodyMedium) }
+            state.forecast?.let { ForecastText(it, state.target ?: 0) }
+        }
+    }
+}
+
+@Composable
+private fun ForecastText(forecast: Forecast, target: Int) {
+    val text = when (forecast) {
+        Forecast.Reached -> stringResource(R.string.home_target_reached)
+        Forecast.NotEnoughData -> stringResource(R.string.forecast_not_enough)
+        Forecast.NoProgress -> stringResource(R.string.forecast_no_progress)
+        is Forecast.On -> stringResource(R.string.forecast_on, forecast.pointsPerWeek, target, forecast.date.format(DATE))
+    }
+    Text(text, style = MaterialTheme.typography.bodyMedium)
+}
+
+@Composable
+private fun Counters(state: StatsUiState) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Counter(stringResource(R.string.stats_streak), stringResource(R.string.stats_streak_value, state.streak.current, state.streak.longest), Modifier.weight(1f))
+            Counter(stringResource(R.string.stats_xp), "${state.totalXp}", Modifier.weight(1f))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Counter(stringResource(R.string.stats_words), "${state.knownWords}", Modifier.weight(1f))
+            Counter(stringResource(R.string.stats_questions), "${state.totalQuestions}", Modifier.weight(1f))
+            Counter(stringResource(R.string.stats_minutes), "${state.totalMinutes}", Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun Counter(label: String, value: String, modifier: Modifier = Modifier) {
+    Card(modifier) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun Section(title: String, content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(title, style = MaterialTheme.typography.titleMedium)
+        content()
+    }
+}
+
+@Composable
+private fun Empty(text: String) {
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun ScoreChart(scores: List<ScoredResult>) {
+    if (scores.size < 2) {
+        Empty(stringResource(R.string.stats_score_empty))
+        return
+    }
+    val producer = remember { CartesianChartModelProducer() }
+    LaunchedEffect(scores) {
+        producer.runTransaction { lineSeries { series(scores.indices.toList(), scores.map { it.total.score }) } }
+    }
+    val dateFormatter = remember(scores) {
+        CartesianValueFormatter { _, x, _ -> scores.getOrNull(x.toInt())?.date?.format(SHORT_DATE) ?: "" }
+    }
+    CartesianChartHost(
+        chart = rememberCartesianChart(
+            rememberLineCartesianLayer(rangeProvider = CartesianLayerRangeProvider.fixed(minY = 0.0, maxY = 990.0)),
+            startAxis = VerticalAxis.rememberStart(),
+            bottomAxis = HorizontalAxis.rememberBottom(valueFormatter = dateFormatter),
+        ),
+        modelProducer = producer,
+        modifier = Modifier.fillMaxWidth().height(200.dp),
+    )
+}
+
+@Composable
+private fun AccuracyChart(accuracy: List<PartAccuracy>) {
+    val measured = accuracy.filter { it.answered > 0 }
+    if (measured.isEmpty()) {
+        Empty(stringResource(R.string.stats_accuracy_empty))
+        return
+    }
+    val producer = remember { CartesianChartModelProducer() }
+    LaunchedEffect(measured) {
+        producer.runTransaction {
+            // Always all seven Parts, so bars keep the same width and position.
+            val byPart = measured.associateBy { it.part }
+            columnSeries { series((1..7).toList(), (1..7).map { p -> byPart[p]?.let { (it.ratio * 100).toInt() } ?: 0 }) }
+        }
+    }
+    val partFormatter = remember { CartesianValueFormatter { _, x, _ -> "P${x.toInt()}" } }
+    CartesianChartHost(
+        chart = rememberCartesianChart(
+            rememberColumnCartesianLayer(rangeProvider = CartesianLayerRangeProvider.fixed(minY = 0.0, maxY = 100.0)),
+            startAxis = VerticalAxis.rememberStart(valueFormatter = CartesianValueFormatter.decimal(suffix = "%")),
+            bottomAxis = HorizontalAxis.rememberBottom(valueFormatter = partFormatter),
+        ),
+        modelProducer = producer,
+        modifier = Modifier.fillMaxWidth().height(200.dp),
+    )
+    Text(
+        measured.joinToString("  ·  ") { "P${it.part}: ${it.correct}/${it.answered}" },
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+/** GitHub-style grid: one column per week (Monday on top), last [HEATMAP_WEEKS] weeks. */
+@Composable
+private fun Heatmap(days: List<DayStat>, today: LocalDate) {
+    val minutes = remember(days) { days.associate { it.date to (it.studyMs / 60_000).toInt() } }
+    val firstMonday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).minusWeeks(HEATMAP_WEEKS - 1L)
+    val base = MaterialTheme.colorScheme.primary
+    val empty = MaterialTheme.colorScheme.surfaceContainerHighest
+    Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+        repeat(HEATMAP_WEEKS) { week ->
+            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                repeat(7) { day ->
+                    val date = firstMonday.plusDays(week * 7L + day)
+                    val color = when {
+                        date.isAfter(today) -> Color.Transparent
+                        else -> heatColor(minutes[date] ?: 0, base, empty)
+                    }
+                    Box(
+                        Modifier
+                            .size(14.dp)
+                            .clip(RoundedCornerShape(3.dp))
+                            .background(color),
+                    )
+                }
+            }
+        }
+    }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(R.string.stats_heatmap_less), style = MaterialTheme.typography.labelSmall)
+        listOf(0, 5, 15, 30, 60).forEach {
+            Box(Modifier.size(12.dp).clip(RoundedCornerShape(3.dp)).background(heatColor(it, base, empty)))
+        }
+        Text(stringResource(R.string.stats_heatmap_more), style = MaterialTheme.typography.labelSmall)
+    }
+}
+
+private fun heatColor(minutes: Int, base: Color, empty: Color): Color = when {
+    minutes <= 0 -> empty
+    minutes < 10 -> base.copy(alpha = 0.3f)
+    minutes < 20 -> base.copy(alpha = 0.5f)
+    minutes < 40 -> base.copy(alpha = 0.75f)
+    else -> base
+}
+
+private const val HEATMAP_WEEKS = 18
