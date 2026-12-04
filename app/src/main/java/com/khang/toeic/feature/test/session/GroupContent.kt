@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -52,6 +53,7 @@ import com.khang.toeic.core.model.Passage
 import com.khang.toeic.core.model.Question
 import com.khang.toeic.core.model.QuestionGroup
 import com.khang.toeic.core.model.TranscriptLine
+import com.khang.toeic.feature.questiontools.LookupText
 
 /* Building blocks for showing a question group, shared by the session and review screens. */
 
@@ -64,16 +66,24 @@ private val PART6_MARKER = Regex("""\[\[(\d+)]]""")
 fun correctColor(): Color =
     if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) Color(0xFF81C995) else Color(0xFF1E7B34)
 
-/** Photo (Part 1), graphic and reading passages of a group. */
+/**
+ * Photo (Part 1), graphic and reading passages of a group.
+ * @param onLookup tap-to-lookup on passage words; null in exam mode.
+ */
 @Composable
-fun GroupMaterial(group: QuestionGroup, firstNumber: Int, modifier: Modifier = Modifier) {
+fun GroupMaterial(
+    group: QuestionGroup,
+    firstNumber: Int,
+    modifier: Modifier = Modifier,
+    onLookup: ((String) -> Unit)? = null,
+) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (group.imageRef != null || group.imageDescription != null) {
             PhotoCard(group.imageRef, group.imageDescription)
         }
         group.graphic?.let { GraphicTable(it) }
         group.passages.forEach { passage ->
-            PassageCard(passage, if (group.part == 6) firstNumber else null)
+            PassageCard(passage, if (group.part == 6) firstNumber else null, onLookup)
         }
     }
 }
@@ -157,7 +167,7 @@ private fun TableRow(cells: List<String>, widths: List<androidx.compose.ui.unit.
 }
 
 @Composable
-private fun PassageCard(passage: Passage, part6FirstNumber: Int?) {
+private fun PassageCard(passage: Passage, part6FirstNumber: Int?, onLookup: ((String) -> Unit)?) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         modifier = Modifier.fillMaxWidth(),
@@ -173,7 +183,7 @@ private fun PassageCard(passage: Passage, part6FirstNumber: Int?) {
             } else {
                 AnnotatedString(passage.text)
             }
-            Text(text, style = PassageTextStyle)
+            LookupText(text, PassageTextStyle, onLookup)
         }
     }
 }
@@ -199,6 +209,7 @@ fun TranscriptCard(
     translationVi: String?,
     activeLine: Int?,
     modifier: Modifier = Modifier,
+    onLookup: ((String) -> Unit)? = null,
 ) {
     if (lines.isEmpty() && translationVi == null) return
     Card(
@@ -210,7 +221,7 @@ fun TranscriptCard(
                 Text(stringResource(R.string.session_transcript), style = MaterialTheme.typography.labelLarge)
                 lines.forEachIndexed { i, line ->
                     val active = i == activeLine
-                    Text(
+                    LookupText(
                         buildAnnotatedString {
                             withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)) {
                                 append("${line.speaker} (${line.accent}): ")
@@ -218,6 +229,7 @@ fun TranscriptCard(
                             append(line.text)
                         },
                         style = PassageTextStyle,
+                        onLookup = onLookup,
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(
@@ -241,6 +253,9 @@ fun TranscriptCard(
  * One question with its options.
  * @param hideOptionText Part 1/2: options are only heard, so just the letters are shown.
  * @param revealed show right/wrong colours and the explanation.
+ * @param showVerdict with [revealed]: say whether [selected] was right (off when nothing was chosen).
+ * @param onBookmark opens the bookmark/note dialog; null hides the icon.
+ * @param onLookup tap-to-lookup on the stem and key words once revealed; null in exam mode.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -256,6 +271,10 @@ fun QuestionBlock(
     onSelect: (Int) -> Unit,
     onToggleFlag: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    showVerdict: Boolean = true,
+    bookmarked: Boolean = false,
+    onBookmark: (() -> Unit)? = null,
+    onLookup: ((String) -> Unit)? = null,
 ) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.Top) {
@@ -265,11 +284,21 @@ fun QuestionBlock(
                 modifier = Modifier.width(40.dp).padding(top = 2.dp),
             )
             val stem = question.stem?.replace(PART5_BLANK, "_______")
-            Text(
-                stem ?: if (hideOptionText) stringResource(R.string.session_option_hidden) else "",
+            LookupText(
+                AnnotatedString(stem ?: if (hideOptionText) stringResource(R.string.session_option_hidden) else ""),
                 style = if (part >= 5) PassageTextStyle else MaterialTheme.typography.bodyLarge,
+                onLookup = onLookup.takeIf { revealed && stem != null },
                 modifier = Modifier.weight(1f).padding(top = 2.dp),
             )
+            if (onBookmark != null) {
+                IconButton(onClick = onBookmark, modifier = Modifier.size(36.dp)) {
+                    Icon(
+                        painterResource(if (bookmarked) R.drawable.ic_bookmark else R.drawable.ic_bookmark_outline),
+                        contentDescription = stringResource(if (bookmarked) R.string.bookmark_note else R.string.bookmark_add),
+                        tint = if (bookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
             if (onToggleFlag != null) {
                 IconButton(onClick = onToggleFlag, modifier = Modifier.size(36.dp)) {
                     Icon(
@@ -294,13 +323,15 @@ fun QuestionBlock(
         }
 
         if (revealed) {
-            val correct = selected == question.answer
-            Text(
-                if (correct) stringResource(R.string.session_correct)
-                else stringResource(R.string.session_wrong, OPTION_LETTERS[question.answer]),
-                color = if (correct) correctColor() else MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.titleSmall,
-            )
+            if (showVerdict) {
+                val correct = selected == question.answer
+                Text(
+                    if (correct) stringResource(R.string.session_correct)
+                    else stringResource(R.string.session_wrong, OPTION_LETTERS[question.answer]),
+                    color = if (correct) correctColor() else MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.titleSmall,
+                )
+            }
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
                 modifier = Modifier.fillMaxWidth(),
@@ -308,8 +339,18 @@ fun QuestionBlock(
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(stringResource(R.string.session_explanation), style = MaterialTheme.typography.labelLarge)
                     Text(question.explanationVi, style = MaterialTheme.typography.bodyMedium)
-                    if (question.keyVocab.isNotEmpty()) {
-                        Text("Từ khóa: " + question.keyVocab.joinToString(", "), style = MaterialTheme.typography.bodySmall)
+                    if (question.keyVocab.isNotEmpty() && onLookup == null) {
+                        Text(
+                            stringResource(R.string.session_key_vocab, question.keyVocab.joinToString(", ")),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                }
+            }
+            if (question.keyVocab.isNotEmpty() && onLookup != null) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(start = 40.dp)) {
+                    question.keyVocab.forEach { word ->
+                        AssistChip(onClick = { onLookup(word) }, label = { Text(word) })
                     }
                 }
             }

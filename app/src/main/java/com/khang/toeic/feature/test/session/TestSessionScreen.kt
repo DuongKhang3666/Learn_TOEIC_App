@@ -68,14 +68,19 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.khang.toeic.R
 import com.khang.toeic.core.model.SessionMode
 import kotlinx.coroutines.launch
+import com.khang.toeic.core.model.AttemptKind
+import com.khang.toeic.feature.questiontools.QuestionToolsHost
+import com.khang.toeic.feature.questiontools.QuestionToolsViewModel
 
 @Composable
 fun TestSessionScreen(
     onExit: () -> Unit,
     onFinished: (attemptId: Long) -> Unit,
     viewModel: TestSessionViewModel = hiltViewModel(),
+    tools: QuestionToolsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val bookmarked by tools.bookmarked.collectAsStateWithLifecycle()
 
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onStop() }
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onStart() }
@@ -105,7 +110,21 @@ fun TestSessionScreen(
             viewModel.onStop()
             onExit()
         },
+        // Exam mode keeps the real-test conditions: no bookmarks or dictionary while testing.
+        bookmarked = bookmarked,
+        onBookmark = tools::editBookmark.takeIf { !state.isExam },
+        onLookup = tools::lookup.takeIf { !state.isExam },
     )
+    QuestionToolsHost(tools)
+}
+
+/** Title for the top bar: the test's name, or what kind of practice this is. */
+@Composable
+private fun sessionTitle(state: TestSessionUiState): String = when {
+    state.title.isNotBlank() -> state.title
+    state.kind == AttemptKind.REVIEW_MISTAKES -> stringResource(R.string.session_title_mistakes)
+    state.partFilter != null -> stringResource(R.string.session_title_part, state.partFilter)
+    else -> stringResource(R.string.kind_practice)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -128,6 +147,9 @@ fun TestSessionContent(
     onTimeWarningShown: () -> Unit,
     onInterruptedShown: () -> Unit,
     onExit: () -> Unit,
+    bookmarked: Set<String> = emptySet(),
+    onBookmark: ((String) -> Unit)? = null,
+    onLookup: ((String) -> Unit)? = null,
 ) {
     var showExit by rememberSaveable { mutableStateOf(false) }
     var showSheet by rememberSaveable { mutableStateOf(false) }
@@ -177,7 +199,7 @@ fun TestSessionContent(
                 },
                 title = {
                     Column {
-                        Text(state.title, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(sessionTitle(state), style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(
                             if (page.group.questions.size > 1) {
                                 stringResource(R.string.session_questions_range, page.firstNumber, page.lastNumber, page.group.part)
@@ -213,12 +235,12 @@ fun TestSessionContent(
                 }
             }
             item(key = "material-${page.group.id}") {
-                GroupMaterial(page.group, page.firstNumber)
+                GroupMaterial(page.group, page.firstNumber, onLookup = onLookup)
             }
             val transcriptVisible = !state.isExam && page.group.id in state.transcriptShown
             if (transcriptVisible) {
                 item(key = "transcript") {
-                    TranscriptCard(page.group.transcript, page.group.translationVi, state.audio.activeLine)
+                    TranscriptCard(page.group.transcript, page.group.translationVi, state.audio.activeLine, onLookup = onLookup)
                 }
             }
             page.group.questions.forEachIndexed { i, question ->
@@ -234,6 +256,9 @@ fun TestSessionContent(
                         flagged = question.id in state.flagged,
                         onSelect = { onSelect(question.id, it) },
                         onToggleFlag = { onToggleFlag(question.id) },
+                        bookmarked = question.id in bookmarked,
+                        onBookmark = onBookmark?.let { { it(question.id) } },
+                        onLookup = onLookup,
                     )
                 }
             }

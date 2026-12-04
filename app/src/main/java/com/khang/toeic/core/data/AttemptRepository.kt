@@ -140,8 +140,12 @@ class DefaultAttemptRepository @Inject constructor(
         AttemptAnswer(it.questionId, it.selectedIndex, it.isCorrect, it.timeMs, it.flagged)
     }
 
-    override suspend fun saveAnswer(attemptId: Long, answer: AttemptAnswer) {
+    override suspend fun saveAnswer(attemptId: Long, answer: AttemptAnswer) = db.withTransaction {
         val existing = attemptDao.getAnswer(attemptId, answer.questionId)
+        // Practice: the first choice is final, so the notebook and today's stats are updated at
+        // once (sessions are often left without submitting).
+        val firstPracticeAnswer = answer.selectedIndex != null && existing?.selectedIndex == null &&
+            attemptDao.getById(attemptId)?.mode == SessionMode.PRACTICE
         attemptDao.upsertAnswer(
             AttemptAnswerEntity(
                 id = existing?.id ?: 0,
@@ -154,6 +158,12 @@ class DefaultAttemptRepository @Inject constructor(
                 answeredAt = clock.millis(),
             ),
         )
+        if (firstPracticeAnswer) {
+            val now = clock.millis()
+            val today = today(now)
+            updateMistake(attemptDao.getAnswer(attemptId, answer.questionId)!!, now, today)
+            addToDailyStat(today, questions = 1, correct = if (answer.isCorrect) 1 else 0, studyMs = 0, sessions = 0)
+        }
     }
 
     override suspend fun saveProgress(attemptId: Long, currentIndex: Int, elapsedMs: Long, interrupted: Boolean) =
@@ -180,21 +190,28 @@ class DefaultAttemptRepository @Inject constructor(
         )
         attemptDao.update(finished)
 
-        val answers = attemptDao.getAnswers(attemptId).filter { it.selectedIndex != null }
         val today = today(now)
-        answers.forEach { updateMistake(it, now, today) }
+        if (attempt.mode == SessionMode.EXAM) {
+            val answers = attemptDao.getAnswers(attemptId).filter { it.selectedIndex != null }
+            answers.forEach { updateMistake(it, now, today) }
+            addToDailyStat(today, answers.size, answers.count { it.isCorrect }, elapsedMs, sessions = 1)
+        } else {
+            // Practice answers were counted one by one in saveAnswer.
+            addToDailyStat(today, questions = 0, correct = 0, studyMs = elapsedMs, sessions = 1)
+        }
+        finished.toModel()
+    }
 
+    private suspend fun addToDailyStat(today: LocalDate, questions: Int, correct: Int, studyMs: Long, sessions: Int) {
         val stat = dailyStatDao.get(today) ?: DailyStatEntity(date = today)
-        val correct = answers.count { it.isCorrect }
         dailyStatDao.upsert(
             stat.copy(
-                studyMs = stat.studyMs + elapsedMs.coerceAtLeast(0),
-                questions = stat.questions + answers.size,
+                studyMs = stat.studyMs + studyMs.coerceAtLeast(0),
+                questions = stat.questions + questions,
                 correct = stat.correct + correct,
-                xp = stat.xp + correct * XP_PER_CORRECT + XP_PER_SESSION,
+                xp = stat.xp + correct * XP_PER_CORRECT + sessions * XP_PER_SESSION,
             ),
         )
-        finished.toModel()
     }
 
     /** Spec 5.10: wrong → OPEN (again); right twice in a row on different days → FIXED. */

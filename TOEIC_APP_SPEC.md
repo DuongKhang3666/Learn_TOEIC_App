@@ -597,10 +597,10 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 
 ### Giai đoạn 3 — Luyện tập theo Part, Sổ lỗi sai, Bookmark
 
-- [ ] Màn chọn Part + bộ lọc (số câu, độ khó, chưa làm, từng sai).
-- [ ] Feedback tức thì, tap-to-lookup từ, thêm vào sổ từ.
-- [ ] Sổ lỗi sai (tự động), làm lại câu sai, quy tắc "đã khắc phục"; Bookmark + ghi chú.
-- [ ] Mini test / Full test / Listening test / Reading test từ `tests.json`; Lịch sử bài thi.
+- [x] Màn chọn Part + bộ lọc (số câu, độ khó, chưa làm, từng sai).
+- [x] Feedback tức thì, tap-to-lookup từ, thêm vào sổ từ.
+- [x] Sổ lỗi sai (tự động), làm lại câu sai, quy tắc "đã khắc phục"; Bookmark + ghi chú.
+- [x] Mini test / Full test / Listening test / Reading test từ `tests.json`; Lịch sử bài thi (làm xong ở GĐ2).
 - **Xong khi:** luyện được mọi Part; câu sai xuất hiện trong sổ và làm lại được.
 
 ### Giai đoạn 4 — Từ vựng (SRS) & Ngữ pháp
@@ -744,6 +744,12 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | 2026-12-04 | Giọng đọc: chọn voice theo accent (US/GB/AU/CA) và giới tính đoán từ tên voice Google TTS; thiếu voice thì dùng en-US + đổi cao độ (nam 0.85, nữ 1.15) | Emulator chỉ có voice en-US; vẫn phân biệt được người nói |
 | 2026-12-04 | Không có giọng TTS tiếng Anh → hộp thoại "Mở cài đặt giọng đọc" hoặc "Bỏ qua phần nghe" (Thi: chỉ chấm phần đọc) | Không chặn người dùng khi máy thiếu dữ liệu giọng |
 | 2026-12-04 | `Clock` được inject (TimeModule) | Test được quy tắc "khác ngày" của sổ lỗi sai |
+| 2026-12-04 | Chế độ Luyện: câu trả lời đầu tiên cập nhật sổ lỗi sai + daily_stat ngay khi chọn (không đợi nộp); nộp bài chỉ cộng thời gian học + XP phiên. Chế độ Thi vẫn cập nhật khi nộp | Phiên luyện hay bị bỏ dở; không đếm trùng |
+| 2026-12-04 | Phiên luyện (Part / làm lại câu sai / câu đã lưu) không tính điểm quy đổi; màn kết quả chỉ hiện "Đúng x/y" + độ chính xác theo Part | Vài câu luyện không đủ để ước tính điểm TOEIC |
+| 2026-12-04 | Chọn câu luyện theo nhóm (group): lọc độ khó/chủ đề/nguồn, ưu tiên nhóm chưa làm rồi xáo trộn, lấy nhóm đến khi đủ số câu (P3/4/6/7 có thể vượt vài câu) | Không cắt rời hội thoại/đoạn văn |
+| 2026-12-04 | Làm lại câu sai chỉ giữ đúng các câu sai trong nhóm (`restrictTo`), trừ Part 6 giữ nguyên nhóm vì chỗ trống đánh số theo vị trí; tối đa 30 câu/phiên, phần nghe trước | Tập trung vào lỗi; đoạn Part 6 thiếu câu sẽ sai số thứ tự |
+| 2026-12-04 | Tra từ: chạm từ trong đoạn văn/transcript/câu hỏi (chỉ chế độ Luyện, Xem lại, Chi tiết câu) → tìm trong kho từ theo dạng gốc đơn giản (`WordForms`: -s/-es/-ies/-ed/-ing/-ly); "Thêm vào sổ từ" tạo thẻ SRS origin=USER đến hạn ngay | Không cần từ điển ngoài; chế độ Thi giữ điều kiện thi thật |
+| 2026-12-04 | Bookmark + ghi chú và tra từ dùng chung một `QuestionToolsViewModel` cho mọi màn hiển thị câu hỏi | Không lặp code giữa phiên luyện, xem lại, chi tiết câu |
 
 ### 14.3 Tiến độ
 
@@ -752,7 +758,7 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | GĐ0 Môi trường & khung | ✅ Xong (2026-12-04) | Đã kiểm tra trên emulator; còn cài thử lên điện thoại thật |
 | GĐ1 Dữ liệu & nội dung mẫu | ✅ Xong (2026-12-04) | 28 test pass; nội dung mẫu v1 |
 | GĐ2 Test engine + Placement | ✅ Xong (2026-12-04) | 35 unit + 13 instrumented test pass; đã làm trọn placement trên emulator (ra kết quả, resume sau khi kill app); còn thử trên điện thoại thật |
-| GĐ3 Luyện Part + Lỗi sai      | ⬜              |         |
+| GĐ3 Luyện Part + Lỗi sai | ✅ Xong (2026-12-04) | 46 unit + 15 instrumented test pass; đã thử trên emulator: luyện Part 5/Part 3, sổ lỗi sai (nhóm theo Part/kỹ năng), làm lại câu sai, bookmark + ghi chú, tra từ + thêm sổ từ. Kho từ mẫu còn nhỏ nên nhiều từ chưa tra được |
 | GĐ4 Từ vựng + Ngữ pháp        | ⬜              |         |
 | GĐ5 Lộ trình + Thống kê       | ⬜              |         |
 | GĐ6 Dictation + Shadowing     | ⬜              |         |

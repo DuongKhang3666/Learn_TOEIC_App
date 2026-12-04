@@ -62,8 +62,15 @@ interface AttemptDao {
     @Query("SELECT * FROM attempt_answer WHERE attemptId = :attemptId AND questionId = :questionId")
     suspend fun getAnswer(attemptId: Long, questionId: String): AttemptAnswerEntity?
 
-    @Query("SELECT DISTINCT questionId FROM attempt_answer")
+    @Query("SELECT DISTINCT questionId FROM attempt_answer WHERE selectedIndex IS NOT NULL")
     suspend fun getAnsweredQuestionIds(): List<String>
+
+    /** Distinct questions ever answered, per Part (practice hub progress). */
+    @Query(
+        "SELECT q.part AS part, COUNT(DISTINCT a.questionId) AS count FROM attempt_answer a " +
+            "JOIN question q ON q.id = a.questionId WHERE a.selectedIndex IS NOT NULL GROUP BY q.part ORDER BY q.part",
+    )
+    fun observeAnsweredCountByPart(): Flow<List<PartCount>>
 }
 
 @Dao
@@ -79,6 +86,12 @@ interface MistakeDao {
 
     @Query("SELECT COUNT(*) FROM mistake WHERE status = 'OPEN'")
     fun observeOpenCount(): Flow<Int>
+
+    @Query("SELECT * FROM mistake ORDER BY lastWrongAt DESC")
+    fun observeAll(): Flow<List<MistakeEntity>>
+
+    @Query("SELECT questionId FROM mistake WHERE status = 'OPEN' ORDER BY lastWrongAt DESC")
+    suspend fun getOpenIds(): List<String>
 }
 
 @Dao
@@ -94,6 +107,12 @@ interface BookmarkDao {
 
     @Query("SELECT EXISTS(SELECT 1 FROM bookmark WHERE itemType = :type AND itemId = :itemId)")
     fun observeIsBookmarked(type: BookmarkType, itemId: String): Flow<Boolean>
+
+    @Query("SELECT * FROM bookmark WHERE itemType = :type AND itemId = :itemId")
+    suspend fun get(type: BookmarkType, itemId: String): BookmarkEntity?
+
+    @Query("SELECT COUNT(*) FROM bookmark WHERE itemType = :type")
+    fun observeCount(type: BookmarkType): Flow<Int>
 }
 
 @Dao
@@ -104,6 +123,9 @@ interface VocabCardDao {
 
     @Query("SELECT * FROM vocab_card WHERE vocabId = :vocabId")
     suspend fun get(vocabId: String): VocabCardEntity?
+
+    @Query("SELECT EXISTS(SELECT 1 FROM vocab_card WHERE vocabId = :vocabId)")
+    fun observeExists(vocabId: String): Flow<Boolean>
 
     @Query("SELECT * FROM vocab_card WHERE state != 'NEW' AND dueAt <= :now ORDER BY dueAt LIMIT :limit")
     suspend fun getDue(now: Long, limit: Int): List<VocabCardEntity>

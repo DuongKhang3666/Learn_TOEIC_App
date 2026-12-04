@@ -33,7 +33,10 @@ interface QuestionRepository {
     /** Returns groups in the same order as [ids]; unknown ids are skipped. */
     suspend fun getGroups(ids: List<String>): List<QuestionGroup>
 
-    /** Groups containing [questionIds], ordered by first appearance (used to resume attempts). */
+    /**
+     * Groups containing [questionIds], ordered by first appearance and trimmed to those
+     * questions (an attempt may use only part of a group, e.g. re-doing mistakes).
+     */
     suspend fun getGroupsForQuestions(questionIds: List<String>): List<QuestionGroup>
 }
 
@@ -62,7 +65,7 @@ class DefaultQuestionRepository @Inject constructor(
         val groupOf = questionIds.chunked(SQLITE_MAX_VARS)
             .flatMap { dao.getGroupRefs(it) }
             .associate { it.id to it.groupId }
-        return getGroups(questionIds.mapNotNull { groupOf[it] }.distinct())
+        return getGroups(questionIds.mapNotNull { groupOf[it] }.distinct()).restrictTo(questionIds)
     }
 }
 
@@ -74,6 +77,9 @@ interface VocabRepository {
     fun observeByTopic(topic: String): Flow<List<VocabItem>>
     suspend fun search(query: String, limit: Int = 50): List<VocabItem>
     suspend fun findByWord(word: String): VocabItem?
+
+    /** Tap-to-lookup: tries the word as written, then simple base forms (plural, -ed, -ing…). */
+    suspend fun lookup(word: String): VocabItem?
     suspend fun getById(id: String): VocabItem?
 }
 
@@ -91,6 +97,9 @@ class DefaultVocabRepository @Inject constructor(
     }
 
     override suspend fun findByWord(word: String) = dao.findByWord(word.trim())?.toModel()
+
+    override suspend fun lookup(word: String): VocabItem? =
+        WordForms.candidates(word).firstNotNullOfOrNull { dao.findByWord(it) }?.toModel()
     override suspend fun getById(id: String) = dao.getById(id)?.toModel()
 }
 
@@ -197,3 +206,16 @@ class DefaultContentInfoRepository @Inject constructor(
 
 /** SQLite's default limit on bound parameters per statement. */
 private const val SQLITE_MAX_VARS = 900
+
+/**
+ * Keeps only the questions in [questionIds] (groups left empty are dropped). Part 6 groups are
+ * kept whole because their blanks [[k]] are numbered by position in the group.
+ */
+fun List<QuestionGroup>.restrictTo(questionIds: Collection<String>): List<QuestionGroup> {
+    val wanted = questionIds.toSet()
+    return mapNotNull { group ->
+        if (group.part == 6 && group.questions.any { it.id in wanted }) return@mapNotNull group
+        val kept = group.questions.filter { it.id in wanted }
+        if (kept.isEmpty()) null else group.copy(questions = kept)
+    }
+}

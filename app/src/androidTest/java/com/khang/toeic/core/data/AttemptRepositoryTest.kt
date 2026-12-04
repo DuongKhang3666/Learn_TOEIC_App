@@ -150,4 +150,50 @@ class AttemptRepositoryTest {
         assertEquals(2, reopened.wrongCount)
         assertEquals(0, reopened.correctStreak)
     }
+
+    @Test
+    fun practiceAnswers_updateNotebookImmediately_withoutDoubleCountOnFinish() = runTest {
+        val group = groups.first()
+        val q1 = group.questions[0]
+        val wrong = (q1.answer + 1) % q1.options.size
+        val id = repo.start(null, AttemptKind.PRACTICE, SessionMode.PRACTICE, listOf(group))
+
+        repo.saveAnswer(id, AttemptAnswer(q1.id, wrong, false, 1_000, false))
+        // Re-saving (e.g. flag toggle) must not count the answer again.
+        repo.saveAnswer(id, AttemptAnswer(q1.id, wrong, false, 1_000, true))
+        assertEquals(MistakeStatus.OPEN, db.mistakeDao().get(q1.id)!!.status)
+        assertEquals(1, db.mistakeDao().get(q1.id)!!.wrongCount)
+        val today = LocalDate.of(2026, 12, 1)
+        assertEquals(1, db.dailyStatDao().get(today)!!.questions)
+
+        repo.finish(id, elapsedMs = 30_000, score = null)
+        val stat = db.dailyStatDao().get(today)!!
+        assertEquals(1, stat.questions)
+        assertEquals(0, stat.correct)
+        assertEquals(30_000, stat.studyMs)
+        assertEquals(1, db.mistakeDao().get(q1.id)!!.wrongCount)
+
+        val mistakes = DefaultMistakeRepository(db, questions)
+        val listed = mistakes.observeMistakes(includeFixed = false).first()
+        assertEquals(listOf(q1.id), listed.map { it.questionId })
+        assertTrue(listed.single().preview.isNotBlank())
+        assertEquals(listOf(q1.id), mistakes.getOpenIds())
+    }
+
+    @Test
+    fun bookmarkNoteKeepsCreationDate() = runTest {
+        val bookmarks = DefaultBookmarkRepository(db, questions, clock)
+        val q = groups.first().questions.first()
+        bookmarks.setQuestionBookmark(q.id, "  ")
+        val created = bookmarks.observeQuestionBookmarks().first().single()
+        assertNull(created.note)
+        clock.now = clock.now.plus(Duration.ofHours(2))
+        bookmarks.setQuestionBookmark(q.id, "nhớ bẫy")
+        val updated = bookmarks.observeQuestionBookmarks().first().single()
+        assertEquals("nhớ bẫy", updated.note)
+        assertEquals(created.createdAt, updated.createdAt)
+        assertEquals(setOf(q.id), bookmarks.observeBookmarkedQuestionIds().first())
+        bookmarks.removeQuestionBookmark(q.id)
+        assertEquals(0, bookmarks.observeQuestionCount().first())
+    }
 }

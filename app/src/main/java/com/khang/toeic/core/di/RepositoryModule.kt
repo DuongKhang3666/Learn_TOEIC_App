@@ -1,6 +1,14 @@
 package com.khang.toeic.core.di
 
 import com.khang.toeic.core.data.AttemptRepository
+import com.khang.toeic.core.data.BookmarkRepository
+import com.khang.toeic.core.data.DefaultBookmarkRepository
+import com.khang.toeic.core.data.DefaultMistakeRepository
+import com.khang.toeic.core.data.DefaultPracticeStatsRepository
+import com.khang.toeic.core.data.DefaultVocabNotebookRepository
+import com.khang.toeic.core.data.MistakeRepository
+import com.khang.toeic.core.data.PracticeStatsRepository
+import com.khang.toeic.core.data.VocabNotebookRepository
 import com.khang.toeic.core.data.ContentInfoRepository
 import com.khang.toeic.core.data.DefaultAttemptRepository
 import com.khang.toeic.core.data.DefaultContentInfoRepository
@@ -32,4 +40,8 @@ interface RepositoryModule {
     @Binds fun roadmap(impl: DefaultRoadmapRepository): RoadmapRepository
     @Binds fun contentInfo(impl: DefaultContentInfoRepository): ContentInfoRepository
     @Binds fun attempts(impl: DefaultAttemptRepository): AttemptRepository
+    @Binds fun mistakes(impl: DefaultMistakeRepository): MistakeRepository
+    @Binds fun bookmarks(impl: DefaultBookmarkRepository): BookmarkRepository
+    @Binds fun vocabNotebook(impl: DefaultVocabNotebookRepository): VocabNotebookRepository
+    @Binds fun practiceStats(impl: DefaultPracticeStatsRepository): PracticeStatsRepository
 }

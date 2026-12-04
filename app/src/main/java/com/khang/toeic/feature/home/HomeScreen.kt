@@ -14,6 +14,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -34,6 +37,7 @@ fun HomeScreen(
     onStartTest: (testId: String) -> Unit,
     onResume: (attemptId: Long) -> Unit,
     onOpenResult: (attemptId: Long) -> Unit,
+    onOpenMistakes: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
@@ -87,6 +91,18 @@ fun HomeScreen(
                     state.placementTestId?.let { id ->
                         Button(onClick = { onStartTest(id) }) { Text(stringResource(R.string.home_placement_start)) }
                     }
+                }
+            }
+        }
+
+        if (state.openMistakes > 0) {
+            Card(Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(stringResource(R.string.home_mistakes_title), style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.home_mistakes_body, state.openMistakes), style = MaterialTheme.typography.bodyMedium)
+                    }
+                    OutlinedButton(onClick = onOpenMistakes) { Text(stringResource(R.string.practice_mistakes)) }
                 }
             }
         }

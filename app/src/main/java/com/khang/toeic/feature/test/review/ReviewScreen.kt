@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.khang.toeic.R
+import com.khang.toeic.feature.questiontools.QuestionToolsHost
+import com.khang.toeic.feature.questiontools.QuestionToolsViewModel
 import com.khang.toeic.feature.test.session.GroupMaterial
 import com.khang.toeic.feature.test.session.QuestionBlock
 import com.khang.toeic.feature.test.session.TranscriptCard
@@ -41,8 +43,11 @@ import com.khang.toeic.feature.test.session.TranscriptCard
 fun ReviewScreen(
     onBack: () -> Unit,
     viewModel: ReviewViewModel = hiltViewModel(),
+    tools: QuestionToolsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val bookmarked by tools.bookmarked.collectAsStateWithLifecycle()
+    QuestionToolsHost(tools)
     Scaffold(
         topBar = {
             TopAppBar(
@@ -100,9 +105,9 @@ fun ReviewScreen(
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary,
                     )
-                    GroupMaterial(page.group, page.firstNumber)
+                    GroupMaterial(page.group, page.firstNumber, onLookup = tools::lookup)
                     if (page.group.transcript.isNotEmpty() || page.group.translationVi != null) {
-                        TranscriptCard(page.group.transcript, page.group.translationVi, null)
+                        TranscriptCard(page.group.transcript, page.group.translationVi, null, onLookup = tools::lookup)
                     }
                     reviewPage.questions.forEach { (number, question) ->
                         val answer = details.answers[question.id]
@@ -117,6 +122,9 @@ fun ReviewScreen(
                             flagged = answer?.flagged == true,
                             onSelect = {},
                             onToggleFlag = null,
+                            bookmarked = question.id in bookmarked,
+                            onBookmark = { tools.editBookmark(question.id) },
+                            onLookup = tools::lookup,
                         )
                     }
                     HorizontalDivider(Modifier.fillMaxWidth().padding(top = 4.dp))

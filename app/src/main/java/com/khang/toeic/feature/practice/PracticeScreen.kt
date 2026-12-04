@@ -1,16 +1,158 @@
 package com.khang.toeic.feature.practice
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.khang.toeic.R
-import com.khang.toeic.core.designsystem.component.PlaceholderScreen
+import com.khang.toeic.core.designsystem.component.partNameRes
+import com.khang.toeic.core.designsystem.theme.SkillColors
+import com.khang.toeic.feature.test.ResumeCard
 
 @Composable
-fun PracticeScreen(modifier: Modifier = Modifier) {
-    PlaceholderScreen(
-        title = stringResource(R.string.practice_title),
-        description = stringResource(R.string.practice_desc),
-        modifier = modifier,
-    )
+fun PracticeScreen(
+    onOpenPart: (Int) -> Unit,
+    onOpenMistakes: () -> Unit,
+    onOpenBookmarks: () -> Unit,
+    onResume: (Long) -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: PracticeViewModel = hiltViewModel(),
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item { Text(stringResource(R.string.practice_title), style = MaterialTheme.typography.headlineMedium) }
+
+        state.inProgress?.let { attempt ->
+            item(key = "resume") { ResumeCard(attempt, null, onResume) }
+        }
+
+        item { SectionHeader(stringResource(R.string.practice_tools)) }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                ToolCard(
+                    icon = R.drawable.ic_error_book,
+                    title = stringResource(R.string.practice_mistakes),
+                    subtitle = stringResource(R.string.practice_mistakes_count, state.openMistakes),
+                    tint = MaterialTheme.colorScheme.error,
+                    onClick = onOpenMistakes,
+                    modifier = Modifier.weight(1f),
+                )
+                ToolCard(
+                    icon = R.drawable.ic_bookmark,
+                    title = stringResource(R.string.practice_bookmarks),
+                    subtitle = stringResource(R.string.practice_bookmarks_count, state.bookmarks),
+                    tint = MaterialTheme.colorScheme.primary,
+                    onClick = onOpenBookmarks,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+
+        item { SectionHeader(stringResource(R.string.practice_listening)) }
+        items(state.parts.filter { it.part <= 4 }, key = { "p${it.part}" }) { PartCard(it, SkillColors.Listening, onOpenPart) }
+        item { SectionHeader(stringResource(R.string.practice_reading)) }
+        items(state.parts.filter { it.part >= 5 }, key = { "p${it.part}" }) { PartCard(it, SkillColors.Reading, onOpenPart) }
+
+        item {
+            Text(
+                stringResource(R.string.practice_later),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun SectionHeader(text: String) {
+    Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 4.dp))
+}
+
+@Composable
+private fun ToolCard(
+    icon: Int,
+    title: String,
+    subtitle: String,
+    tint: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Card(modifier.clickable(onClick = onClick)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(painterResource(icon), contentDescription = null, tint = tint)
+            Text(title, style = MaterialTheme.typography.titleSmall)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun PartCard(progress: PartProgress, color: Color, onOpen: (Int) -> Unit) {
+    val enabled = progress.total > 0
+    Card(
+        colors = CardDefaults.cardColors(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(enabled = enabled) { onOpen(progress.part) },
+    ) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                "${progress.part}",
+                style = MaterialTheme.typography.headlineSmall,
+                color = color,
+                modifier = Modifier.padding(end = 16.dp),
+            )
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    stringResource(R.string.part_title, progress.part, stringResource(partNameRes(progress.part))),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                LinearProgressIndicator(
+                    progress = { if (progress.total == 0) 0f else progress.answered.toFloat() / progress.total },
+                    color = color,
+                    trackColor = color.copy(alpha = 0.15f),
+                    drawStopIndicator = {},
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Text(
+                    stringResource(R.string.practice_part_progress, progress.answered, progress.total),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Icon(
+                painterResource(R.drawable.ic_chevron_right),
+                contentDescription = null,
+                modifier = Modifier.padding(start = 8.dp).size(24.dp),
+            )
+        }
+    }
 }

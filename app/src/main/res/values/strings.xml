@@ -13,7 +13,6 @@
     <string name="coming_soon">Sắp ra mắt</string>
     <string name="home_title">Hôm nay</string>
     <string name="practice_title">Luyện tập theo kỹ năng</string>
-    <string name="practice_desc">Listening Part 1–4, Reading Part 5–7, Speaking, Writing, Ngữ pháp, Nghe chép chính tả, Shadowing và Sổ lỗi sai.</string>
     <string name="exam_title">Thi thử</string>
     <string name="vocab_title">Từ vựng</string>
     <string name="vocab_desc">Flashcard lặp lại ngắt quãng, bộ từ theo chủ đề TOEIC, sổ từ cá nhân và mini-game.</string>
@@ -84,7 +83,7 @@
     <string name="session_submit_all_done">Bạn đã trả lời tất cả các câu.</string>
     <string name="session_continue">Làm tiếp</string>
     <string name="session_exit_title">Tạm dừng bài làm?</string>
-    <string name="session_exit_body">Tiến độ đã được lưu. Bạn có thể làm tiếp từ Trang chủ hoặc tab Thi thử.</string>
+    <string name="session_exit_body">Tiến độ đã được lưu. Bạn có thể làm tiếp từ Trang chủ, tab Luyện tập hoặc Thi thử.</string>
     <string name="session_exit_confirm">Thoát và lưu</string>
     <string name="session_time_warning">Còn 5 phút!</string>
     <string name="session_interrupted">Bài thi bị gián đoạn: đoạn nghe hiện tại được phát lại từ đầu.</string>
@@ -210,4 +209,107 @@
     <string name="onboarding_placement_later">Để sau</string>
     <string name="ok">OK</string>
     <string name="cancel">Hủy</string>
+    <!-- GĐ3: practice by Part -->
+    <string name="part_name_1">Mô tả tranh</string>
+    <string name="part_name_2">Hỏi – Đáp</string>
+    <string name="part_name_3">Đoạn hội thoại</string>
+    <string name="part_name_4">Bài nói ngắn</string>
+    <string name="part_name_5">Hoàn thành câu</string>
+    <string name="part_name_6">Hoàn thành đoạn văn</string>
+    <string name="part_name_7">Đọc hiểu</string>
+    <string name="part_title">Part %1$d · %2$s</string>
+    <string name="practice_listening">Listening</string>
+    <string name="practice_reading">Reading</string>
+    <string name="practice_part_progress">Đã làm %1$d/%2$d câu</string>
+    <string name="practice_tools">Ôn lại</string>
+    <string name="practice_mistakes">Sổ lỗi sai</string>
+    <string name="practice_mistakes_count">%1$d câu cần làm lại</string>
+    <string name="practice_bookmarks">Câu đã lưu</string>
+    <string name="practice_bookmarks_count">%1$d câu</string>
+    <string name="practice_later">Speaking, Writing, Ngữ pháp, Chính tả và Shadowing sẽ có ở các giai đoạn sau.</string>
+    <string name="practice_setup_count">Số câu</string>
+    <string name="practice_setup_all">Tất cả</string>
+    <string name="practice_setup_difficulty">Độ khó</string>
+    <string name="difficulty_all">Mọi mức</string>
+    <string name="difficulty_easy">Dễ</string>
+    <string name="difficulty_medium">Vừa</string>
+    <string name="difficulty_hard">Khó</string>
+    <string name="practice_setup_source">Nguồn câu hỏi</string>
+    <string name="source_all">Tất cả (ưu tiên câu mới)</string>
+    <string name="source_unseen">Chỉ câu chưa làm</string>
+    <string name="source_mistakes">Câu từng sai</string>
+    <string name="practice_setup_topic">Chủ đề</string>
+    <string name="practice_setup_matching">Có %1$d câu phù hợp</string>
+    <string name="practice_setup_none">Không có câu nào khớp bộ lọc. Hãy nới bộ lọc.</string>
+    <string name="practice_setup_start">Bắt đầu luyện</string>
+    <string name="practice_setup_hint">Chế độ luyện: chọn đáp án là thấy ngay đúng/sai và giải thích. Câu sai tự vào Sổ lỗi sai.</string>
+    <string name="session_title_part">Luyện Part %1$d</string>
+    <string name="session_title_mistakes">Làm lại câu sai</string>
+
+    <!-- Mistake notebook -->
+    <string name="mistakes_title">Sổ lỗi sai</string>
+    <string name="mistakes_group_by">Nhóm theo</string>
+    <string name="mistakes_by_part">Part</string>
+    <string name="mistakes_by_skill">Kỹ năng</string>
+    <string name="mistakes_by_trap">Loại bẫy</string>
+    <string name="mistakes_show_fixed">Hiện cả câu đã sửa</string>
+    <string name="mistakes_redo">Làm lại câu sai (%1$d)</string>
+    <string name="mistakes_empty">Chưa có câu sai nào. Câu làm sai khi luyện hoặc thi sẽ tự vào đây.</string>
+    <string name="mistakes_wrong_times">Sai %1$d lần</string>
+    <string name="mistakes_streak">Đúng %1$d/2 ngày</string>
+    <string name="mistakes_fixed">Đã sửa</string>
+    <string name="mistakes_rule">Câu được tính là đã sửa khi làm đúng 2 lần ở 2 ngày khác nhau.</string>
+    <string name="tag_none">Khác</string>
+
+    <!-- Bookmarks -->
+    <string name="bookmarks_title">Câu đã lưu</string>
+    <string name="bookmarks_empty">Chưa lưu câu nào. Bấm biểu tượng dấu trang ở câu hỏi khi luyện hoặc xem lại bài.</string>
+    <string name="bookmarks_practice">Luyện các câu đã lưu (%1$d)</string>
+    <string name="bookmark_add">Lưu câu này</string>
+    <string name="bookmark_remove">Bỏ lưu</string>
+    <string name="bookmark_note">Ghi chú</string>
+    <string name="bookmark_note_hint">Ví dụ: bẫy by/until, nhớ cấu trúc…</string>
+    <string name="save">Lưu</string>
+    <string name="question_detail_title">Chi tiết câu hỏi</string>
+    <string name="question_not_found">Không tìm thấy câu hỏi.</string>
+
+    <!-- Lookup -->
+    <string name="lookup_not_found">Chưa có “%1$s” trong kho từ vựng.</string>
+    <string name="lookup_add">Thêm vào sổ từ</string>
+    <string name="lookup_added">Đã có trong sổ từ</string>
+    <string name="session_key_vocab">Từ khóa: %1$s</string>
+    <string name="lookup_tap_hint">Chạm vào một từ để tra nghĩa.</string>
+    <string name="home_mistakes_title">Làm lại câu sai</string>
+    <string name="home_mistakes_body">%1$d câu đang chờ bạn sửa.</string>
+
+    <!-- Skill tags -->
+    <string name="skill_grammar_connector">Ngữ pháp: từ nối</string>
+    <string name="skill_grammar_gerund_infinitive">Ngữ pháp: V-ing / to V</string>
+    <string name="skill_grammar_prep_conj">Ngữ pháp: giới từ / liên từ</string>
+    <string name="skill_grammar_relative_clause">Ngữ pháp: mệnh đề quan hệ</string>
+    <string name="skill_grammar_verb_tense">Ngữ pháp: thì động từ</string>
+    <string name="skill_grammar_word_form">Ngữ pháp: từ loại</string>
+    <string name="skill_vocab">Từ vựng</string>
+    <string name="skill_listening_photo">Nghe: mô tả tranh</string>
+    <string name="skill_listening_question_type">Nghe: dạng câu hỏi Part 2</string>
+    <string name="skill_listening_detail">Nghe: chi tiết</string>
+    <string name="skill_listening_main_idea">Nghe: ý chính / mục đích</string>
+    <string name="skill_listening_inference">Nghe: suy luận / ý định</string>
+    <string name="skill_listening_next_action">Nghe: hành động tiếp theo</string>
+    <string name="skill_listening_graphic">Nghe: câu có biểu đồ</string>
+    <string name="skill_reading_detail">Đọc: chi tiết</string>
+    <string name="skill_reading_main_idea">Đọc: mục đích / ý chính</string>
+    <string name="skill_reading_inference">Đọc: suy luận</string>
+    <string name="skill_reading_vocab">Đọc: từ đồng nghĩa / diễn đạt lại</string>
+    <string name="skill_reading_insert_sentence">Đọc: chèn câu</string>
+    <string name="skill_reading_cross_reference">Đọc: liên kết nhiều đoạn</string>
+    <string name="skill_reading_not_true">Đọc: câu NOT true</string>
+
+    <!-- Trap tags -->
+    <string name="trap_repeated_word">Lặp từ trong bài nghe</string>
+    <string name="trap_similar_sound">Từ phát âm giống</string>
+    <string name="trap_similar_word">Từ giống nhưng khác nghĩa</string>
+    <string name="trap_related">Đúng chủ đề nhưng sai chi tiết</string>
+    <string name="trap_wrong_action">Sai hành động / trạng thái</string>
+    <string name="trap_grammar">Bẫy ngữ pháp</string>
 </resources>

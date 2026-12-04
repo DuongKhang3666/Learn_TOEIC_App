@@ -21,10 +21,14 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.khang.toeic.feature.bookmarks.BookmarksScreen
 import com.khang.toeic.feature.debug.DebugDataScreen
 import com.khang.toeic.feature.home.HomeScreen
 import com.khang.toeic.feature.onboarding.OnboardingScreen
+import com.khang.toeic.feature.mistakes.MistakesScreen
 import com.khang.toeic.feature.practice.PracticeScreen
+import com.khang.toeic.feature.practice.PracticeSetupScreen
+import com.khang.toeic.feature.question.QuestionDetailScreen
 import com.khang.toeic.feature.settings.ProfileScreen
 import com.khang.toeic.feature.test.ExamHubScreen
 import com.khang.toeic.feature.test.result.TestResultScreen
@@ -38,6 +42,10 @@ private val FULL_SCREEN_ROUTES = listOf(
     TestResultRoute::class,
     ReviewRoute::class,
     OnboardingRoute::class,
+    PracticeSetupRoute::class,
+    MistakesRoute::class,
+    BookmarksRoute::class,
+    QuestionDetailRoute::class,
 )
 
 private fun NavDestination?.isFullScreen(): Boolean =
@@ -81,9 +89,38 @@ fun ToeicAppRoot(startDestination: Any) {
                     onStartTest = { navController.navigate(TestSessionRoute(testId = it)) },
                     onResume = { navController.navigate(TestSessionRoute(attemptId = it)) },
                     onOpenResult = { navController.navigate(TestResultRoute(it)) },
+                    onOpenMistakes = { navController.navigate(MistakesRoute) },
                 )
             }
-            composable<PracticeRoute> { PracticeScreen() }
+            composable<PracticeRoute> {
+                PracticeScreen(
+                    onOpenPart = { navController.navigate(PracticeSetupRoute(it)) },
+                    onOpenMistakes = { navController.navigate(MistakesRoute) },
+                    onOpenBookmarks = { navController.navigate(BookmarksRoute) },
+                    onResume = { navController.navigate(TestSessionRoute(attemptId = it)) },
+                )
+            }
+            composable<PracticeSetupRoute> {
+                PracticeSetupScreen(
+                    onBack = { navController.popBackStack() },
+                    onStarted = { navController.navigate(TestSessionRoute(attemptId = it)) },
+                )
+            }
+            composable<MistakesRoute> {
+                MistakesScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenQuestion = { navController.navigate(QuestionDetailRoute(it)) },
+                    onStarted = { navController.navigate(TestSessionRoute(attemptId = it)) },
+                )
+            }
+            composable<BookmarksRoute> {
+                BookmarksScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenQuestion = { navController.navigate(QuestionDetailRoute(it)) },
+                    onStarted = { navController.navigate(TestSessionRoute(attemptId = it)) },
+                )
+            }
+            composable<QuestionDetailRoute> { QuestionDetailScreen(onBack = { navController.popBackStack() }) }
             composable<ExamRoute> {
                 ExamHubScreen(
                     onStartTest = { id, practice -> navController.navigate(TestSessionRoute(testId = id, practice = practice)) },

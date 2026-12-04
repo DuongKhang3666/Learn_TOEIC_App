@@ -33,6 +33,12 @@ data class TestSessionRoute(
 @Serializable data class ReviewRoute(val attemptId: Long)
 @Serializable data object OnboardingRoute
 
+/** Practice filters for one Part, then a practice attempt. */
+@Serializable data class PracticeSetupRoute(val part: Int)
+@Serializable data object MistakesRoute
+@Serializable data object BookmarksRoute
+@Serializable data class QuestionDetailRoute(val questionId: String)
+
 enum class TopLevelDestination(
     val route: Any,
     val routeClass: KClass<*>,

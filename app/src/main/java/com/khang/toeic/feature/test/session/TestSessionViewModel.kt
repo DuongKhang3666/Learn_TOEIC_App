@@ -56,7 +56,10 @@ data class AudioUi(
 data class TestSessionUiState(
     val loading: Boolean = true,
     val error: String? = null,
+    /** The test's title; blank for practice built from Parts/mistakes (the screen names it). */
     val title: String = "",
+    val kind: AttemptKind = AttemptKind.PRACTICE,
+    val partFilter: Int? = null,
     val mode: SessionMode = SessionMode.EXAM,
     val pages: List<SessionPage> = emptyList(),
     val currentPage: Int = 0,
@@ -163,6 +166,7 @@ class TestSessionViewModel @Inject constructor(
         var title: String
         var timeLimitMs: Long?
         var currentIndex = 0
+        var partFilter: Int? = null
         var answers = emptyMap<String, Int>()
         var flagged = emptySet<String>()
         var interrupted = false
@@ -178,7 +182,8 @@ class TestSessionViewModel @Inject constructor(
             mode = attempt.mode
             groups = questions.getGroupsForQuestions(attempt.questionIds)
             val test = attempt.testId?.let { tests.getTest(it) }
-            title = test?.title ?: "Luyện tập"
+            title = test?.title.orEmpty()
+            partFilter = attempt.partFilter
             timeLimitMs = test?.durationSec?.takeIf { mode == SessionMode.EXAM }?.times(1000L)
             currentIndex = attempt.currentIndex.coerceIn(0, (groups.size - 1).coerceAtLeast(0))
             elapsedBase = attempt.elapsedMs
@@ -206,6 +211,8 @@ class TestSessionViewModel @Inject constructor(
             it.copy(
                 loading = false,
                 title = title,
+                kind = kind,
+                partFilter = partFilter,
                 mode = mode,
                 pages = pages,
                 currentPage = currentIndex,
@@ -502,8 +509,13 @@ class TestSessionViewModel @Inject constructor(
         viewModelScope.launch {
             val scored = s.pages.filter { !(s.listeningSkipped && it.isListening) }.map { it.group }
             val method = if (kind == AttemptKind.PLACEMENT) ScoringMethod.IRT else ScoringMethod.TABLE
-            val score = AttemptScorer.score(scored, _state.value.answers, method)
-                .takeIf { it.listening != null || it.reading != null }
+            // A scaled score only means something for real tests, not a handful of practice questions.
+            val score = if (s.isExam) {
+                AttemptScorer.score(scored, _state.value.answers, method)
+                    .takeIf { it.listening != null || it.reading != null }
+            } else {
+                null
+            }
             attempts.finish(attemptId, elapsedBase, score)
             _state.update { it.copy(finishedAttemptId = attemptId) }
         }
