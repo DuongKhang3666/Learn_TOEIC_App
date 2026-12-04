@@ -37,6 +37,24 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun migrate2To3_keepsDictationLogsAsDictation() {
+        helper.createDatabase(DB, 2).use { db ->
+            db.execSQL(
+                "INSERT INTO dictation_log (id, groupId, sentenceIndex, userText, accuracy, createdAt) " +
+                    "VALUES (3, 'p2_g0001', 0, 'when does it start', 0.5, 1000)",
+            )
+        }
+        helper.runMigrationsAndValidate(DB, 3, true).use { db ->
+            db.query("SELECT id, mode, accuracy FROM dictation_log").use { c ->
+                c.moveToFirst()
+                assertEquals(3, c.getLong(0))
+                assertEquals("DICTATION", c.getString(1))
+                assertEquals(0.5f, c.getFloat(2))
+            }
+        }
+    }
+
     private companion object {
         const val DB = "migration-test.db"
     }

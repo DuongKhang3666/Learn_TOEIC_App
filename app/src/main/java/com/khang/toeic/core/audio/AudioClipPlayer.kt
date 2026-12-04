@@ -21,7 +21,12 @@ class AudioClipPlayer @Inject constructor(
     private var player: ExoPlayer? = null
 
     /** Plays the asset to the end; returns false if it could not be played. */
-    suspend fun play(assetPath: String, speed: Float): Boolean = withContext(Dispatchers.Main) {
+    suspend fun play(assetPath: String, speed: Float): Boolean = playUri("asset:///$assetPath", speed)
+
+    /** Plays a local file (e.g. the learner's own recording) to the end. */
+    suspend fun playFile(file: java.io.File, speed: Float = 1f): Boolean = playUri(android.net.Uri.fromFile(file).toString(), speed)
+
+    private suspend fun playUri(uri: String, speed: Float): Boolean = withContext(Dispatchers.Main) {
         val exo = player ?: ExoPlayer.Builder(context).build().also { player = it }
         suspendCancellableCoroutine { cont ->
             val listener = object : Player.Listener {
@@ -38,7 +43,7 @@ class AudioClipPlayer @Inject constructor(
                 }
             }
             exo.addListener(listener)
-            exo.setMediaItem(MediaItem.fromUri("asset:///$assetPath"))
+            exo.setMediaItem(MediaItem.fromUri(uri))
             exo.setPlaybackSpeed(speed)
             exo.prepare()
             exo.play()

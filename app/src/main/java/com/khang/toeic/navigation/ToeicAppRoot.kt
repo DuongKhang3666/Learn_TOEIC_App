@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -21,7 +22,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.khang.toeic.core.model.DrillMode
 import com.khang.toeic.feature.bookmarks.BookmarksScreen
+import com.khang.toeic.feature.listening.DictationScreen
+import com.khang.toeic.feature.listening.DrillListScreen
+import com.khang.toeic.feature.listening.ShadowingScreen
 import com.khang.toeic.feature.debug.DebugDataScreen
 import com.khang.toeic.feature.grammar.GrammarLessonScreen
 import com.khang.toeic.feature.grammar.GrammarListScreen
@@ -63,6 +68,9 @@ private val FULL_SCREEN_ROUTES = listOf(
     RoadmapRoute::class,
     UnitRoute::class,
     StatsRoute::class,
+    DrillListRoute::class,
+    DictationRoute::class,
+    ShadowingRoute::class,
 )
 
 private fun NavDestination?.isFullScreen(): Boolean =
@@ -110,54 +118,66 @@ fun ToeicAppRoot(startDestination: Any) {
                     onStudyVocab = { navController.navigate(VocabStudyRoute(it, StudyMode.FLIP)) },
                     onOpenRoadmap = { navController.navigate(RoadmapRoute) },
                     onOpenStats = { navController.navigate(StatsRoute) },
+                    onOpenDrills = { navController.navigate(DrillListRoute(it)) },
                 )
             }
+            composable<DrillListRoute> {
+                DrillListScreen(
+                    onBack = { navController.popIfResumed() },
+                    onOpen = { groupId, mode ->
+                        navController.navigate(if (mode == DrillMode.DICTATION) DictationRoute(groupId) else ShadowingRoute(groupId))
+                    },
+                )
+            }
+            composable<DictationRoute> { DictationScreen(onBack = { navController.popIfResumed() }) }
+            composable<ShadowingRoute> { ShadowingScreen(onBack = { navController.popIfResumed() }) }
             composable<RoadmapRoute> {
                 RoadmapScreen(
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popIfResumed() },
                     onOpenUnit = { navController.navigate(UnitRoute(it)) },
                 )
             }
             composable<UnitRoute> {
                 UnitScreen(
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popIfResumed() },
                     onOpenGrammar = { navController.navigate(GrammarLessonRoute(it)) },
                     onOpenVocab = { navController.navigate(VocabListRoute(it)) },
                     onOpenAttempt = { navController.navigate(TestSessionRoute(attemptId = it)) },
                     onOpenTest = { navController.navigate(TestSessionRoute(testId = it)) },
                 )
             }
-            composable<StatsRoute> { StatsScreen(onBack = { navController.popBackStack() }) }
+            composable<StatsRoute> { StatsScreen(onBack = { navController.popIfResumed() }) }
             composable<PracticeRoute> {
                 PracticeScreen(
                     onOpenPart = { navController.navigate(PracticeSetupRoute(it)) },
                     onOpenMistakes = { navController.navigate(MistakesRoute) },
                     onOpenBookmarks = { navController.navigate(BookmarksRoute) },
                     onOpenGrammar = { navController.navigate(GrammarRoute) },
+                    onOpenDrills = { navController.navigate(DrillListRoute(it)) },
                     onResume = { navController.navigate(TestSessionRoute(attemptId = it)) },
                 )
             }
             composable<PracticeSetupRoute> {
                 PracticeSetupScreen(
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popIfResumed() },
                     onStarted = { navController.navigate(TestSessionRoute(attemptId = it)) },
                 )
             }
             composable<MistakesRoute> {
                 MistakesScreen(
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popIfResumed() },
                     onOpenQuestion = { navController.navigate(QuestionDetailRoute(it)) },
                     onStarted = { navController.navigate(TestSessionRoute(attemptId = it)) },
                 )
             }
             composable<BookmarksRoute> {
                 BookmarksScreen(
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popIfResumed() },
                     onOpenQuestion = { navController.navigate(QuestionDetailRoute(it)) },
                     onStarted = { navController.navigate(TestSessionRoute(attemptId = it)) },
                 )
             }
-            composable<QuestionDetailRoute> { QuestionDetailScreen(onBack = { navController.popBackStack() }) }
+            composable<QuestionDetailRoute> { QuestionDetailScreen(onBack = { navController.popIfResumed() }) }
             composable<ExamRoute> {
                 ExamHubScreen(
                     onStartTest = { id, practice -> navController.navigate(TestSessionRoute(testId = id, practice = practice)) },
@@ -171,26 +191,26 @@ fun ToeicAppRoot(startDestination: Any) {
                     onOpenList = { navController.navigate(VocabListRoute(it)) },
                 )
             }
-            composable<VocabStudyRoute> { VocabStudyScreen(onBack = { navController.popBackStack() }) }
+            composable<VocabStudyRoute> { VocabStudyScreen(onBack = { navController.popIfResumed() }) }
             composable<VocabListRoute> {
                 VocabListScreen(
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popIfResumed() },
                     onOpenWord = { navController.navigate(WordDetailRoute(it)) },
                 )
             }
             composable<GrammarRoute> {
                 GrammarListScreen(
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popIfResumed() },
                     onOpenTopic = { navController.navigate(GrammarLessonRoute(it)) },
                 )
             }
             composable<GrammarLessonRoute> {
                 GrammarLessonScreen(
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popIfResumed() },
                     onStarted = { navController.navigate(TestSessionRoute(attemptId = it)) },
                 )
             }
-            composable<WordDetailRoute> { WordDetailScreen(onBack = { navController.popBackStack() }) }
+            composable<WordDetailRoute> { WordDetailScreen(onBack = { navController.popIfResumed() }) }
             composable<ProfileRoute> {
                 ProfileScreen(
                     onOpenDebugData = { navController.navigate(DebugDataRoute) },
@@ -231,7 +251,7 @@ fun ToeicAppRoot(startDestination: Any) {
                     },
                 )
             }
-            composable<ReviewRoute> { ReviewScreen(onBack = { navController.popBackStack() }) }
+            composable<ReviewRoute> { ReviewScreen(onBack = { navController.popIfResumed() }) }
         }
     }
 }
@@ -243,6 +263,14 @@ private fun NavHostController.navigateToTab(route: Any) {
         launchSingleTop = true
         restoreState = true
     }
+}
+
+/**
+ * Back from a screen's own back button. Ignored while a transition is running, so a double tap
+ * cannot pop two screens at once and leave the tab blank.
+ */
+private fun NavHostController.popIfResumed() {
+    if (currentBackStackEntry?.lifecycle?.currentState == Lifecycle.State.RESUMED) popBackStack()
 }
 
 /** Back to the previous screen, or Home when this screen is the only one left (after onboarding). */

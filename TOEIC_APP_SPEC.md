@@ -257,10 +257,10 @@ Mốc S&W: 0–90 / 100–120 / 130–150 / 160–180 / 190–200 (gắn mô t�
 
 ### 5.7 Luyện Nghe chuyên sâu (P1)
 
-- [ ] **Nghe chép chính tả (Dictation)**: nghe từng câu trong transcript (Part 1–4), gõ lại; so sánh từng từ (diff), tô màu đúng/sai/thiếu; nghe lại từng câu, chỉnh tốc độ; gợi ý chữ cái đầu.
-- [ ] **Shadowing**: phát từng câu → ghi âm người dùng nhại lại → phát so sánh bản gốc/bản ghi; nhận dạng giọng nói để chấm % khớp từ.
-- [ ] Lặp đoạn A–B, nghe toàn bài với transcript chạy theo (karaoke-style, theo mốc thời gian từng câu nếu có, nếu TTS thì phát từng câu một).
-- [ ] Chọn giọng ưu tiên (US/UK/AU/CA) cho TTS.
+- [x] **Nghe chép chính tả (Dictation)**: nghe từng câu trong transcript (Part 1–4), gõ lại; so sánh từng từ (diff), tô màu đúng/sai/thiếu; nghe lại từng câu, chỉnh tốc độ; gợi ý chữ cái đầu.
+- [x] **Shadowing**: phát từng câu → ghi âm người dùng nhại lại → phát so sánh bản gốc/bản ghi; nhận dạng giọng nói để chấm % khớp từ.
+- [x] Lặp đoạn A–B, nghe toàn bài với transcript chạy theo (karaoke-style, theo mốc thời gian từng câu nếu có, nếu TTS thì phát từng câu một).
+- [ ] Chọn giọng ưu tiên (US/UK/AU/CA) cho TTS. *(Dictation/Shadowing đã dùng `preferredAccent` cho câu Part 1–2; màn chọn giọng ở Cài đặt → GĐ8)*
 
 ### 5.8 Speaking (P0 cho luyện tập, P1 cho AI)
 
@@ -622,9 +622,9 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 
 ### Giai đoạn 6 — Nghe chuyên sâu: Dictation & Shadowing
 
-- [ ] Dictation theo câu với diff từ (6.6), gợi ý, lịch sử độ chính xác.
-- [ ] `Recorder` + `SpeechToText`; Shadowing: nghe → ghi âm → so sánh → % khớp.
-- [ ] Lặp A–B, transcript chạy theo câu.
+- [x] Dictation theo câu với diff từ (6.6), gợi ý, lịch sử độ chính xác.
+- [x] `Recorder` + `SpeechToText`; Shadowing: nghe → ghi âm → so sánh → % khớp.
+- [x] Lặp A–B, transcript chạy theo câu.
 - **Xong khi:** làm được 1 bài dictation và 1 bài shadowing trọn vẹn trên điện thoại (xin quyền micro đúng cách).
 
 ### Giai đoạn 7 — Speaking & Writing (+ AI)
@@ -767,6 +767,12 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | 2026-12-04 | Điểm "hiện tại" (6.3) làm tròn 5; luyện tập 14 ngày chỉ được tính khi cả Nghe và Đọc có ≥ 10 câu (khoảng ±60). Dự đoán ngày đạt mục tiêu = hồi quy tuyến tính các bài có điểm trong 120 ngày, cần ≥ 2 bài cách nhau ≥ 7 ngày, tăng < 0,05 điểm/ngày coi như chưa tiến bộ | Tránh dự đoán từ dữ liệu quá ít |
 | 2026-12-04 | Nhắc học: WorkManager periodic 24 h có initial delay tới giờ chọn (đổi giờ → CANCEL_AND_REENQUEUE); worker bỏ qua nếu hôm nay đã "active". Xin `POST_NOTIFICATIONS` khi bật; WorkManager khởi tạo qua `Configuration.Provider` (HiltWorkerFactory) | Một job duy nhất, không nhắc khi đã học |
 | 2026-12-04 | Thống kê đặt ở Cá nhân (và chạm vào thẻ điểm/streak ở Trang chủ); biểu đồ Vico (đường điểm, cột độ chính xác P1–P7), heatmap tự vẽ 18 tuần. Cá nhân có thêm "Kế hoạch học" (mục tiêu, ngày thi, phút/ngày — dùng chung component với onboarding) | Theo sơ đồ màn hình mục 10 |
+| 2026-12-05 | Câu luyện nghe: Part 1 = 4 câu mô tả (giọng nữ, accent ưu tiên), Part 2 = câu hỏi + 3 câu đáp (giọng ngược giới), Part 3–4 = transcript tách câu (giữ "Mr./Dr./A.M.", số thập phân), mỗi câu giữ giọng người nói. Phát bằng TTS từng câu kể cả nhóm có `audioRef` | Không có mốc thời gian trong file audio; TTS cho phép phát lại đúng một câu |
+| 2026-12-05 | Diff từ: chuẩn hóa (lowercase, bỏ dấu câu, "a.m."→"am", gạch nối/"/" → khoảng trắng, số/%/$/giờ/thứ tự → chữ, mở rộng "n't/'re/'ll/'d/'m/it's", ok→okay) rồi Levenshtein theo từ: từ gần giống (≤ 1/3 ký tự khác) = SAI, khác hẳn = THIẾU + THỪA. % khớp = đúng / (số từ đáp án + số từ thừa) | Gõ thừa không được 100 %; lỗi chính tả nhỏ vẫn chỉ ra từ đúng |
+| 2026-12-05 | Shadowing tách 2 thao tác: "Ghi âm" (MediaRecorder AAC/m4a trong cache, tối đa 30 s, nghe lại/so sánh gốc → bản ghi) và "Nói để chấm" (SpeechRecognizer của máy, chọn kết quả n-best khớp nhất). Hỏi quyền micro bằng hộp giải thích trước, bị từ chối thì hiện nút mở Cài đặt | Ghi âm và nhận dạng không dùng chung micro ổn định trên mọi máy |
+| 2026-12-05 | `dictation_log` thêm cột `mode` (DICTATION/SHADOWING) → DB v3 (AutoMigration 2→3 + test). Mỗi câu chấm +1 XP; thời gian học cộng giữa các thao tác, tối đa 2 phút/lần. Độ khớp của bài = trung bình kết quả mới nhất mỗi câu (câu chưa làm = 0) | Dùng một bảng cho cả hai chế độ; lịch sử từng câu vẫn đủ |
+| 2026-12-05 | Kế hoạch: ~35 % thời gian Listening mỗi ngày (≥ 3 phút) thành nhiệm vụ Chính tả (ngày chẵn, 1,5 câu/phút) hoặc Shadowing (ngày lẻ, 2 câu/phút); tự tick theo số câu đã chấm hôm nay | Theo ví dụ "1 bài dictation" ở 5.10 |
+| 2026-12-05 | Nút Back trên thanh tiêu đề chỉ pop khi màn đang RESUMED | Bấm Back 2 lần nhanh (hoặc Space trên bàn phím cứng) từng pop 2 màn giữa lúc chuyển cảnh → tab trống |
 
 ### 14.3 Tiến độ
 
@@ -778,7 +784,7 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | GĐ3 Luyện Part + Lỗi sai | ✅ Xong (2026-12-04) | 46 unit + 15 instrumented test pass; đã thử trên emulator: luyện Part 5/Part 3, sổ lỗi sai (nhóm theo Part/kỹ năng), làm lại câu sai, bookmark + ghi chú, tra từ + thêm sổ từ. Kho từ mẫu còn nhỏ nên nhiều từ chưa tra được |
 | GĐ4 Từ vựng + Ngữ pháp | ✅ Xong (2026-12-04) | 62 unit + 19 instrumented test pass (ôn thẻ qua nhiều ngày bằng đồng hồ giả lập); đã thử trên emulator: học từ mới, 4 kiểu bài + trộn, sổ từ + tìm không dấu, chi tiết từ, thẻ đến hạn ở Trang chủ, bài giảng ngữ pháp → bài tập → độ chính xác. Mini-game + phát âm (P1) để sau |
 | GĐ5 Lộ trình + Thống kê | ✅ Xong (2026-12-04) | 89 unit + 25 instrumented test pass (kế hoạch, tự tick, bỏ lỡ 3 ngày, unit DONE/mở khóa). Đã thử trên emulator: thẻ Hôm nay + tự cập nhật tiến độ, Lộ trình/Unit/kiểm tra unit, Thống kê (Vico + heatmap), đổi kế hoạch ở Cá nhân, xin quyền + thông báo nhắc học hiện đúng giờ. Kho câu mẫu nhỏ nên một số nhiệm vụ (vd. 12 câu Part 5) chưa đủ câu |
-| GĐ6 Dictation + Shadowing     | ⬜              |         |
+| GĐ6 Dictation + Shadowing | ✅ Xong (2026-12-05) | 99 unit + 28 instrumented test pass (diff từ, tách câu, migration v3, kế hoạch tự tick). Đã thử trên emulator: dictation trọn câu (gợi ý, tốc độ, tô màu diff, lịch sử), shadowing (karaoke + lặp A–B, xin quyền micro, ghi âm m4a, nghe lại/so sánh, nhận dạng giọng nói báo "không nghe rõ" vì mic emulator im lặng). Chấm % bằng giọng thật cần thử trên điện thoại |
 | GĐ7 Speaking + Writing + AI   | ⬜              |         |
 | GĐ8 Cài đặt + Backup + Polish | ⬜              |         |
 | GĐ9 Nội dung                  | ⬜              |         |

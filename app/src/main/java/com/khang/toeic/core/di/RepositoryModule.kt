@@ -1,6 +1,8 @@
 package com.khang.toeic.core.di
 
 import com.khang.toeic.core.data.AttemptRepository
+import com.khang.toeic.core.data.DefaultListeningDrillRepository
+import com.khang.toeic.core.data.ListeningDrillRepository
 import com.khang.toeic.core.data.BookmarkRepository
 import com.khang.toeic.core.data.DefaultBookmarkRepository
 import com.khang.toeic.core.data.DefaultMistakeRepository
@@ -53,4 +55,5 @@ interface RepositoryModule {
     @Binds fun practiceStats(impl: DefaultPracticeStatsRepository): PracticeStatsRepository
     @Binds fun learningProgress(impl: DefaultLearningProgressRepository): LearningProgressRepository
     @Binds fun studyPlan(impl: DefaultStudyPlanRepository): StudyPlanRepository
+    @Binds fun listeningDrill(impl: DefaultListeningDrillRepository): ListeningDrillRepository
 }

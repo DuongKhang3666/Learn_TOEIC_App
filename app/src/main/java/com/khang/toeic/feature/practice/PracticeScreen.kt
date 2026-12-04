@@ -30,6 +30,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.khang.toeic.R
 import com.khang.toeic.core.designsystem.component.partNameRes
 import com.khang.toeic.core.designsystem.theme.SkillColors
+import com.khang.toeic.core.model.DrillMode
 import com.khang.toeic.feature.test.ResumeCard
 
 @Composable
@@ -38,6 +39,7 @@ fun PracticeScreen(
     onOpenMistakes: () -> Unit,
     onOpenBookmarks: () -> Unit,
     onOpenGrammar: () -> Unit,
+    onOpenDrills: (DrillMode) -> Unit,
     onResume: (Long) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PracticeViewModel = hiltViewModel(),
@@ -86,6 +88,27 @@ fun PracticeScreen(
 
         item { SectionHeader(stringResource(R.string.practice_listening)) }
         items(state.parts.filter { it.part <= 4 }, key = { "p${it.part}" }) { PartCard(it, SkillColors.Listening, onOpenPart) }
+        item { SectionHeader(stringResource(R.string.practice_drills)) }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                ToolCard(
+                    icon = R.drawable.ic_keyboard,
+                    title = stringResource(R.string.drill_dictation_title),
+                    subtitle = stringResource(R.string.practice_dictation_sub),
+                    tint = SkillColors.Listening,
+                    onClick = { onOpenDrills(DrillMode.DICTATION) },
+                    modifier = Modifier.weight(1f),
+                )
+                ToolCard(
+                    icon = R.drawable.ic_mic,
+                    title = stringResource(R.string.drill_shadowing_title),
+                    subtitle = stringResource(R.string.practice_shadowing_sub),
+                    tint = SkillColors.Speaking,
+                    onClick = { onOpenDrills(DrillMode.SHADOWING) },
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
         item { SectionHeader(stringResource(R.string.practice_reading)) }
         items(state.parts.filter { it.part >= 5 }, key = { "p${it.part}" }) { PartCard(it, SkillColors.Reading, onOpenPart) }
 

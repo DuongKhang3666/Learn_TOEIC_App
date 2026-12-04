@@ -55,6 +55,12 @@ object PlanGenerator {
     private const val SHIFT = 0.10
     private const val MAX_DAY_FACTOR = 1.5
     private const val CARDS_PER_MINUTE = 4
+    private const val DRILL_SHARE = 0.35
+    private const val MIN_DRILL_MINUTES = 3
+
+    /** Sentences per minute: dictation ≈ 40 s per sentence (listen, type, check), shadowing ≈ 30 s. */
+    private const val DICTATION_PER_MINUTE = 1.5
+    private const val SHADOWING_PER_MINUTE = 2.0
 
     enum class Area { VOCAB, GRAMMAR, LISTENING, READING, EXTRA }
 
@@ -111,7 +117,11 @@ object PlanGenerator {
             }
             tasks += practice(date, 5, part(dayMinutes, shares.getValue(Area.GRAMMAR)), PlanTaskType.GRAMMAR)
             val listeningPart = listeningOrder[d % listeningOrder.size]
-            tasks += practice(date, listeningPart, part(dayMinutes, shares.getValue(Area.LISTENING)), PlanTaskType.PRACTICE)
+            val listening = part(dayMinutes, shares.getValue(Area.LISTENING))
+            // About a third of listening time goes to a sentence drill, dictation and shadowing in turn.
+            val drill = if (listening >= MIN_DRILL_MINUTES * 2) (listening * DRILL_SHARE).roundToInt().coerceAtLeast(MIN_DRILL_MINUTES) else 0
+            tasks += practice(date, listeningPart, listening - drill, PlanTaskType.PRACTICE)
+            if (drill > 0) tasks += drillTask(date, d, drill)
             tasks += practice(date, 7, part(dayMinutes, shares.getValue(Area.READING)), PlanTaskType.PRACTICE)
             val extraArea = shares.getValue(Area.EXTRA)
             if (extraArea > 0) {
@@ -176,6 +186,13 @@ object PlanGenerator {
         return null
     }
 
+    private fun drillTask(date: LocalDate, day: Int, minutes: Int): PlannedTask =
+        if (day % 2 == 0) {
+            PlannedTask(date, PlanTaskType.DICTATION, TaskSpec(count = (minutes * DICTATION_PER_MINUTE).roundToInt()), minutes)
+        } else {
+            PlannedTask(date, PlanTaskType.SHADOWING, TaskSpec(count = (minutes * SHADOWING_PER_MINUTE).roundToInt()), minutes)
+        }
+
     private fun practice(date: LocalDate, part: Int, minutes: Int, type: PlanTaskType): PlannedTask {
         val count = maxOf(MIN_COUNT.getValue(part), (minutes * QUESTIONS_PER_MINUTE.getValue(part)).roundToInt())
         return PlannedTask(date, type, TaskSpec(part = part, count = count), minutes)
@@ -216,6 +233,9 @@ data class TodayActivity(
     val finishedTests: Set<AttemptKind> = emptySet(),
     /** Cards that can still be studied today (due + new allowed); null = unknown. */
     val cardsAvailable: Int? = null,
+    /** Sentences checked today in dictation / shadowing. */
+    val dictationSentences: Int = 0,
+    val shadowingSentences: Int = 0,
 )
 
 data class TaskProgress(val done: Int, val target: Int) {
@@ -233,6 +253,8 @@ object PlanProgress {
             PlanTaskType.VOCAB -> today.cardsReviewed
             PlanTaskType.GRAMMAR, PlanTaskType.PRACTICE -> spec.part?.let { today.answeredByPart[it] } ?: 0
             PlanTaskType.MISTAKES -> today.mistakesRedone
+            PlanTaskType.DICTATION -> today.dictationSentences
+            PlanTaskType.SHADOWING -> today.shadowingSentences
             PlanTaskType.MINI_TEST ->
                 return TaskProgress(if (AttemptKind.MINI in today.finishedTests) 1 else 0, 1)
             PlanTaskType.FULL_TEST ->

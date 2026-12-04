@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import com.khang.toeic.R
 import com.khang.toeic.feature.vocab.study.StudyKind
 import com.khang.toeic.feature.vocab.study.StudyMode
+import com.khang.toeic.core.model.DrillMode
 import kotlinx.serialization.Serializable
 import kotlin.reflect.KClass
 
@@ -48,6 +49,11 @@ data class TestSessionRoute(
 @Serializable data object RoadmapRoute
 @Serializable data class UnitRoute(val unitId: String)
 @Serializable data object StatsRoute
+
+/** Listening drills (spec 5.7): pick a group, then dictate or shadow it sentence by sentence. */
+@Serializable data class DrillListRoute(val mode: DrillMode)
+@Serializable data class DictationRoute(val groupId: String)
+@Serializable data class ShadowingRoute(val groupId: String)
 
 enum class TopLevelDestination(
     val route: Any,

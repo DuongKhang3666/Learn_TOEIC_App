@@ -10,6 +10,7 @@ import com.khang.toeic.core.model.AttemptStatus
 import com.khang.toeic.core.model.BookmarkType
 import com.khang.toeic.core.model.CardOrigin
 import com.khang.toeic.core.model.CardState
+import com.khang.toeic.core.model.DrillMode
 import com.khang.toeic.core.model.MistakeStatus
 import com.khang.toeic.core.model.PlanTaskType
 import com.khang.toeic.core.model.SessionMode
@@ -143,9 +144,11 @@ data class DictationLogEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val groupId: String,
     val sentenceIndex: Int,
+    /** Typed text (dictation) or recognised speech (shadowing). */
     val userText: String,
     val accuracy: Float,
     val createdAt: Long,
+    @ColumnInfo(defaultValue = "DICTATION") val mode: DrillMode = DrillMode.DICTATION,
 )
 
 @Entity(tableName = "unit_progress")

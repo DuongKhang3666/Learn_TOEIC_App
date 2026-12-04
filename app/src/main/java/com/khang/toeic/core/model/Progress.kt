@@ -30,6 +30,9 @@ enum class CardOrigin { SYSTEM, USER }
 
 enum class UnitStatus { LOCKED, OPEN, DONE }
 
+/** Sentence drills of the Listening section (spec 5.7). */
+enum class DrillMode { DICTATION, SHADOWING }
+
 enum class PlanTaskType {
     VOCAB, GRAMMAR, PRACTICE, DICTATION, SHADOWING, SPEAKING, WRITING, MINI_TEST, FULL_TEST, MISTAKES,
 }

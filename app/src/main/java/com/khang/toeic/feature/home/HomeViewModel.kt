@@ -14,6 +14,7 @@ import com.khang.toeic.core.data.TodayPlan
 import com.khang.toeic.core.data.TodayTask
 import com.khang.toeic.core.data.VocabStudyRepository
 import com.khang.toeic.core.datastore.UserPreferencesRepository
+import com.khang.toeic.core.model.DrillMode
 import com.khang.toeic.core.model.PlanTaskType
 import com.khang.toeic.core.model.TestType
 import com.khang.toeic.core.scoring.ScoreEstimate
@@ -57,6 +58,7 @@ sealed interface HomeEvent {
     data class OpenTest(val testId: String) : HomeEvent
     data class OpenVocab(val kind: StudyKind) : HomeEvent
     data object OpenMistakes : HomeEvent
+    data class OpenDrills(val mode: DrillMode) : HomeEvent
     data object NothingToDo : HomeEvent
 }
 
@@ -137,6 +139,8 @@ class HomeViewModel @Inject constructor(
                     ?: HomeEvent.NothingToDo
                 PlanTaskType.MISTAKES -> launcher.startMistakes()?.let { HomeEvent.OpenAttempt(it) } ?: HomeEvent.OpenMistakes
                 PlanTaskType.MINI_TEST, PlanTaskType.FULL_TEST -> task.spec.testId?.let { HomeEvent.OpenTest(it) } ?: HomeEvent.NothingToDo
+                PlanTaskType.DICTATION -> HomeEvent.OpenDrills(DrillMode.DICTATION)
+                PlanTaskType.SHADOWING -> HomeEvent.OpenDrills(DrillMode.SHADOWING)
                 else -> HomeEvent.NothingToDo
             }
         }

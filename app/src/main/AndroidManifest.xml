@@ -4,11 +4,16 @@
 
     <!-- Daily study reminder (asked for when the reminder is turned on). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Shadowing: record the learner and recognise their speech (asked for on first use). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
-    <!-- Needed (API 30+) to find and bind the device's text-to-speech engine. -->
+    <!-- Needed (API 30+) to find and bind the device's text-to-speech and speech recognition services. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
         </intent>
     </queries>
 

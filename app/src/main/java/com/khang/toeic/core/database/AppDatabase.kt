@@ -50,11 +50,13 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
  * Migration with a migration test (spec 7.1). Schemas are exported to app/schemas/.
  */
 @Database(
-    version = 2,
+    version = 3,
     exportSchema = true,
     autoMigrations = [
         // v2: attempt.mode, attempt.interrupted
         AutoMigration(from = 1, to = 2),
+        // v3: dictation_log.mode (dictation / shadowing)
+        AutoMigration(from = 2, to = 3),
     ],
     entities = [
         // Content

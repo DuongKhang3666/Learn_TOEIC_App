@@ -11,6 +11,7 @@ import com.khang.toeic.core.database.entity.AttemptEntity
 import com.khang.toeic.core.database.entity.BookmarkEntity
 import com.khang.toeic.core.database.entity.DailyStatEntity
 import com.khang.toeic.core.database.entity.DictationLogEntity
+import com.khang.toeic.core.model.DrillMode
 import com.khang.toeic.core.database.entity.MistakeEntity
 import com.khang.toeic.core.database.entity.PlanTaskEntity
 import com.khang.toeic.core.database.entity.StudyPlanEntity
@@ -224,13 +225,22 @@ interface SwResponseDao {
     fun observeRecent(limit: Int = 50): Flow<List<SwResponseEntity>>
 }
 
+data class DrillModeCount(val mode: DrillMode, val count: Int)
+
 @Dao
 interface DictationDao {
 
     @Insert suspend fun insert(log: DictationLogEntity): Long
 
-    @Query("SELECT * FROM dictation_log WHERE groupId = :groupId ORDER BY createdAt DESC")
+    @Query("SELECT * FROM dictation_log WHERE groupId = :groupId ORDER BY createdAt DESC, id DESC")
     fun observeByGroup(groupId: String): Flow<List<DictationLogEntity>>
+
+    @Query("SELECT * FROM dictation_log ORDER BY createdAt DESC, id DESC")
+    fun observeAll(): Flow<List<DictationLogEntity>>
+
+    /** Sentences done since [since], per mode (plan progress). */
+    @Query("SELECT mode, COUNT(*) AS count FROM dictation_log WHERE createdAt >= :since GROUP BY mode")
+    fun observeCountSince(since: Long): Flow<List<DrillModeCount>>
 }
 
 @Dao

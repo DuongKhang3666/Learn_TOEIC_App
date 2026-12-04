@@ -138,4 +138,19 @@ class PlanGeneratorTest {
         assertEquals(150, PlanGenerator.suggestedMinutes(400, 700, 60, 30))
         assertNull(PlanGenerator.suggestedMinutes(800, 700, 10, 15))
     }
+
+    @Test
+    fun listeningDays_alternateDictationAndShadowing() {
+        val plan = PlanGenerator.generate(input())
+        val day0 = plan.tasks.filter { it.date == today }
+        val day1 = plan.tasks.filter { it.date == today.plusDays(1) }
+        val dictation = day0.single { it.type == PlanTaskType.DICTATION }
+        assertTrue(day0.none { it.type == PlanTaskType.SHADOWING })
+        assertTrue(day1.any { it.type == PlanTaskType.SHADOWING })
+        assertTrue(dictation.spec.count >= 4)
+
+        val done = TodayActivity(dictationSentences = dictation.spec.count)
+        assertTrue(PlanProgress.of(PlanTaskType.DICTATION, dictation.spec, done).complete)
+        assertEquals(0, PlanProgress.of(PlanTaskType.SHADOWING, TaskSpec(count = 6), done).done)
+    }
 }

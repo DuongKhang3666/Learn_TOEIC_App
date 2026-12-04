@@ -6,6 +6,7 @@ import com.khang.toeic.core.database.entity.PlanTaskEntity
 import com.khang.toeic.core.database.entity.StudyPlanEntity
 import com.khang.toeic.core.datastore.UserPreferencesRepository
 import com.khang.toeic.core.model.AttemptKind
+import com.khang.toeic.core.model.DrillMode
 import com.khang.toeic.core.model.PlanTaskType
 import com.khang.toeic.core.model.TestType
 import com.khang.toeic.feature.roadmap.domain.PlanGenerator
@@ -96,19 +97,22 @@ class DefaultStudyPlanRepository @Inject constructor(
     }.flatMapLatest { (plan, date) ->
         if (plan == null) return@flatMapLatest flowOf(null)
         val since = startOf(date)
+        val drills = db.dictationDao().observeCountSince(since).map { rows -> rows.associate { it.mode to it.count } }
         combine(
-            planDao.observeTasksForDate(plan.id, date),
+            combine(planDao.observeTasksForDate(plan.id, date), drills, ::Pair),
             dailyStatDao.observeRange(date, date),
             attemptDao.observeAnswersSince(since),
             attemptDao.observeFinishedSince(since),
             vocabSummary(),
-        ) { tasks, stats, answers, finished, vocabSummary ->
+        ) { (tasks, drillCounts), stats, answers, finished, vocabSummary ->
             val activity = TodayActivity(
                 cardsReviewed = stats.firstOrNull()?.cardsReviewed ?: 0,
                 answeredByPart = answers.groupBy { it.part }.mapValues { (_, rows) -> rows.sumOf { it.answered } },
                 mistakesRedone = answers.filter { it.kind == AttemptKind.REVIEW_MISTAKES }.sumOf { it.answered },
                 finishedTests = finished.map { it.kind }.toSet(),
                 cardsAvailable = vocabSummary.dueCount + vocabSummary.newAvailable,
+                dictationSentences = drillCounts[DrillMode.DICTATION] ?: 0,
+                shadowingSentences = drillCounts[DrillMode.SHADOWING] ?: 0,
             )
             tasks to activity
         }.onEach { (tasks, activity) ->
