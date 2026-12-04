@@ -693,4 +693,70 @@
         <item>Bố cục rõ (mở bài – thân bài – kết luận), đủ khoảng 300 từ</item>
         <item>Ngữ pháp, từ vựng đa dạng và chính xác</item>
     </string-array>
+
+    <!-- GĐ8: Settings (5.12) -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_display">Hiển thị</string>
+    <string name="settings_font_size">Cỡ chữ</string>
+    <string name="settings_font_preview">Xem trước: The meeting has been moved to Thursday afternoon.</string>
+    <string name="font_small">Nhỏ</string>
+    <string name="font_normal">Vừa</string>
+    <string name="font_large">Lớn</string>
+    <string name="font_larger">Rất lớn</string>
+    <string name="font_largest">Lớn nhất</string>
+    <string name="settings_voice">Giọng đọc (TTS)</string>
+    <string name="settings_accent">Giọng ưu tiên</string>
+    <string name="accent_us">Mỹ</string>
+    <string name="accent_uk">Anh</string>
+    <string name="accent_au">Úc</string>
+    <string name="accent_ca">Canada</string>
+    <string name="settings_tts_rate">Tốc độ mặc định: %1$.2fx</string>
+    <string name="settings_voice_test">Nghe thử</string>
+    <string name="settings_tts_system">Cài đặt TTS của máy</string>
+    <string name="settings_tts_checking">Đang kiểm tra bộ đọc TTS…</string>
+    <string name="settings_tts_ready">Máy có %1$d giọng tiếng Anh offline.</string>
+    <string name="settings_tts_no_accent">Chưa có giọng %1$s riêng: app sẽ dùng giọng Mỹ/mặc định. Có thể tải thêm trong Cài đặt TTS của máy.</string>
+    <string name="settings_tts_missing">Máy chưa có giọng đọc tiếng Anh. Phần Nghe cần giọng này: hãy cài dữ liệu giọng (Google Speech Services → English).</string>
+    <string name="settings_tts_install">Cài giọng tiếng Anh</string>
+    <string name="settings_cards">Flashcard</string>
+    <string name="settings_new_cards">Thẻ mới mỗi ngày</string>
+    <string name="settings_max_reviews">Ôn tối đa mỗi ngày</string>
+    <string name="settings_backup">Sao lưu &amp; khôi phục</string>
+    <string name="settings_backup_desc">Lưu toàn bộ tiến độ (bài làm, sổ lỗi, flashcard, kế hoạch, thống kê, cài đặt) ra một file JSON. Bản ghi âm Speaking không nằm trong file.</string>
+    <string name="settings_backup_export">Sao lưu ra file</string>
+    <string name="settings_backup_restore">Khôi phục từ file</string>
+    <string name="settings_auto_backup">Sao lưu tự động hằng tuần</string>
+    <string name="settings_auto_backup_last">Bản gần nhất: %1$s (giữ 4 bản, trong bộ nhớ app — mất khi gỡ app, hãy sao lưu ra file định kỳ).</string>
+    <string name="settings_auto_backup_none">Chưa có bản tự động nào.</string>
+    <string name="settings_auto_backup_now">Tạo bản ngay</string>
+    <string name="settings_auto_backup_restore">Khôi phục bản gần nhất</string>
+    <string name="settings_import">Gói nội dung</string>
+    <string name="settings_import_desc">Nhập file .zip gồm manifest.json, các file JSON (cùng định dạng nội dung của app) và thư mục images/, audio/ nếu có. Gói được kiểm tra trước khi nhập.</string>
+    <string name="settings_import_pick">Chọn file .zip</string>
+    <string name="settings_danger">Xoá dữ liệu</string>
+    <string name="settings_reset_desc">Xoá toàn bộ tiến độ học. Cài đặt và nội dung vẫn giữ nguyên.</string>
+    <string name="settings_reset">Xoá toàn bộ tiến độ</string>
+    <string name="settings_working">Đang xử lý…</string>
+    <string name="settings_restore_title">Khôi phục bản sao lưu?</string>
+    <string name="settings_restore_body">Toàn bộ tiến độ và cài đặt hiện tại sẽ được thay bằng nội dung trong bản sao lưu.</string>
+    <string name="settings_restore_confirm">Khôi phục</string>
+    <string name="settings_reset_title">Xoá toàn bộ tiến độ?</string>
+    <string name="settings_reset_body1">Mọi bài làm, sổ lỗi, flashcard, kế hoạch, bản ghi âm và thống kê sẽ bị xoá. Nên sao lưu ra file trước.</string>
+    <string name="settings_reset_next">Tiếp tục</string>
+    <string name="settings_reset_title2">Xác nhận lần cuối</string>
+    <string name="settings_reset_body2">Thao tác này không thể hoàn tác. Xoá vĩnh viễn toàn bộ tiến độ?</string>
+    <string name="settings_reset_confirm">Xoá vĩnh viễn</string>
+    <string name="settings_msg_saved">Đã sao lưu</string>
+    <string name="settings_msg_saved_body">Đã ghi file sao lưu (%1$d KB).</string>
+    <string name="settings_msg_restored">Đã khôi phục</string>
+    <string name="settings_msg_restored_body">Đã khôi phục %1$d dòng dữ liệu từ bản sao lưu ngày %2$s.</string>
+    <string name="settings_msg_imported">Đã nhập gói nội dung</string>
+    <string name="settings_msg_imported_body">%1$d nhóm câu hỏi (%2$d câu), %3$d đề, %4$d từ vựng, %5$d chủ điểm ngữ pháp, %6$d đề S/W, %7$d bài lộ trình, %8$d file media.</string>
+    <string name="settings_msg_import_failed">Gói nội dung không hợp lệ</string>
+    <string name="settings_msg_reset">Đã xoá tiến độ</string>
+    <string name="settings_msg_reset_body">Toàn bộ tiến độ đã được xoá. Kế hoạch học sẽ được tạo lại.</string>
+    <string name="settings_msg_failed">Có lỗi xảy ra</string>
+    <string name="session_audio_paused_title">Âm thanh bị gián đoạn</string>
+    <string name="session_audio_paused_body">Có cuộc gọi hoặc ứng dụng khác đang dùng loa nên bài thi đã tạm dừng (đồng hồ cũng dừng). Khi tiếp tục, đoạn nghe hiện tại sẽ phát lại từ đầu.</string>
+    <string name="session_audio_paused_resume">Tiếp tục</string>
 </resources>

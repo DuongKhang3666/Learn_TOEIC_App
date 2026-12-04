@@ -8,7 +8,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.khang.toeic.core.datastore.ThemeMode
@@ -50,9 +53,13 @@ class MainActivity : ComponentActivity() {
 
             val seedState by viewModel.seedState.collectAsStateWithLifecycle()
             val startDestination by viewModel.startDestination.collectAsStateWithLifecycle()
-            ToeicTheme(darkTheme = darkTheme) {
-                ContentGate(state = seedState, onRetry = viewModel::seed) {
-                    startDestination?.let { ToeicAppRoot(startDestination = it) }
+            val fontScale by viewModel.fontScale.collectAsStateWithLifecycle()
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * fontScale)) {
+                ToeicTheme(darkTheme = darkTheme) {
+                    ContentGate(state = seedState, onRetry = viewModel::seed) {
+                        startDestination?.let { ToeicAppRoot(startDestination = it) }
+                    }
                 }
             }
         }

@@ -78,6 +78,8 @@ data class TestSessionUiState(
     val transcriptShown: Set<String> = emptySet(),
     val showTimeWarning: Boolean = false,
     val showInterruptedNotice: Boolean = false,
+    /** Exam paused because a call or another app took the audio; resumes from the group start. */
+    val audioPaused: Boolean = false,
     val showSubmitConfirm: Boolean = false,
     val submitting: Boolean = false,
     /** Set once the attempt is finished: the screen navigates to the result. */
@@ -380,11 +382,23 @@ class TestSessionViewModel @Inject constructor(
         audioJob?.cancel()
         _state.update { it.copy(audio = it.audio.copy(playing = true)) }
         audioJob = viewModelScope.launch {
-            player.play(script, fromSegment, _state.value.audio.speed, baseRate) { i, segment ->
-                resumeSegment = i
-                if (segment is AudioSegment.Speech && segment.lineIndex != null) {
-                    _state.update { it.copy(audio = it.audio.copy(activeLine = segment.lineIndex)) }
-                }
+            var focusLost = false
+            player.play(
+                script,
+                fromSegment,
+                _state.value.audio.speed,
+                baseRate,
+                onSegment = { i, segment ->
+                    resumeSegment = i
+                    if (segment is AudioSegment.Speech && segment.lineIndex != null) {
+                        _state.update { it.copy(audio = it.audio.copy(activeLine = segment.lineIndex)) }
+                    }
+                },
+                onFocusLost = { focusLost = true },
+            )
+            if (focusLost) {
+                onAudioFocusLost()
+                return@launch
             }
             resumeSegment = 0
             _state.update { it.copy(audio = it.audio.copy(playing = false, activeLine = null)) }
@@ -398,6 +412,27 @@ class TestSessionViewModel @Inject constructor(
         if (_state.value.audio.playing) {
             _state.update { it.copy(audio = it.audio.copy(playing = false)) }
         }
+    }
+
+    /** A call, another app or unplugged headphones cut the audio. */
+    private fun onAudioFocusLost() {
+        _state.update { it.copy(audio = it.audio.copy(playing = false)) }
+        val s = _state.value
+        if (!s.isExam || s.finishedAttemptId != null || s.submitting) return
+        // Exam: pause the clock like leaving the app; the group replays from its start.
+        stopClock()
+        _state.update { it.copy(audioPaused = true) }
+        viewModelScope.launch {
+            withContext(NonCancellable) { attempts.saveProgress(attemptId, s.currentPage, elapsedBase, s.inListeningSection) }
+        }
+        lastSavedAt = elapsedBase
+    }
+
+    fun resumeAfterAudioPause() {
+        if (!_state.value.audioPaused) return
+        _state.update { it.copy(audioPaused = false) }
+        startClock()
+        if (_state.value.inListeningSection) play(0)
     }
 
     /** Exam: when a listening group finishes, lock it and move on like the real test. */
@@ -478,6 +513,8 @@ class TestSessionViewModel @Inject constructor(
         }
         if (!stoppedByLifecycle) return
         stoppedByLifecycle = false
+        // Paused by a call: wait for the learner to tap Continue.
+        if (_state.value.audioPaused) return
         startClock()
         val s = _state.value
         // Exam: the interrupted listening group is replayed from its start.

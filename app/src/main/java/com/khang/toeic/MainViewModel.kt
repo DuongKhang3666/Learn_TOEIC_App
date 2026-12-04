@@ -28,6 +28,11 @@ class MainViewModel @Inject constructor(
         .map { it.themeMode }
         .stateIn(viewModelScope, SharingStarted.Eagerly, ThemeMode.SYSTEM)
 
+    /** In-app text size on top of the system one (spec 5.12). */
+    val fontScale: StateFlow<Float> = preferences.userPreferences
+        .map { it.fontScale }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, 1f)
+
     val seedState: StateFlow<SeedState> = contentSeeder.state
 
     /** Decided once at launch: onboarding until it has been completed. Null while loading. */

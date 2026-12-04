@@ -22,7 +22,8 @@ import kotlin.coroutines.resume
 
 sealed interface TtsState {
     data object Initializing : TtsState
-    data class Ready(val voiceCount: Int) : TtsState
+    /** [perAccent]: installed offline voices per accent; empty lists fall back to US/default. */
+    data class Ready(val voiceCount: Int, val perAccent: Map<Accent, Int> = emptyMap()) : TtsState
 
     /** No engine, or no English voice data installed. */
     data class Unavailable(val reason: String) : TtsState
@@ -104,7 +105,7 @@ class TtsEngine @Inject constructor(
         _state.value = if (english.isEmpty() && !usAvailable) {
             TtsState.Unavailable("no English voice")
         } else {
-            TtsState.Ready(english.size)
+            TtsState.Ready(english.size, voicesByAccent.mapValues { it.value.size })
         }
         Log.i(TAG, "TTS ready: ${english.size} English voices " + voicesByAccent.mapValues { it.value.size })
     }

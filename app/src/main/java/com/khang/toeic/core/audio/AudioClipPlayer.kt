@@ -5,6 +5,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
+import com.khang.toeic.core.content.ContentFiles
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -13,7 +14,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.resume
 
-/** Plays recorded audio from assets/ (groups with audioRef) through Media3 ExoPlayer. */
+/** Plays recorded audio (groups with audioRef: imported files, else assets/) through Media3 ExoPlayer. */
 @Singleton
 class AudioClipPlayer @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -21,7 +22,7 @@ class AudioClipPlayer @Inject constructor(
     private var player: ExoPlayer? = null
 
     /** Plays the asset to the end; returns false if it could not be played. */
-    suspend fun play(assetPath: String, speed: Float): Boolean = playUri("asset:///$assetPath", speed)
+    suspend fun play(assetPath: String, speed: Float): Boolean = playUri(ContentFiles.audioUri(context, assetPath), speed)
 
     /** Plays a local file (e.g. the learner's own recording) to the end. */
     suspend fun playFile(file: java.io.File, speed: Float = 1f): Boolean = playUri(android.net.Uri.fromFile(file).toString(), speed)

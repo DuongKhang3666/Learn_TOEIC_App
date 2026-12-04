@@ -50,6 +50,7 @@ data class TestSessionRoute(
 @Serializable data object RoadmapRoute
 @Serializable data class UnitRoute(val unitId: String)
 @Serializable data object StatsRoute
+@Serializable data object SettingsRoute
 
 /** Listening drills (spec 5.7): pick a group, then dictate or shadow it sentence by sentence. */
 @Serializable data class DrillListRoute(val mode: DrillMode)

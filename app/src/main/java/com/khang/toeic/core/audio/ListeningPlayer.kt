@@ -10,11 +10,14 @@ import javax.inject.Inject
 class ListeningPlayer @Inject constructor(
     private val tts: TtsEngine,
     private val clips: AudioClipPlayer,
+    private val focus: AudioFocus,
 ) {
     /**
      * @param speed playback speed (0.75–1.5). TTS uses it as speech rate × the user's base rate.
      * @param onSegment called before each segment starts, so the UI can highlight the line.
-     * @return true if every segment played (false if speech or a clip failed).
+     * @param onFocusLost called (before returning false) when a call, another app or unplugged
+     *   headphones interrupted playback.
+     * @return true if every segment played (false if speech or a clip failed, or focus was lost).
      */
     suspend fun play(
         script: AudioScript,
@@ -22,6 +25,19 @@ class ListeningPlayer @Inject constructor(
         speed: Float = 1f,
         baseRate: Float = 1f,
         onSegment: (index: Int, segment: AudioSegment) -> Unit = { _, _ -> },
+        onFocusLost: () -> Unit = {},
+    ): Boolean {
+        val result = focus.hold { playSegments(script, fromSegment, speed, baseRate, onSegment) }
+        if (result == null) onFocusLost()
+        return result ?: false
+    }
+
+    private suspend fun playSegments(
+        script: AudioScript,
+        fromSegment: Int,
+        speed: Float,
+        baseRate: Float,
+        onSegment: (index: Int, segment: AudioSegment) -> Unit,
     ): Boolean {
         var ok = true
         try {

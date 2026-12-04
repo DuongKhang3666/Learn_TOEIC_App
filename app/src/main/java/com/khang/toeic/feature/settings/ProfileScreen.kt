@@ -4,27 +4,21 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.khang.toeic.BuildConfig
 import com.khang.toeic.R
-import com.khang.toeic.core.datastore.ThemeMode
 import com.khang.toeic.core.notifications.ReminderNotifications
 import com.khang.toeic.feature.onboarding.GoalFields
 import android.Manifest
@@ -52,6 +46,7 @@ fun ProfileScreen(
     onOpenDebugData: () -> Unit,
     onOpenStats: () -> Unit,
     onOpenRoadmap: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
@@ -70,6 +65,7 @@ fun ProfileScreen(
             LinkCard(R.drawable.ic_chart, stringResource(R.string.stats_title), onOpenStats, Modifier.weight(1f))
             LinkCard(R.drawable.ic_route, stringResource(R.string.roadmap_title), onOpenRoadmap, Modifier.weight(1f))
         }
+        LinkCard(R.drawable.ic_settings, stringResource(R.string.settings_title), onOpenSettings, Modifier.fillMaxWidth())
 
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -92,10 +88,6 @@ fun ProfileScreen(
 
         ReminderCard(uiState, viewModel::setReminder)
 
-        ThemeSettingCard(
-            selected = uiState.themeMode,
-            onSelect = viewModel::onThemeModeSelected,
-        )
         if (BuildConfig.DEBUG) {
             OutlinedButton(onClick = onOpenDebugData) {
                 Text(stringResource(R.string.settings_debug_data))
@@ -183,49 +175,4 @@ private fun ReminderCard(state: ProfileUiState, onChange: (Boolean, Int) -> Unit
             text = { TimePicker(state = pickerState) },
         )
     }
-}
-
-@Composable
-private fun ThemeSettingCard(
-    selected: ThemeMode,
-    onSelect: (ThemeMode) -> Unit,
-) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(vertical = 8.dp)) {
-            Text(
-                text = stringResource(R.string.settings_theme),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            )
-            Column(modifier = Modifier.selectableGroup()) {
-                ThemeMode.entries.forEach { mode ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .selectable(
-                                selected = mode == selected,
-                                onClick = { onSelect(mode) },
-                                role = Role.RadioButton,
-                            )
-                            .padding(horizontal = 16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        RadioButton(selected = mode == selected, onClick = null)
-                        Text(
-                            text = stringResource(mode.labelRes()),
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-private fun ThemeMode.labelRes(): Int = when (this) {
-    ThemeMode.SYSTEM -> R.string.theme_system
-    ThemeMode.LIGHT -> R.string.theme_light
-    ThemeMode.DARK -> R.string.theme_dark
 }

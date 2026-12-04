@@ -260,7 +260,7 @@ Mốc S&W: 0–90 / 100–120 / 130–150 / 160–180 / 190–200 (gắn mô t�
 - [x] **Nghe chép chính tả (Dictation)**: nghe từng câu trong transcript (Part 1–4), gõ lại; so sánh từng từ (diff), tô màu đúng/sai/thiếu; nghe lại từng câu, chỉnh tốc độ; gợi ý chữ cái đầu.
 - [x] **Shadowing**: phát từng câu → ghi âm người dùng nhại lại → phát so sánh bản gốc/bản ghi; nhận dạng giọng nói để chấm % khớp từ.
 - [x] Lặp đoạn A–B, nghe toàn bài với transcript chạy theo (karaoke-style, theo mốc thời gian từng câu nếu có, nếu TTS thì phát từng câu một).
-- [ ] Chọn giọng ưu tiên (US/UK/AU/CA) cho TTS. *(Dictation/Shadowing đã dùng `preferredAccent` cho câu Part 1–2; màn chọn giọng ở Cài đặt → GĐ8)*
+- [x] Chọn giọng ưu tiên (US/UK/AU/CA) cho TTS. *(Cài đặt → Giọng đọc; hiện số giọng offline từng accent)*
 
 ### 5.8 Speaking (P0 cho luyện tập, P1 cho AI)
 
@@ -295,12 +295,12 @@ Mốc S&W: 0–90 / 100–120 / 130–150 / 160–180 / 190–200 (gắn mô t�
 ### 5.12 Cài đặt & tiện ích (P0/P1)
 
 - [x] Nhắc học hằng ngày (giờ tùy chọn, WorkManager + notification; xin quyền `POST_NOTIFICATIONS`). (P0)
-- [ ] Theme sáng/tối/theo hệ thống, cỡ chữ. (P0)
-- [ ] Giọng TTS ưu tiên, tốc độ mặc định, kiểm tra TTS engine có giọng tiếng Anh chưa (hướng dẫn cài nếu thiếu). (P0)
-- [ ] Bật/tắt AI, nhập & kiểm tra **Claude API key**, chọn model, giới hạn số lần gọi/ngày. (P1)
-- [ ] **Sao lưu/khôi phục** toàn bộ tiến độ ra file JSON (SAF – chọn nơi lưu, vd. Google Drive qua trình chọn file), backup tự động hàng tuần vào thư mục app. (P1)
-- [ ] **Nhập nội dung bổ sung**: chọn file `.zip` (JSON + ảnh + audio) theo đúng schema → validate → import. (P1)
-- [ ] Xóa dữ liệu / reset tiến độ (có xác nhận 2 bước). (P1)
+- [x] Theme sáng/tối/theo hệ thống, cỡ chữ (5 mức 0,85–1,5×, nhân với cỡ chữ hệ thống). (P0)
+- [x] Giọng TTS ưu tiên, tốc độ mặc định, kiểm tra TTS engine có giọng tiếng Anh chưa (hướng dẫn cài nếu thiếu). (P0)
+- [x] ~~Bật/tắt AI, nhập & kiểm tra **Claude API key**, chọn model, giới hạn số lần gọi/ngày. (P1)~~ → bỏ (không dùng AI, mục 9).
+- [x] **Sao lưu/khôi phục** toàn bộ tiến độ ra file JSON (SAF – chọn nơi lưu, vd. Google Drive qua trình chọn file), backup tự động hàng tuần vào thư mục app. (P1)
+- [x] **Nhập nội dung bổ sung**: chọn file `.zip` (JSON + ảnh + audio) theo đúng schema → validate → import. (P1)
+- [x] Xóa dữ liệu / reset tiến độ (có xác nhận 2 bước). (P1)
 
 ---
 
@@ -638,10 +638,10 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 
 ### Giai đoạn 8 — Cài đặt, Sao lưu, Hoàn thiện
 
-- [ ] Màn Cài đặt đầy đủ (mục 5.12).
-- [ ] Backup/Restore JSON (SAF) + backup tự động hằng tuần; Import gói nội dung `.zip`.
-- [ ] Rà soát UX: trạng thái trống, loading, lỗi; xoay màn hình; dark mode; cỡ chữ lớn; xử lý mất audio focus/cuộc gọi đến khi đang thi.
-- [ ] Hiệu năng: không lag khi danh sách lớn (LazyColumn + paging nếu cần), khởi động < 2s sau lần seed đầu.
+- [x] Màn Cài đặt đầy đủ (mục 5.12).
+- [x] Backup/Restore JSON (SAF) + backup tự động hằng tuần; Import gói nội dung `.zip`.
+- [x] Rà soát UX: trạng thái trống, loading, lỗi; xoay màn hình; dark mode; cỡ chữ lớn; xử lý mất audio focus/cuộc gọi đến khi đang thi. *(cuộc gọi thật cần thử trên điện thoại)*
+- [x] Hiệu năng: không lag khi danh sách lớn (LazyColumn + paging nếu cần), khởi động < 2s sau lần seed đầu. *(emulator: cold start ≈ 1,7–2,1 s; debug build)*
 - **Xong khi:** backup → xóa app → cài lại → restore → tiến độ còn nguyên.
 
 ### Giai đoạn 9 — Mở rộng nội dung (chạy song song từ GĐ3)
@@ -778,6 +778,13 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | 2026-12-05 | Writing Q1–5 kiểm tra cục bộ: đủ 2 từ bắt buộc (chấp nhận -s/-es/-ed/-ing, -ies/-ied, gấp đôi phụ âm và ~50 động từ bất quy tắc), có động từ chia (trợ động từ/khuyết thiếu, quá khứ bất quy tắc, -ed, từ sau đại từ chủ ngữ, từ -s sau danh từ), viết hoa đầu, chấm cuối, chỉ 1 câu. Luyện riêng 1 câu Q1–5 được 1/5 của 8 phút; ô soạn tắt autocorrect | Heuristic đơn giản, ưu tiên không báo sai câu đúng |
 | 2026-12-05 | Đề đầy đủ: bảng mới `sw_test_result` (DB v4, AutoMigration 3→4 + test); câu trả lời là `sw_response` với `attemptId` = id đề. Writing chia 4 phần (Q1–5 chung 8 phút, Q6, Q7 10 phút, Q8 30 phút), hết giờ tự sang phần sau; câu bỏ trống vẫn lưu để chấm 0 nhưng không tính là "lần làm". Thoát giữa đề (hoặc app bị tắt) thì bỏ cả lượt. Làm xong sang màn tự chấm, chấm đủ mới tính điểm; chấm lại sau đó thì điểm tự cập nhật | Không đụng bảng attempt của L&R (thống kê L&R không bị lẫn) |
 | 2026-12-05 | Kế hoạch: phần S/W 10 % (khi kho có đề S/W) luân phiên Speaking (2 phút/câu) → Writing (4 phút/câu) → ôn câu sai (nếu còn câu sai); tự tick theo số câu S/W đã lưu hôm nay | Thay cho cách tạm ở GĐ5 (S/W → ôn câu sai/Listening) |
+| 2026-12-05 | Sao lưu = 1 file JSON `{format:"toeic-backup", version, dbVersion, createdAt, tables, content, preferences}`: dump chung mọi dòng của các bảng tiến độ (danh sách `USER_TABLES`, có test bắt buộc mọi bảng mới phải được xếp loại), nội dung `IMPORTED` (không kèm file media), và DataStore kèm kiểu từng giá trị. Không có `ai_usage`, API key, bản ghi âm. Khôi phục trong 1 transaction: xoá rồi chèn lại, chỉ các cột đang có (backup cũ vẫn dùng được), file hỏng/không hợp lệ hoặc từ bản app mới hơn → từ chối, dữ liệu cũ giữ nguyên; `audioPath` không còn file thì đặt null | Không phải sửa code backup mỗi khi thêm cột; một lỗi giữa chừng không làm mất tiến độ |
+| 2026-12-05 | Backup tự động: WorkManager 7 ngày/lần (pin không yếu, còn bộ nhớ) vào `files/backups/auto-*.json`, giữ 4 bản; Cài đặt có "Tạo bản ngay" và "Khôi phục bản gần nhất". Ghi chú rõ bản tự động mất khi gỡ app (system backup vẫn tắt) | Bản tự động để lỡ tay xoá; muốn chuyển máy/cài lại phải sao lưu ra file |
+| 2026-12-05 | Gói nội dung `.zip`: `manifest.json` (ở gốc hoặc trong 1 thư mục) + các file JSON cùng schema mục 8 + `images/`, `audio/`. Đọc vào bộ nhớ (tối đa 300 MB, chặn đường dẫn `..`), parse strict + ContentValidator, từ chối nếu trùng id với nội dung có sẵn; hợp lệ hết mới ghi. Dòng nhập đánh dấu `IMPORTED` (reseed không xoá); media chép vào `files/content/`, ảnh/audio ưu tiên file đã nhập rồi mới tới assets | Gói lỗi không để lại nửa vời; không ghi đè nội dung gốc |
+| 2026-12-05 | Xoá tiến độ: 2 hộp xác nhận (lần 2 ghi "không thể hoàn tác"); xoá mọi bảng tiến độ + bản ghi âm, giữ cài đặt và nội dung; kế hoạch tự tạo lại | Theo 5.12 |
+| 2026-12-05 | Audio focus: mọi lần phát qua `ListeningPlayer` giữ focus (GAIN_TRANSIENT, bỏ qua duck); mất focus (cuộc gọi, app khác) hoặc rút tai nghe → dừng phát. Chế độ thi: dừng đồng hồ, lưu, hiện hộp "Âm thanh bị gián đoạn", bấm Tiếp tục thì phát lại đoạn nghe từ đầu; luyện tập: chỉ dừng, bấm phát lại | Giống xử lý khi rời app (5.5) |
+| 2026-12-05 | Cỡ chữ app = cỡ chữ hệ thống × hệ số trong Cài đặt (áp dụng qua `LocalDensity` ở MainActivity). Nhãn thanh điều hướng giới hạn 1,15× và 1 dòng; vòng chữ cái A–D to theo cỡ chữ | Cỡ "Lớn nhất" làm nhãn tab xuống dòng và chữ tràn khỏi vòng |
+| 2026-12-05 | Theme chuyển từ tab Cá nhân sang màn Cài đặt (Cá nhân có thẻ "Cài đặt"); giọng ưu tiên, tốc độ mặc định (0,5–1,5×), số thẻ mới/ôn tối đa mỗi ngày cũng ở đây | Gom cài đặt một chỗ |
 
 ### 14.3 Tiến độ
 
@@ -791,6 +798,6 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | GĐ5 Lộ trình + Thống kê | ✅ Xong (2026-12-04) | 89 unit + 25 instrumented test pass (kế hoạch, tự tick, bỏ lỡ 3 ngày, unit DONE/mở khóa). Đã thử trên emulator: thẻ Hôm nay + tự cập nhật tiến độ, Lộ trình/Unit/kiểm tra unit, Thống kê (Vico + heatmap), đổi kế hoạch ở Cá nhân, xin quyền + thông báo nhắc học hiện đúng giờ. Kho câu mẫu nhỏ nên một số nhiệm vụ (vd. 12 câu Part 5) chưa đủ câu |
 | GĐ6 Dictation + Shadowing | ✅ Xong (2026-12-05) | 99 unit + 28 instrumented test pass (diff từ, tách câu, migration v3, kế hoạch tự tick). Đã thử trên emulator: dictation trọn câu (gợi ý, tốc độ, tô màu diff, lịch sử), shadowing (karaoke + lặp A–B, xin quyền micro, ghi âm m4a, nghe lại/so sánh, nhận dạng giọng nói báo "không nghe rõ" vì mic emulator im lặng). Chấm % bằng giọng thật cần thử trên điện thoại |
 | GĐ7 Speaking + Writing (không AI) | ✅ Xong (2026-12-05) | 108 unit + 32 instrumented test pass (chấm/quy đổi, kiểm tra câu W1–5, kế hoạch S/W, repository, migration v4). Đã thử trên emulator: luyện Speaking Q1 (đếm giờ, bíp, ghi âm m4a, tự chấm, câu mẫu), Writing Q1 (kiểm tra trực tiếp), đề Writing 8 câu → tự chấm → ≈ 120/200, đề Speaking 11 câu → ≈ 130/200, thoát giữa đề, nhiệm vụ Speaking tự tick. Transcript giọng thật (và ghi âm + nhận dạng cùng lúc) cần thử trên điện thoại |
-| GĐ8 Cài đặt + Backup + Polish | ⬜              |         |
+| GĐ8 Cài đặt + Backup + Polish | ✅ Xong (2026-12-05) | 108 unit + 39 instrumented test pass (sao lưu → xoá → khôi phục giống hệt, file hỏng không đụng dữ liệu, giữ 4 bản tự động, import gói + media + trùng id + gói hỏng). Đã thử trên emulator: sao lưu ra Downloads → gỡ app → cài lại → khôi phục → tiến độ + theme tối + cỡ chữ còn nguyên; nhập gói .zip; tạo bản tự động; xoá tiến độ 2 bước; xoay màn hình; cỡ chữ lớn nhất. Mất audio focus do cuộc gọi thật cần thử trên điện thoại |
 | GĐ9 Nội dung                  | ⬜              |         |
 | GĐ10 Kiểm thử & Release       | ⬜              |         |

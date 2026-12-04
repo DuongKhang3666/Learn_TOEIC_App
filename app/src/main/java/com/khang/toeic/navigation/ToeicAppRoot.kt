@@ -3,6 +3,10 @@ package com.khang.toeic.navigation
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -43,6 +47,7 @@ import com.khang.toeic.feature.practice.PracticeScreen
 import com.khang.toeic.feature.practice.PracticeSetupScreen
 import com.khang.toeic.feature.question.QuestionDetailScreen
 import com.khang.toeic.feature.settings.ProfileScreen
+import com.khang.toeic.feature.settings.SettingsScreen
 import com.khang.toeic.feature.test.ExamHubScreen
 import com.khang.toeic.feature.test.result.TestResultScreen
 import com.khang.toeic.feature.test.review.ReviewScreen
@@ -74,6 +79,7 @@ private val FULL_SCREEN_ROUTES = listOf(
     RoadmapRoute::class,
     UnitRoute::class,
     StatsRoute::class,
+    SettingsRoute::class,
     DrillListRoute::class,
     DictationRoute::class,
     ShadowingRoute::class,
@@ -106,7 +112,7 @@ fun ToeicAppRoot(startDestination: Any) {
                             selected = selected,
                             onClick = { navController.navigateToTab(destination.route) },
                             icon = { Icon(painterResource(destination.iconRes), contentDescription = null) },
-                            label = { Text(stringResource(destination.labelRes)) },
+                            label = { NavLabel(stringResource(destination.labelRes)) },
                         )
                     }
                 }
@@ -182,6 +188,7 @@ fun ToeicAppRoot(startDestination: Any) {
                 )
             }
             composable<StatsRoute> { StatsScreen(onBack = { navController.popIfResumed() }) }
+            composable<SettingsRoute> { SettingsScreen(onBack = { navController.popIfResumed() }) }
             composable<PracticeRoute> {
                 PracticeScreen(
                     onOpenPart = { navController.navigate(PracticeSetupRoute(it)) },
@@ -253,6 +260,7 @@ fun ToeicAppRoot(startDestination: Any) {
                     onOpenDebugData = { navController.navigate(DebugDataRoute) },
                     onOpenStats = { navController.navigate(StatsRoute) },
                     onOpenRoadmap = { navController.navigate(RoadmapRoute) },
+                    onOpenSettings = { navController.navigate(SettingsRoute) },
                 )
             }
             composable<DebugDataRoute> { DebugDataScreen() }
@@ -322,3 +330,14 @@ private fun NavHostController.navigateToHomeClearingStack() {
         launchSingleTop = true
     }
 }
+
+/** Bottom bar labels stay on one line: the text size setting is capped here (5 tabs, narrow screens). */
+@Composable
+private fun NavLabel(text: String) {
+    val density = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(NAV_MAX_FONT_SCALE))) {
+        Text(text, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+private const val NAV_MAX_FONT_SCALE = 1.15f

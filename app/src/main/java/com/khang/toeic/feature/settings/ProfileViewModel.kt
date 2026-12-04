@@ -2,7 +2,6 @@ package com.khang.toeic.feature.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.khang.toeic.core.datastore.ThemeMode
 import com.khang.toeic.core.datastore.UserPreferences
 import com.khang.toeic.core.datastore.UserPreferencesRepository
 import com.khang.toeic.core.notifications.ReminderScheduler
@@ -17,7 +16,6 @@ import javax.inject.Inject
 
 data class ProfileUiState(
     val loading: Boolean = true,
-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val targetScore: Int? = null,
     val examDate: LocalDate? = null,
     val dailyMinutes: Int = UserPreferences.DEFAULT_DAILY_MINUTES,
@@ -35,7 +33,6 @@ class ProfileViewModel @Inject constructor(
         .map {
             ProfileUiState(
                 loading = false,
-                themeMode = it.themeMode,
                 targetScore = it.targetScore,
                 examDate = it.examDate,
                 dailyMinutes = it.dailyMinutes,
@@ -44,10 +41,6 @@ class ProfileViewModel @Inject constructor(
             )
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ProfileUiState())
-
-    fun onThemeModeSelected(mode: ThemeMode) {
-        viewModelScope.launch { preferences.setThemeMode(mode) }
-    }
 
     /** Changing the goal makes Home rebuild the plan (spec 6.5 step 5). */
     fun setGoal(targetScore: Int? = null, examDate: LocalDate? = uiState.value.examDate, dailyMinutes: Int? = null) {

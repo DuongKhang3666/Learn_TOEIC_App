@@ -32,6 +32,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import com.khang.toeic.core.content.ContentFiles
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -45,6 +48,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.khang.toeic.R
 import com.khang.toeic.core.designsystem.theme.PassageTextStyle
@@ -92,7 +96,7 @@ fun GroupMaterial(
 private fun PhotoCard(imageRef: String?, description: String?) {
     if (imageRef != null) {
         AsyncImage(
-            model = "file:///android_asset/images/$imageRef",
+            model = ContentFiles.imageModel(LocalContext.current, imageRef),
             contentDescription = description,
             contentScale = ContentScale.Fit,
             modifier = Modifier
@@ -420,9 +424,11 @@ private fun LetterButton(letter: String, state: OptionState, enabled: Boolean, o
 @Composable
 private fun LetterBadge(letter: String, state: OptionState) {
     val (_, border) = optionColors(state)
+    // Grows with the text size setting so the letter stays inside the circle.
+    val size = with(LocalDensity.current) { maxOf(28.dp, 24.sp.toDp()) }
     Box(
         Modifier
-            .size(28.dp)
+            .size(size)
             .border(1.5.dp, border, CircleShape),
         contentAlignment = Alignment.Center,
     ) {

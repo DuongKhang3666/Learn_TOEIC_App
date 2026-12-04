@@ -106,6 +106,7 @@ fun TestSessionScreen(
         onContinueWithoutAudio = viewModel::continueWithoutAudio,
         onTimeWarningShown = viewModel::onTimeWarningShown,
         onInterruptedShown = viewModel::onInterruptedNoticeShown,
+        onResumeAudio = viewModel::resumeAfterAudioPause,
         onExit = {
             viewModel.onStop()
             onExit()
@@ -147,6 +148,7 @@ fun TestSessionContent(
     onContinueWithoutAudio: () -> Unit,
     onTimeWarningShown: () -> Unit,
     onInterruptedShown: () -> Unit,
+    onResumeAudio: () -> Unit,
     onExit: () -> Unit,
     bookmarked: Set<String> = emptySet(),
     onBookmark: ((String) -> Unit)? = null,
@@ -287,6 +289,14 @@ fun TestSessionContent(
         }
     }
 
+    if (state.audioPaused) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text(stringResource(R.string.session_audio_paused_title)) },
+            text = { Text(stringResource(R.string.session_audio_paused_body)) },
+            confirmButton = { TextButton(onClick = onResumeAudio) { Text(stringResource(R.string.session_audio_paused_resume)) } },
+        )
+    }
     if (state.showSubmitConfirm) {
         AlertDialog(
             onDismissRequest = onDismissSubmit,
