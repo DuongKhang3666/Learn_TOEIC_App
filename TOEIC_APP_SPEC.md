@@ -1,0 +1,744 @@
+# ĐẶC TẢ DỰ ÁN: APP ANDROID HỌC TOEIC 4 KỸ NĂNG (dùng cá nhân)
+
+> **File này là "nguồn sự thật" cho toàn bộ dự án.** Claude đọc file này ở đầu mỗi phiên làm việc, làm theo đúng thứ tự giai đoạn, tick checklist khi xong, và ghi lại các quyết định mới vào mục [Nhật ký quyết định](#14-nhật-ký-quyết-định--tiến-độ).
+>
+> Ngày tạo: 2026-12-04 · Người dùng: 1 người (chủ dự án) · Không phát hành công khai, không thương mại.
+
+---
+
+## Mục lục
+
+1. [Mục tiêu & phạm vi](#1-mục-tiêu--phạm-vi)
+2. [Kiến thức nền về bài thi TOEIC](#2-kiến-thức-nền-về-bài-thi-toeic)
+3. [Công nghệ được chọn](#3-công-nghệ-được-chọn)
+4. [Kiến trúc & cấu trúc thư mục](#4-kiến-trúc--cấu-trúc-thư-mục)
+5. [Danh sách chức năng chi tiết](#5-danh-sách-chức-năng-chi-tiết)
+6. [Thuật toán cốt lõi](#6-thuật-toán-cốt-lõi)
+7. [Cơ sở dữ liệu](#7-cơ-sở-dữ-liệu)
+8. [Nội dung học (content) & quy trình tạo](#8-nội-dung-học-content--quy-trình-tạo)
+9. [Tích hợp AI (tùy chọn)](#9-tích-hợp-ai-tùy-chọn)
+10. [Màn hình & điều hướng](#10-màn-hình--điều-hướng)
+11. [Lộ trình thực hiện theo giai đoạn](#11-lộ-trình-thực-hiện-theo-giai-đoạn)
+12. [Kiểm thử & tiêu chí hoàn thành](#12-kiểm-thử--tiêu-chí-hoàn-thành)
+13. [Quy tắc làm việc cho Claude](#13-quy-tắc-làm-việc-cho-claude)
+14. [Nhật ký quyết định & tiến độ](#14-nhật-ký-quyết-định--tiến-độ)
+
+---
+
+## 1. Mục tiêu & phạm vi
+
+### 1.1 Mục tiêu
+
+- Một app Android **chạy offline là chính**, giúp 1 người học TOEIC đủ **4 kỹ năng**: Nghe (Listening), Đọc (Reading), Nói (Speaking), Viết (Writing).
+- Có **bài test đầu vào (placement test)** để ước tính điểm hiện tại.
+- Có **lộ trình theo các mốc điểm** (0 → 990 cho L&R, 0 → 200 cho mỗi S/W), tự sinh kế hoạch học theo mục tiêu + ngày thi.
+- Có **đầy đủ chức năng tương đương các app TOEIC phổ biến hiện nay**: luyện theo Part, thi thử full test có hẹn giờ, từ vựng flashcard lặp lại ngắt quãng (SRS), ngữ pháp, nghe chép chính tả, shadowing, sổ tay lỗi sai, thống kê, streak, nhắc học, chấm Nói/Viết bằng AI.
+
+### 1.2 Ngoài phạm vi (không làm)
+
+- Không đăng nhập/tài khoản, không server riêng, không đồng bộ đám mây, không quảng cáo, không thanh toán.
+- Không phát hành lên Google Play. Cài đặt bằng APK qua `adb` hoặc copy file.
+- **Không sao chép đề thi có bản quyền** (ETS, sách Economy, Hackers, ETS 2024…). Toàn bộ nội dung là **tự soạn/tự sinh** theo đúng format TOEIC (xem mục 8).
+
+### 1.3 Môi trường máy hiện có (đã kiểm tra 2026-12-04)
+
+| Thành phần                                | Trạng thái                                                                              |
+| ----------------------------------------- | --------------------------------------------------------------------------------------- |
+| Thư mục dự án `D:\Work_space\Learn_TOEIC` | Trống (chỉ có file này), chưa là git repo                                               |
+| JDK                                       | Temurin **JDK 25** ở `C:\Program Files\Eclipse Adoptium\jdk-25...`                      |
+| Android SDK                               | Có, `ANDROID_HOME=C:\Users\NDKhang\AppData\Local\Android\Sdk`                           |
+| adb                                       | Có (platform-tools)                                                                     |
+| Android Studio                            | Không thấy ở `C:\Program Files\Android\Android Studio` (có thể cài nơi khác / chưa cài) |
+
+> Lưu ý: Gradle/AGP có thể chưa hỗ trợ chạy trên JDK 25 tùy phiên bản. Giai đoạn 0 phải kiểm tra; nếu lỗi thì dùng **JDK 21** (cài thêm Temurin 21 hoặc dùng JBR của Android Studio) và đặt `org.gradle.java.home` trong `gradle.properties` (file local, không commit đường dẫn cá nhân nếu sau này chia sẻ).
+
+---
+
+## 2. Kiến thức nền về bài thi TOEIC
+
+App phải mô phỏng **đúng cấu trúc đề thi mới (từ 2019)**.
+
+### 2.1 TOEIC Listening & Reading (200 câu, 120 phút, 10–990 điểm)
+
+| Phần                       | Part | Tên                   | Số câu | Mô tả                                                                                                                                  |
+| -------------------------- | ---- | --------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Listening (45 phút, 5–495) | 1    | Photographs           | 6      | Nhìn ảnh, nghe 4 câu mô tả (A–D), chọn câu đúng. Đáp án **không in ra**.                                                               |
+|                            | 2    | Question–Response     | 25     | Nghe 1 câu hỏi + 3 câu đáp (A–C). Không in ra.                                                                                         |
+|                            | 3    | Conversations         | 39     | 13 đoạn hội thoại × 3 câu; một số câu có biểu đồ/bảng (graphic). Câu hỏi + đáp án in ra.                                               |
+|                            | 4    | Talks                 | 30     | 10 bài nói × 3 câu; có câu kèm graphic.                                                                                                |
+| Reading (75 phút, 5–495)   | 5    | Incomplete Sentences  | 30     | Điền từ vào câu (ngữ pháp + từ vựng).                                                                                                  |
+|                            | 6    | Text Completion       | 16     | 4 đoạn văn × 4 chỗ trống, có 1 câu "chọn câu phù hợp để chèn".                                                                         |
+|                            | 7    | Reading Comprehension | 54     | Đoạn đơn (29 câu, 10 đoạn) + đoạn kép/ba (25 câu, 5 bộ). Có câu "chèn câu vào vị trí [1]–[4]", câu tin nhắn/chat "ý người viết là gì". |
+
+Giọng đọc Listening: **Mỹ, Anh, Canada, Úc** xen kẽ.
+
+### 2.2 TOEIC Speaking (11 câu, ~20 phút, 0–200)
+
+| Câu  | Dạng                                                          | Chuẩn bị            | Trả lời       | Thang chấm |
+| ---- | ------------------------------------------------------------- | ------------------- | ------------- | ---------- |
+| 1–2  | Read a text aloud                                             | 45s                 | 45s           | 0–3        |
+| 3–4  | Describe a picture                                            | 45s                 | 30s           | 0–3        |
+| 5–7  | Respond to questions                                          | 3s                  | 15s, 15s, 30s | 0–3        |
+| 8–10 | Respond to questions using information provided (lịch, bảng…) | đọc 45s, mỗi câu 3s | 15s, 15s, 30s | 0–3        |
+| 11   | Express an opinion                                            | 45s                 | 60s           | 0–5        |
+
+### 2.3 TOEIC Writing (8 câu, ~60 phút, 0–200)
+
+| Câu | Dạng                                                    | Thời gian           | Thang chấm |
+| --- | ------------------------------------------------------- | ------------------- | ---------- |
+| 1–5 | Write a sentence based on a picture (dùng 2 từ cho sẵn) | 8 phút cho cả 5 câu | 0–3        |
+| 6–7 | Respond to a written request (email)                    | 10 phút/câu         | 0–4        |
+| 8   | Write an opinion essay (≥300 từ khuyến nghị)            | 30 phút             | 0–5        |
+
+---
+
+## 3. Công nghệ được chọn
+
+| Hạng mục              | Lựa chọn                                                                                                     | Lý do                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Ngôn ngữ              | **Kotlin** (2.x, trình biên dịch K2)                                                                         | Ngôn ngữ chính thức của Android, an toàn null, coroutine.    |
+| UI                    | **Jetpack Compose + Material 3**                                                                             | UI khai báo, dễ làm dark mode, animation.                    |
+| Kiến trúc             | **MVVM + Clean-lite** (UI → ViewModel → UseCase (khi cần) → Repository → DAO/Source)                         | Đủ tách lớp để test, không quá nặng cho app 1 người.         |
+| DI                    | **Hilt**                                                                                                     | Chuẩn của Android.                                           |
+| Bất đồng bộ           | Coroutines + Flow / StateFlow                                                                                |                                                              |
+| Database              | **Room (SQLite)** + FTS4 cho tìm kiếm từ vựng                                                                | Offline, có migration, query bằng Flow.                      |
+| Cài đặt nhẹ           | **DataStore (Preferences)**                                                                                  | Mục tiêu điểm, giờ nhắc, theme, tốc độ audio…                |
+| Bí mật (API key)      | **Android Keystore** + mã hóa AES-GCM, lưu ciphertext trong DataStore                                        | `EncryptedSharedPreferences` đã deprecated.                  |
+| Điều hướng            | **Navigation Compose** (type-safe routes với `@Serializable`)                                                |                                                              |
+| JSON                  | **kotlinx.serialization**                                                                                    | Đọc content JSON, backup/restore.                            |
+| Audio phát            | **Media3 ExoPlayer**                                                                                         | Phát mp3 có sẵn, đổi tốc độ 0.5–2.0x, lặp A-B.               |
+| Audio sinh giọng      | **Android TextToSpeech** (offline) với nhiều locale en-US/en-GB/en-AU/en-CA; hỗ trợ file mp3 sinh sẵn nếu có | Không cần file audio có bản quyền.                           |
+| Ghi âm                | **MediaRecorder** (AAC/m4a)                                                                                  | Cho phần Speaking, Shadowing.                                |
+| Nhận dạng giọng nói   | **Android SpeechRecognizer** (ưu tiên on-device nếu máy hỗ trợ)                                              | Ra transcript để chấm Nói, kiểm tra phát âm.                 |
+| Mạng (chỉ cho AI)     | **Ktor Client** (OkHttp engine)                                                                              | Gọi Claude API khi bật AI.                                   |
+| Ảnh                   | **Coil 3**                                                                                                   | Load ảnh Part 1, Speaking 3–4, Writing 1–5 từ assets/bộ nhớ. |
+| Biểu đồ               | **Vico** (Compose charts)                                                                                    | Biểu đồ điểm theo thời gian, độ chính xác theo Part.         |
+| Tác vụ nền            | **WorkManager**                                                                                              | Nhắc học hằng ngày, tính streak, backup tự động.             |
+| Markdown              | Thư viện render Markdown cho Compose (vd. `compose-markdown` / `multiplatform-markdown-renderer`)            | Bài giảng ngữ pháp, giải thích.                              |
+| Test                  | JUnit5/JUnit4, Turbine, MockK, Room in-memory test, Compose UI test                                          |                                                              |
+| Build                 | Gradle Kotlin DSL + **Version Catalog** (`libs.versions.toml`), KSP                                          |                                                              |
+| SDK                   | `minSdk 26` (Android 8.0), `compile/targetSdk` = bản ổn định mới nhất có trong SDK máy                       |                                                              |
+| Công cụ sinh nội dung | **Python 3** script trong `tools/content-gen/` gọi Claude API                                                | Sinh câu hỏi JSON theo schema, chạy trên PC.                 |
+
+> Phiên bản cụ thể của AGP/Kotlin/thư viện: chọn **bản ổn định mới nhất** tại thời điểm Giai đoạn 0, ghi vào `libs.versions.toml` và ghi lại ở mục 14.
+
+---
+
+## 4. Kiến trúc & cấu trúc thư mục
+
+Dùng **1 module `app`** chia package rõ ràng (đủ cho dự án cá nhân, build nhanh). Nếu sau này quá lớn mới tách module.
+
+```
+Learn_TOEIC/
+├─ TOEIC_APP_SPEC.md            ← file này
+├─ CLAUDE.md                    ← (tạo ở GĐ0) trỏ về file spec + lệnh build/test
+├─ settings.gradle.kts, build.gradle.kts, gradle/libs.versions.toml
+├─ app/
+│  └─ src/main/
+│     ├─ assets/
+│     │  ├─ content/            ← JSON nội dung (manifest.json + các file theo loại)
+│     │  ├─ images/             ← ảnh Part 1, Speaking, Writing, graphic Part 3/4/7
+│     │  └─ audio/              ← (tùy chọn) mp3 sinh sẵn
+│     └─ java/com/khang/toeic/
+│        ├─ TOEICApp.kt, MainActivity.kt
+│        ├─ core/
+│        │  ├─ database/        ← Room DB, entities, DAOs, migrations, converters
+│        │  ├─ datastore/       ← UserPreferences
+│        │  ├─ model/           ← domain model (Question, Test, Attempt, Vocab…)
+│        │  ├─ content/         ← ContentSeeder, ContentValidator, JSON DTO
+│        │  ├─ audio/           ← AudioPlayer (ExoPlayer), TtsEngine, Recorder
+│        │  ├─ speech/          ← SpeechToText
+│        │  ├─ ai/              ← AiClient (Claude), prompts, DTO, SecureKeyStore
+│        │  ├─ scoring/         ← ScoreConverter, PlacementEstimator, SwScoring
+│        │  ├─ srs/             ← SM-2 scheduler
+│        │  ├─ designsystem/    ← theme, color, typography, component chung
+│        │  └─ util/
+│        ├─ feature/
+│        │  ├─ onboarding/      ← chọn mục tiêu, làm placement test
+│        │  ├─ home/            ← dashboard hôm nay
+│        │  ├─ roadmap/         ← lộ trình theo mốc điểm, kế hoạch học
+│        │  ├─ practice/        ← luyện theo Part (L1–L7)
+│        │  ├─ test/            ← test engine: placement / mini / full test, review
+│        │  ├─ vocab/           ← flashcard, SRS, mini-game, sổ từ
+│        │  ├─ grammar/         ← bài giảng + bài tập
+│        │  ├─ listening/       ← dictation, shadowing
+│        │  ├─ speaking/        ← luyện & thi Speaking
+│        │  ├─ writing/         ← luyện & thi Writing
+│        │  ├─ notebook/        ← sổ lỗi sai, bookmark
+│        │  ├─ stats/           ← thống kê
+│        │  └─ settings/        ← cài đặt, backup/restore, API key
+│        └─ navigation/         ← NavHost, routes, bottom bar
+└─ tools/
+   └─ content-gen/              ← script Python sinh & kiểm tra nội dung
+      ├─ schemas/               ← JSON Schema cho từng loại content
+      ├─ prompts/               ← prompt mẫu cho từng Part
+      ├─ generate.py, validate.py, build_assets.py
+      └─ README.md
+```
+
+**Quy ước:**
+
+- Mỗi màn hình = `XxxScreen` (Composable thuần, nhận state + callback) + `XxxViewModel` (expose `StateFlow<XxxUiState>`, nhận `XxxEvent`).
+- Repository là interface trong `core/…`, implementation inject qua Hilt.
+- Không gọi DAO trực tiếp từ ViewModel.
+- Tất cả chuỗi giao diện bằng **tiếng Việt** (strings.xml); nội dung học bằng tiếng Anh, giải thích tiếng Việt.
+
+---
+
+## 5. Danh sách chức năng chi tiết
+
+Ký hiệu ưu tiên: **P0** = bắt buộc cho bản dùng được đầu tiên (MVP) · **P1** = nên có · **P2** = làm sau nếu còn thời gian.
+
+### 5.1 Onboarding & Placement test (P0)
+
+- [ ] Màn chào: nhập tên hiển thị, **điểm mục tiêu** (chọn mốc: 450/550/650/750/850/900+ hoặc nhập số), **ngày thi dự kiến** (tùy chọn), **số phút học/ngày** (15/30/45/60/90).
+- [ ] **Placement test L&R** (~35 phút, 50 câu, đủ 7 Part):
+  - Listening 22 câu: P1 ×3, P2 ×7, P3 ×6 (2 hội thoại), P4 ×6 (2 bài nói).
+  - Reading 28 câu: P5 ×12, P6 ×4 (1 đoạn), P7 ×12 (3 đoạn đơn ×2–3 câu + 1 bộ đoạn kép ×5 câu).
+  - Câu hỏi phân bố độ khó 1–5 (xem 6.2), rút ngẫu nhiên từ ngân hàng placement, không trùng với lần làm trước nếu đủ câu.
+- [ ] **Placement S&W rút gọn** (tùy chọn, ~10 phút): Speaking Q1 (đọc to), Q3 (tả ảnh), Q11 (nêu quan điểm); Writing Q1–2 (câu theo ảnh), Q6 (email). Chấm bằng AI nếu đã bật, không thì tự chấm theo rubric.
+- [ ] Màn kết quả: điểm ước tính L/R/tổng (dạng khoảng, vd. "≈ 485 (440–530)"), điểm S/W nếu có, **trình độ hiện tại** theo mốc, điểm mạnh/yếu theo Part, nút "Tạo lộ trình".
+- [ ] Có thể làm lại placement test bất kỳ lúc nào từ màn Thi thử.
+
+### 5.2 Lộ trình theo mốc điểm & kế hoạch học (P0)
+
+Các mốc (level) cố định:
+
+| Level | Khoảng L&R | Tên       | Trọng tâm                                                                                           |
+| ----- | ---------- | --------- | --------------------------------------------------------------------------------------------------- |
+| L0    | 10–250     | Mất gốc   | Phát âm, 500 từ cơ bản, thì cơ bản, từ loại, câu đơn; Part 1, 2, 5 dễ                               |
+| L1    | 255–450    | Nền tảng  | 600 từ TOEIC theo chủ đề, ngữ pháp cốt lõi (thì, bị động, so sánh, giới từ), chiến thuật Part 1/2/5 |
+| L2    | 455–600    | Trung cấp | Paraphrase, nghe ý chính P3/P4, mệnh đề quan hệ, liên từ, P6, P7 đoạn đơn                           |
+| L3    | 605–750    | Khá       | Từ vựng nâng cao, câu graphic, câu ý định người nói, P7 đoạn kép, quản lý thời gian                 |
+| L4    | 755–900    | Giỏi      | Bẫy đáp án, collocation, tốc độ đọc 150+ wpm, full test có hẹn giờ                                  |
+| L5    | 905–990    | Xuất sắc  | Luyện đề khó, giảm lỗi bất cẩn, giọng Anh/Úc                                                        |
+
+Mốc S&W: 0–90 / 100–120 / 130–150 / 160–180 / 190–200 (gắn mô tả năng lực tương tự ETS proficiency level, viết bằng lời của mình).
+
+- [ ] Màn **Lộ trình**: hiển thị các level dạng bản đồ/timeline, level hiện tại, level mục tiêu, % hoàn thành mỗi level.
+- [ ] Mỗi level gồm các **Unit** (bài học): lý thuyết ngữ pháp/chiến thuật → bộ từ vựng → bài luyện → mini test cuối unit (≥70% để mở unit kế tiếp; có thể bỏ qua khóa nếu muốn).
+- [ ] **Kế hoạch học tự sinh** (xem 6.5): từ điểm hiện tại, mục tiêu, ngày thi, số phút/ngày → danh sách nhiệm vụ mỗi ngày (vd. "Ôn 20 thẻ từ · 15 câu Part 5 · 1 đoạn Part 3 · 1 bài dictation").
+- [ ] Tự điều chỉnh kế hoạch theo kết quả (Part yếu được tăng tỉ trọng), ngày bỏ lỡ được dồn hợp lý (không dồn quá 150% thời lượng/ngày).
+
+### 5.3 Luyện tập theo Part — Listening & Reading (P0)
+
+- [ ] Chọn Part 1–7 → chọn số câu (10/20/30 hoặc theo bộ), độ khó, chủ đề (tùy chọn), "chỉ câu chưa làm" / "câu từng sai".
+- [ ] **Chế độ Luyện tập**: hiện đáp án ngay sau mỗi câu, cho nghe lại, chỉnh tốc độ 0.75/1.0/1.25/1.5x, xem transcript, dịch, giải thích.
+- [ ] Mỗi câu sau khi trả lời hiển thị: đáp án đúng, **giải thích tiếng Việt** (vì sao đúng, vì sao các đáp án khác sai/bẫy), **transcript** (Listening) có highlight câu chứa đáp án, **bản dịch**, **từ vựng đáng chú ý** (bấm để thêm vào flashcard).
+- [ ] Tap vào từ bất kỳ trong transcript/đoạn văn → popup nghĩa (từ DB nội bộ; nếu không có và bật AI/online thì tra thêm) + nút "Thêm vào sổ từ".
+- [ ] Ghi lại thời gian làm từng câu.
+- [ ] Bookmark câu, ghi chú cá nhân.
+
+### 5.4 Thi thử (P0)
+
+- [ ] **Full test L&R**: 200 câu, 120 phút, đúng thứ tự Part, audio phát 1 lần liên tục (không tua, không dừng) như thi thật; Reading tự do chuyển câu.
+- [ ] **Mini test**: 100 câu / 60 phút (nửa đề, đủ Part).
+- [ ] **Test theo kỹ năng**: chỉ Listening (100 câu) hoặc chỉ Reading (100 câu).
+- [ ] Phiếu trả lời (answer sheet) dạng lưới, đánh dấu (flag) câu cần xem lại, đồng hồ đếm ngược, cảnh báo còn 5 phút, tự nộp khi hết giờ.
+- [ ] **Lưu tiến trình** nếu thoát giữa chừng (tiếp tục sau; với full test thi thật thì cho phép nhưng đánh dấu "bị gián đoạn").
+- [ ] Kết quả: điểm quy đổi L/R/tổng (6.1), số câu đúng từng Part, thời gian trung bình/câu, so sánh với lần trước, biểu đồ.
+- [ ] **Review**: xem lại từng câu như chế độ luyện tập, lọc "câu sai", "câu đã flag", "câu bỏ trống".
+- [ ] **Full test Speaking** (11 câu, đúng thời gian chuẩn bị/trả lời) và **Full test Writing** (8 câu, đúng giờ). (P1)
+
+### 5.5 Từ vựng (P0)
+
+- [ ] Bộ từ theo **chủ đề TOEIC** (Văn phòng, Hợp đồng, Marketing, Tài chính, Nhân sự, Du lịch, Nhà hàng, Sản xuất, Mua sắm, Y tế, Bất động sản, Sự kiện, Công nghệ…) và theo **level** L0–L5. Mục tiêu tổng ≥ 2.000 từ/cụm (MVP ≥ 600).
+- [ ] Mỗi từ: từ, phiên âm IPA, từ loại, nghĩa Việt, định nghĩa Anh ngắn, ví dụ Anh–Việt, collocation, word family (vd. _apply / application / applicant / applicable_), từ đồng nghĩa dùng để paraphrase, phát âm (TTS, chọn giọng US/UK).
+- [ ] **Flashcard SRS** (SM-2, xem 6.4): thẻ mới/thẻ đến hạn mỗi ngày, 4 nút Again/Hard/Good/Easy, giới hạn thẻ mới/ngày (mặc định 15).
+- [ ] Kiểu ôn: lật thẻ, chọn nghĩa (trắc nghiệm), nghe – gõ từ (spelling), điền từ vào câu, ghép cặp (matching game). (P1 cho mini-game)
+- [ ] **Sổ từ cá nhân**: từ thêm từ bài làm/tra cứu, tìm kiếm FTS, lọc theo trạng thái (mới/đang học/đã thuộc).
+- [ ] Phát âm thử: bấm mic đọc từ → SpeechRecognizer so khớp → đúng/sai. (P1)
+
+### 5.6 Ngữ pháp (P0)
+
+- [ ] ~30 chủ đề ngữ pháp TOEIC theo level: từ loại & vị trí từ loại, 12 thì (trọng tâm hay thi), hòa hợp chủ–vị, bị động, danh động từ/to-V, phân từ, mệnh đề quan hệ, mệnh đề trạng ngữ, liên từ/giới từ dễ nhầm (_despite/although, during/while…_), câu điều kiện, so sánh, đại từ, mạo từ & lượng từ, đảo ngữ, giả định, cụm động từ hay gặp…
+- [ ] Mỗi chủ đề: bài giảng Markdown ngắn gọn (công thức, dấu hiệu nhận biết trong đề, mẹo làm Part 5/6, ví dụ) + 10–20 câu bài tập dạng Part 5 gắn `skill_tag` của chủ đề.
+- [ ] Thống kê độ chính xác theo từng chủ đề ngữ pháp (từ mọi câu Part 5/6 đã làm có `skill_tag`).
+
+### 5.7 Luyện Nghe chuyên sâu (P1)
+
+- [ ] **Nghe chép chính tả (Dictation)**: nghe từng câu trong transcript (Part 1–4), gõ lại; so sánh từng từ (diff), tô màu đúng/sai/thiếu; nghe lại từng câu, chỉnh tốc độ; gợi ý chữ cái đầu.
+- [ ] **Shadowing**: phát từng câu → ghi âm người dùng nhại lại → phát so sánh bản gốc/bản ghi; nhận dạng giọng nói để chấm % khớp từ.
+- [ ] Lặp đoạn A–B, nghe toàn bài với transcript chạy theo (karaoke-style, theo mốc thời gian từng câu nếu có, nếu TTS thì phát từng câu một).
+- [ ] Chọn giọng ưu tiên (US/UK/AU/CA) cho TTS.
+
+### 5.8 Speaking (P0 cho luyện tập, P1 cho AI)
+
+- [ ] Luyện từng dạng Q1–Q11 với **đồng hồ chuẩn bị & trả lời đúng chuẩn**, âm báo bắt đầu/kết thúc như thi thật.
+- [ ] Ghi âm câu trả lời, nghe lại, lưu lịch sử.
+- [ ] Transcript bằng SpeechRecognizer (hiển thị để tự đối chiếu).
+- [ ] Q1–2 (đọc to): so khớp transcript với văn bản gốc → % chính xác, từ đọc sai/bỏ sót, tốc độ (từ/phút).
+- [ ] Mỗi đề có **câu trả lời mẫu** (nghe bằng TTS) + **khung trả lời / template** + từ vựng gợi ý.
+- [ ] **Chấm AI** (nếu bật): gửi đề + transcript (+ số liệu tốc độ, độ dài, % khớp) → điểm theo thang chuẩn của câu, nhận xét về nội dung, ngữ pháp, từ vựng, mạch lạc, gợi ý bản nâng cấp. Lưu ý trong UI: AI chấm dựa trên transcript, **không đánh giá được ngữ điệu/phát âm chính xác**.
+- [ ] Không có AI: **tự chấm** theo checklist rubric của từng dạng câu.
+
+### 5.9 Writing (P0 cho luyện tập, P1 cho AI)
+
+- [ ] Luyện từng dạng Q1–Q8 với đồng hồ chuẩn, ô soạn thảo có đếm từ, tắt gợi ý bàn phím nếu có thể (`KeyboardOptions(autoCorrect = false)`).
+- [ ] Q1–5: ảnh + 2 từ bắt buộc → kiểm tra cục bộ câu có chứa đủ 2 từ (cho phép biến thể dạng từ).
+- [ ] Bài mẫu + template email/essay + cụm từ nối hay dùng.
+- [ ] **Chấm AI**: điểm theo thang câu, danh sách lỗi (đoạn gốc → sửa → giải thích tiếng Việt), nhận xét theo tiêu chí, bài viết lại ở mức cao hơn 1 bậc, ước tính điểm Writing 0–200.
+- [ ] Lưu lịch sử bài viết + điểm để xem tiến bộ.
+
+### 5.10 Sổ tay lỗi sai & Bookmark (P0)
+
+- [ ] Tự động gom mọi câu làm sai (từ luyện tập, thi thử, placement) vào **Sổ lỗi sai**, nhóm theo Part / chủ đề ngữ pháp / loại bẫy.
+- [ ] "Làm lại câu sai": tạo phiên luyện tập từ các câu sai; trả lời đúng 2 lần liên tiếp (cách nhau ≥ 1 ngày) → đánh dấu "đã khắc phục".
+- [ ] Bookmark câu hỏi, từ vựng, bài ngữ pháp, kèm ghi chú.
+
+### 5.11 Thống kê & động lực (P0 cho thống kê cơ bản)
+
+- [ ] Dashboard: điểm ước tính hiện tại (cập nhật theo bài gần nhất, xem 6.3), biểu đồ điểm theo thời gian, độ chính xác từng Part (radar/bar), thời gian học mỗi ngày (heatmap kiểu GitHub), số từ đã thuộc, số câu đã làm.
+- [ ] **Streak** ngày học liên tục (≥ 1 nhiệm vụ hoặc ≥ 10 phút/ngày), mục tiêu hằng ngày, XP. (P1: huy hiệu thành tích)
+- [ ] **Dự đoán**: với tốc độ hiện tại, ước tính ngày đạt mục tiêu.
+
+### 5.12 Cài đặt & tiện ích (P0/P1)
+
+- [ ] Nhắc học hằng ngày (giờ tùy chọn, WorkManager + notification; xin quyền `POST_NOTIFICATIONS`). (P0)
+- [ ] Theme sáng/tối/theo hệ thống, cỡ chữ. (P0)
+- [ ] Giọng TTS ưu tiên, tốc độ mặc định, kiểm tra TTS engine có giọng tiếng Anh chưa (hướng dẫn cài nếu thiếu). (P0)
+- [ ] Bật/tắt AI, nhập & kiểm tra **Claude API key**, chọn model, giới hạn số lần gọi/ngày. (P1)
+- [ ] **Sao lưu/khôi phục** toàn bộ tiến độ ra file JSON (SAF – chọn nơi lưu, vd. Google Drive qua trình chọn file), backup tự động hàng tuần vào thư mục app. (P1)
+- [ ] **Nhập nội dung bổ sung**: chọn file `.zip` (JSON + ảnh + audio) theo đúng schema → validate → import. (P1)
+- [ ] Xóa dữ liệu / reset tiến độ (có xác nhận 2 bước). (P1)
+
+---
+
+## 6. Thuật toán cốt lõi
+
+### 6.1 Quy đổi điểm L&R (raw → scaled)
+
+ETS không công bố bảng quy đổi chính thức và bảng thay đổi theo từng đề. App dùng **bảng ước tính**, nội suy tuyến tính giữa các mốc, làm tròn đến bội số của 5, kẹp trong [5, 495]. Luôn ghi "điểm ước tính" trên UI.
+
+| Số câu đúng (/100) | 0   | 10  | 20  | 30  | 40  | 50  | 60  | 70  | 80  | 90  | 95  | 100 |
+| ------------------ | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Listening          | 5   | 30  | 85  | 140 | 195 | 250 | 305 | 365 | 420 | 470 | 495 | 495 |
+| Reading            | 5   | 15  | 60  | 115 | 165 | 215 | 270 | 325 | 385 | 440 | 475 | 495 |
+
+- Đề ngắn hơn 100 câu/kỹ năng (mini test): quy về tỉ lệ `raw × 100 / tổng câu` rồi tra bảng; hiển thị thêm khoảng sai số (±30 cho 50 câu, ±50 cho ≤25 câu).
+- Bảng đặt trong `core/scoring/ScoreTables.kt`, có unit test cho các mốc và tính đơn điệu tăng.
+
+### 6.2 Ước tính điểm từ Placement test
+
+Mỗi câu có `difficulty` 1–5 (1 ≈ mức 200–300, 3 ≈ 550–650, 5 ≈ 850+). Dùng mô hình **Rasch (IRT 1 tham số)** đơn giản:
+
+1. Gán độ khó `b` cho câu: `b = {1:-2.0, 2:-1.0, 3:0.0, 4:1.0, 5:2.0}`.
+2. Ước lượng năng lực `θ` của từng kỹ năng (L, R) bằng MLE với Newton–Raphson (giới hạn θ ∈ [-4, 4]; nếu đúng hết/sai hết thì dùng MAP với prior N(0,1)).
+   `P(đúng) = 1 / (1 + e^-(θ - b))`
+3. Quy θ → điểm scaled: nội suy theo bảng `θ: -3→5, -2→60, -1→160, 0→275, 1→380, 2→455, 3→495` (riêng mỗi kỹ năng, cùng bảng ban đầu; có thể hiệu chỉnh sau).
+4. Khoảng tin cậy từ sai số chuẩn `SE = 1/sqrt(Σ P(1-P))` → đổi θ±SE sang điểm.
+5. Kết quả Part yếu: Part có tỉ lệ đúng thấp hơn trung bình ≥ 15 điểm % → gợi ý ưu tiên.
+
+### 6.3 Điểm ước tính "hiện tại" trên Dashboard
+
+- Lấy trung bình có trọng số của: full/mini test gần nhất (trọng số 1.0, giảm 10%/tuần tuổi), placement (0.6), và độ chính xác luyện tập 14 ngày gần nhất theo Part quy về điểm (0.3).
+- Chỉ hiển thị khi có ít nhất 1 placement hoặc 1 bài test.
+
+### 6.4 SRS từ vựng — SM-2 (biến thể Anki)
+
+- Trạng thái thẻ: `NEW → LEARNING → REVIEW` (+ `RELEARNING` khi quên).
+- Learning steps: 1 phút → 10 phút → (Good) chuyển REVIEW với interval 1 ngày; Easy → 4 ngày.
+- REVIEW: `EF` khởi đầu 2.5, min 1.3.
+  - Again: lapses+1, EF −0.2, quay về RELEARNING (10 phút), interval mới = max(1, interval × 0.5).
+  - Hard: interval × 1.2, EF −0.15.
+  - Good: interval × EF.
+  - Easy: interval × EF × 1.3, EF +0.15.
+- Thêm ngẫu nhiên ±5% (fuzz) cho interval ≥ 3 ngày. Giới hạn thẻ mới/ngày và tổng ôn/ngày (cài đặt).
+- Từ "đã thuộc" = interval ≥ 21 ngày.
+- Code trong `core/srs/Sm2Scheduler.kt`, thuần Kotlin, có unit test.
+
+### 6.5 Sinh kế hoạch học
+
+Đầu vào: điểm hiện tại `S0`, mục tiêu `ST`, ngày thi (hoặc mặc định 90 ngày), phút/ngày `M`, độ chính xác từng Part.
+
+1. Xác định chuỗi level cần đi qua (L hiện tại → L mục tiêu) và danh sách Unit.
+2. Phân bổ số ngày cho mỗi level tỉ lệ với khối lượng Unit; nếu không đủ ngày → cảnh báo "mục tiêu khó đạt", đề xuất tăng phút/ngày hoặc lùi ngày thi.
+3. Mỗi ngày: chia `M` phút theo tỉ lệ mặc định — Từ vựng 25%, Ngữ pháp/Part 5–6 20%, Listening 30%, Reading P7 15%, S/W 10% — rồi **điều chỉnh**: Part có độ chính xác thấp nhất +10%, Part cao nhất −10%.
+4. Mỗi 7 ngày chèn 1 mini test; mỗi 14 ngày (từ L3 trở lên) chèn 1 full test; 2 tuần cuối trước ngày thi: tăng full test & ôn lỗi sai.
+5. Kế hoạch được tạo lại khi: làm xong test mới, đổi mục tiêu, bỏ lỡ ≥ 3 ngày.
+   Code trong `feature/roadmap/domain/PlanGenerator.kt`, thuần Kotlin, có unit test.
+
+### 6.6 Chấm cục bộ (không cần AI)
+
+- **Diff từ** (Dictation, Read-aloud, Shadowing): chuẩn hóa (lowercase, bỏ dấu câu, số → chữ), thuật toán LCS/Levenshtein theo từ → % khớp, danh sách từ thiếu/thừa/sai.
+- **Tốc độ nói**: số từ transcript / thời lượng ghi âm.
+- **Writing Q1–5**: kiểm tra 2 từ bắt buộc (cho phép biến thể đuôi -s/-ed/-ing), có ≥ 1 động từ chia (heuristic), chữ hoa đầu câu, dấu chấm cuối.
+
+### 6.7 Quy đổi S&W
+
+- Speaking: tổng điểm thô tối đa = 10×3 + 5 = 35 → scaled ≈ `round_to_10(raw / 35 × 200)`, hiệu chỉnh nhẹ theo bảng (raw 0→0, 10→60, 20→120, 28→160, 32→180, 35→200), nội suy.
+- Writing: tối đa = 5×3 + 2×4 + 5 = 28 → bảng (0→0, 8→60, 15→110, 21→150, 25→180, 28→200).
+- Ghi rõ "ước tính".
+
+---
+
+## 7. Cơ sở dữ liệu
+
+### 7.1 Nguyên tắc
+
+- **Nội dung** (câu hỏi, từ vựng, bài ngữ pháp, đề S/W) dùng **ID dạng chuỗi ổn định** (vd. `p5_0001`, `voc_office_0012`) để khi cập nhật nội dung không mất tiến độ.
+- **Dữ liệu người dùng** (attempt, answer, review, response…) dùng `Long` autoincrement, tham chiếu nội dung bằng ID chuỗi.
+- Bảng `content_meta` lưu version nội dung; khi app có `manifest.json` version mới hơn → upsert nội dung, **không đụng** dữ liệu người dùng.
+- Mọi thay đổi schema = Room migration có test (không dùng `fallbackToDestructiveMigration` sau khi đã dùng thật).
+- Bật `exportSchema = true`, lưu schema JSON trong `app/schemas/`.
+
+### 7.2 Bảng nội dung
+
+**question_group** — nhóm câu dùng chung ngữ liệu (1 ảnh P1, 1 hội thoại P3, 1 đoạn P6/P7…; câu P2/P5 là group có 1 câu)
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| id | TEXT PK | `p3_g0001` |
+| part | INT | 1–7 |
+| passage | TEXT? | Đoạn văn (P6, P7) — Markdown; P7 đoạn kép lưu JSON mảng các văn bản |
+| passage_type | TEXT? | email, notice, article, chat, ad, form, schedule… |
+| transcript | TEXT? | Listening: JSON mảng `{speaker, accent, text}` theo câu |
+| audio_ref | TEXT? | đường dẫn mp3 trong assets nếu có; null → dùng TTS từ transcript |
+| image_ref | TEXT? | ảnh P1 / graphic P3, P4, P7 |
+| translation_vi | TEXT? | bản dịch transcript/đoạn văn |
+| topic | TEXT | chủ đề |
+| difficulty | INT | 1–5 |
+| usage | TEXT | `PRACTICE` / `PLACEMENT` / `TEST` (câu dành cho đề không lộ ở luyện tập) |
+| source | TEXT | `generated` / `handmade` / `imported` |
+
+**question**
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| id | TEXT PK | `p3_g0001_q2` |
+| group_id | TEXT FK | |
+| part | INT | |
+| order_in_group | INT | |
+| stem | TEXT? | câu hỏi (P1, P2 có thể null vì nghe) |
+| options | TEXT | JSON mảng 3–4 phương án (P1/P2 lưu text để hiện sau khi trả lời) |
+| answer_index | INT | 0–3 |
+| explanation_vi | TEXT | |
+| skill_tag | TEXT? | vd. `grammar.relative_clause`, `listening.inference`, `reading.insert_sentence` |
+| trap_tag | TEXT? | vd. `similar_sound`, `repeated_word`, `wrong_tense` |
+| difficulty | INT | 1–5 |
+| key_vocab | TEXT? | JSON mảng từ khóa đáng chú ý |
+
+**test** (id TEXT, type `PLACEMENT|FULL|MINI|LISTENING|READING|SPEAKING|WRITING|UNIT`, title, duration_sec, level?) và **test_item** (test_id, item_id, order) — `item_id` trỏ tới question_group hoặc sw_task.
+
+**vocab**: id, word, ipa_us, ipa_uk, pos, meaning_vi, definition_en, example_en, example_vi, collocations (JSON), word_family (JSON), synonyms (JSON), topic, level, audio_ref?. Kèm bảng **vocab_fts** (FTS4 trên word, meaning_vi).
+
+**grammar_topic**: id, title, level, order, content_md, skill_tag (liên kết câu hỏi bài tập).
+
+**roadmap_unit**: id, level, order, title, description, grammar_topic_ids (JSON), vocab_topic, practice_spec (JSON: part + số câu + độ khó), unit_test_id.
+
+**sw_task**: id, skill `SPEAKING|WRITING`, task_no (1–11 / 1–8), prompt, image_ref?, info_text? (bảng/lịch cho Q8–10, email cho W6–7), required_words? (W1–5), prep_sec, response_sec, sample_answer, template, useful_phrases (JSON), difficulty, usage.
+
+**content_meta**: key TEXT PK, value TEXT (content_version, seeded_at…).
+
+### 7.3 Bảng người dùng
+
+| Bảng                 | Cột chính                                                                                                                                                                                                                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **attempt**          | id, test_id?, kind (`PLACEMENT/FULL/MINI/PRACTICE/UNIT/REVIEW_MISTAKES`), part_filter?, started_at, finished_at?, status (`IN_PROGRESS/DONE/INTERRUPTED`), elapsed_ms, listening_raw?, listening_total?, reading_raw?, reading_total?, listening_scaled?, reading_scaled?, est_low?, est_high?, current_index (để resume) |
+| **attempt_answer**   | id, attempt_id FK, question_id, selected_index?, is_correct, time_ms, flagged, answered_at                                                                                                                                                                                                                                |
+| **mistake**          | question_id PK, first_wrong_at, wrong_count, correct_streak, last_correct_at?, status (`OPEN/FIXED`)                                                                                                                                                                                                                      |
+| **bookmark**         | id, item_type (`QUESTION/VOCAB/GRAMMAR/SW_TASK`), item_id, note?, created_at                                                                                                                                                                                                                                              |
+| **vocab_card**       | vocab_id PK, state, ease, interval_days, reps, lapses, due_at, last_review_at?, added_by (`SYSTEM/USER`)                                                                                                                                                                                                                  |
+| **vocab_review_log** | id, vocab_id, rating, reviewed_at, prev_interval, new_interval                                                                                                                                                                                                                                                            |
+| **sw_response**      | id, task_id, attempt_id?, audio_path?, transcript?, text?, duration_ms, local_metrics (JSON), ai_score?, ai_max?, ai_feedback (JSON)?, self_score?, created_at                                                                                                                                                            |
+| **dictation_log**    | id, group_id, sentence_index, user_text, accuracy, created_at                                                                                                                                                                                                                                                             |
+| **unit_progress**    | unit_id PK, status (`LOCKED/OPEN/DONE`), best_score, completed_at?                                                                                                                                                                                                                                                        |
+| **study_plan**       | id, created_at, start_score, target_score, exam_date, daily_minutes, active                                                                                                                                                                                                                                               |
+| **plan_task**        | id, plan_id, date, type (`VOCAB/GRAMMAR/PRACTICE/DICTATION/SHADOWING/SPEAKING/WRITING/MINI_TEST/FULL_TEST/MISTAKES`), spec (JSON), minutes, done, done_at?                                                                                                                                                                |
+| **daily_stat**       | date PK (yyyy-MM-dd), study_ms, questions, correct, cards_reviewed, xp                                                                                                                                                                                                                                                    |
+| **ai_usage**         | id, feature, created_at, input_tokens?, output_tokens? (để giới hạn số lần gọi/ngày)                                                                                                                                                                                                                                      |
+
+DataStore: display_name, target_score, exam_date, daily_minutes, onboarding_done, theme, font_scale, preferred_accent, tts_rate, reminder_time, reminder_enabled, new_cards_per_day, max_reviews_per_day, ai_enabled, ai_model, ai_daily_limit, encrypted_api_key.
+
+---
+
+## 8. Nội dung học (content) & quy trình tạo
+
+> Đây là phần **tốn công nhất**. App không có nội dung tốt thì vô dụng. Nội dung phải **tự soạn/tự sinh**, đúng format, không chép đề có bản quyền.
+
+### 8.1 Định dạng
+
+- `assets/content/manifest.json`: `{ "version": 3, "files": ["questions_p1.json", ..., "vocab.json", "grammar.json", "sw_tasks.json", "tests.json", "roadmap.json"] }`.
+- Mỗi file là mảng object khớp JSON Schema trong `tools/content-gen/schemas/`.
+- Ảnh: `assets/images/<id>.webp` (≤ 1280px, chất lượng 80). Audio (nếu có): `assets/audio/<group_id>.mp3`.
+
+### 8.2 Mục tiêu số lượng
+
+| Loại           | MVP (Giai đoạn 1–3)                   | Đầy đủ        |
+| -------------- | ------------------------------------- | ------------- |
+| Part 1         | 30 ảnh                                | 120           |
+| Part 2         | 150 câu                               | 500           |
+| Part 3         | 40 hội thoại (120 câu)                | 200 hội thoại |
+| Part 4         | 30 bài nói (90 câu)                   | 150 bài       |
+| Part 5         | 300 câu                               | 1.000         |
+| Part 6         | 30 đoạn (120 câu)                     | 100 đoạn      |
+| Part 7         | 60 đoạn đơn + 15 bộ đoạn kép/ba       | 200 + 60      |
+| Placement pool | 120 câu (dư để random)                | 300           |
+| Full test      | 2 đề (200 câu, không trùng luyện tập) | 10 đề         |
+| Từ vựng        | 600                                   | 2.000+        |
+| Ngữ pháp       | 30 chủ đề × 10 câu                    | 30 × 20       |
+| Speaking tasks | 5 bộ đề (55 task)                     | 20 bộ         |
+| Writing tasks  | 5 bộ đề (40 task)                     | 20 bộ         |
+
+### 8.3 Quy trình sinh nội dung (`tools/content-gen/`)
+
+1. **Schema trước**: viết JSON Schema cho từng loại (bắt buộc đủ trường, `answer_index` hợp lệ, số phương án đúng theo Part: P2 = 3, còn lại = 4).
+2. **Sinh bằng Claude API** (script Python, chạy trên PC, dùng API key của chủ dự án đặt trong biến môi trường `ANTHROPIC_API_KEY`, **không commit key**):
+   - Prompt riêng cho từng Part (trong `prompts/`), yêu cầu output JSON theo schema, kèm giải thích tiếng Việt, độ khó, topic, skill_tag, trap_tag.
+   - Mỗi lần sinh một lô nhỏ (vd. 10 câu) theo chủ đề + độ khó để đa dạng; lưu thô vào `tools/content-gen/out/raw/`.
+   - Part 3/4: sinh transcript có gán `speaker` (M/W) + `accent` (US/UK/AU/CA) để TTS đổi giọng.
+   - Part 1, Speaking Q3–4, Writing Q1–5: **ảnh** lấy từ nguồn giấy phép tự do (Pexels/Unsplash — chủ dự án tự tải về `tools/content-gen/images_in/`), script gửi ảnh cho Claude (vision) để sinh 4 câu mô tả / câu hỏi / 2 từ bắt buộc. Có thể thay bằng ảnh tự chụp.
+   - Graphic P3/P4/P7 (bảng, lịch, biểu đồ): sinh dữ liệu dạng JSON/Markdown table và **render trong app bằng Compose** (không cần ảnh).
+3. **Kiểm tra tự động** (`validate.py`): đúng schema, không trùng ID, không trùng nội dung (so khớp gần đúng), đáp án đúng nằm trong options, phân bố vị trí đáp án đúng A/B/C/D cân bằng (±5%), độ dài hợp lý; **kiểm tra chéo** bằng một lượt gọi AI thứ hai: cho AI làm lại câu hỏi mà không biết đáp án → nếu khác đáp án đã gán thì đánh dấu `needs_review`.
+4. **Duyệt tay** (tùy chọn): file `needs_review.json` để chủ dự án/Claude xem lại.
+5. `build_assets.py`: gộp, nén ảnh sang webp, tăng `version` trong manifest, copy vào `app/src/main/assets/`.
+6. Từ vựng: Claude tự soạn danh sách theo chủ đề TOEIC + level, sinh đầy đủ trường, IPA kiểm tra lại bằng lượt AI thứ hai.
+
+### 8.4 Audio
+
+- **Mặc định**: TTS trên máy lúc chạy, chia transcript theo câu, mỗi speaker một `Voice` (lọc theo locale & giới tính nếu engine hỗ trợ; nếu không đủ giọng thì đổi pitch/rate để phân biệt).
+- Thêm khoảng lặng giữa các câu (Part 2: 1.5s sau câu hỏi, ~5s giữa các câu như đề thật trong chế độ thi; Part 3/4: 8s cho mỗi câu hỏi sau bài nghe).
+- Phát số câu & câu hỏi ("Number 32. What are the speakers mainly discussing?") trong chế độ thi giống đề thật.
+- **Tùy chọn nâng cấp chất lượng**: tạo sẵn mp3 trên PC bằng engine TTS chất lượng cao, đặt vào `assets/audio/` → app ưu tiên dùng file nếu tồn tại.
+- Giai đoạn 0 kiểm tra máy của chủ dự án có giọng en-US/en-GB/en-AU trong Google TTS chưa.
+
+---
+
+## 9. Tích hợp AI (tùy chọn) : bỏ qua chức năng này vì nó không thực tế do chi phí phát sinh cao, đồng thời quy định làm các tính năng mà không đụng đến việc dùng tích hợp AI.
+
+- **App vẫn dùng đầy đủ khi không có AI** (trừ chấm điểm tự động Nói/Viết → thay bằng tự chấm + bài mẫu).
+- Nhà cung cấp: **Claude API** (Anthropic Messages API, `POST https://api.anthropic.com/v1/messages`, header `x-api-key`, `anthropic-version`). Model mặc định cho chấm: `claude-sonnet-5-5`; lựa chọn tiết kiệm: `claude-haiku-5-5`. Cho phép đổi trong Cài đặt. Trước khi code phần này, kiểm tra lại tài liệu API hiện hành (định dạng request, structured output/JSON).
+- API key do chủ dự án nhập trong Cài đặt → mã hóa bằng Android Keystore. Không hardcode, không log key, không đưa vào backup.
+- Dùng cho:
+  1. Chấm Speaking (theo transcript + chỉ số cục bộ) → JSON `{score, max, criteria:{...}, feedback_vi, improved_answer}`.
+  2. Chấm Writing → JSON `{score, max, errors:[{original, corrected, explanation_vi}], feedback_vi, improved_version, estimated_scaled}`.
+  3. (P2) Giải thích sâu thêm 1 câu hỏi, tra từ không có trong DB, hỏi đáp "Tại sao đáp án C sai?".
+- Prompt chấm đặt trong `core/ai/prompts/`, chứa rubric đầy đủ của từng dạng câu (viết bằng lời của mình dựa trên mô tả công khai về tiêu chí chấm), yêu cầu trả **chỉ JSON**; parse lỗi → thử lại 1 lần → báo lỗi thân thiện.
+- Giới hạn: số lần gọi/ngày (mặc định 30), timeout 60s, hiển thị trạng thái đang chấm, lưu kết quả để không chấm lại.
+- Quyền `INTERNET` chỉ dùng cho AI (và tra từ online nếu bật).
+
+---
+
+## 10. Màn hình & điều hướng
+
+**Bottom navigation (5 tab):** Trang chủ · Luyện tập · Thi thử · Từ vựng · Cá nhân
+
+```
+Onboarding ─► Mục tiêu ─► Placement test ─► Kết quả ─► Tạo lộ trình ─► Trang chủ
+
+Trang chủ
+ ├─ Thẻ "Hôm nay": danh sách nhiệm vụ kế hoạch (tick hoàn thành) ─► mở thẳng bài tương ứng
+ ├─ Điểm ước tính + mục tiêu + thanh tiến độ, Streak
+ ├─ Lối tắt: Ôn từ đến hạn (badge số thẻ), Làm lại câu sai, Tiếp tục bài dở
+ └─ Lộ trình (Roadmap) ─► Level ─► Unit ─► Lý thuyết / Từ vựng / Luyện / Unit test
+
+Luyện tập
+ ├─ Listening: Part 1 · 2 · 3 · 4 · Dictation · Shadowing
+ ├─ Reading: Part 5 · 6 · 7
+ ├─ Speaking: Q1–2 · Q3–4 · Q5–7 · Q8–10 · Q11
+ ├─ Writing: Q1–5 · Q6–7 · Q8
+ ├─ Ngữ pháp: danh sách chủ đề ─► bài giảng ─► bài tập
+ └─ Sổ lỗi sai · Bookmark
+
+Thi thử
+ ├─ Placement test · Mini test · Full test L&R · Listening test · Reading test
+ ├─ Speaking test · Writing test
+ └─ Lịch sử bài thi ─► Kết quả ─► Review
+
+Từ vựng
+ ├─ Ôn tập hôm nay (SRS) · Học từ mới
+ ├─ Bộ từ theo chủ đề / level
+ ├─ Sổ từ cá nhân (tìm kiếm)
+ └─ Mini-game
+
+Cá nhân
+ ├─ Thống kê chi tiết
+ ├─ Kế hoạch học (sửa mục tiêu, ngày thi, phút/ngày)
+ └─ Cài đặt (nhắc học, theme, giọng đọc, AI, sao lưu/khôi phục, nhập nội dung, giới thiệu)
+```
+
+**Màn làm bài (dùng chung cho luyện tập & thi):** thanh trên (thời gian, câu x/y, nút phiếu trả lời, flag) · khu nội dung (ảnh/đoạn văn/graphic, cuộn được; P6/P7 chia đôi màn hình khi xoay ngang) · thanh audio (chế độ luyện tập: play/pause, tua 5s, tốc độ, lặp; chế độ thi: chỉ hiển thị tiến trình) · các nút đáp án lớn dễ bấm · nút Trước/Sau/Nộp bài.
+
+**Thiết kế:** Material 3, màu chủ đạo xanh dương đậm + màu phụ cam cho điểm nhấn; màu theo kỹ năng (Nghe/Đọc/Nói/Viết) nhất quán toàn app; hỗ trợ dark mode; font dễ đọc cho đoạn văn dài (line-height 1.5); vùng chạm ≥ 48dp.
+
+---
+
+## 11. Lộ trình thực hiện theo giai đoạn
+
+Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài lên máy chạy thử được**, cập nhật mục 14. Tick `[x]` khi xong từng việc.
+
+### Giai đoạn 0 — Môi trường & khung dự án
+- [x] Kiểm tra JDK/Gradle/AGP tương thích (JDK 25 vs 21), cài SDK platform & build-tools cần thiết qua `sdkmanager` nếu thiếu. → JDK 25 chạy được; AGP tự cài SDK Platform 37.1.
+- [x] `git init`, `.gitignore` chuẩn Android (loại trừ `local.properties`, `*.keystore`, `tools/content-gen/out/`, `.env`).
+- [x] Tạo dự án Gradle Kotlin DSL + version catalog, package `com.khang.toeic`, Compose + M3, Hilt, Room, KSP, Navigation, Serialization, DataStore, Media3, Coil, Vico, WorkManager, Ktor.
+- [x] Theme (sáng/tối), bottom nav 5 tab với màn hình placeholder. (Chọn theme lưu bằng DataStore.)
+- [x] Tạo `CLAUDE.md` (lệnh build/test/cài, trỏ về file spec).
+- [x] Cấu hình `./gradlew assembleDebug`, `./gradlew testDebugUnitTest`, `./gradlew lint` chạy được; cài APK lên điện thoại qua `adb install -r`. → Đã cài & chạy trên emulator `Medium_Phone_API_36.1`; **chưa cài lên điện thoại thật** (chưa có thiết bị kết nối).
+- **Xong khi:** app mở được trên điện thoại, chuyển 5 tab, đổi theme. → Đạt trên emulator.
+
+### Giai đoạn 1 — Lớp dữ liệu & nội dung mẫu
+
+- [ ] Entities + DAOs + Database + converters + migration framework (mục 7).
+- [ ] DataStore `UserPreferences`; `SecureKeyStore` (Keystore AES-GCM).
+- [ ] JSON Schema + DTO + `ContentSeeder` (seed lần đầu & khi version tăng, chạy trong coroutine, có màn loading) + `ContentValidator` (chạy trong unit test với toàn bộ assets).
+- [ ] Bộ nội dung **mẫu nhỏ** viết tay để phát triển: mỗi Part 10 câu, 50 từ vựng, 3 chủ đề ngữ pháp, 1 bộ Speaking, 1 bộ Writing, 1 mini placement.
+- [ ] Repository cho từng miền.
+- **Xong khi:** unit test DAO + seeder + validator pass; dữ liệu hiển thị được ở màn debug.
+
+### Giai đoạn 2 — Test engine L&R + chấm điểm + Placement
+
+- [ ] `AudioPlayer` (ExoPlayer) + `TtsEngine` (đa giọng, đọc tuần tự transcript, khoảng lặng, callback tiến trình) + hàng đợi phát cho chế độ thi.
+- [ ] Màn làm bài chung (mục 10) cho cả 7 Part, chế độ Luyện tập & Thi; render graphic (bảng/lịch) bằng Compose.
+- [ ] Hẹn giờ, phiếu trả lời, flag, lưu/khôi phục bài dở (kể cả khi app bị kill — lưu sau mỗi câu).
+- [ ] `ScoreConverter` (6.1), `PlacementEstimator` (6.2) + unit test.
+- [ ] Onboarding + Placement test + màn kết quả.
+- [ ] Màn kết quả bài thi + Review từng câu (giải thích, transcript, dịch).
+- **Xong khi:** làm trọn placement test trên điện thoại, ra điểm ước tính hợp lý; bài dở resume được.
+
+### Giai đoạn 3 — Luyện tập theo Part, Sổ lỗi sai, Bookmark
+
+- [ ] Màn chọn Part + bộ lọc (số câu, độ khó, chưa làm, từng sai).
+- [ ] Feedback tức thì, tap-to-lookup từ, thêm vào sổ từ.
+- [ ] Sổ lỗi sai (tự động), làm lại câu sai, quy tắc "đã khắc phục"; Bookmark + ghi chú.
+- [ ] Mini test / Full test / Listening test / Reading test từ `tests.json`; Lịch sử bài thi.
+- **Xong khi:** luyện được mọi Part; câu sai xuất hiện trong sổ và làm lại được.
+
+### Giai đoạn 4 — Từ vựng (SRS) & Ngữ pháp
+
+- [ ] `Sm2Scheduler` (6.4) + unit test.
+- [ ] Học từ mới, ôn đến hạn, lật thẻ, chọn nghĩa, nghe–gõ; sổ từ cá nhân + tìm kiếm FTS.
+- [ ] Ngữ pháp: danh sách chủ đề → bài giảng Markdown → bài tập; thống kê theo `skill_tag`.
+- [ ] (P1) Mini-game ghép cặp, phát âm thử từ.
+- **Xong khi:** ôn thẻ theo lịch đúng sau nhiều ngày (test bằng đồng hồ giả lập); học được bài ngữ pháp.
+
+### Giai đoạn 5 — Lộ trình, Kế hoạch học, Thống kê, Streak, Nhắc học
+
+- [ ] `roadmap.json` (level → unit), màn Lộ trình, mở khóa unit, unit test.
+- [ ] `PlanGenerator` (6.5) + unit test; thẻ "Hôm nay" trên Trang chủ; tự tạo lại kế hoạch.
+- [ ] Ghi `daily_stat`, streak, XP; Dashboard thống kê với Vico (điểm theo thời gian, độ chính xác Part, heatmap).
+- [ ] Điểm ước tính hiện tại (6.3), dự đoán ngày đạt mục tiêu.
+- [ ] Nhắc học hằng ngày (WorkManager + notification, xin quyền).
+- **Xong khi:** mở app mỗi ngày thấy nhiệm vụ phù hợp; streak & biểu đồ đúng.
+
+### Giai đoạn 6 — Nghe chuyên sâu: Dictation & Shadowing
+
+- [ ] Dictation theo câu với diff từ (6.6), gợi ý, lịch sử độ chính xác.
+- [ ] `Recorder` + `SpeechToText`; Shadowing: nghe → ghi âm → so sánh → % khớp.
+- [ ] Lặp A–B, transcript chạy theo câu.
+- **Xong khi:** làm được 1 bài dictation và 1 bài shadowing trọn vẹn trên điện thoại (xin quyền micro đúng cách).
+
+### Giai đoạn 7 — Speaking & Writing (+ AI)
+
+- [ ] Màn luyện Speaking từng dạng: đồng hồ chuẩn bị/trả lời, âm báo, ghi âm, transcript, chỉ số cục bộ, bài mẫu, tự chấm theo rubric.
+- [ ] Màn luyện Writing: editor đếm từ, timer, kiểm tra cục bộ W1–5, bài mẫu, template.
+- [ ] Full test Speaking (11 câu liên tục) & Writing (8 câu); quy đổi điểm (6.7).
+- [ ] `AiClient` (Ktor) + prompt chấm + parse JSON + giới hạn/ngày + màn nhập/kiểm tra API key.
+- [ ] Hiển thị feedback AI (điểm, lỗi sửa, bài nâng cấp); lịch sử bài nói/viết.
+- **Xong khi:** làm 1 đề Speaking + 1 đề Writing đầy đủ, có điểm (AI hoặc tự chấm) lưu lại.
+
+### Giai đoạn 8 — Cài đặt, Sao lưu, Hoàn thiện
+
+- [ ] Màn Cài đặt đầy đủ (mục 5.12).
+- [ ] Backup/Restore JSON (SAF) + backup tự động hằng tuần; Import gói nội dung `.zip`.
+- [ ] Rà soát UX: trạng thái trống, loading, lỗi; xoay màn hình; dark mode; cỡ chữ lớn; xử lý mất audio focus/cuộc gọi đến khi đang thi.
+- [ ] Hiệu năng: không lag khi danh sách lớn (LazyColumn + paging nếu cần), khởi động < 2s sau lần seed đầu.
+- **Xong khi:** backup → xóa app → cài lại → restore → tiến độ còn nguyên.
+
+### Giai đoạn 9 — Mở rộng nội dung (chạy song song từ GĐ3)
+
+- [ ] Viết `tools/content-gen` hoàn chỉnh (schema, prompt, generate, validate, kiểm tra chéo, build_assets).
+- [ ] Đạt số lượng **MVP** ở bảng 8.2, sau đó tăng dần tới mức "Đầy đủ".
+- [ ] 2 → 10 full test không trùng ngân hàng luyện tập.
+- **Xong khi:** đủ nội dung MVP, validator pass 100%, tỉ lệ `needs_review` đã xử lý hết.
+
+### Giai đoạn 10 — Kiểm thử tổng & bản phát hành cá nhân
+
+- [ ] Chạy toàn bộ unit test + UI test chính (onboarding → placement → kết quả; làm 1 Part; ôn thẻ).
+- [ ] Tạo keystore release cá nhân (lưu ngoài repo), build `assembleRelease` có R8/minify, cài lên điện thoại.
+- [ ] Viết `README.md`: cách build, cài, cập nhật nội dung, backup.
+- **Xong khi:** dùng thật liên tục 7 ngày không crash (kiểm tra bằng log/ghi nhận của chủ dự án).
+
+**Thứ tự MVP dùng được sớm nhất:** GĐ0 → 1 → 2 → 3 → 4 (+ nội dung MVP từ GĐ9). Sau đó GĐ5 → 6 → 7 → 8 → 10.
+
+---
+
+## 12. Kiểm thử & tiêu chí hoàn thành
+
+**Unit test bắt buộc** (thuần Kotlin, chạy nhanh):
+
+- `ScoreConverter`: các mốc bảng, đơn điệu tăng, kẹp biên, quy đổi đề ngắn.
+- `PlacementEstimator`: đúng hết/sai hết, kết quả hợp lý với bộ đáp án giả lập theo năng lực cho trước.
+- `Sm2Scheduler`: chuỗi rating → interval/EF mong đợi; dùng `Clock` inject được.
+- `PlanGenerator`: phân bổ phút đúng tổng, chèn mini/full test đúng chu kỳ, cảnh báo khi không đủ ngày.
+- `WordDiff`, chuẩn hóa văn bản, kiểm tra từ bắt buộc W1–5.
+- `ContentValidator` trên toàn bộ assets thật.
+- Parse JSON phản hồi AI (trường thiếu, JSON lỗi).
+
+**Instrumented test:** DAO (in-memory Room), migration test, 3–5 Compose UI test cho luồng chính.
+
+**Definition of Done cho mỗi tính năng:**
+
+1. Đúng mô tả trong spec (hoặc spec đã được cập nhật nếu có thay đổi hợp lý).
+2. Build không lỗi, không warning mới nghiêm trọng; lint không lỗi mức error.
+3. Có unit test cho logic không phải UI.
+4. Đã chạy trên thiết bị/emulator, kiểm tra cả sáng & tối.
+5. Không crash khi xoay màn hình / quay lại app sau nền.
+6. Cập nhật checklist và mục 14.
+
+---
+
+## 13. Quy tắc làm việc cho Claude
+
+1. **Đầu mỗi phiên:** đọc file này (đặc biệt mục 11 & 14) để biết đang ở giai đoạn nào; không nhảy giai đoạn khi giai đoạn trước chưa "Xong khi".
+2. Làm **từng việc nhỏ**, build + test sau mỗi việc. Không viết hàng nghìn dòng rồi mới build.
+3. **Commit** sau mỗi việc hoàn chỉnh khi chủ dự án đồng ý cơ chế commit (message tiếng Anh ngắn gọn, dạng `feat: ...`, `fix: ...`). Không push đi đâu khi chưa được yêu cầu.
+4. Khi cần quyết định lớn chưa có trong spec (đổi thư viện, đổi schema đáng kể, cần chi phí API) → **hỏi chủ dự án**, rồi ghi vào mục 14.
+5. Không đưa API key, keystore, đường dẫn cá nhân vào code/commit.
+6. Nội dung học: **không chép đề/sách có bản quyền**; chỉ tự soạn hoặc sinh mới.
+7. Chuỗi giao diện tiếng Việt có dấu; code, tên biến, commit bằng tiếng Anh; comment khi cần giải thích "tại sao".
+8. Trước khi cài lên điện thoại, kiểm tra `adb devices`; nếu không có thiết bị thì dùng emulator hoặc báo chủ dự án cắm máy/bật USB debugging.
+9. Khi một giai đoạn xong: báo cáo ngắn (đã làm gì, cách thử, việc còn lại) và cập nhật mục 14.
+10. Nếu thấy spec có chỗ sai/thiếu/không khả thi → đề xuất sửa spec trước, không lặng lẽ làm khác.
+
+---
+
+## 14. Nhật ký quyết định & tiến độ
+
+### 14.1 Câu hỏi cần chủ dự án xác nhận (có giá trị mặc định nếu chưa trả lời)
+
+| #   | Câu hỏi                                                                                      | Mặc định                                     |
+| --- | -------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Q1  | Điện thoại dùng Android phiên bản mấy? Có bật được USB debugging không?                      | Giả định Android ≥ 8.0, cài qua USB          |
+| Q2  | Có dùng Claude API (tốn phí theo lượt) cho chấm Nói/Viết và sinh nội dung không?             | Có, nhưng app vẫn chạy được khi tắt AI       |
+| Q3  | Đã cài Android Studio chưa (để xem emulator/Logcat)?                                         | Không bắt buộc; Claude build bằng Gradle CLI |
+| Q4  | Điểm hiện tại ước chừng & mục tiêu, ngày thi dự kiến?                                        | Nhập trong app lúc onboarding                |
+| Q5  | Ảnh cho Part 1/Speaking/Writing: tự tải ảnh miễn phí bản quyền hay chấp nhận ít ảnh lúc đầu? | Bắt đầu với ~30 ảnh, bổ sung dần             |
+| Q6  | Cho phép Claude `git commit` sau mỗi việc?                                                   | Có, chỉ commit local                         |
+
+### 14.2 Nhật ký quyết định
+
+| Ngày       | Quyết định                                                                  | Lý do                                               |
+| ---------- | --------------------------------------------------------------------------- | --------------------------------------------------- |
+| 2026-12-04 | Kotlin + Jetpack Compose + Room + Hilt, 1 module                            | Chuẩn Android hiện đại, đủ đơn giản cho app cá nhân |
+| 2026-12-04 | TTS on-device làm nguồn audio mặc định, hỗ trợ mp3 sinh sẵn                 | Không có audio bản quyền; dùng offline              |
+| 2026-12-04 | Nội dung tự sinh bằng Claude API + kiểm tra chéo, không chép đề             | Tránh vi phạm bản quyền, chủ động số lượng          |
+| 2026-12-04 | Điểm quy đổi là "ước tính" (bảng tự định nghĩa, IRT đơn giản cho placement) | ETS không công bố bảng quy đổi                      |
+| 2026-12-04 | Phiên bản build: Gradle 9.8.2, AGP 9.5.3 (Kotlin tích hợp sẵn), Kotlin 2.4.21, KSP 2.3.15, Hilt 2.61, Compose BOM 2026.12.00, Room 2.8.5, Navigation 2.10.2, Media3 1.11.1, Coil 3.6.3, Ktor 3.6.2, Vico 3.4.0 | Bản ổn định mới nhất lúc khởi tạo; giữ Kotlin 2.4.21 (thay vì 2.5.0) để chắc chắn tương thích KSP |
+| 2026-12-04 | compileSdk 37.1 (`minorApiLevel = 1`), targetSdk 37, minSdk 26 | Compose 1.13 bắt buộc compileSdk ≥ 37.1 |
+| 2026-12-04 | `ksp.incremental=false` | KSP incremental lỗi "Number of loaded files in snapshots differs" với AGP 9.5 + KSP 2.3.15 |
+| 2026-12-04 | Unit test dùng DataStore giả trong bộ nhớ (`InMemoryPreferencesDataStore`) | DataStore dùng file không ghi đè được file khi chạy JVM trên Windows |
+| 2026-12-04 | Icon điều hướng là vector drawable tự khai báo (không dùng material-icons-extended) | Thư viện icons-extended nặng và đã ngừng phát triển |
+
+### 14.3 Tiến độ
+
+| Giai đoạn                     | Trạng thái      | Ghi chú |
+| ----------------------------- | --------------- | ------- |
+| GĐ0 Môi trường & khung | ✅ Xong (2026-12-04) | Đã kiểm tra trên emulator; còn cài thử lên điện thoại thật |
+| GĐ1 Dữ liệu & nội dung mẫu    | ⬜              |         |
+| GĐ2 Test engine + Placement   | ⬜              |         |
+| GĐ3 Luyện Part + Lỗi sai      | ⬜              |         |
+| GĐ4 Từ vựng + Ngữ pháp        | ⬜              |         |
+| GĐ5 Lộ trình + Thống kê       | ⬜              |         |
+| GĐ6 Dictation + Shadowing     | ⬜              |         |
+| GĐ7 Speaking + Writing + AI   | ⬜              |         |
+| GĐ8 Cài đặt + Backup + Polish | ⬜              |         |
+| GĐ9 Nội dung                  | ⬜              |         |
+| GĐ10 Kiểm thử & Release       | ⬜              |         |

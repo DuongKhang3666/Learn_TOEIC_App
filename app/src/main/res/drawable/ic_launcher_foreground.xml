@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Stylised "T" inside the 66dp safe zone -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M33,35h42v9h-42z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M49.5,44h9v30h-9z" />
+    <path
+        android:fillColor="#FFFF9F43"
+        android:pathData="M70,69m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+</vector>
