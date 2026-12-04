@@ -38,6 +38,7 @@ fun HomeScreen(
     onResume: (attemptId: Long) -> Unit,
     onOpenResult: (attemptId: Long) -> Unit,
     onOpenMistakes: () -> Unit,
+    onReviewVocab: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
@@ -91,6 +92,18 @@ fun HomeScreen(
                     state.placementTestId?.let { id ->
                         Button(onClick = { onStartTest(id) }) { Text(stringResource(R.string.home_placement_start)) }
                     }
+                }
+            }
+        }
+
+        if (state.dueCards > 0) {
+            Card(Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(stringResource(R.string.home_vocab_title), style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.home_vocab_body, state.dueCards), style = MaterialTheme.typography.bodyMedium)
+                    }
+                    Button(onClick = onReviewVocab) { Text(stringResource(R.string.home_vocab_action)) }
                 }
             }
         }

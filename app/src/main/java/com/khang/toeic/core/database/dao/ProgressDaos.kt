@@ -23,6 +23,10 @@ import com.khang.toeic.core.model.BookmarkType
 import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 
+data class SkillAccuracy(val skillTag: String, val answered: Int, val correct: Int) {
+    val percent: Int get() = if (answered == 0) 0 else Math.round(correct * 100f / answered)
+}
+
 @Dao
 interface AttemptDao {
 
@@ -71,6 +75,14 @@ interface AttemptDao {
             "JOIN question q ON q.id = a.questionId WHERE a.selectedIndex IS NOT NULL GROUP BY q.part ORDER BY q.part",
     )
     fun observeAnsweredCountByPart(): Flow<List<PartCount>>
+
+    /** Every answer ever given, per skill tag (spec 6.5 "thống kê theo skill_tag"). */
+    @Query(
+        "SELECT q.skillTag AS skillTag, COUNT(*) AS answered, SUM(CASE WHEN a.isCorrect THEN 1 ELSE 0 END) AS correct " +
+            "FROM attempt_answer a JOIN question q ON q.id = a.questionId " +
+            "WHERE a.selectedIndex IS NOT NULL AND q.skillTag IS NOT NULL GROUP BY q.skillTag",
+    )
+    fun observeAccuracyBySkill(): Flow<List<SkillAccuracy>>
 }
 
 @Dao
@@ -144,6 +156,31 @@ interface VocabCardDao {
 
     @Query("SELECT COUNT(*) FROM vocab_review_log WHERE reviewedAt >= :since")
     suspend fun countReviewsSince(since: Long): Int
+
+    @Query("SELECT COUNT(*) FROM vocab_review_log WHERE reviewedAt >= :since")
+    fun observeReviewsSince(since: Long): Flow<Int>
+
+    /** Cards whose very first review happened since [since] = new words started today. */
+    @Query(
+        "SELECT COUNT(*) FROM vocab_review_log l WHERE l.reviewedAt >= :since AND NOT EXISTS " +
+            "(SELECT 1 FROM vocab_review_log p WHERE p.vocabId = l.vocabId AND p.id < l.id)",
+    )
+    fun observeIntroducedSince(since: Long): Flow<Int>
+
+    @Query("SELECT * FROM vocab_card")
+    fun observeAll(): Flow<List<VocabCardEntity>>
+
+    @Query("SELECT COUNT(*) FROM vocab_card")
+    fun observeCount(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM vocab_card WHERE state = 'NEW'")
+    fun observeNewCount(): Flow<Int>
+
+    @Query("DELETE FROM vocab_card WHERE vocabId = :vocabId")
+    suspend fun delete(vocabId: String)
+
+    @Query("SELECT * FROM vocab_review_log WHERE vocabId = :vocabId ORDER BY reviewedAt")
+    suspend fun getLogs(vocabId: String): List<VocabReviewLogEntity>
 }
 
 @Dao

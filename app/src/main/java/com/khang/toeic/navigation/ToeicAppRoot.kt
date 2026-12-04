@@ -23,6 +23,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.khang.toeic.feature.bookmarks.BookmarksScreen
 import com.khang.toeic.feature.debug.DebugDataScreen
+import com.khang.toeic.feature.grammar.GrammarLessonScreen
+import com.khang.toeic.feature.grammar.GrammarListScreen
 import com.khang.toeic.feature.home.HomeScreen
 import com.khang.toeic.feature.onboarding.OnboardingScreen
 import com.khang.toeic.feature.mistakes.MistakesScreen
@@ -35,6 +37,11 @@ import com.khang.toeic.feature.test.result.TestResultScreen
 import com.khang.toeic.feature.test.review.ReviewScreen
 import com.khang.toeic.feature.test.session.TestSessionScreen
 import com.khang.toeic.feature.vocab.VocabScreen
+import com.khang.toeic.feature.vocab.detail.WordDetailScreen
+import com.khang.toeic.feature.vocab.list.VocabListScreen
+import com.khang.toeic.feature.vocab.study.StudyKind
+import com.khang.toeic.feature.vocab.study.StudyMode
+import com.khang.toeic.feature.vocab.study.VocabStudyScreen
 
 /** Full-screen flows without the bottom navigation bar. */
 private val FULL_SCREEN_ROUTES = listOf(
@@ -46,6 +53,11 @@ private val FULL_SCREEN_ROUTES = listOf(
     MistakesRoute::class,
     BookmarksRoute::class,
     QuestionDetailRoute::class,
+    VocabStudyRoute::class,
+    VocabListRoute::class,
+    WordDetailRoute::class,
+    GrammarRoute::class,
+    GrammarLessonRoute::class,
 )
 
 private fun NavDestination?.isFullScreen(): Boolean =
@@ -90,6 +102,7 @@ fun ToeicAppRoot(startDestination: Any) {
                     onResume = { navController.navigate(TestSessionRoute(attemptId = it)) },
                     onOpenResult = { navController.navigate(TestResultRoute(it)) },
                     onOpenMistakes = { navController.navigate(MistakesRoute) },
+                    onReviewVocab = { navController.navigate(VocabStudyRoute(StudyKind.REVIEW, StudyMode.FLIP)) },
                 )
             }
             composable<PracticeRoute> {
@@ -97,6 +110,7 @@ fun ToeicAppRoot(startDestination: Any) {
                     onOpenPart = { navController.navigate(PracticeSetupRoute(it)) },
                     onOpenMistakes = { navController.navigate(MistakesRoute) },
                     onOpenBookmarks = { navController.navigate(BookmarksRoute) },
+                    onOpenGrammar = { navController.navigate(GrammarRoute) },
                     onResume = { navController.navigate(TestSessionRoute(attemptId = it)) },
                 )
             }
@@ -128,7 +142,32 @@ fun ToeicAppRoot(startDestination: Any) {
                     onOpenResult = { navController.navigate(TestResultRoute(it)) },
                 )
             }
-            composable<VocabRoute> { VocabScreen() }
+            composable<VocabRoute> {
+                VocabScreen(
+                    onStudy = { kind, mode -> navController.navigate(VocabStudyRoute(kind, mode)) },
+                    onOpenList = { navController.navigate(VocabListRoute(it)) },
+                )
+            }
+            composable<VocabStudyRoute> { VocabStudyScreen(onBack = { navController.popBackStack() }) }
+            composable<VocabListRoute> {
+                VocabListScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenWord = { navController.navigate(WordDetailRoute(it)) },
+                )
+            }
+            composable<GrammarRoute> {
+                GrammarListScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenTopic = { navController.navigate(GrammarLessonRoute(it)) },
+                )
+            }
+            composable<GrammarLessonRoute> {
+                GrammarLessonScreen(
+                    onBack = { navController.popBackStack() },
+                    onStarted = { navController.navigate(TestSessionRoute(attemptId = it)) },
+                )
+            }
+            composable<WordDetailRoute> { WordDetailScreen(onBack = { navController.popBackStack() }) }
             composable<ProfileRoute> {
                 ProfileScreen(onOpenDebugData = { navController.navigate(DebugDataRoute) })
             }

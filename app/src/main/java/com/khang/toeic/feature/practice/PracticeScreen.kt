@@ -37,6 +37,7 @@ fun PracticeScreen(
     onOpenPart: (Int) -> Unit,
     onOpenMistakes: () -> Unit,
     onOpenBookmarks: () -> Unit,
+    onOpenGrammar: () -> Unit,
     onResume: (Long) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PracticeViewModel = hiltViewModel(),
@@ -70,6 +71,14 @@ fun PracticeScreen(
                     subtitle = stringResource(R.string.practice_bookmarks_count, state.bookmarks),
                     tint = MaterialTheme.colorScheme.primary,
                     onClick = onOpenBookmarks,
+                    modifier = Modifier.weight(1f),
+                )
+                ToolCard(
+                    icon = R.drawable.ic_note,
+                    title = stringResource(R.string.grammar_title),
+                    subtitle = stringResource(R.string.practice_grammar_count, state.grammarTopics),
+                    tint = MaterialTheme.colorScheme.tertiary,
+                    onClick = onOpenGrammar,
                     modifier = Modifier.weight(1f),
                 )
             }

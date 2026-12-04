@@ -38,6 +38,8 @@ data class PartCount(val part: Int, val count: Int)
 
 data class TopicCount(val topic: String, val count: Int)
 
+data class SkillCount(val skillTag: String, val count: Int)
+
 /** Everything that goes into the content tables in one reseed. */
 data class ContentRows(
     val groups: List<QuestionGroupEntity>,
@@ -127,6 +129,14 @@ interface QuestionDao {
     @Query("SELECT * FROM question_group WHERE part = :part AND usage = 'PRACTICE' ORDER BY id")
     suspend fun getPracticeGroups(part: Int): List<GroupWithQuestions>
 
+    /** Practice questions per skill tag (grammar topics show how many exercises they have). */
+    @Query(
+        "SELECT q.skillTag AS skillTag, COUNT(*) AS count FROM question q " +
+            "JOIN question_group g ON g.id = q.groupId " +
+            "WHERE g.usage = 'PRACTICE' AND q.skillTag IS NOT NULL GROUP BY q.skillTag",
+    )
+    fun observePracticeCountBySkill(): Flow<List<SkillCount>>
+
     @Transaction
     @Query("SELECT * FROM question_group WHERE id = :id")
     suspend fun getGroup(id: String): GroupWithQuestions?
@@ -188,6 +198,19 @@ interface VocabDao {
 
     @Query("SELECT COUNT(*) FROM vocab")
     fun observeCount(): Flow<Int>
+
+    @Query("SELECT * FROM vocab ORDER BY word COLLATE NOCASE")
+    fun observeAll(): Flow<List<VocabEntity>>
+
+    @Query("SELECT * FROM vocab WHERE topic = :topic ORDER BY level, word")
+    suspend fun getByTopic(topic: String): List<VocabEntity>
+
+    /** Words never studied (no SRS card), easiest first. */
+    @Query("SELECT * FROM vocab WHERE id NOT IN (SELECT vocabId FROM vocab_card) ORDER BY level, topic, word LIMIT :limit")
+    suspend fun getUnstarted(limit: Int): List<VocabEntity>
+
+    @Query("SELECT COUNT(*) FROM vocab WHERE id NOT IN (SELECT vocabId FROM vocab_card)")
+    fun observeUnstartedCount(): Flow<Int>
 
     /** [ftsQuery] is an FTS4 MATCH expression, e.g. `contract*`. */
     @Query(

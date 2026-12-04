@@ -1,17 +1,50 @@
 [
   {
-    "id": "gr_word_form", "title": "Từ loại và vị trí từ loại", "level": 1, "order": 1,
+    "id": "gr_word_form",
+    "title": "Từ loại và vị trí từ loại",
+    "level": 1,
+    "order": 1,
     "skillTag": "grammar.word_form",
     "contentMd": "# Từ loại và vị trí từ loại\n\nKhoảng **25–30% câu Part 5** chỉ hỏi về từ loại: bốn đáp án là cùng một gốc từ với đuôi khác nhau (*consist / consistent / consistently / consistency*). Bạn **không cần hiểu nghĩa cả câu**, chỉ cần nhìn từ đứng trước và sau chỗ trống.\n\n## 1. Nhận diện bằng đuôi từ\n\n| Từ loại | Đuôi thường gặp | Ví dụ |\n|---|---|---|\n| Danh từ | -tion, -sion, -ment, -ness, -ity, -ance/-ence, -er/-or, -ee | registration, agreement, availability, applicant |\n| Tính từ | -ful, -less, -ous, -ive, -able/-ible, -al, -ic, -ent/-ant | successful, expensive, available, consistent |\n| Trạng từ | thường là tính từ + **-ly** | clearly, consistently, quickly |\n| Động từ | -ize, -ify, -en, -ate | organize, clarify, widen, negotiate |\n\n## 2. Vị trí cần DANH TỪ\n\n- Sau mạo từ / tính từ sở hữu / từ chỉ lượng: *the **registration**, her **experience**, several **applicants***\n- Sau giới từ: *years of **experience***\n- Làm chủ ngữ: ***Registration** is required.*\n- Sau tính từ: *a **successful** **launch***\n\n## 3. Vị trí cần TÍNH TỪ\n\n- Trước danh từ: *her **consistent** performance*\n- Sau động từ to be / become / seem / remain: *The room will be **unavailable**.*\n- Sau make/keep/find + tân ngữ: *keep the office **clean***\n\n## 4. Vị trí cần TRẠNG TỪ\n\n- Bổ nghĩa cho động từ: *work **efficiently***\n- Giữa trợ động từ và động từ chính / phân từ: *are **clearly** displayed, has **recently** opened*\n- Trước tính từ: ***extremely** busy*\n- Đầu câu, trước dấu phẩy: ***Unfortunately**, the flight was canceled.*\n\n## 5. Mẹo làm bài\n\n1. Thấy 4 đáp án cùng gốc → **đừng dịch**, xác định vị trí trước.\n2. Gạch chân từ ngay trước và ngay sau chỗ trống.\n3. Cẩn thận danh từ chỉ người và vật: *applicant* (người nộp đơn) ≠ *application* (đơn) — chọn theo nghĩa và mạo từ (a/an + danh từ đếm được số ít).\n4. Câu bị động **be + ___ + V3** → gần như luôn là trạng từ."
   },
   {
-    "id": "gr_verb_tense", "title": "Các thì thường gặp trong TOEIC", "level": 1, "order": 2,
+    "id": "gr_verb_tense",
+    "title": "Các thì thường gặp trong TOEIC",
+    "level": 1,
+    "order": 2,
     "skillTag": "grammar.verb_tense",
     "contentMd": "# Các thì thường gặp trong TOEIC\n\nĐề TOEIC hay hỏi thì qua **dấu hiệu thời gian** trong câu. Tìm dấu hiệu trước, chọn thì sau.\n\n## Bảng dấu hiệu nhận biết\n\n| Thì | Cấu trúc | Dấu hiệu |\n|---|---|---|\n| Hiện tại đơn | V / V-s | every day, usually, always; lịch trình cố định |\n| Hiện tại tiếp diễn | am/is/are + V-ing | now, currently, at the moment |\n| Hiện tại hoàn thành | have/has + V3 | since, for, already, yet, recently, so far, over the past … years |\n| Quá khứ đơn | V-ed / V2 | yesterday, last week, ago, in 2020 |\n| Quá khứ tiếp diễn | was/were + V-ing | when + quá khứ đơn (hành động bị xen vào), while |\n| Tương lai đơn | will + V | tomorrow, next month, soon |\n| Tương lai hoàn thành | will have + V3 | **by the time** + hiện tại đơn, by + mốc tương lai |\n\n## Các cấu trúc \"bẫy\" hay gặp\n\n- **HTHT + since + quá khứ đơn**: *Sales **have increased** since the company **launched** its online store.*\n- **When/If/Before/After/As soon as + hiện tại đơn** (KHÔNG dùng will) khi nói về tương lai: *Please call me as soon as the package **arrives**.*\n- **By the time + hiện tại đơn, … will have + V3**: *By the time the branch **opens**, we **will have hired** 50 staff.*\n- Sau **will / can / should / must** luôn là **động từ nguyên mẫu**: *will **reopen***.\n\n## Mẹo làm bài\n\n1. Nếu các đáp án là cùng một động từ chia nhiều thì → tìm trạng từ chỉ thời gian.\n2. Kiểm tra **chủ ngữ số ít/số nhiều** để loại đáp án (has/have, is/are).\n3. Kiểm tra **chủ động/bị động**: chủ ngữ là vật chịu tác động → bị động (*The report **was submitted***)."
   },
   {
-    "id": "gr_prep_conj", "title": "Giới từ hay liên từ? (despite/although, during/while…)", "level": 2, "order": 1,
+    "id": "gr_prep_conj",
+    "title": "Giới từ hay liên từ? (despite/although, during/while…)",
+    "level": 2,
+    "order": 1,
     "skillTag": "grammar.prep_conj",
     "contentMd": "# Giới từ hay liên từ?\n\nDạng câu này có 4 đáp án cùng nghĩa gần nhau nhưng khác **loại từ**. Quy tắc vàng:\n\n> **Giới từ + danh từ / cụm danh từ / V-ing**\n> **Liên từ + mệnh đề (S + V)**\n\n## Các cặp dễ nhầm\n\n| Nghĩa | Giới từ (+ N) | Liên từ (+ S + V) |\n|---|---|---|\n| Mặc dù | despite, in spite of | although, though, even though |\n| Bởi vì | because of, due to, owing to | because, since, as |\n| Trong khi / trong suốt | during | while |\n| Trước / sau | before, after (+ N/V-ing) | before, after (+ S + V) |\n| Cho đến | until / by (hạn chót) | until |\n\n## Ví dụ\n\n- ***Despite** the heavy rain*, the launch went ahead. (the heavy rain = cụm danh từ)\n- ***Although** it rained heavily*, the launch went ahead. (it rained = mệnh đề)\n- *Please keep your phone off **during** the presentation.* / *… **while** the CEO is speaking.*\n\n## by hay until?\n\n- **by** = không muộn hơn (hạn chót, hành động xảy ra một lần): *Submit the form **by** Friday.*\n- **until** = kéo dài liên tục đến mốc đó: *The store is open **until** 9 P.M.*\n\n## Mẹo làm bài\n\n1. Nhìn phần **sau** chỗ trống: có động từ chia không? Có → liên từ; không → giới từ.\n2. Sau đó mới xét **nghĩa** (nhượng bộ, nguyên nhân, thời gian) để chọn trong nhóm đúng."
+  },
+  {
+    "id": "gr_relative_clause",
+    "title": "Mệnh đề quan hệ",
+    "level": 2,
+    "order": 2,
+    "skillTag": "grammar.relative_clause",
+    "contentMd": "# Mệnh đề quan hệ\n\nMệnh đề quan hệ bổ nghĩa cho danh từ đứng ngay trước nó. Trong Part 5, đề thường cho 4 đại từ quan hệ và bạn chọn dựa vào **danh từ đứng trước** và **chỗ trống đóng vai trò gì** trong mệnh đề.\n\n## Bảng chọn nhanh\n\n| Danh từ đứng trước | Làm chủ ngữ | Làm tân ngữ | Sở hữu |\n|---|---|---|---|\n| Người | who / that | whom / who / that | whose + N |\n| Vật | which / that | which / that | whose + N |\n| Nơi chốn | — | where (= in/at which) | — |\n| Thời gian | — | when (= on/in which) | — |\n\n## Cách nhận biết\n\n- Sau chỗ trống là **động từ** → cần đại từ làm chủ ngữ: *Employees **who** work late can use the shuttle.*\n- Sau chỗ trống là **S + V** và thiếu tân ngữ → *which / whom / that*: *The report **which** Ms. Tanaka wrote is on the desk.*\n- Sau chỗ trống là **danh từ không có mạo từ** → *whose*: *The firm **whose** office is downtown won the bid.*\n- Sau chỗ trống là **mệnh đề đầy đủ** (không thiếu thành phần) → *where / when*: *the hotel **where** the seminar will be held*\n\n## Lưu ý về dấu phẩy\n\n> Sau dấu phẩy **không dùng that**: *Our CEO, **who** joined in 2019, will speak first.*\n\n## Rút gọn mệnh đề quan hệ\n\n- Chủ động → **V-ing**: *Applicants **wishing** to apply* (= who wish)\n- Bị động → **V3/ed**: *the documents **attached** to this e-mail* (= which are attached)\n\n## Mẹo làm bài\n\n1. Xác định danh từ đứng trước là người hay vật.\n2. Nhìn ngay sau chỗ trống: động từ, mệnh đề thiếu tân ngữ, hay danh từ trơn?\n3. Có dấu phẩy → loại *that*.\n"
+  },
+  {
+    "id": "gr_gerund_infinitive",
+    "title": "V-ing hay to V",
+    "level": 2,
+    "order": 3,
+    "skillTag": "grammar.gerund_infinitive",
+    "contentMd": "# V-ing hay to V?\n\nMột số động từ, tính từ và cụm từ chỉ đi với **V-ing**, số khác chỉ đi với **to + V**. Đây là dạng câu \"học thuộc là ăn điểm\" trong Part 5 và Part 6.\n\n## Động từ + V-ing\n\n| Nhóm | Động từ thường gặp |\n|---|---|\n| Thích / ghét / ngại | enjoy, mind, avoid, dislike |\n| Hoàn thành / dừng | finish, quit, postpone, delay |\n| Đề nghị / cân nhắc | suggest, recommend, consider |\n| Khác | include, involve, keep, risk |\n\n*We **recommend booking** early. — They **postponed launching** the product.*\n\n## Động từ + to V\n\n| Nhóm | Động từ thường gặp |\n|---|---|\n| Ý định / kế hoạch | plan, intend, aim, decide |\n| Hứa / đồng ý / từ chối | promise, agree, refuse, offer |\n| Mong muốn / cố gắng | want, hope, expect, wish, attempt |\n| Khác | need, fail, afford, manage |\n\n*The company **plans to expand** overseas. — He **failed to submit** the form.*\n\n## Sau giới từ luôn là V-ing\n\n- *interested **in attending***, *responsible **for organizing***, *instead **of waiting***\n- Bẫy hay gặp: **to** là giới từ trong *look forward **to meeting***, *be committed **to providing***, *be used **to working***.\n\n## Cấu trúc với tân ngữ\n\n- ask / allow / encourage / remind / require **+ O + to V**: *Staff are **reminded to lock** the door.*\n- be + tính từ **+ to V**: *be **eager / pleased / able / likely to** + V*\n\n## Mẹo làm bài\n\n1. Tìm động từ / tính từ / giới từ ngay trước chỗ trống.\n2. Trước là giới từ (kể cả *to* trong *look forward to*) → **V-ing**.\n3. Còn lại tra theo hai bảng trên; mỗi tuần ôn lại một lần.\n"
+  },
+  {
+    "id": "gr_connector",
+    "title": "Từ nối giữa các câu (Part 6)",
+    "level": 2,
+    "order": 4,
+    "skillTag": "grammar.connector",
+    "contentMd": "# Từ nối giữa các câu\n\nTrong Part 6, một số chỗ trống nằm **đầu câu, trước dấu phẩy** và cần một trạng từ liên kết. Muốn chọn đúng, bạn phải đọc **câu trước** và **câu chứa chỗ trống** để biết quan hệ ý nghĩa giữa chúng.\n\n## Các nhóm từ nối\n\n| Quan hệ | Từ nối thường gặp |\n|---|---|\n| Bổ sung | In addition, Moreover, Furthermore, Also |\n| Đối lập | However, Nevertheless, On the other hand, In contrast |\n| Kết quả | Therefore, As a result, Consequently, Thus |\n| Ví dụ | For example, For instance |\n| Thời gian / trình tự | Meanwhile, Afterward, Then, Finally |\n| Thay thế / điều kiện | Instead, Otherwise, In that case |\n\n## Ví dụ\n\n- *The printer on the 3rd floor is broken. **Therefore**, please use the one in the lobby.* (kết quả)\n- *Sales rose in May. **However**, profits fell because of higher costs.* (đối lập)\n- *Please return the form by Friday. **Otherwise**, your seat may be given to someone else.* (nếu không thì)\n\n## Phân biệt với liên từ\n\n> Từ nối đứng **đầu câu, sau dấu chấm hoặc chấm phẩy**: *…; **however**, …*\n> Liên từ (*but, so, because, although*) nối hai mệnh đề **trong cùng một câu**.\n\n## Mẹo làm bài\n\n1. Tóm tắt câu trước và câu sau bằng vài chữ (ví dụ: \"máy hỏng\" → \"dùng máy khác\").\n2. Gọi tên quan hệ: bổ sung, đối lập, kết quả, ví dụ hay thời gian.\n3. Chọn từ trong đúng nhóm; nếu hai đáp án cùng nhóm, đọc thêm một câu sau để chắc chắn.\n"
   }
 ]

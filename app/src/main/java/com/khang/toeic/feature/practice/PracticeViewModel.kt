@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.khang.toeic.core.data.Attempt
 import com.khang.toeic.core.data.AttemptRepository
 import com.khang.toeic.core.data.BookmarkRepository
+import com.khang.toeic.core.data.GrammarRepository
 import com.khang.toeic.core.data.MistakeRepository
 import com.khang.toeic.core.data.PracticeStatsRepository
 import com.khang.toeic.core.data.QuestionRepository
@@ -22,6 +23,7 @@ data class PracticeUiState(
     val parts: List<PartProgress> = (1..7).map { PartProgress(it, 0, 0) },
     val openMistakes: Int = 0,
     val bookmarks: Int = 0,
+    val grammarTopics: Int = 0,
     val inProgress: Attempt? = null,
 )
 
@@ -32,9 +34,10 @@ class PracticeViewModel @Inject constructor(
     mistakes: MistakeRepository,
     bookmarks: BookmarkRepository,
     attempts: AttemptRepository,
+    grammar: GrammarRepository,
 ) : ViewModel() {
 
-    val state: StateFlow<PracticeUiState> = combine(
+    private val base = combine(
         questions.observeQuestionCountByPart(),
         stats.observeAnsweredCountByPart(),
         mistakes.observeOpenCount(),
@@ -50,5 +53,9 @@ class PracticeViewModel @Inject constructor(
             bookmarks = bookmarkCount,
             inProgress = inProgress,
         )
+    }
+
+    val state: StateFlow<PracticeUiState> = combine(base, grammar.observeTopics()) { s, topics ->
+        s.copy(grammarTopics = topics.size)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PracticeUiState())
 }

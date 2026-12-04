@@ -2,6 +2,7 @@ package com.khang.toeic.core.data
 
 import com.khang.toeic.core.database.AppDatabase
 import com.khang.toeic.core.database.dao.PartCount
+import com.khang.toeic.core.database.dao.SkillAccuracy
 import com.khang.toeic.core.database.entity.BookmarkEntity
 import com.khang.toeic.core.database.entity.VocabCardEntity
 import com.khang.toeic.core.model.BookmarkType
@@ -170,10 +171,16 @@ class DefaultVocabNotebookRepository @Inject constructor(
 interface PracticeStatsRepository {
     fun observeAnsweredCountByPart(): Flow<List<PartCount>>
     suspend fun getAnsweredQuestionIds(): Set<String>
+    fun observeAccuracyBySkill(): Flow<Map<String, SkillAccuracy>>
+    fun observePracticeCountBySkill(): Flow<Map<String, Int>>
 }
 
 class DefaultPracticeStatsRepository @Inject constructor(db: AppDatabase) : PracticeStatsRepository {
     private val dao = db.attemptDao()
+    private val questions = db.questionDao()
     override fun observeAnsweredCountByPart() = dao.observeAnsweredCountByPart()
     override suspend fun getAnsweredQuestionIds() = dao.getAnsweredQuestionIds().toSet()
+    override fun observeAccuracyBySkill() = dao.observeAccuracyBySkill().map { list -> list.associateBy { it.skillTag } }
+    override fun observePracticeCountBySkill() =
+        questions.observePracticeCountBySkill().map { list -> list.associate { it.skillTag to it.count } }
 }

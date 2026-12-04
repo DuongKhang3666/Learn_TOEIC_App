@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "questionFiles": ["listening_sample.json", "reading_sample.json"],
   "vocabFiles": ["vocab_sample.json"],
   "grammarFiles": ["grammar_sample.json"],

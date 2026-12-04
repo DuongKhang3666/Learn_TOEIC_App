@@ -57,6 +57,26 @@ class PracticeLauncher @Inject constructor(
         return attempts.start(null, AttemptKind.PRACTICE, SessionMode.PRACTICE, groups)
     }
 
+    /**
+     * Exercises for a grammar lesson: Part 5 questions with [skillTag], plus Part 6 passages that
+     * contain one (kept whole, as everywhere). Unseen material first.
+     */
+    suspend fun startGrammar(skillTag: String, count: Int = GRAMMAR_COUNT, random: Random = Random.Default): Long? {
+        val part5 = questions.getPracticeGroups(5)
+            .map { g -> g.copy(questions = g.questions.filter { it.skillTag == skillTag }) }
+            .filter { it.questions.isNotEmpty() }
+        val part6 = questions.getPracticeGroups(6).filter { g -> g.questions.any { it.skillTag == skillTag } }
+        val groups = PracticeSelector.select(
+            part5 + part6,
+            PracticeFilter(questionCount = count),
+            stats.getAnsweredQuestionIds(),
+            mistakes.getOpenIds().toSet(),
+            random,
+        ).sortedBy { it.part }
+        if (groups.isEmpty()) return null
+        return attempts.start(null, AttemptKind.PRACTICE, SessionMode.PRACTICE, groups)
+    }
+
     private fun List<QuestionGroup>.takeQuestions(max: Int): List<QuestionGroup> {
         var count = 0
         return takeWhile { g -> (count < max).also { count += g.questions.size } }
@@ -64,5 +84,6 @@ class PracticeLauncher @Inject constructor(
 
     private companion object {
         const val MAX_REDO = 30
+        const val GRAMMAR_COUNT = 10
     }
 }

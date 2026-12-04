@@ -18,6 +18,8 @@ import com.khang.toeic.core.data.DefaultRoadmapRepository
 import com.khang.toeic.core.data.DefaultSwTaskRepository
 import com.khang.toeic.core.data.DefaultTestRepository
 import com.khang.toeic.core.data.DefaultVocabRepository
+import com.khang.toeic.core.data.DefaultVocabStudyRepository
+import com.khang.toeic.core.data.VocabStudyRepository
 import com.khang.toeic.core.data.GrammarRepository
 import com.khang.toeic.core.data.QuestionRepository
 import com.khang.toeic.core.data.RoadmapRepository
@@ -43,5 +45,6 @@ interface RepositoryModule {
     @Binds fun mistakes(impl: DefaultMistakeRepository): MistakeRepository
     @Binds fun bookmarks(impl: DefaultBookmarkRepository): BookmarkRepository
     @Binds fun vocabNotebook(impl: DefaultVocabNotebookRepository): VocabNotebookRepository
+    @Binds fun vocabStudy(impl: DefaultVocabStudyRepository): VocabStudyRepository
     @Binds fun practiceStats(impl: DefaultPracticeStatsRepository): PracticeStatsRepository
 }

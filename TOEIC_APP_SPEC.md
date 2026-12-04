@@ -605,10 +605,10 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 
 ### Giai đoạn 4 — Từ vựng (SRS) & Ngữ pháp
 
-- [ ] `Sm2Scheduler` (6.4) + unit test.
-- [ ] Học từ mới, ôn đến hạn, lật thẻ, chọn nghĩa, nghe–gõ; sổ từ cá nhân + tìm kiếm FTS.
-- [ ] Ngữ pháp: danh sách chủ đề → bài giảng Markdown → bài tập; thống kê theo `skill_tag`.
-- [ ] (P1) Mini-game ghép cặp, phát âm thử từ.
+- [x] `Sm2Scheduler` (6.4) + unit test.
+- [x] Học từ mới, ôn đến hạn, lật thẻ, chọn nghĩa, nghe–gõ; sổ từ cá nhân + tìm kiếm FTS.
+- [x] Ngữ pháp: danh sách chủ đề → bài giảng Markdown → bài tập; thống kê theo `skill_tag`.
+- [ ] (P1) Mini-game ghép cặp, phát âm thử từ. *(để sau)*
 - **Xong khi:** ôn thẻ theo lịch đúng sau nhiều ngày (test bằng đồng hồ giả lập); học được bài ngữ pháp.
 
 ### Giai đoạn 5 — Lộ trình, Kế hoạch học, Thống kê, Streak, Nhắc học
@@ -750,6 +750,14 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | 2026-12-04 | Làm lại câu sai chỉ giữ đúng các câu sai trong nhóm (`restrictTo`), trừ Part 6 giữ nguyên nhóm vì chỗ trống đánh số theo vị trí; tối đa 30 câu/phiên, phần nghe trước | Tập trung vào lỗi; đoạn Part 6 thiếu câu sẽ sai số thứ tự |
 | 2026-12-04 | Tra từ: chạm từ trong đoạn văn/transcript/câu hỏi (chỉ chế độ Luyện, Xem lại, Chi tiết câu) → tìm trong kho từ theo dạng gốc đơn giản (`WordForms`: -s/-es/-ies/-ed/-ing/-ly); "Thêm vào sổ từ" tạo thẻ SRS origin=USER đến hạn ngay | Không cần từ điển ngoài; chế độ Thi giữ điều kiện thi thật |
 | 2026-12-04 | Bookmark + ghi chú và tra từ dùng chung một `QuestionToolsViewModel` cho mọi màn hiển thị câu hỏi | Không lặp code giữa phiên luyện, xem lại, chi tiết câu |
+| 2026-12-04 | SRS: "Học từ mới" lấy thẻ NEW người dùng tự thêm trước, rồi từ chưa có thẻ theo level → chủ đề → chữ cái; giới hạn `newCardsPerDay` tính theo số từ có lần ôn đầu tiên trong hôm nay. "Ôn tập" lấy thẻ đến hạn (đang học trước), tối đa `maxReviewsPerDay` − số lượt đã ôn hôm nay | Từ người dùng chủ động thêm thường là từ cần nhất; giới hạn đếm theo log nên không phụ thuộc cách thêm thẻ |
+| 2026-12-04 | Trong một phiên, thẻ còn ở bước học (LEARNING/RELEARNING) đến hạn trong ≤ 30 phút được đưa lại cuối hàng đợi | Học xong bước 1 ph/10 ph ngay trong phiên như Anki |
+| 2026-12-04 | Kiểu bài ôn: Lật thẻ (tự chấm 4 nút, hiện khoảng cách), Chọn nghĩa, Nghe–gõ, Điền vào câu (câu ví dụ che từ, nhận cả dạng biến đổi), Trộn (xoay vòng). Bài trắc nghiệm: đúng = Tốt, sai = Quên. Từ mới luôn hiện bằng thẻ lật. Không có TTS → Nghe–gõ đổi sang Chọn nghĩa; từ không có câu ví dụ chứa nó → Điền câu đổi sang Chọn nghĩa | Tự chấm chỉ hợp lý khi đã biết từ; trắc nghiệm chấm khách quan |
+| 2026-12-04 | Mỗi lượt ôn: +1 `cardsReviewed`, +1 XP; thời gian học cộng theo từng thẻ, tối đa 3 phút/thẻ | Phiên bị bỏ dở vẫn được tính; để máy mở không cộng giờ ảo |
+| 2026-12-04 | Số thẻ đến hạn/tóm tắt hôm nay re-query mỗi phút (ticker trong repository) | Thẻ hết bước học và qua ngày mới tự hiện, không cần rời màn hình |
+| 2026-12-04 | Sổ từ = mọi từ có thẻ; lọc Trong sổ / Mới / Đang học / Đã thuộc (interval ≥ 21 ngày) / Chưa học; tìm bằng FTS (Anh/Việt không dấu). Xóa khỏi sổ (mất lịch ôn) chỉ ở màn chi tiết từ, có hỏi lại | Tránh xóa nhầm khi lướt danh sách |
+| 2026-12-04 | Ngữ pháp: bài tập = câu Part 5 có đúng `skillTag` + đoạn Part 6 chứa câu đó (giữ nguyên đoạn), ưu tiên chưa làm, ~10 câu; độ chính xác theo `skillTag` tính trên mọi lần trả lời (thi + luyện) | Dùng lại kho câu sẵn có, không cần bộ bài tập riêng |
+| 2026-12-04 | Bài giảng Markdown hiển thị bằng renderer tự viết (heading, đoạn, list, quote, bảng cuộn ngang, **đậm**/*nghiêng* lồng nhau, `code`); thêm 3 bài tự viết (mệnh đề quan hệ, V-ing/to V, từ nối) → nội dung v2 | Không thêm thư viện; mọi `skillTag` ngữ pháp trong kho câu đều có bài giảng |
 
 ### 14.3 Tiến độ
 
@@ -759,7 +767,7 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | GĐ1 Dữ liệu & nội dung mẫu | ✅ Xong (2026-12-04) | 28 test pass; nội dung mẫu v1 |
 | GĐ2 Test engine + Placement | ✅ Xong (2026-12-04) | 35 unit + 13 instrumented test pass; đã làm trọn placement trên emulator (ra kết quả, resume sau khi kill app); còn thử trên điện thoại thật |
 | GĐ3 Luyện Part + Lỗi sai | ✅ Xong (2026-12-04) | 46 unit + 15 instrumented test pass; đã thử trên emulator: luyện Part 5/Part 3, sổ lỗi sai (nhóm theo Part/kỹ năng), làm lại câu sai, bookmark + ghi chú, tra từ + thêm sổ từ. Kho từ mẫu còn nhỏ nên nhiều từ chưa tra được |
-| GĐ4 Từ vựng + Ngữ pháp        | ⬜              |         |
+| GĐ4 Từ vựng + Ngữ pháp | ✅ Xong (2026-12-04) | 62 unit + 19 instrumented test pass (ôn thẻ qua nhiều ngày bằng đồng hồ giả lập); đã thử trên emulator: học từ mới, 4 kiểu bài + trộn, sổ từ + tìm không dấu, chi tiết từ, thẻ đến hạn ở Trang chủ, bài giảng ngữ pháp → bài tập → độ chính xác. Mini-game + phát âm (P1) để sau |
 | GĐ5 Lộ trình + Thống kê       | ⬜              |         |
 | GĐ6 Dictation + Shadowing     | ⬜              |         |
 | GĐ7 Speaking + Writing + AI   | ⬜              |         |
