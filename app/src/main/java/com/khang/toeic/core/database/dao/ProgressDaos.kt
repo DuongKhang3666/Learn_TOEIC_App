@@ -1,0 +1,193 @@
+package com.khang.toeic.core.database.dao
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import androidx.room.Upsert
+import com.khang.toeic.core.database.entity.AiUsageEntity
+import com.khang.toeic.core.database.entity.AttemptAnswerEntity
+import com.khang.toeic.core.database.entity.AttemptEntity
+import com.khang.toeic.core.database.entity.BookmarkEntity
+import com.khang.toeic.core.database.entity.DailyStatEntity
+import com.khang.toeic.core.database.entity.DictationLogEntity
+import com.khang.toeic.core.database.entity.MistakeEntity
+import com.khang.toeic.core.database.entity.PlanTaskEntity
+import com.khang.toeic.core.database.entity.StudyPlanEntity
+import com.khang.toeic.core.database.entity.SwResponseEntity
+import com.khang.toeic.core.database.entity.UnitProgressEntity
+import com.khang.toeic.core.database.entity.VocabCardEntity
+import com.khang.toeic.core.database.entity.VocabReviewLogEntity
+import com.khang.toeic.core.model.AttemptKind
+import com.khang.toeic.core.model.BookmarkType
+import kotlinx.coroutines.flow.Flow
+import java.time.LocalDate
+
+@Dao
+interface AttemptDao {
+
+    @Insert suspend fun insert(attempt: AttemptEntity): Long
+    @Update suspend fun update(attempt: AttemptEntity)
+
+    @Query("SELECT * FROM attempt WHERE id = :id")
+    suspend fun getById(id: Long): AttemptEntity?
+
+    @Query("SELECT * FROM attempt WHERE status = 'IN_PROGRESS' ORDER BY startedAt DESC LIMIT 1")
+    fun observeLatestInProgress(): Flow<AttemptEntity?>
+
+    @Query("SELECT * FROM attempt WHERE status = 'DONE' ORDER BY finishedAt DESC LIMIT :limit")
+    fun observeRecentFinished(limit: Int = 50): Flow<List<AttemptEntity>>
+
+    @Query("SELECT * FROM attempt WHERE status = 'DONE' AND kind IN (:kinds) ORDER BY finishedAt DESC")
+    fun observeFinishedByKinds(kinds: List<AttemptKind>): Flow<List<AttemptEntity>>
+
+    @Upsert suspend fun upsertAnswer(answer: AttemptAnswerEntity)
+
+    @Query("SELECT * FROM attempt_answer WHERE attemptId = :attemptId")
+    suspend fun getAnswers(attemptId: Long): List<AttemptAnswerEntity>
+
+    @Query("SELECT * FROM attempt_answer WHERE attemptId = :attemptId AND questionId = :questionId")
+    suspend fun getAnswer(attemptId: Long, questionId: String): AttemptAnswerEntity?
+
+    @Query("SELECT DISTINCT questionId FROM attempt_answer")
+    suspend fun getAnsweredQuestionIds(): List<String>
+}
+
+@Dao
+interface MistakeDao {
+
+    @Upsert suspend fun upsert(mistake: MistakeEntity)
+
+    @Query("SELECT * FROM mistake WHERE questionId = :questionId")
+    suspend fun get(questionId: String): MistakeEntity?
+
+    @Query("SELECT * FROM mistake WHERE status = 'OPEN' ORDER BY lastWrongAt DESC")
+    fun observeOpen(): Flow<List<MistakeEntity>>
+
+    @Query("SELECT COUNT(*) FROM mistake WHERE status = 'OPEN'")
+    fun observeOpenCount(): Flow<Int>
+}
+
+@Dao
+interface BookmarkDao {
+
+    @Upsert suspend fun upsert(bookmark: BookmarkEntity)
+
+    @Query("DELETE FROM bookmark WHERE itemType = :type AND itemId = :itemId")
+    suspend fun delete(type: BookmarkType, itemId: String)
+
+    @Query("SELECT * FROM bookmark WHERE itemType = :type ORDER BY createdAt DESC")
+    fun observeByType(type: BookmarkType): Flow<List<BookmarkEntity>>
+
+    @Query("SELECT EXISTS(SELECT 1 FROM bookmark WHERE itemType = :type AND itemId = :itemId)")
+    fun observeIsBookmarked(type: BookmarkType, itemId: String): Flow<Boolean>
+}
+
+@Dao
+interface VocabCardDao {
+
+    @Upsert suspend fun upsert(card: VocabCardEntity)
+    @Upsert suspend fun upsertAll(cards: List<VocabCardEntity>)
+
+    @Query("SELECT * FROM vocab_card WHERE vocabId = :vocabId")
+    suspend fun get(vocabId: String): VocabCardEntity?
+
+    @Query("SELECT * FROM vocab_card WHERE state != 'NEW' AND dueAt <= :now ORDER BY dueAt LIMIT :limit")
+    suspend fun getDue(now: Long, limit: Int): List<VocabCardEntity>
+
+    @Query("SELECT COUNT(*) FROM vocab_card WHERE state != 'NEW' AND dueAt <= :now")
+    fun observeDueCount(now: Long): Flow<Int>
+
+    @Query("SELECT * FROM vocab_card WHERE state = 'NEW' ORDER BY addedAt LIMIT :limit")
+    suspend fun getNew(limit: Int): List<VocabCardEntity>
+
+    /** Cards considered learned (interval >= 21 days, spec 6.4). */
+    @Query("SELECT COUNT(*) FROM vocab_card WHERE intervalDays >= 21")
+    fun observeMatureCount(): Flow<Int>
+
+    @Insert suspend fun insertLog(log: VocabReviewLogEntity)
+
+    @Query("SELECT COUNT(*) FROM vocab_review_log WHERE reviewedAt >= :since")
+    suspend fun countReviewsSince(since: Long): Int
+}
+
+@Dao
+interface SwResponseDao {
+
+    @Insert suspend fun insert(response: SwResponseEntity): Long
+    @Update suspend fun update(response: SwResponseEntity)
+
+    @Query("SELECT * FROM sw_response WHERE id = :id")
+    suspend fun getById(id: Long): SwResponseEntity?
+
+    @Query("SELECT * FROM sw_response WHERE taskId = :taskId ORDER BY createdAt DESC")
+    fun observeByTask(taskId: String): Flow<List<SwResponseEntity>>
+
+    @Query("SELECT * FROM sw_response ORDER BY createdAt DESC LIMIT :limit")
+    fun observeRecent(limit: Int = 50): Flow<List<SwResponseEntity>>
+}
+
+@Dao
+interface DictationDao {
+
+    @Insert suspend fun insert(log: DictationLogEntity): Long
+
+    @Query("SELECT * FROM dictation_log WHERE groupId = :groupId ORDER BY createdAt DESC")
+    fun observeByGroup(groupId: String): Flow<List<DictationLogEntity>>
+}
+
+@Dao
+interface UnitProgressDao {
+
+    @Upsert suspend fun upsert(progress: UnitProgressEntity)
+
+    @Query("SELECT * FROM unit_progress")
+    fun observeAll(): Flow<List<UnitProgressEntity>>
+
+    @Query("SELECT * FROM unit_progress WHERE unitId = :unitId")
+    suspend fun get(unitId: String): UnitProgressEntity?
+}
+
+@Dao
+interface PlanDao {
+
+    @Insert suspend fun insertPlan(plan: StudyPlanEntity): Long
+    @Insert suspend fun insertTasks(tasks: List<PlanTaskEntity>)
+    @Update suspend fun updateTask(task: PlanTaskEntity)
+
+    @Query("UPDATE study_plan SET active = 0 WHERE active = 1")
+    suspend fun deactivateAll()
+
+    @Query("SELECT * FROM study_plan WHERE active = 1 ORDER BY createdAt DESC LIMIT 1")
+    fun observeActivePlan(): Flow<StudyPlanEntity?>
+
+    @Query("SELECT * FROM plan_task WHERE planId = :planId AND date = :date ORDER BY id")
+    fun observeTasksForDate(planId: Long, date: LocalDate): Flow<List<PlanTaskEntity>>
+
+    @Query("DELETE FROM plan_task WHERE planId = :planId AND date >= :fromDate AND done = 0")
+    suspend fun deletePendingTasksFrom(planId: Long, fromDate: LocalDate)
+}
+
+@Dao
+interface DailyStatDao {
+
+    @Upsert suspend fun upsert(stat: DailyStatEntity)
+
+    @Query("SELECT * FROM daily_stat WHERE date = :date")
+    suspend fun get(date: LocalDate): DailyStatEntity?
+
+    @Query("SELECT * FROM daily_stat WHERE date BETWEEN :from AND :to ORDER BY date")
+    fun observeRange(from: LocalDate, to: LocalDate): Flow<List<DailyStatEntity>>
+
+    @Query("SELECT * FROM daily_stat ORDER BY date DESC")
+    suspend fun getAllDesc(): List<DailyStatEntity>
+}
+
+@Dao
+interface AiUsageDao {
+
+    @Insert suspend fun insert(usage: AiUsageEntity)
+
+    @Query("SELECT COUNT(*) FROM ai_usage WHERE createdAt >= :since")
+    suspend fun countSince(since: Long): Int
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "questionFiles": ["listening_sample.json", "reading_sample.json"],
+  "vocabFiles": ["vocab_sample.json"],
+  "grammarFiles": ["grammar_sample.json"],
+  "swTaskFiles": ["sw_sample.json"],
+  "testFiles": ["tests_sample.json"],
+  "roadmapFiles": ["roadmap_sample.json"]
+}

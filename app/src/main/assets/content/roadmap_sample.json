@@ -1,0 +1,45 @@
+[
+  {
+    "id": "u_l0_01", "level": 0, "order": 1, "title": "Làm quen với bài thi TOEIC",
+    "description": "Cấu trúc đề, cách tính điểm, nhận diện từ loại cơ bản và làm quen Part 1, Part 2.",
+    "grammarTopicIds": ["gr_word_form"], "vocabTopic": "office",
+    "practice": [{"part": 1, "count": 5, "difficultyMax": 2}, {"part": 2, "count": 5, "difficultyMax": 2}]
+  },
+  {
+    "id": "u_l1_01", "level": 1, "order": 1, "title": "Từ loại và Part 5 cơ bản",
+    "description": "Chọn đúng danh từ, tính từ, trạng từ dựa vào vị trí trong câu.",
+    "grammarTopicIds": ["gr_word_form"], "vocabTopic": "office",
+    "practice": [{"part": 5, "count": 10, "difficultyMax": 3}],
+    "unitTestId": "unit_l1_u1_test"
+  },
+  {
+    "id": "u_l1_02", "level": 1, "order": 2, "title": "Các thì động từ và Part 2",
+    "description": "Dấu hiệu nhận biết thì; các dạng câu hỏi Wh-, Yes/No, câu hỏi lựa chọn trong Part 2.",
+    "grammarTopicIds": ["gr_verb_tense"], "vocabTopic": "hr",
+    "practice": [{"part": 2, "count": 10}, {"part": 5, "count": 10}]
+  },
+  {
+    "id": "u_l2_01", "level": 2, "order": 1, "title": "Giới từ, liên từ và Part 6",
+    "description": "Phân biệt giới từ và liên từ; từ nối đoạn văn; câu chèn vào đoạn văn Part 6.",
+    "grammarTopicIds": ["gr_prep_conj"], "vocabTopic": "contracts",
+    "practice": [{"part": 5, "count": 10}, {"part": 6, "count": 2}]
+  },
+  {
+    "id": "u_l3_01", "level": 3, "order": 1, "title": "Hội thoại và bài nói có biểu đồ (Part 3, 4)",
+    "description": "Đọc trước câu hỏi, nối thông tin nghe được với bảng biểu, nhận diện paraphrase.",
+    "vocabTopic": "travel",
+    "practice": [{"part": 3, "count": 3, "difficultyMin": 2}, {"part": 4, "count": 3, "difficultyMin": 2}]
+  },
+  {
+    "id": "u_l4_01", "level": 4, "order": 1, "title": "Đoạn kép Part 7 và quản lý thời gian",
+    "description": "Câu hỏi nối thông tin giữa hai văn bản, câu NOT, câu từ đồng nghĩa; đọc lướt tìm ý.",
+    "vocabTopic": "finance",
+    "practice": [{"part": 7, "count": 3, "difficultyMin": 3}]
+  },
+  {
+    "id": "u_l5_01", "level": 5, "order": 1, "title": "Luyện đề tổng hợp",
+    "description": "Làm đề có hẹn giờ, phân tích bẫy, giảm lỗi bất cẩn.",
+    "vocabTopic": "marketing",
+    "practice": [{"part": 3, "count": 3, "difficultyMin": 3}, {"part": 7, "count": 4, "difficultyMin": 3}]
+  }
+]

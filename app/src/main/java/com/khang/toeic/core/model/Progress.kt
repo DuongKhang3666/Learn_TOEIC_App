@@ -1,0 +1,21 @@
+package com.khang.toeic.core.model
+
+/** Kinds of test/practice sessions stored in `attempt` (spec 7.3). */
+enum class AttemptKind { PLACEMENT, FULL, MINI, LISTENING, READING, PRACTICE, UNIT, REVIEW_MISTAKES }
+
+enum class AttemptStatus { IN_PROGRESS, DONE, INTERRUPTED }
+
+enum class MistakeStatus { OPEN, FIXED }
+
+enum class BookmarkType { QUESTION, VOCAB, GRAMMAR, SW_TASK }
+
+/** SM-2 card states (spec 6.4). */
+enum class CardState { NEW, LEARNING, REVIEW, RELEARNING }
+
+enum class CardOrigin { SYSTEM, USER }
+
+enum class UnitStatus { LOCKED, OPEN, DONE }
+
+enum class PlanTaskType {
+    VOCAB, GRAMMAR, PRACTICE, DICTATION, SHADOWING, SPEAKING, WRITING, MINI_TEST, FULL_TEST, MISTAKES,
+}

@@ -13,6 +13,9 @@ import kotlin.reflect.KClass
 @Serializable data object VocabRoute
 @Serializable data object ProfileRoute
 
+// Secondary routes
+@Serializable data object DebugDataRoute
+
 enum class TopLevelDestination(
     val route: Any,
     val routeClass: KClass<*>,

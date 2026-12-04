@@ -19,6 +19,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.khang.toeic.feature.debug.DebugDataScreen
 import com.khang.toeic.feature.home.HomeScreen
 import com.khang.toeic.feature.practice.PracticeScreen
 import com.khang.toeic.feature.settings.ProfileScreen
@@ -71,7 +72,10 @@ fun ToeicAppRoot() {
             composable<PracticeRoute> { PracticeScreen() }
             composable<ExamRoute> { ExamHubScreen() }
             composable<VocabRoute> { VocabScreen() }
-            composable<ProfileRoute> { ProfileScreen() }
+            composable<ProfileRoute> {
+                ProfileScreen(onOpenDebugData = { navController.navigate(DebugDataRoute) })
+            }
+            composable<DebugDataRoute> { DebugDataScreen() }
         }
     }
 }

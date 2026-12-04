@@ -456,8 +456,10 @@ DataStore: display_name, target_score, exam_date, daily_minutes, onboarding_done
 
 ### 8.1 Định dạng
 
-- `assets/content/manifest.json`: `{ "version": 3, "files": ["questions_p1.json", ..., "vocab.json", "grammar.json", "sw_tasks.json", "tests.json", "roadmap.json"] }`.
-- Mỗi file là mảng object khớp JSON Schema trong `tools/content-gen/schemas/`.
+- `assets/content/manifest.json`: `{ "version": 1, "questionFiles": [...], "vocabFiles": [...], "grammarFiles": [...], "swTaskFiles": [...], "testFiles": [...], "roadmapFiles": [...] }` — mỗi loại nội dung một danh sách file.
+- Mỗi file là mảng object khớp đúng các class `@Serializable` trong `core/model/Content.kt` (`QuestionGroup`, `VocabItem`, `GrammarTopic`, `SwTask`, `TestDefinition`, `RoadmapUnit`). JSON Schema cho công cụ sinh nội dung (GĐ9) phải sinh ra từ / khớp với các class này.
+- Quy ước: Part 5 chỗ trống là `-------` (7 dấu gạch); Part 6 chỗ trống trong passage là `[[1]]`…`[[4]]`; `answer` là chỉ số 0-based; ảnh chưa có thì dùng `imageDescription`.
+- Tăng `version` mỗi khi sửa nội dung để app tự nạp lại (tiến độ học và nội dung `IMPORTED` được giữ nguyên).
 - Ảnh: `assets/images/<id>.webp` (≤ 1280px, chất lượng 80). Audio (nếu có): `assets/audio/<group_id>.mp3`.
 
 ### 8.2 Mục tiêu số lượng
@@ -576,12 +578,12 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 
 ### Giai đoạn 1 — Lớp dữ liệu & nội dung mẫu
 
-- [ ] Entities + DAOs + Database + converters + migration framework (mục 7).
-- [ ] DataStore `UserPreferences`; `SecureKeyStore` (Keystore AES-GCM).
-- [ ] JSON Schema + DTO + `ContentSeeder` (seed lần đầu & khi version tăng, chạy trong coroutine, có màn loading) + `ContentValidator` (chạy trong unit test với toàn bộ assets).
-- [ ] Bộ nội dung **mẫu nhỏ** viết tay để phát triển: mỗi Part 10 câu, 50 từ vựng, 3 chủ đề ngữ pháp, 1 bộ Speaking, 1 bộ Writing, 1 mini placement.
-- [ ] Repository cho từng miền.
-- **Xong khi:** unit test DAO + seeder + validator pass; dữ liệu hiển thị được ở màn debug.
+- [x] Entities + DAOs + Database + converters + migration framework (mục 7). → 23 bảng, schema xuất ra `app/schemas/`; bảng FTS4 `vocab_fts` (tokenizer unicode61, gõ không dấu vẫn tìm được).
+- [x] DataStore `UserPreferences`; `SecureKeyStore` (Keystore AES-GCM) + `ApiKeyRepository`.
+- [x] JSON Schema + DTO + `ContentSeeder` (seed lần đầu & khi version tăng, chạy trong coroutine, có màn loading) + `ContentValidator` (chạy trong unit test với toàn bộ assets). → "Schema" chính là các class `@Serializable` trong `core/model/Content.kt`, parse strict (sai tên trường là lỗi).
+- [x] Bộ nội dung **mẫu nhỏ** viết tay để phát triển: mỗi Part 10 câu, 50 từ vựng, 3 chủ đề ngữ pháp, 1 bộ Speaking, 1 bộ Writing, 1 mini placement. → 75 câu L&R (P1 10, P2 10, P3 12, P4 12, P5 10, P6 8, P7 13), 50 từ, 3 bài ngữ pháp, 11 câu Speaking, 8 câu Writing, 5 đề, 7 unit lộ trình.
+- [x] Repository cho từng miền. → Repository nội dung (câu hỏi, từ vựng, ngữ pháp, S/W, đề, lộ trình). Repository tiến độ (attempt, mistake, SRS…) sẽ viết cùng tính năng ở GĐ2+ (DAO đã có).
+- **Xong khi:** unit test DAO + seeder + validator pass; dữ liệu hiển thị được ở màn debug. → Đạt: 19 unit test + 9 instrumented test pass; màn "Dữ liệu nội dung (debug)" trong tab Cá nhân (chỉ bản debug).
 
 ### Giai đoạn 2 — Test engine L&R + chấm điểm + Placement
 
@@ -726,13 +728,19 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | 2026-12-04 | `ksp.incremental=false` | KSP incremental lỗi "Number of loaded files in snapshots differs" với AGP 9.5 + KSP 2.3.15 |
 | 2026-12-04 | Unit test dùng DataStore giả trong bộ nhớ (`InMemoryPreferencesDataStore`) | DataStore dùng file không ghi đè được file khi chạy JVM trên Windows |
 | 2026-12-04 | Icon điều hướng là vector drawable tự khai báo (không dùng material-icons-extended) | Thư viện icons-extended nặng và đã ngừng phát triển |
+| 2026-12-04 | Manifest chia theo loại nội dung (questionFiles, vocabFiles…) thay vì một mảng `files` | Loader biết file nào parse theo kiểu nào, không cần đoán |
+| 2026-12-04 | Model nội dung dùng chung cho JSON và domain (`core/model/Content.kt`), entity Room riêng | Bớt một lớp DTO; tên cột Room giữ camelCase theo tên thuộc tính |
+| 2026-12-04 | Bảng tiến độ tham chiếu nội dung bằng id chuỗi, KHÔNG dùng foreign key | Nạp lại nội dung (xóa + chèn) không làm mất tiến độ |
+| 2026-12-04 | Nạp lại nội dung = xóa mọi nội dung có `source != IMPORTED` rồi chèn lại trong 1 transaction | Đơn giản, nguyên tử; nội dung người dùng tự nhập được giữ |
+| 2026-12-04 | Nội dung lỗi validator → không nạp, app hiện màn lỗi; nội dung cũ giữ nguyên | Không bao giờ đưa dữ liệu hỏng vào DB |
+| 2026-12-04 | DAO/seeder test chạy instrumented trên emulator (không dùng Robolectric) | Room trên Android cần Context; tránh thêm thư viện |
 
 ### 14.3 Tiến độ
 
 | Giai đoạn                     | Trạng thái      | Ghi chú |
 | ----------------------------- | --------------- | ------- |
 | GĐ0 Môi trường & khung | ✅ Xong (2026-12-04) | Đã kiểm tra trên emulator; còn cài thử lên điện thoại thật |
-| GĐ1 Dữ liệu & nội dung mẫu    | ⬜              |         |
+| GĐ1 Dữ liệu & nội dung mẫu | ✅ Xong (2026-12-04) | 28 test pass; nội dung mẫu v1 |
 | GĐ2 Test engine + Placement   | ⬜              |         |
 | GĐ3 Luyện Part + Lỗi sai      | ⬜              |         |
 | GĐ4 Từ vựng + Ngữ pháp        | ⬜              |         |

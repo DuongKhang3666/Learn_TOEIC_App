@@ -1,0 +1,38 @@
+[
+  {
+    "id": "placement_sample", "type": "PLACEMENT", "title": "Bài test đầu vào (bản mẫu)", "durationSec": 1200,
+    "items": [
+      "p1_g0001", "p1_g0004",
+      "p2_g0001", "p2_g0005", "p2_g0007", "p2_g0010",
+      "p3_g0001", "p3_g0003",
+      "p4_g0002", "p4_g0003",
+      "p5_0001", "p5_0002", "p5_0004", "p5_0006", "p5_0009", "p5_0010",
+      "p6_g0002",
+      "p7_g0003", "p7_g0004"
+    ]
+  },
+  {
+    "id": "mini_sample", "type": "MINI", "title": "Mini test mẫu (toàn bộ câu mẫu)", "durationSec": 3600,
+    "items": [
+      "p1_g0001", "p1_g0002", "p1_g0003", "p1_g0004", "p1_g0005", "p1_g0006", "p1_g0007", "p1_g0008", "p1_g0009", "p1_g0010",
+      "p2_g0001", "p2_g0002", "p2_g0003", "p2_g0004", "p2_g0005", "p2_g0006", "p2_g0007", "p2_g0008", "p2_g0009", "p2_g0010",
+      "p3_g0001", "p3_g0002", "p3_g0003", "p3_g0004",
+      "p4_g0001", "p4_g0002", "p4_g0003", "p4_g0004",
+      "p5_0001", "p5_0002", "p5_0003", "p5_0004", "p5_0005", "p5_0006", "p5_0007", "p5_0008", "p5_0009", "p5_0010",
+      "p6_g0001", "p6_g0002",
+      "p7_g0001", "p7_g0002", "p7_g0003", "p7_g0004"
+    ]
+  },
+  {
+    "id": "unit_l1_u1_test", "type": "UNIT", "title": "Kiểm tra cuối unit: Từ loại", "durationSec": 300, "level": 1,
+    "items": ["p5_0001", "p5_0005", "p5_0009", "p6_g0002"]
+  },
+  {
+    "id": "speaking_set1", "type": "SPEAKING", "title": "Đề Speaking số 1", "durationSec": 1200,
+    "items": ["sp_s1_q01", "sp_s1_q02", "sp_s1_q03", "sp_s1_q04", "sp_s1_q05", "sp_s1_q06", "sp_s1_q07", "sp_s1_q08", "sp_s1_q09", "sp_s1_q10", "sp_s1_q11"]
+  },
+  {
+    "id": "writing_set1", "type": "WRITING", "title": "Đề Writing số 1", "durationSec": 3480,
+    "items": ["wr_s1_q01", "wr_s1_q02", "wr_s1_q03", "wr_s1_q04", "wr_s1_q05", "wr_s1_q06", "wr_s1_q07", "wr_s1_q08"]
+  }
+]

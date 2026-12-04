@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.khang.toeic.core.datastore.ThemeMode
 import com.khang.toeic.core.designsystem.theme.ToeicTheme
+import com.khang.toeic.navigation.ContentGate
 import com.khang.toeic.navigation.ToeicAppRoot
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -47,8 +48,11 @@ class MainActivity : ComponentActivity() {
                 onDispose {}
             }
 
+            val seedState by viewModel.seedState.collectAsStateWithLifecycle()
             ToeicTheme(darkTheme = darkTheme) {
-                ToeicAppRoot()
+                ContentGate(state = seedState, onRetry = viewModel::seed) {
+                    ToeicAppRoot()
+                }
             }
         }
     }

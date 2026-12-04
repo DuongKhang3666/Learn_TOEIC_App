@@ -28,4 +28,29 @@
     <string name="theme_light">Sáng</string>
     <string name="theme_dark">Tối</string>
     <string name="app_version">Phiên bản %1$s</string>
+    <string name="settings_debug_data">Dữ liệu nội dung (debug)</string>
+
+    <!-- Content seeding -->
+    <string name="seed_loading">Đang chuẩn bị nội dung học…</string>
+    <string name="seed_error_title">Không nạp được nội dung</string>
+    <string name="action_retry">Thử lại</string>
+
+    <!-- Debug data screen -->
+    <string name="debug_title">Dữ liệu nội dung</string>
+    <string name="debug_content_version">Phiên bản nội dung: %1$s</string>
+    <string name="debug_seed_state">Trạng thái nạp: %1$s</string>
+    <string name="debug_reseed">Nạp lại nội dung</string>
+    <string name="debug_questions_by_part">Số câu hỏi theo Part</string>
+    <string name="debug_part_count">Part %1$d: %2$d câu</string>
+    <string name="debug_vocab">Từ vựng: %1$d từ</string>
+    <string name="debug_vocab_search">Tìm từ (Anh hoặc Việt)</string>
+    <string name="debug_no_results">Không tìm thấy</string>
+    <string name="debug_other_content">Nội dung khác</string>
+    <string name="debug_grammar_count">Ngữ pháp: %1$d chủ đề</string>
+    <string name="debug_sw_count">Speaking: %1$d câu · Writing: %2$d câu</string>
+    <string name="debug_units_count">Lộ trình: %1$d unit</string>
+    <string name="debug_tests">Đề thi</string>
+    <string name="debug_preview_part">Xem nhanh Part</string>
+    <string name="debug_warnings">Cảnh báo nội dung</string>
+    <string name="debug_answer">Đáp án: %1$s</string>
 </resources>

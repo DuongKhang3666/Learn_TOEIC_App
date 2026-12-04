@@ -1,0 +1,32 @@
+package com.khang.toeic.core.di
+
+import com.khang.toeic.core.data.ContentInfoRepository
+import com.khang.toeic.core.data.DefaultContentInfoRepository
+import com.khang.toeic.core.data.DefaultGrammarRepository
+import com.khang.toeic.core.data.DefaultQuestionRepository
+import com.khang.toeic.core.data.DefaultRoadmapRepository
+import com.khang.toeic.core.data.DefaultSwTaskRepository
+import com.khang.toeic.core.data.DefaultTestRepository
+import com.khang.toeic.core.data.DefaultVocabRepository
+import com.khang.toeic.core.data.GrammarRepository
+import com.khang.toeic.core.data.QuestionRepository
+import com.khang.toeic.core.data.RoadmapRepository
+import com.khang.toeic.core.data.SwTaskRepository
+import com.khang.toeic.core.data.TestRepository
+import com.khang.toeic.core.data.VocabRepository
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+
+@Module
+@InstallIn(SingletonComponent::class)
+interface RepositoryModule {
+    @Binds fun questions(impl: DefaultQuestionRepository): QuestionRepository
+    @Binds fun vocab(impl: DefaultVocabRepository): VocabRepository
+    @Binds fun grammar(impl: DefaultGrammarRepository): GrammarRepository
+    @Binds fun swTasks(impl: DefaultSwTaskRepository): SwTaskRepository
+    @Binds fun tests(impl: DefaultTestRepository): TestRepository
+    @Binds fun roadmap(impl: DefaultRoadmapRepository): RoadmapRepository
+    @Binds fun contentInfo(impl: DefaultContentInfoRepository): ContentInfoRepository
+}

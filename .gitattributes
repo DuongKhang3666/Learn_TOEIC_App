@@ -1,0 +1,7 @@
+# Keep LF in the repo and working tree (files are written with LF); Windows scripts keep CRLF.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+*.webp binary
+*.mp3 binary

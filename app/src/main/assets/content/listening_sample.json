@@ -1,0 +1,519 @@
+[
+  {
+    "id": "p1_g0001", "part": 1, "topic": "office", "difficulty": 1,
+    "imageDescription": "A woman is typing on a laptop at a desk near a window. A coffee mug and a stack of folders are next to the laptop.",
+    "questions": [{
+      "id": "p1_g0001_q1",
+      "options": ["She's opening a window.", "She's using a computer.", "She's drinking from a mug.", "She's filing some folders in a cabinet."],
+      "answer": 1,
+      "explanationVi": "Người phụ nữ đang gõ phím trên laptop → \"using a computer\" (paraphrase của typing on a laptop). (A) cửa sổ có trong ảnh nhưng cô không mở; (C) có cốc nhưng cô không uống; (D) tập hồ sơ nằm trên bàn, không được cất vào tủ.",
+      "skillTag": "listening.photo_action", "trapTag": "related_object", "difficulty": 1,
+      "keyVocab": ["folder", "file", "cabinet"]
+    }]
+  },
+  {
+    "id": "p1_g0002", "part": 1, "topic": "construction", "difficulty": 2,
+    "imageDescription": "Two workers wearing helmets are carrying a long wooden plank across a construction site.",
+    "questions": [{
+      "id": "p1_g0002_q1",
+      "options": ["Some workers are carrying a board.", "Some workers are taking off their helmets.", "A building is being demolished.", "Some boards are stacked against a wall."],
+      "answer": 0,
+      "explanationVi": "Hai công nhân đang khiêng tấm ván gỗ dài → \"carrying a board\" (board = plank). (B) họ đang đội mũ, không tháo ra; (C) không có cảnh phá dỡ; (D) tấm ván đang được khiêng chứ không xếp dựa vào tường.",
+      "skillTag": "listening.photo_action", "trapTag": "wrong_action", "difficulty": 2,
+      "keyVocab": ["plank", "board", "demolish", "stack"]
+    }]
+  },
+  {
+    "id": "p1_g0003", "part": 1, "topic": "restaurant", "difficulty": 2,
+    "imageDescription": "A waiter is pouring water into glasses on a table set for two. The chairs at the table are empty.",
+    "questions": [{
+      "id": "p1_g0003_q1",
+      "options": ["Some diners are looking at a menu.", "A table is being cleared.", "A server is filling some glasses.", "Some chairs have been stacked on the table."],
+      "answer": 2,
+      "explanationVi": "Người phục vụ (server = waiter) đang rót nước vào ly → \"filling some glasses\". (A) ghế trống, không có thực khách; (B) bàn đang được bày, không phải dọn; (D) ghế không được xếp chồng lên bàn.",
+      "skillTag": "listening.photo_action", "trapTag": "wrong_action", "difficulty": 2,
+      "keyVocab": ["diner", "server", "clear a table"]
+    }]
+  },
+  {
+    "id": "p1_g0004", "part": 1, "topic": "street", "difficulty": 3,
+    "imageDescription": "Several bicycles are parked in a row along a metal rack on a sidewalk. There are no people in the picture.",
+    "questions": [{
+      "id": "p1_g0004_q1",
+      "options": ["Some people are riding bicycles.", "A bicycle is being repaired.", "The sidewalk is crowded with pedestrians.", "Some bicycles have been lined up next to each other."],
+      "answer": 3,
+      "explanationVi": "Ảnh không có người, chỉ có xe đạp xếp thành hàng → câu bị động hoàn thành \"have been lined up\" mô tả trạng thái. (A), (C) nhắc tới người — sai vì ảnh không có ai; (B) \"is being repaired\" cần có người đang sửa.",
+      "skillTag": "listening.photo_state", "trapTag": "no_people_passive", "difficulty": 3,
+      "keyVocab": ["rack", "pedestrian", "line up"]
+    }]
+  },
+  {
+    "id": "p1_g0005", "part": 1, "topic": "library", "difficulty": 2,
+    "imageDescription": "A man is standing on a ladder and placing a book on a high shelf in a library.",
+    "questions": [{
+      "id": "p1_g0005_q1",
+      "options": ["A man is reaching toward a shelf.", "A man is reading at a table.", "A ladder is being folded up.", "Some books are scattered on the floor."],
+      "answer": 0,
+      "explanationVi": "Người đàn ông đứng trên thang, với tay đặt sách lên kệ cao → \"reaching toward a shelf\". (B) anh không ngồi đọc; (C) thang đang được dùng, không gấp lại; (D) sách không vương vãi dưới sàn.",
+      "skillTag": "listening.photo_action", "trapTag": "related_object", "difficulty": 2,
+      "keyVocab": ["reach", "shelf", "scatter", "fold up"]
+    }]
+  },
+  {
+    "id": "p1_g0006", "part": 1, "topic": "meeting", "difficulty": 2,
+    "imageDescription": "Several people are seated around a conference table, looking at a chart projected on a screen.",
+    "questions": [{
+      "id": "p1_g0006_q1",
+      "options": ["Some people are setting up a projector.", "A group is watching a presentation.", "A man is drawing a chart on a whiteboard.", "The participants are leaving the room."],
+      "answer": 1,
+      "explanationVi": "Mọi người ngồi quanh bàn nhìn biểu đồ chiếu trên màn hình → \"watching a presentation\". (A) máy chiếu đã hoạt động, không ai lắp đặt; (C) biểu đồ được chiếu, không ai vẽ; (D) mọi người đang ngồi, không rời phòng.",
+      "skillTag": "listening.photo_action", "trapTag": "related_object", "difficulty": 2,
+      "keyVocab": ["conference table", "set up", "participant"]
+    }]
+  },
+  {
+    "id": "p1_g0007", "part": 1, "topic": "harbor", "difficulty": 3,
+    "imageDescription": "Boats are tied to a wooden dock. The water is calm and there is no one on the dock.",
+    "questions": [{
+      "id": "p1_g0007_q1",
+      "options": ["Some passengers are boarding a ship.", "A dock is being painted.", "Some boats are docked in a harbor.", "Some fishermen are pulling in nets."],
+      "answer": 2,
+      "explanationVi": "Ảnh không có người, thuyền neo ở cầu tàu → \"boats are docked\". (A), (D) có người — sai; (B) \"is being painted\" cần có người đang sơn.",
+      "skillTag": "listening.photo_state", "trapTag": "no_people_passive", "difficulty": 3,
+      "keyVocab": ["dock", "harbor", "board"]
+    }]
+  },
+  {
+    "id": "p1_g0008", "part": 1, "topic": "shopping", "difficulty": 2,
+    "imageDescription": "A woman is trying on a jacket in front of a mirror in a clothing store.",
+    "questions": [{
+      "id": "p1_g0008_q1",
+      "options": ["She's folding some clothes.", "She's paying at the counter.", "She's hanging a mirror on the wall.", "She's trying on a garment."],
+      "answer": 3,
+      "explanationVi": "Cô ấy đang mặc thử áo khoác → \"trying on a garment\" (garment = món quần áo, từ khái quát hay dùng để paraphrase). (A) không gấp đồ; (B) không ở quầy thanh toán; (C) gương đã ở đó, cô không treo gương.",
+      "skillTag": "listening.photo_action", "trapTag": "related_object", "difficulty": 2,
+      "keyVocab": ["try on", "garment", "fold"]
+    }]
+  },
+  {
+    "id": "p1_g0009", "part": 1, "topic": "kitchen", "difficulty": 1,
+    "imageDescription": "A man wearing an apron is chopping vegetables on a cutting board in a kitchen.",
+    "questions": [{
+      "id": "p1_g0009_q1",
+      "options": ["A man is cutting some food.", "A man is washing some dishes.", "Some vegetables are being planted.", "A man is tying an apron."],
+      "answer": 0,
+      "explanationVi": "Người đàn ông đang thái rau → \"cutting some food\". (D) là bẫy: anh ấy đang MẶC tạp dề (wearing — trạng thái), không phải đang BUỘC tạp dề (tying — hành động). (B), (C) sai hành động.",
+      "skillTag": "listening.photo_action", "trapTag": "wearing_vs_putting_on", "difficulty": 1,
+      "keyVocab": ["chop", "apron", "cutting board"]
+    }]
+  },
+  {
+    "id": "p1_g0010", "part": 1, "topic": "transportation", "difficulty": 1,
+    "imageDescription": "A woman is waiting at a bus stop and checking her phone. A bus is approaching in the distance.",
+    "questions": [{
+      "id": "p1_g0010_q1",
+      "options": ["A woman is getting off a bus.", "A woman is looking at her phone.", "A bus driver is collecting tickets.", "A woman is crossing the street."],
+      "answer": 1,
+      "explanationVi": "Cô ấy đang xem điện thoại ở trạm xe buýt → \"looking at her phone\". (A) cô chưa lên/xuống xe; (C) không thấy tài xế; (D) cô đứng chờ, không băng qua đường.",
+      "skillTag": "listening.photo_action", "trapTag": "wrong_action", "difficulty": 1,
+      "keyVocab": ["get off", "approach", "cross"]
+    }]
+  },
+
+  {
+    "id": "p2_g0001", "part": 2, "topic": "office", "difficulty": 1,
+    "transcript": [{"speaker": "W", "accent": "US", "text": "When does the training session start?"}],
+    "translationVi": "Buổi đào tạo bắt đầu khi nào?",
+    "questions": [{
+      "id": "p2_g0001_q1",
+      "options": ["In the main conference room.", "At nine thirty tomorrow.", "Yes, I trained him."],
+      "answer": 1,
+      "explanationVi": "Câu hỏi When → cần thời gian: \"At nine thirty tomorrow\". (A) trả lời Where; (C) câu hỏi Wh- không trả lời Yes/No, và lặp âm \"train\" để gây nhiễu.",
+      "skillTag": "listening.wh_question", "trapTag": "repeated_word", "difficulty": 1
+    }]
+  },
+  {
+    "id": "p2_g0002", "part": 2, "topic": "marketing", "difficulty": 2,
+    "transcript": [{"speaker": "M", "accent": "UK", "text": "Who's in charge of the new marketing campaign?"}],
+    "translationVi": "Ai phụ trách chiến dịch marketing mới?",
+    "questions": [{
+      "id": "p2_g0002_q1",
+      "options": ["Ms. Tanaka is leading it.", "It's a new market.", "No, I didn't charge it."],
+      "answer": 0,
+      "explanationVi": "Who → cần người: \"Ms. Tanaka is leading it\" (leading = in charge). (B) lặp âm market/marketing; (C) Yes/No sai dạng câu hỏi và lặp \"charge\" với nghĩa khác (sạc/tính phí).",
+      "skillTag": "listening.wh_question", "trapTag": "similar_sound", "difficulty": 2,
+      "keyVocab": ["in charge of", "campaign"]
+    }]
+  },
+  {
+    "id": "p2_g0003", "part": 2, "topic": "office", "difficulty": 1,
+    "transcript": [{"speaker": "W", "accent": "AU", "text": "Where should I put these boxes?"}],
+    "translationVi": "Tôi nên để mấy cái thùng này ở đâu?",
+    "questions": [{
+      "id": "p2_g0003_q1",
+      "options": ["Because they're heavy.", "Several boxes of paper.", "Just leave them by the door."],
+      "answer": 2,
+      "explanationVi": "Where → cần nơi chốn: \"by the door\". (A) trả lời Why; (B) lặp từ \"boxes\" nhưng không trả lời vị trí.",
+      "skillTag": "listening.wh_question", "trapTag": "repeated_word", "difficulty": 1
+    }]
+  },
+  {
+    "id": "p2_g0004", "part": 2, "topic": "office", "difficulty": 2,
+    "transcript": [{"speaker": "M", "accent": "US", "text": "Would you like me to send you the report?"}],
+    "translationVi": "Bạn có muốn tôi gửi bản báo cáo cho bạn không?",
+    "questions": [{
+      "id": "p2_g0004_q1",
+      "options": ["Yes, that would be helpful.", "It was a long report.", "I sent it to the printer."],
+      "answer": 0,
+      "explanationVi": "Đây là lời đề nghị giúp đỡ (Would you like me to...?) → đáp lại bằng chấp nhận/từ chối: \"Yes, that would be helpful.\" (B), (C) lặp từ report/send nhưng không đáp lại lời đề nghị.",
+      "skillTag": "listening.offer_request", "trapTag": "repeated_word", "difficulty": 2
+    }]
+  },
+  {
+    "id": "p2_g0005", "part": 2, "topic": "travel", "difficulty": 2,
+    "transcript": [{"speaker": "W", "accent": "CA", "text": "Why was the flight delayed?"}],
+    "translationVi": "Tại sao chuyến bay bị hoãn?",
+    "questions": [{
+      "id": "p2_g0005_q1",
+      "options": ["Gate fourteen.", "There was a storm in Chicago.", "About two hours ago."],
+      "answer": 1,
+      "explanationVi": "Why → cần lý do. Đáp án không nhất thiết có \"because\": \"There was a storm in Chicago\" là lý do. (A) trả lời Where; (C) trả lời When.",
+      "skillTag": "listening.wh_question", "trapTag": "related_topic", "difficulty": 2
+    }]
+  },
+  {
+    "id": "p2_g0006", "part": 2, "topic": "office", "difficulty": 2,
+    "transcript": [{"speaker": "M", "accent": "UK", "text": "How often do you check your e-mail?"}],
+    "translationVi": "Bạn kiểm tra e-mail bao lâu một lần?",
+    "questions": [{
+      "id": "p2_g0006_q1",
+      "options": ["At least three times a day.", "It's a new account.", "Check the box on the left."],
+      "answer": 0,
+      "explanationVi": "How often → hỏi tần suất: \"three times a day\". (B) liên quan chủ đề e-mail nhưng không trả lời; (C) lặp từ \"check\".",
+      "skillTag": "listening.wh_question", "trapTag": "repeated_word", "difficulty": 2
+    }]
+  },
+  {
+    "id": "p2_g0007", "part": 2, "topic": "meeting", "difficulty": 3,
+    "transcript": [{"speaker": "W", "accent": "US", "text": "Isn't the budget meeting on Thursday?"}],
+    "translationVi": "Cuộc họp ngân sách là vào thứ Năm phải không?",
+    "questions": [{
+      "id": "p2_g0007_q1",
+      "options": ["The budget was approved.", "On the fourth floor.", "No, it was moved to Friday."],
+      "answer": 2,
+      "explanationVi": "Câu hỏi phủ định (Isn't...?) trả lời như câu hỏi thường: \"No, it was moved to Friday\" (không, đã dời sang thứ Sáu). (A) lặp từ budget; (B) trả lời Where.",
+      "skillTag": "listening.negative_question", "trapTag": "repeated_word", "difficulty": 3
+    }]
+  },
+  {
+    "id": "p2_g0008", "part": 2, "topic": "restaurant", "difficulty": 3,
+    "transcript": [{"speaker": "M", "accent": "AU", "text": "Should we take a taxi or walk to the restaurant?"}],
+    "translationVi": "Chúng ta nên đi taxi hay đi bộ tới nhà hàng?",
+    "questions": [{
+      "id": "p2_g0008_q1",
+      "options": ["It's only five minutes away on foot.", "Yes, a table for four.", "I'll take the soup."],
+      "answer": 0,
+      "explanationVi": "Câu hỏi lựa chọn (A or B) → không trả lời Yes/No. \"It's only five minutes away on foot\" ngầm chọn đi bộ. (B) Yes/No sai dạng; (C) dùng \"take\" với nghĩa khác (gọi món).",
+      "skillTag": "listening.choice_question", "trapTag": "similar_word_different_meaning", "difficulty": 3
+    }]
+  },
+  {
+    "id": "p2_g0009", "part": 2, "topic": "office", "difficulty": 3,
+    "transcript": [{"speaker": "W", "accent": "UK", "text": "The printer on our floor is out of order again."}],
+    "translationVi": "Máy in ở tầng mình lại hỏng nữa rồi.",
+    "questions": [{
+      "id": "p2_g0009_q1",
+      "options": ["Twenty copies, please.", "I'll call the technician right away.", "In alphabetical order."],
+      "answer": 1,
+      "explanationVi": "Câu trần thuật nêu vấn đề → đáp lại bằng giải pháp: \"I'll call the technician\". (A) liên quan máy in nhưng không phù hợp; (C) lặp từ \"order\" với nghĩa khác (thứ tự).",
+      "skillTag": "listening.statement", "trapTag": "similar_word_different_meaning", "difficulty": 3,
+      "keyVocab": ["out of order", "technician"]
+    }]
+  },
+  {
+    "id": "p2_g0010", "part": 2, "topic": "contracts", "difficulty": 4,
+    "transcript": [{"speaker": "M", "accent": "US", "text": "Could you review the contract before lunch?"}],
+    "translationVi": "Bạn có thể xem lại hợp đồng trước bữa trưa không?",
+    "questions": [{
+      "id": "p2_g0010_q1",
+      "options": ["The lunch menu is on the table.", "A two-year contract.", "I'm afraid I have meetings until noon."],
+      "answer": 2,
+      "explanationVi": "Đáp án gián tiếp: \"I'm afraid I have meetings until noon\" = từ chối khéo vì bận đến trưa. Đây là dạng khó và rất hay gặp. (A) lặp \"lunch\"; (B) lặp \"contract\".",
+      "skillTag": "listening.offer_request", "trapTag": "repeated_word", "difficulty": 4
+    }]
+  },
+
+  {
+    "id": "p3_g0001", "part": 3, "topic": "office", "difficulty": 2,
+    "transcript": [
+      {"speaker": "W", "accent": "US", "text": "Hi Daniel, this is Grace from the front office. We're running low on printer paper, and the supplier we normally use just told me they won't be able to deliver until next Wednesday."},
+      {"speaker": "M", "accent": "UK", "text": "Next Wednesday? That's a problem. We need to print the handouts for Monday's client workshop."},
+      {"speaker": "W", "accent": "US", "text": "That's what I thought. There's an office supply store two blocks away. I could pick up a few boxes during my lunch break."},
+      {"speaker": "M", "accent": "UK", "text": "That would be great. Just keep the receipt so accounting can reimburse you."}
+    ],
+    "translationVi": "W: Chào Daniel, Grace ở văn phòng lễ tân đây. Mình sắp hết giấy in, mà nhà cung cấp quen vừa báo phải đến thứ Tư tuần sau mới giao được.\nM: Thứ Tư tuần sau à? Vậy thì có vấn đề. Mình cần in tài liệu cho buổi hội thảo với khách hàng vào thứ Hai.\nW: Mình cũng nghĩ vậy. Cách đây hai dãy nhà có một cửa hàng văn phòng phẩm. Mình có thể mua vài thùng vào giờ nghỉ trưa.\nM: Tuyệt quá. Nhớ giữ hóa đơn để phòng kế toán hoàn tiền cho bạn nhé.",
+    "questions": [
+      {
+        "id": "p3_g0001_q1", "stem": "What problem does the woman mention?",
+        "options": ["A printer is broken.", "A delivery will be late.", "A workshop has been canceled.", "A client has complained."],
+        "answer": 1,
+        "explanationVi": "\"the supplier ... won't be able to deliver until next Wednesday\" → giao hàng sẽ trễ. (A) chỉ thiếu giấy, máy in không hỏng.",
+        "skillTag": "listening.detail", "trapTag": "related_object", "difficulty": 2
+      },
+      {
+        "id": "p3_g0001_q2", "stem": "What event is scheduled for Monday?",
+        "options": ["A client workshop", "A budget meeting", "A staff orientation", "A product launch"],
+        "answer": 0,
+        "explanationVi": "Người đàn ông nói \"the handouts for Monday's client workshop\".",
+        "skillTag": "listening.detail", "difficulty": 1
+      },
+      {
+        "id": "p3_g0001_q3", "stem": "What does the man ask the woman to do?",
+        "options": ["Contact the supplier", "Print some handouts", "Keep a receipt", "Change a meeting time"],
+        "answer": 2,
+        "explanationVi": "\"Just keep the receipt so accounting can reimburse you\" → yêu cầu giữ hóa đơn. Câu hỏi \"ask ... to do\" thường có đáp án ở lượt nói cuối của người được nhắc tới.",
+        "skillTag": "listening.request", "difficulty": 2,
+        "keyVocab": ["receipt", "reimburse", "supplier"]
+      }
+    ]
+  },
+  {
+    "id": "p3_g0002", "part": 3, "topic": "travel", "difficulty": 3,
+    "transcript": [
+      {"speaker": "M", "accent": "AU", "text": "Good afternoon, Harbor View Hotel. How can I help you?"},
+      {"speaker": "W", "accent": "UK", "text": "Hello, I booked a room for three nights starting on the twelfth, but my conference schedule has changed. Could I arrive one day earlier, on the eleventh?"},
+      {"speaker": "M", "accent": "AU", "text": "Let me check. Yes, we have a room available on the eleventh, but it's a different room type, with a view of the garden instead of the sea. It's also a little cheaper."},
+      {"speaker": "W", "accent": "UK", "text": "That's fine. I'd rather save some money anyway."},
+      {"speaker": "M", "accent": "AU", "text": "All right. I'll update your booking and send you a new confirmation e-mail."}
+    ],
+    "translationVi": "M: Chào buổi chiều, khách sạn Harbor View xin nghe.\nW: Chào anh, tôi đã đặt phòng ba đêm từ ngày 12, nhưng lịch hội nghị của tôi thay đổi. Tôi có thể đến sớm một ngày, vào ngày 11 được không?\nM: Để tôi kiểm tra. Vâng, ngày 11 còn phòng, nhưng là loại phòng khác, nhìn ra vườn thay vì biển. Giá cũng rẻ hơn một chút.\nW: Được thôi. Dù sao tôi cũng muốn tiết kiệm.\nM: Vâng. Tôi sẽ cập nhật đặt phòng và gửi e-mail xác nhận mới cho chị.",
+    "questions": [
+      {
+        "id": "p3_g0002_q1", "stem": "Why is the woman calling?",
+        "options": ["To cancel a reservation", "To ask about conference rooms", "To complain about a room", "To change her arrival date"],
+        "answer": 3,
+        "explanationVi": "\"Could I arrive one day earlier, on the eleventh?\" → đổi ngày đến. (B) nhắc tới \"conference\" để gây nhiễu.",
+        "skillTag": "listening.purpose", "trapTag": "repeated_word", "difficulty": 2
+      },
+      {
+        "id": "p3_g0002_q2", "stem": "What does the man say about the available room?",
+        "options": ["It is on the top floor.", "It overlooks a garden.", "It has two beds.", "It is being renovated."],
+        "answer": 1,
+        "explanationVi": "\"with a view of the garden\" được paraphrase thành \"overlooks a garden\" (nhìn ra vườn).",
+        "skillTag": "listening.paraphrase", "difficulty": 3,
+        "keyVocab": ["overlook", "view"]
+      },
+      {
+        "id": "p3_g0002_q3", "stem": "What will the man most likely do next?",
+        "options": ["Send a confirmation", "Call a manager", "Upgrade a room", "Process a refund"],
+        "answer": 0,
+        "explanationVi": "\"I'll update your booking and send you a new confirmation e-mail\" → gửi xác nhận.",
+        "skillTag": "listening.next_action", "difficulty": 2
+      }
+    ]
+  },
+  {
+    "id": "p3_g0003", "part": 3, "topic": "travel", "difficulty": 3,
+    "graphic": {
+      "title": "Airport Shuttle Departures",
+      "columns": ["Bus", "Departure", "Arrival at Airport"],
+      "rows": [["Bus 1", "7:15", "8:00"], ["Bus 2", "7:45", "8:30"], ["Bus 3", "8:15", "9:00"], ["Bus 4", "8:45", "9:30"]]
+    },
+    "transcript": [
+      {"speaker": "M", "accent": "US", "text": "Linda, our flight to Denver leaves at ten fifteen, right? Which shuttle should we take to the airport?"},
+      {"speaker": "W", "accent": "CA", "text": "We need to be there at least ninety minutes before departure because we're checking bags. So we have to arrive by eight forty-five."},
+      {"speaker": "M", "accent": "US", "text": "Then the one that gets there at eight thirty should work. That gives us a little extra time."},
+      {"speaker": "W", "accent": "CA", "text": "Good idea. I'll book two seats online now, since the morning buses fill up fast."}
+    ],
+    "translationVi": "M: Linda, chuyến bay đi Denver của mình cất cánh lúc 10:15 đúng không? Mình nên đi xe đưa đón nào ra sân bay?\nW: Mình cần có mặt ít nhất 90 phút trước giờ bay vì phải ký gửi hành lý. Vậy phải đến trước 8:45.\nM: Thế thì chuyến tới nơi lúc 8:30 là được. Mình còn dư chút thời gian.\nW: Ý hay. Mình sẽ đặt hai chỗ trên mạng ngay, vì xe buổi sáng kín chỗ nhanh lắm.",
+    "questions": [
+      {
+        "id": "p3_g0003_q1", "stem": "Where are the speakers going?",
+        "options": ["To a train station", "To a client's office", "To an airport", "To a hotel"],
+        "answer": 2,
+        "explanationVi": "\"Which shuttle should we take to the airport?\"",
+        "skillTag": "listening.detail", "difficulty": 1
+      },
+      {
+        "id": "p3_g0003_q2", "stem": "Look at the graphic. Which bus will the speakers most likely take?",
+        "options": ["Bus 1", "Bus 2", "Bus 3", "Bus 4"],
+        "answer": 1,
+        "explanationVi": "Người đàn ông chọn chuyến \"gets there at eight thirty\" → bảng cho thấy Bus 2 đến lúc 8:30. Câu hỏi graphic luôn yêu cầu nối thông tin nghe được với bảng; thông tin được nói ra (8:30) khác với thông tin cần chọn (tên xe).",
+        "skillTag": "listening.graphic", "difficulty": 3
+      },
+      {
+        "id": "p3_g0003_q3", "stem": "What will the woman do next?",
+        "options": ["Call a taxi", "Check a flight status", "Print boarding passes", "Reserve seats"],
+        "answer": 3,
+        "explanationVi": "\"I'll book two seats online now\" → book = reserve (đặt chỗ).",
+        "skillTag": "listening.next_action", "difficulty": 2,
+        "keyVocab": ["book", "reserve", "check bags"]
+      }
+    ]
+  },
+  {
+    "id": "p3_g0004", "part": 3, "topic": "technology", "difficulty": 3,
+    "transcript": [
+      {"speaker": "W", "accent": "US", "text": "Kenji, have you started using the new project management software yet?"},
+      {"speaker": "M", "accent": "US", "text": "I tried, but I couldn't figure out how to assign tasks to other team members. The menus are pretty confusing."},
+      {"speaker": "W", "accent": "US", "text": "I had the same trouble at first. The IT department is holding a short training session on Thursday afternoon. You should sign up."},
+      {"speaker": "M", "accent": "US", "text": "Thanks, I will. Do you know if they'll record it? I have a client call at two o'clock that day."},
+      {"speaker": "W", "accent": "US", "text": "I'm not sure. You could ask Maria in IT. She's organizing it."}
+    ],
+    "translationVi": "W: Kenji, anh đã bắt đầu dùng phần mềm quản lý dự án mới chưa?\nM: Tôi có thử, nhưng không biết cách giao việc cho các thành viên khác. Menu khá rối.\nW: Lúc đầu tôi cũng gặp khó khăn y vậy. Phòng IT sẽ tổ chức buổi đào tạo ngắn chiều thứ Năm. Anh nên đăng ký.\nM: Cảm ơn, tôi sẽ đăng ký. Chị có biết họ có ghi hình lại không? Hôm đó tôi có cuộc gọi với khách lúc 2 giờ.\nW: Tôi không chắc. Anh có thể hỏi Maria bên IT, cô ấy là người tổ chức.",
+    "questions": [
+      {
+        "id": "p3_g0004_q1", "stem": "What are the speakers mainly discussing?",
+        "options": ["A new software program", "A team reorganization", "A client presentation", "A computer repair"],
+        "answer": 0,
+        "explanationVi": "Câu mở đầu nói về \"the new project management software\" — chủ đề chính thường nằm ở 1–2 câu đầu.",
+        "skillTag": "listening.main_idea", "difficulty": 2
+      },
+      {
+        "id": "p3_g0004_q2", "stem": "What problem does the man mention?",
+        "options": ["He forgot a password.", "He cannot assign tasks.", "His computer is slow.", "He missed a deadline."],
+        "answer": 1,
+        "explanationVi": "\"I couldn't figure out how to assign tasks to other team members.\"",
+        "skillTag": "listening.detail", "difficulty": 2
+      },
+      {
+        "id": "p3_g0004_q3", "stem": "Why does the woman suggest contacting Maria?",
+        "options": ["To reschedule a client call", "To request a new computer", "To get information about a recording", "To report a software error"],
+        "answer": 2,
+        "explanationVi": "Người đàn ông hỏi buổi đào tạo có được ghi hình không; người phụ nữ không chắc và gợi ý hỏi Maria → để biết thông tin về bản ghi hình.",
+        "skillTag": "listening.inference", "difficulty": 4,
+        "keyVocab": ["figure out", "assign", "sign up"]
+      }
+    ]
+  },
+
+  {
+    "id": "p4_g0001", "part": 4, "topic": "health", "difficulty": 2,
+    "transcript": [
+      {"speaker": "W", "accent": "UK", "text": "Hello, this message is for Mr. Robert Fields. This is Anna from Greenway Dental Clinic, calling to remind you of your appointment tomorrow at ten A.M. with Dr. Patel. Please arrive fifteen minutes early to fill out a short health form. Also, our parking lot is being repaved this week, so you'll need to park on Elm Street. If you need to reschedule, please call us back at 555-0192. Thank you."}
+    ],
+    "translationVi": "Xin chào, đây là tin nhắn gửi ông Robert Fields. Tôi là Anna ở Phòng khám Nha khoa Greenway, gọi để nhắc ông về cuộc hẹn lúc 10 giờ sáng mai với bác sĩ Patel. Vui lòng đến sớm 15 phút để điền một mẫu khai sức khỏe ngắn. Ngoài ra, bãi đỗ xe của chúng tôi đang được trải nhựa lại trong tuần này, nên ông cần đỗ xe ở phố Elm. Nếu cần đổi lịch, vui lòng gọi lại số 555-0192. Cảm ơn ông.",
+    "questions": [
+      {
+        "id": "p4_g0001_q1", "stem": "What is the purpose of the call?",
+        "options": ["To confirm a payment", "To remind a patient of an appointment", "To announce a new doctor", "To request medical records"],
+        "answer": 1,
+        "explanationVi": "\"calling to remind you of your appointment\" — mục đích cuộc gọi thường được nói ngay sau phần giới thiệu.",
+        "skillTag": "listening.purpose", "difficulty": 1
+      },
+      {
+        "id": "p4_g0001_q2", "stem": "Why should the listener arrive early?",
+        "options": ["To complete a form", "To meet a new dentist", "To find a parking space", "To pick up a prescription"],
+        "answer": 0,
+        "explanationVi": "\"arrive fifteen minutes early to fill out a short health form\" → fill out = complete.",
+        "skillTag": "listening.paraphrase", "difficulty": 2
+      },
+      {
+        "id": "p4_g0001_q3", "stem": "What does the speaker say about the parking lot?",
+        "options": ["It is free for patients.", "It closes early.", "It is being repaired.", "It has moved to a new location."],
+        "answer": 2,
+        "explanationVi": "\"our parking lot is being repaved\" (trải nhựa lại) → đang được sửa chữa. (D) bẫy: chỉ phải đỗ ở phố khác tạm thời, bãi xe không chuyển đi.",
+        "skillTag": "listening.paraphrase", "difficulty": 3,
+        "keyVocab": ["repave", "reschedule", "fill out"]
+      }
+    ]
+  },
+  {
+    "id": "p4_g0002", "part": 4, "topic": "shopping", "difficulty": 2,
+    "transcript": [
+      {"speaker": "M", "accent": "US", "text": "Attention, shoppers. Thank you for shopping at Fresh Market. For the next thirty minutes, all bakery items will be twenty percent off. That includes our freshly baked breads, muffins, and cakes. Also, don't forget that our store will be closing early today, at six P.M., because of the national holiday. We'll return to our regular hours tomorrow morning at eight. If you haven't joined our rewards program yet, you can sign up at any checkout counter and receive a free reusable bag."}
+    ],
+    "translationVi": "Quý khách chú ý. Cảm ơn quý khách đã mua sắm tại Fresh Market. Trong 30 phút tới, tất cả sản phẩm bánh sẽ được giảm 20%, bao gồm bánh mì, bánh muffin và bánh ngọt mới ra lò. Ngoài ra, xin lưu ý cửa hàng hôm nay sẽ đóng cửa sớm lúc 6 giờ chiều do ngày lễ quốc gia. Ngày mai chúng tôi mở cửa lại bình thường từ 8 giờ sáng. Nếu quý khách chưa tham gia chương trình tích điểm, có thể đăng ký tại bất kỳ quầy thanh toán nào và nhận một túi tái sử dụng miễn phí.",
+    "questions": [
+      {
+        "id": "p4_g0002_q1", "stem": "Where is the announcement being made?",
+        "options": ["At a bakery school", "At a restaurant", "At a bank", "At a grocery store"],
+        "answer": 3,
+        "explanationVi": "\"Attention, shoppers... Fresh Market\", có quầy bánh, quầy thanh toán → siêu thị/cửa hàng thực phẩm. (A) bẫy từ \"bakery\".",
+        "skillTag": "listening.location", "trapTag": "repeated_word", "difficulty": 2
+      },
+      {
+        "id": "p4_g0002_q2", "stem": "Why will the store close early?",
+        "options": ["Because of a holiday", "Because of a staff meeting", "Because of maintenance work", "Because of bad weather"],
+        "answer": 0,
+        "explanationVi": "\"closing early today ... because of the national holiday\".",
+        "skillTag": "listening.detail", "difficulty": 1
+      },
+      {
+        "id": "p4_g0002_q3", "stem": "What can listeners receive at the checkout counter?",
+        "options": ["A discount coupon", "A free bag", "A store map", "A product sample"],
+        "answer": 1,
+        "explanationVi": "\"sign up at any checkout counter and receive a free reusable bag\".",
+        "skillTag": "listening.detail", "difficulty": 2,
+        "keyVocab": ["rewards program", "checkout counter", "reusable"]
+      }
+    ]
+  },
+  {
+    "id": "p4_g0003", "part": 4, "topic": "sales", "difficulty": 4,
+    "graphic": {
+      "title": "Quarterly Sales by Region (units)",
+      "columns": ["Region", "Units sold"],
+      "rows": [["North", "4,200"], ["South", "3,100"], ["East", "5,600"], ["West", "2,400"]]
+    },
+    "transcript": [
+      {"speaker": "W", "accent": "AU", "text": "Good morning, everyone. Before we start, I'd like to share last quarter's sales figures. As you can see on this chart, our East region had another excellent quarter. However, I'm concerned about the region with the lowest sales. We've lost two major retail customers there, so next month I'm sending a team to meet with local store owners and find out how we can win them back. I'd also like each regional manager to submit an updated sales plan by Friday."}
+    ],
+    "translationVi": "Chào buổi sáng mọi người. Trước khi bắt đầu, tôi muốn chia sẻ số liệu bán hàng quý trước. Như các bạn thấy trên biểu đồ, khu vực phía Đông lại có một quý rất tốt. Tuy nhiên, tôi lo ngại về khu vực có doanh số thấp nhất. Chúng ta đã mất hai khách hàng bán lẻ lớn ở đó, nên tháng sau tôi sẽ cử một nhóm đến gặp các chủ cửa hàng địa phương để tìm cách lấy lại họ. Tôi cũng muốn mỗi quản lý khu vực nộp kế hoạch bán hàng cập nhật trước thứ Sáu.",
+    "questions": [
+      {
+        "id": "p4_g0003_q1", "stem": "Who most likely is the speaker?",
+        "options": ["A sales director", "A store owner", "A software engineer", "A job applicant"],
+        "answer": 0,
+        "explanationVi": "Người nói trình bày số liệu bán hàng, cử nhóm đi gặp khách và giao việc cho các quản lý khu vực → giám đốc kinh doanh. (B) bẫy: \"store owners\" là người mà nhóm sẽ đi gặp.",
+        "skillTag": "listening.speaker_identity", "trapTag": "repeated_word", "difficulty": 3
+      },
+      {
+        "id": "p4_g0003_q2", "stem": "Look at the graphic. Which region is the speaker concerned about?",
+        "options": ["North", "South", "East", "West"],
+        "answer": 3,
+        "explanationVi": "\"concerned about the region with the lowest sales\" → bảng: West thấp nhất (2,400). (C) East được nhắc tên nhưng là khu vực tốt.",
+        "skillTag": "listening.graphic", "trapTag": "repeated_word", "difficulty": 4
+      },
+      {
+        "id": "p4_g0003_q3", "stem": "What are regional managers asked to do?",
+        "options": ["Visit customers", "Hire new staff", "Submit a plan", "Reduce prices"],
+        "answer": 2,
+        "explanationVi": "\"I'd also like each regional manager to submit an updated sales plan by Friday.\" (A) là việc của nhóm được cử đi, không phải của các quản lý.",
+        "skillTag": "listening.request", "difficulty": 3,
+        "keyVocab": ["figures", "retail", "win back"]
+      }
+    ]
+  },
+  {
+    "id": "p4_g0004", "part": 4, "topic": "business_news", "difficulty": 3,
+    "transcript": [
+      {"speaker": "M", "accent": "CA", "text": "You're listening to Business Today on Radio 98. In local news, Lakeside Motors announced yesterday that it will open a new manufacturing plant in Riverton next spring. The company says the plant will create about four hundred jobs, mostly in assembly and quality control. Riverton's mayor welcomed the news, saying it will help the town's economy grow. Lakeside will hold a job fair at the Riverton Community Center on March third for anyone interested in applying. Stay tuned. After a short break, we'll have the weekend weather forecast."}
+    ],
+    "translationVi": "Bạn đang nghe chương trình Kinh doanh Hôm nay trên Radio 98. Tin địa phương: hôm qua Lakeside Motors thông báo sẽ mở nhà máy sản xuất mới ở Riverton vào mùa xuân tới. Công ty cho biết nhà máy sẽ tạo khoảng 400 việc làm, chủ yếu ở bộ phận lắp ráp và kiểm soát chất lượng. Thị trưởng Riverton hoan nghênh tin này và cho rằng nó sẽ giúp kinh tế thị trấn phát triển. Lakeside sẽ tổ chức hội chợ việc làm tại Trung tâm Cộng đồng Riverton vào ngày 3 tháng 3 cho những ai muốn ứng tuyển. Hãy tiếp tục theo dõi. Sau giờ nghỉ ngắn là bản tin thời tiết cuối tuần.",
+    "questions": [
+      {
+        "id": "p4_g0004_q1", "stem": "What did Lakeside Motors announce?",
+        "options": ["A new car model", "A change in leadership", "The opening of a factory", "A merger with another company"],
+        "answer": 2,
+        "explanationVi": "\"will open a new manufacturing plant\" → plant = factory (nhà máy).",
+        "skillTag": "listening.paraphrase", "difficulty": 2,
+        "keyVocab": ["plant", "assembly", "quality control"]
+      },
+      {
+        "id": "p4_g0004_q2", "stem": "According to the speaker, what will take place on March third?",
+        "options": ["A city council meeting", "A job fair", "A factory tour", "A product launch"],
+        "answer": 1,
+        "explanationVi": "\"Lakeside will hold a job fair ... on March third\".",
+        "skillTag": "listening.detail", "difficulty": 2
+      },
+      {
+        "id": "p4_g0004_q3", "stem": "What will listeners hear after the break?",
+        "options": ["An interview with the mayor", "A sports report", "Traffic news", "A weather forecast"],
+        "answer": 3,
+        "explanationVi": "\"After a short break, we'll have the weekend weather forecast.\" Câu cuối của bản tin radio thường cho biết nội dung tiếp theo.",
+        "skillTag": "listening.next_action", "difficulty": 2
+      }
+    ]
+  }
+]

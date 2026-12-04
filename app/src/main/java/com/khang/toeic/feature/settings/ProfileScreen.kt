@@ -10,6 +10,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +29,7 @@ import com.khang.toeic.core.designsystem.component.PlaceholderScreen
 
 @Composable
 fun ProfileScreen(
+    onOpenDebugData: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
@@ -41,6 +43,11 @@ fun ProfileScreen(
             selected = uiState.themeMode,
             onSelect = viewModel::onThemeModeSelected,
         )
+        if (BuildConfig.DEBUG) {
+            OutlinedButton(onClick = onOpenDebugData) {
+                Text(stringResource(R.string.settings_debug_data))
+            }
+        }
         Text(
             text = stringResource(R.string.app_version, BuildConfig.VERSION_NAME),
             style = MaterialTheme.typography.bodySmall,

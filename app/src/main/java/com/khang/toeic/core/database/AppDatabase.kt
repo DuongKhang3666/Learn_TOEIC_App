@@ -1,0 +1,106 @@
+package com.khang.toeic.core.database
+
+import androidx.room.Database
+import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
+import com.khang.toeic.core.database.dao.AiUsageDao
+import com.khang.toeic.core.database.dao.AttemptDao
+import com.khang.toeic.core.database.dao.BookmarkDao
+import com.khang.toeic.core.database.dao.ContentDao
+import com.khang.toeic.core.database.dao.DailyStatDao
+import com.khang.toeic.core.database.dao.DictationDao
+import com.khang.toeic.core.database.dao.GrammarDao
+import com.khang.toeic.core.database.dao.MistakeDao
+import com.khang.toeic.core.database.dao.PlanDao
+import com.khang.toeic.core.database.dao.QuestionDao
+import com.khang.toeic.core.database.dao.RoadmapDao
+import com.khang.toeic.core.database.dao.SwResponseDao
+import com.khang.toeic.core.database.dao.SwTaskDao
+import com.khang.toeic.core.database.dao.TestDao
+import com.khang.toeic.core.database.dao.UnitProgressDao
+import com.khang.toeic.core.database.dao.VocabCardDao
+import com.khang.toeic.core.database.dao.VocabDao
+import com.khang.toeic.core.database.entity.AiUsageEntity
+import com.khang.toeic.core.database.entity.AttemptAnswerEntity
+import com.khang.toeic.core.database.entity.AttemptEntity
+import com.khang.toeic.core.database.entity.BookmarkEntity
+import com.khang.toeic.core.database.entity.ContentMetaEntity
+import com.khang.toeic.core.database.entity.DailyStatEntity
+import com.khang.toeic.core.database.entity.DictationLogEntity
+import com.khang.toeic.core.database.entity.GrammarTopicEntity
+import com.khang.toeic.core.database.entity.MistakeEntity
+import com.khang.toeic.core.database.entity.PlanTaskEntity
+import com.khang.toeic.core.database.entity.QuestionEntity
+import com.khang.toeic.core.database.entity.QuestionGroupEntity
+import com.khang.toeic.core.database.entity.RoadmapUnitEntity
+import com.khang.toeic.core.database.entity.StudyPlanEntity
+import com.khang.toeic.core.database.entity.SwResponseEntity
+import com.khang.toeic.core.database.entity.SwTaskEntity
+import com.khang.toeic.core.database.entity.TestEntity
+import com.khang.toeic.core.database.entity.TestItemEntity
+import com.khang.toeic.core.database.entity.UnitProgressEntity
+import com.khang.toeic.core.database.entity.VocabCardEntity
+import com.khang.toeic.core.database.entity.VocabEntity
+import com.khang.toeic.core.database.entity.VocabFtsEntity
+import com.khang.toeic.core.database.entity.VocabReviewLogEntity
+
+/**
+ * Single app database. Every schema change after the user starts using the app MUST ship a
+ * Migration with a migration test (spec 7.1). Schemas are exported to app/schemas/.
+ */
+@Database(
+    version = 1,
+    exportSchema = true,
+    entities = [
+        // Content
+        QuestionGroupEntity::class,
+        QuestionEntity::class,
+        TestEntity::class,
+        TestItemEntity::class,
+        VocabEntity::class,
+        VocabFtsEntity::class,
+        GrammarTopicEntity::class,
+        SwTaskEntity::class,
+        RoadmapUnitEntity::class,
+        ContentMetaEntity::class,
+        // Progress
+        AttemptEntity::class,
+        AttemptAnswerEntity::class,
+        MistakeEntity::class,
+        BookmarkEntity::class,
+        VocabCardEntity::class,
+        VocabReviewLogEntity::class,
+        SwResponseEntity::class,
+        DictationLogEntity::class,
+        UnitProgressEntity::class,
+        StudyPlanEntity::class,
+        PlanTaskEntity::class,
+        DailyStatEntity::class,
+        AiUsageEntity::class,
+    ],
+)
+@TypeConverters(Converters::class)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun contentDao(): ContentDao
+    abstract fun questionDao(): QuestionDao
+    abstract fun testDao(): TestDao
+    abstract fun vocabDao(): VocabDao
+    abstract fun grammarDao(): GrammarDao
+    abstract fun swTaskDao(): SwTaskDao
+    abstract fun roadmapDao(): RoadmapDao
+
+    abstract fun attemptDao(): AttemptDao
+    abstract fun mistakeDao(): MistakeDao
+    abstract fun bookmarkDao(): BookmarkDao
+    abstract fun vocabCardDao(): VocabCardDao
+    abstract fun swResponseDao(): SwResponseDao
+    abstract fun dictationDao(): DictationDao
+    abstract fun unitProgressDao(): UnitProgressDao
+    abstract fun planDao(): PlanDao
+    abstract fun dailyStatDao(): DailyStatDao
+    abstract fun aiUsageDao(): AiUsageDao
+
+    companion object {
+        const val NAME = "toeic.db"
+    }
+}
