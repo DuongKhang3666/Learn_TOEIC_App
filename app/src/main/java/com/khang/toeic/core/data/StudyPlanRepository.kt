@@ -8,6 +8,7 @@ import com.khang.toeic.core.datastore.UserPreferencesRepository
 import com.khang.toeic.core.model.AttemptKind
 import com.khang.toeic.core.model.DrillMode
 import com.khang.toeic.core.model.PlanTaskType
+import com.khang.toeic.core.model.SwSkill
 import com.khang.toeic.core.model.TestType
 import com.khang.toeic.feature.roadmap.domain.PlanGenerator
 import com.khang.toeic.feature.roadmap.domain.PlanInput
@@ -98,13 +99,14 @@ class DefaultStudyPlanRepository @Inject constructor(
         if (plan == null) return@flatMapLatest flowOf(null)
         val since = startOf(date)
         val drills = db.dictationDao().observeCountSince(since).map { rows -> rows.associate { it.mode to it.count } }
+        val swAnswers = db.swResponseDao().observeCountSince(since).map { rows -> rows.associate { it.skill to it.count } }
         combine(
-            combine(planDao.observeTasksForDate(plan.id, date), drills, ::Pair),
+            combine(planDao.observeTasksForDate(plan.id, date), drills, swAnswers) { a, b, c -> Triple(a, b, c) },
             dailyStatDao.observeRange(date, date),
             attemptDao.observeAnswersSince(since),
             attemptDao.observeFinishedSince(since),
             vocabSummary(),
-        ) { (tasks, drillCounts), stats, answers, finished, vocabSummary ->
+        ) { (tasks, drillCounts, swCounts), stats, answers, finished, vocabSummary ->
             val activity = TodayActivity(
                 cardsReviewed = stats.firstOrNull()?.cardsReviewed ?: 0,
                 answeredByPart = answers.groupBy { it.part }.mapValues { (_, rows) -> rows.sumOf { it.answered } },
@@ -113,6 +115,8 @@ class DefaultStudyPlanRepository @Inject constructor(
                 cardsAvailable = vocabSummary.dueCount + vocabSummary.newAvailable,
                 dictationSentences = drillCounts[DrillMode.DICTATION] ?: 0,
                 shadowingSentences = drillCounts[DrillMode.SHADOWING] ?: 0,
+                speakingAnswers = swCounts[SwSkill.SPEAKING] ?: 0,
+                writingAnswers = swCounts[SwSkill.WRITING] ?: 0,
             )
             tasks to activity
         }.onEach { (tasks, activity) ->
@@ -170,6 +174,7 @@ class DefaultStudyPlanRepository @Inject constructor(
             miniTestId = tests.observeTestsByType(TestType.MINI).first().firstOrNull()?.id,
             fullTestId = tests.observeTestsByType(TestType.FULL).first().firstOrNull()?.id,
             openMistakes = mistakes.getOpenIds().size,
+            swAvailable = db.swTaskDao().observeCount(SwSkill.SPEAKING).first() + db.swTaskDao().observeCount(SwSkill.WRITING).first() > 0,
             backlogMinutes = plan?.let { backlog(it, date, prefs.dailyMinutes) } ?: 0,
         )
         val generated = PlanGenerator.generate(input)

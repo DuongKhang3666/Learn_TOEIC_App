@@ -17,6 +17,7 @@ import com.khang.toeic.core.data.DefaultContentInfoRepository
 import com.khang.toeic.core.data.DefaultGrammarRepository
 import com.khang.toeic.core.data.DefaultQuestionRepository
 import com.khang.toeic.core.data.DefaultRoadmapRepository
+import com.khang.toeic.core.data.DefaultSpeakWriteRepository
 import com.khang.toeic.core.data.DefaultSwTaskRepository
 import com.khang.toeic.core.data.DefaultTestRepository
 import com.khang.toeic.core.data.DefaultVocabRepository
@@ -25,6 +26,7 @@ import com.khang.toeic.core.data.VocabStudyRepository
 import com.khang.toeic.core.data.GrammarRepository
 import com.khang.toeic.core.data.QuestionRepository
 import com.khang.toeic.core.data.RoadmapRepository
+import com.khang.toeic.core.data.SpeakWriteRepository
 import com.khang.toeic.core.data.SwTaskRepository
 import com.khang.toeic.core.data.TestRepository
 import com.khang.toeic.core.data.VocabRepository
@@ -56,4 +58,5 @@ interface RepositoryModule {
     @Binds fun learningProgress(impl: DefaultLearningProgressRepository): LearningProgressRepository
     @Binds fun studyPlan(impl: DefaultStudyPlanRepository): StudyPlanRepository
     @Binds fun listeningDrill(impl: DefaultListeningDrillRepository): ListeningDrillRepository
+    @Binds fun speakWrite(impl: DefaultSpeakWriteRepository): SpeakWriteRepository
 }

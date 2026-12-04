@@ -55,6 +55,27 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun migrate3To4_keepsSwResponsesAndAddsTestResults() {
+        helper.createDatabase(DB, 3).use { db ->
+            db.execSQL(
+                "INSERT INTO sw_response (id, taskId, durationMs, createdAt) VALUES (5, 'sp_s1_q01', 40000, 1000)",
+            )
+        }
+        helper.runMigrationsAndValidate(DB, 4, true).use { db ->
+            db.query("SELECT id, taskId FROM sw_response").use { c ->
+                c.moveToFirst()
+                assertEquals(5, c.getLong(0))
+                assertEquals("sp_s1_q01", c.getString(1))
+            }
+            db.execSQL("INSERT INTO sw_test_result (testId, skill, startedAt, rawMax) VALUES ('speaking_set1', 'SPEAKING', 1, 35)")
+            db.query("SELECT COUNT(*) FROM sw_test_result").use { c ->
+                c.moveToFirst()
+                assertEquals(1, c.getInt(0))
+            }
+        }
+    }
+
     private companion object {
         const val DB = "migration-test.db"
     }

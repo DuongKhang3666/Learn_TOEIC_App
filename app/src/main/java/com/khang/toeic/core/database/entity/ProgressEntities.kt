@@ -5,6 +5,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.khang.toeic.core.model.SwSkill
 import com.khang.toeic.core.model.AttemptKind
 import com.khang.toeic.core.model.AttemptStatus
 import com.khang.toeic.core.model.BookmarkType
@@ -137,6 +138,22 @@ data class SwResponseEntity(
     val aiFeedback: String? = null,
     val selfScore: Int? = null,
     val createdAt: Long,
+)
+
+/**
+ * One sitting of a full Speaking or Writing test (added in DB v4). Its answers are sw_response
+ * rows with attemptId = id; the score is filled in once every answer is self-scored.
+ */
+@Entity(tableName = "sw_test_result", indices = [Index("startedAt")])
+data class SwTestResultEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val testId: String,
+    val skill: SwSkill,
+    val startedAt: Long,
+    val finishedAt: Long? = null,
+    val rawScore: Int? = null,
+    val rawMax: Int,
+    val scaledScore: Int? = null,
 )
 
 @Entity(tableName = "dictation_log", indices = [Index("groupId")])

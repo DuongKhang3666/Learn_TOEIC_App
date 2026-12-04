@@ -132,6 +132,8 @@ private fun taskLabel(task: TodayTask): String {
         PlanTaskType.MISTAKES -> stringResource(R.string.task_mistakes, count)
         PlanTaskType.DICTATION -> stringResource(R.string.task_dictation, count)
         PlanTaskType.SHADOWING -> stringResource(R.string.task_shadowing, count)
+        PlanTaskType.SPEAKING -> stringResource(R.string.task_speaking, count)
+        PlanTaskType.WRITING -> stringResource(R.string.task_writing, count)
         PlanTaskType.MINI_TEST -> stringResource(R.string.task_mini)
         PlanTaskType.FULL_TEST -> stringResource(R.string.task_full)
         else -> stringResource(R.string.task_generic)

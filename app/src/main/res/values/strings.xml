@@ -164,7 +164,7 @@
     <string name="exam_take">Thi</string>
     <string name="exam_practice">Luyện</string>
     <string name="exam_duration">%1$d phút</string>
-    <string name="exam_sw_soon">Speaking/Writing: có ở giai đoạn 6</string>
+    <string name="exam_sw_start">Làm đề</string>
     <string name="exam_resume_title">Bài đang làm dở</string>
     <string name="exam_resume">Làm tiếp</string>
     <string name="exam_resume_progress">%1$s · đã làm %2$s</string>
@@ -222,7 +222,7 @@
     <string name="practice_mistakes_count">%1$d câu cần làm lại</string>
     <string name="practice_bookmarks">Câu đã lưu</string>
     <string name="practice_bookmarks_count">%1$d câu</string>
-    <string name="practice_later">Speaking và Writing sẽ có ở giai đoạn sau.</string>
+    
     <string name="practice_setup_count">Số câu</string>
     <string name="practice_setup_all">Tất cả</string>
     <string name="practice_setup_difficulty">Độ khó</string>
@@ -539,4 +539,158 @@
     <string name="shadow_open_settings">Mở cài đặt</string>
     <string name="task_dictation">Chính tả: %1$d câu</string>
     <string name="task_shadowing">Shadowing: %1$d câu</string>
+    <string name="task_speaking">Speaking: trả lời %1$d câu</string>
+    <string name="task_writing">Writing: viết %1$d câu</string>
+
+    <!-- Speaking & Writing (GĐ7) -->
+    <string name="practice_sw">Speaking &amp; Writing</string>
+    <string name="practice_speaking_sub">11 dạng câu, ghi âm, tự chấm</string>
+    <string name="practice_writing_sub">8 câu, đếm từ, kiểm tra câu</string>
+    <string name="sw_speaking">Speaking</string>
+    <string name="sw_writing">Writing</string>
+    <string name="sw_speaking_task_title">Speaking · Câu %1$d</string>
+    <string name="sw_writing_task_title">Writing · Câu %1$d</string>
+    <string name="sw_hub_intro_speaking">Luyện 11 dạng câu Speaking với giờ chuẩn bị/trả lời như đề thật, có bíp, ghi âm và nhận dạng giọng nói. Bạn tự chấm theo checklist rồi so với câu mẫu.</string>
+    <string name="sw_hub_intro_writing">Luyện 8 câu Writing với đồng hồ và đếm từ. Câu 1–5 được kiểm tra tự động (từ bắt buộc, động từ, viết hoa, dấu chấm); câu dài hơn thì tự chấm theo checklist.</string>
+    <string name="sw_full_tests">Đề đầy đủ</string>
+    <string name="sw_results">Kết quả đề đã làm</string>
+    <string name="sw_by_type">Luyện từng dạng</string>
+    <string name="sw_no_tasks">Chưa có câu nào trong kho nội dung.</string>
+    <string name="sw_type_header">%1$s · tối đa %2$d điểm</string>
+    <string name="sw_test_meta">%1$d câu · khoảng %2$d phút</string>
+    <string name="sw_start_test">Làm đề</string>
+    <string name="sw_scaled_short">≈ %1$d/200</string>
+    <string name="sw_needs_scoring">Chưa chấm xong</string>
+    <string name="sw_question_no">Câu %1$d</string>
+    <string name="sw_score_of">%1$d/%2$d điểm</string>
+    <string name="sw_attempts">%1$d lần làm</string>
+    <string name="sw_unscored">Chưa chấm</string>
+    <string name="sw_not_found">Không tìm thấy nội dung này.</string>
+    <string name="sw_task_header">Câu %1$d · %2$s</string>
+    <string name="sw_type_read_aloud">Đọc to đoạn văn</string>
+    <string name="sw_type_describe_picture">Mô tả tranh</string>
+    <string name="sw_type_respond_questions">Trả lời câu hỏi</string>
+    <string name="sw_type_respond_info">Trả lời dựa trên thông tin</string>
+    <string name="sw_type_express_opinion">Nêu quan điểm</string>
+    <string name="sw_type_write_sentence">Viết câu theo tranh</string>
+    <string name="sw_type_respond_email">Trả lời email</string>
+    <string name="sw_type_opinion_essay">Bài luận nêu quan điểm</string>
+    <string name="sw_read_aloud_hint">Đọc to đoạn sau, rõ ràng, đúng nhịp và ngữ điệu.</string>
+    <string name="sw_picture">Tranh (mô tả bằng chữ)</string>
+    <string name="sw_required_words">Từ bắt buộc:</string>
+    <string name="sw_mic_body">Speaking dùng micro để ghi âm câu trả lời và nhận dạng giọng nói. Bản ghi chỉ lưu trên máy, không gửi đi đâu.</string>
+    <string name="sw_open_settings">Mở cài đặt ứng dụng</string>
+    <string name="sw_phase_ready">Sẵn sàng</string>
+    <string name="sw_phase_prep">Thời gian chuẩn bị</string>
+    <string name="sw_phase_response">Đang trả lời — hãy nói</string>
+    <string name="sw_phase_saving">Đang lưu…</string>
+    <string name="sw_record_failed">Không mở được micro để ghi âm.</string>
+    <string name="sw_stt_error">Nhận dạng giọng nói gặp lỗi (mã %1$d).</string>
+    <string name="sw_opt_record">Ghi âm câu trả lời</string>
+    <string name="sw_opt_transcribe">Nhận dạng giọng nói (transcript)</string>
+    <string name="sw_opt_hint">Một số máy không cho ghi âm và nhận dạng cùng lúc; nếu bản ghi bị im lặng hoặc không ra transcript, hãy tắt một trong hai.</string>
+    <string name="sw_stt_unavailable">Máy không có dịch vụ nhận dạng giọng nói, chỉ ghi âm được.</string>
+    <string name="sw_start_timed">Bắt đầu (chuẩn bị %1$ds · trả lời %2$ds)</string>
+    <string name="sw_skip_prep">Bỏ qua chuẩn bị</string>
+    <string name="sw_finish_early">Kết thúc sớm</string>
+    <string name="sw_your_answer">Câu trả lời của bạn</string>
+    <string name="sw_play_mine">Nghe lại</string>
+    <string name="sw_again">Làm lại</string>
+    <string name="sw_no_transcript">Không có transcript (nhận dạng tắt hoặc không nghe được gì).</string>
+    <string name="sw_transcript">Transcript</string>
+    <string name="sw_read_accuracy">Đọc đúng %1$d%% đoạn văn</string>
+    <string name="sw_rate">%1$d từ · %2$d từ/phút</string>
+    <string name="sw_rate_good">tốc độ ổn</string>
+    <string name="sw_rate_slow">hơi chậm</string>
+    <string name="sw_rate_fast">hơi nhanh</string>
+    <string name="sw_check_verb">Có động từ chia thì</string>
+    <string name="sw_check_capital">Viết hoa chữ đầu câu</string>
+    <string name="sw_check_period">Kết thúc bằng dấu chấm</string>
+    <string name="sw_check_single">Chỉ một câu</string>
+    <string name="sw_checks">Kiểm tra tự động</string>
+    <string name="sw_word_sentence_count">%1$d từ · %2$d câu</string>
+    <string name="sw_show_help">Xem câu mẫu, khung trả lời, cụm từ hay</string>
+    <string name="sw_hide_help">Ẩn câu mẫu</string>
+    <string name="sw_sample">Câu trả lời mẫu</string>
+    <string name="sw_listen">Nghe</string>
+    <string name="sw_stop">Dừng</string>
+    <string name="sw_template">Khung trả lời</string>
+    <string name="sw_phrases">Cụm từ hữu ích</string>
+    <string name="sw_self_score">Tự chấm theo checklist</string>
+    <string name="sw_suggested">Gợi ý theo checklist: %1$d/%2$d — chọn điểm bạn cho mình:</string>
+    <string name="sw_score_saved">Đã lưu: %1$d/%2$d điểm</string>
+    <string name="sw_history">Lịch sử (%1$d lần)</string>
+    <string name="sw_target_sentence">Viết đúng MỘT câu có dùng cả hai từ (được đổi dạng từ).</string>
+    <string name="sw_target_email">Nên viết khoảng 100–150 từ, trả lời đủ các yêu cầu trong đề.</string>
+    <string name="sw_target_essay">Nên viết tối thiểu 300 từ: mở bài, 2–3 đoạn lý do có ví dụ, kết luận.</string>
+    <string name="sw_time_up">Hết giờ</string>
+    <string name="sw_word_count">%1$d từ</string>
+    <string name="sw_type_here">Gõ câu trả lời bằng tiếng Anh…</string>
+    <string name="sw_submit">Nộp bài</string>
+    <string name="sw_exit_title">Thoát đề?</string>
+    <string name="sw_exit_body">Bài làm lần này sẽ không được lưu.</string>
+    <string name="sw_exit_confirm">Thoát</string>
+    <string name="sw_exit_stay">Làm tiếp</string>
+    <string name="sw_test_intro_speaking">Các câu chạy liên tiếp như đề thật: bíp → chuẩn bị → bíp → trả lời. Bạn có thể bỏ qua thời gian chuẩn bị hoặc kết thúc sớm. Làm xong sẽ tự chấm từng câu và xem điểm quy đổi.</string>
+    <string name="sw_test_intro_writing">Đề chia 4 phần: câu 1–5 chung 8 phút, câu 6 và 7 mỗi câu 10 phút, câu 8 là 30 phút. Hết giờ phần nào sẽ tự chuyển phần sau. Làm xong sẽ tự chấm từng câu và xem điểm quy đổi.</string>
+    <string name="sw_progress">Câu %1$d/%2$d</string>
+    <string name="sw_section_progress">Phần %1$d/%2$d</string>
+    <string name="sw_submit_section">Nộp phần này</string>
+    <string name="sw_submit_test">Nộp bài</string>
+    <string name="sw_review_title">Tự chấm bài</string>
+    <string name="sw_scaled_full">≈ %1$d / 200</string>
+    <string name="sw_raw">Điểm thô %1$d/%2$d</string>
+    <string name="sw_estimate_note">Điểm quy đổi chỉ là ước tính theo bảng của app, không phải điểm chính thức.</string>
+    <string name="sw_scored_count">Đã chấm %1$d/%2$d câu</string>
+    <string name="sw_review_intro">Mở từng câu, nghe/đọc lại bài của bạn, so với câu mẫu rồi tự chấm theo checklist. Chấm hết mới tính được điểm.</string>
+    <string name="sw_compute">Tính điểm</string>
+    <string name="sw_no_answer">(Không có câu trả lời)</string>
+    <string-array name="sw_rubric_read_aloud">
+        <item>Đọc đủ, không bỏ hay đọc sai từ nào đáng kể</item>
+        <item>Phát âm rõ, người nghe hiểu được</item>
+        <item>Ngắt nghỉ đúng chỗ, nhấn đúng từ khóa</item>
+        <item>Ngữ điệu tự nhiên (lên giọng ở câu hỏi, liệt kê)</item>
+    </string-array>
+    <string-array name="sw_rubric_describe_picture">
+        <item>Nói được bối cảnh và đối tượng chính</item>
+        <item>Mô tả thêm chi tiết: hành động, vị trí, trang phục…</item>
+        <item>Dùng thì và cấu trúc câu đúng (hiện tại tiếp diễn, there is/are)</item>
+        <item>Nói trôi chảy, dùng gần hết thời gian</item>
+    </string-array>
+    <string-array name="sw_rubric_respond_questions">
+        <item>Trả lời đúng trọng tâm câu hỏi</item>
+        <item>Có thêm lý do hoặc chi tiết</item>
+        <item>Ngữ pháp và từ vựng phù hợp</item>
+        <item>Phát âm rõ, không ngập ngừng nhiều</item>
+    </string-array>
+    <string-array name="sw_rubric_respond_info">
+        <item>Lấy đúng thông tin trong bảng</item>
+        <item>Trả lời đủ ý được hỏi (câu 10: nêu hết các mục)</item>
+        <item>Câu trọn vẹn, lịch sự như nhân viên trả lời khách</item>
+        <item>Phát âm rõ, nói trôi chảy</item>
+    </string-array>
+    <string-array name="sw_rubric_express_opinion">
+        <item>Nêu rõ quan điểm ngay từ đầu</item>
+        <item>Có ít nhất hai lý do</item>
+        <item>Có ví dụ cụ thể và từ nối mạch lạc</item>
+        <item>Nói trôi chảy, ngữ pháp và từ vựng đa dạng, có kết luận</item>
+    </string-array>
+    <string-array name="sw_rubric_write_sentence">
+        <item>Dùng đủ hai từ bắt buộc</item>
+        <item>Câu đúng ngữ pháp</item>
+        <item>Nội dung đúng với tranh</item>
+        <item>Viết hoa đầu câu, có dấu chấm cuối câu</item>
+    </string-array>
+    <string-array name="sw_rubric_respond_email">
+        <item>Trả lời đủ tất cả yêu cầu của đề</item>
+        <item>Có lời chào, mở đầu và kết thư phù hợp</item>
+        <item>Ý sắp xếp rõ ràng, có từ nối</item>
+        <item>Ngữ pháp, từ vựng chính xác, giọng văn lịch sự</item>
+    </string-array>
+    <string-array name="sw_rubric_opinion_essay">
+        <item>Nêu rõ quan điểm ở mở bài</item>
+        <item>Có ít nhất hai lý do, mỗi lý do có ví dụ</item>
+        <item>Bố cục rõ (mở bài – thân bài – kết luận), đủ khoảng 300 từ</item>
+        <item>Ngữ pháp, từ vựng đa dạng và chính xác</item>
+    </string-array>
 </resources>

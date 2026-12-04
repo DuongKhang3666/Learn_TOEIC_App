@@ -36,6 +36,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.khang.toeic.R
 import com.khang.toeic.core.model.DrillMode
+import com.khang.toeic.core.model.SwSkill
 import com.khang.toeic.core.designsystem.component.nameRes
 import com.khang.toeic.core.scoring.ScoreLevel
 import com.khang.toeic.feature.test.ResumeCard
@@ -53,6 +54,7 @@ fun HomeScreen(
     onOpenRoadmap: () -> Unit,
     onOpenStats: () -> Unit,
     onOpenDrills: (DrillMode) -> Unit,
+    onOpenSw: (SwSkill) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
@@ -73,6 +75,7 @@ fun HomeScreen(
             is HomeEvent.OpenVocab -> onStudyVocab(e.kind)
             HomeEvent.OpenMistakes -> onOpenMistakes()
             is HomeEvent.OpenDrills -> onOpenDrills(e.mode)
+            is HomeEvent.OpenSw -> onOpenSw(e.skill)
             HomeEvent.NothingToDo -> snackbar.showSnackbar(resources.getString(R.string.today_nothing))
         }
     }

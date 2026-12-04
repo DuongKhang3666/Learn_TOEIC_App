@@ -31,6 +31,7 @@ import com.khang.toeic.R
 import com.khang.toeic.core.designsystem.component.partNameRes
 import com.khang.toeic.core.designsystem.theme.SkillColors
 import com.khang.toeic.core.model.DrillMode
+import com.khang.toeic.core.model.SwSkill
 import com.khang.toeic.feature.test.ResumeCard
 
 @Composable
@@ -40,6 +41,7 @@ fun PracticeScreen(
     onOpenBookmarks: () -> Unit,
     onOpenGrammar: () -> Unit,
     onOpenDrills: (DrillMode) -> Unit,
+    onOpenSw: (SwSkill) -> Unit,
     onResume: (Long) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PracticeViewModel = hiltViewModel(),
@@ -112,13 +114,26 @@ fun PracticeScreen(
         item { SectionHeader(stringResource(R.string.practice_reading)) }
         items(state.parts.filter { it.part >= 5 }, key = { "p${it.part}" }) { PartCard(it, SkillColors.Reading, onOpenPart) }
 
+        item { SectionHeader(stringResource(R.string.practice_sw)) }
         item {
-            Text(
-                stringResource(R.string.practice_later),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 8.dp),
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                ToolCard(
+                    icon = R.drawable.ic_mic,
+                    title = stringResource(R.string.sw_speaking),
+                    subtitle = stringResource(R.string.practice_speaking_sub),
+                    tint = SkillColors.Speaking,
+                    onClick = { onOpenSw(SwSkill.SPEAKING) },
+                    modifier = Modifier.weight(1f),
+                )
+                ToolCard(
+                    icon = R.drawable.ic_keyboard,
+                    title = stringResource(R.string.sw_writing),
+                    subtitle = stringResource(R.string.practice_writing_sub),
+                    tint = SkillColors.Writing,
+                    onClick = { onOpenSw(SwSkill.WRITING) },
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
     }
 }

@@ -36,6 +36,7 @@ import com.khang.toeic.core.database.entity.QuestionGroupEntity
 import com.khang.toeic.core.database.entity.RoadmapUnitEntity
 import com.khang.toeic.core.database.entity.StudyPlanEntity
 import com.khang.toeic.core.database.entity.SwResponseEntity
+import com.khang.toeic.core.database.entity.SwTestResultEntity
 import com.khang.toeic.core.database.entity.SwTaskEntity
 import com.khang.toeic.core.database.entity.TestEntity
 import com.khang.toeic.core.database.entity.TestItemEntity
@@ -50,13 +51,15 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
  * Migration with a migration test (spec 7.1). Schemas are exported to app/schemas/.
  */
 @Database(
-    version = 3,
+    version = 4,
     exportSchema = true,
     autoMigrations = [
         // v2: attempt.mode, attempt.interrupted
         AutoMigration(from = 1, to = 2),
         // v3: dictation_log.mode (dictation / shadowing)
         AutoMigration(from = 2, to = 3),
+        // v4: sw_test_result (full Speaking / Writing tests)
+        AutoMigration(from = 3, to = 4),
     ],
     entities = [
         // Content
@@ -78,6 +81,7 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
         VocabCardEntity::class,
         VocabReviewLogEntity::class,
         SwResponseEntity::class,
+        SwTestResultEntity::class,
         DictationLogEntity::class,
         UnitProgressEntity::class,
         StudyPlanEntity::class,

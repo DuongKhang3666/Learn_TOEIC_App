@@ -12,10 +12,12 @@ import com.khang.toeic.core.database.entity.BookmarkEntity
 import com.khang.toeic.core.database.entity.DailyStatEntity
 import com.khang.toeic.core.database.entity.DictationLogEntity
 import com.khang.toeic.core.model.DrillMode
+import com.khang.toeic.core.model.SwSkill
 import com.khang.toeic.core.database.entity.MistakeEntity
 import com.khang.toeic.core.database.entity.PlanTaskEntity
 import com.khang.toeic.core.database.entity.StudyPlanEntity
 import com.khang.toeic.core.database.entity.SwResponseEntity
+import com.khang.toeic.core.database.entity.SwTestResultEntity
 import com.khang.toeic.core.database.entity.UnitProgressEntity
 import com.khang.toeic.core.database.entity.VocabCardEntity
 import com.khang.toeic.core.database.entity.VocabReviewLogEntity
@@ -223,7 +225,45 @@ interface SwResponseDao {
 
     @Query("SELECT * FROM sw_response ORDER BY createdAt DESC LIMIT :limit")
     fun observeRecent(limit: Int = 50): Flow<List<SwResponseEntity>>
+
+    @Query("SELECT * FROM sw_response ORDER BY createdAt DESC, id DESC")
+    fun observeAll(): Flow<List<SwResponseEntity>>
+
+    @Query(
+        "SELECT t.skill AS skill, COUNT(*) AS count FROM sw_response r JOIN sw_task t ON t.id = r.taskId " +
+            "WHERE r.createdAt >= :since AND (r.text IS NULL OR r.text != '') GROUP BY t.skill",
+    )
+    fun observeCountSince(since: Long): Flow<List<SwSkillCount>>
+
+    @Query("SELECT * FROM sw_response WHERE attemptId = :resultId ORDER BY id")
+    suspend fun getByTestResult(resultId: Long): List<SwResponseEntity>
+
+    @Query("SELECT * FROM sw_response WHERE attemptId = :resultId ORDER BY id")
+    fun observeByTestResult(resultId: Long): Flow<List<SwResponseEntity>>
+
+    @Insert suspend fun insertResult(result: SwTestResultEntity): Long
+    @Update suspend fun updateResult(result: SwTestResultEntity)
+
+    @Query("SELECT * FROM sw_test_result WHERE id = :id")
+    suspend fun getResult(id: Long): SwTestResultEntity?
+
+    @Query("SELECT * FROM sw_test_result WHERE id = :id")
+    fun observeResult(id: Long): Flow<SwTestResultEntity?>
+
+    @Query("SELECT * FROM sw_test_result WHERE finishedAt IS NOT NULL ORDER BY startedAt DESC, id DESC")
+    fun observeResults(): Flow<List<SwTestResultEntity>>
+
+    @Query("SELECT id FROM sw_test_result WHERE finishedAt IS NULL")
+    suspend fun getUnfinishedResultIds(): List<Long>
+
+    @Query("DELETE FROM sw_test_result WHERE id = :id")
+    suspend fun deleteResult(id: Long)
+
+    @Query("DELETE FROM sw_response WHERE attemptId = :resultId")
+    suspend fun deleteByTestResult(resultId: Long)
 }
+
+data class SwSkillCount(val skill: SwSkill, val count: Int)
 
 data class DrillModeCount(val mode: DrillMode, val count: Int)
 

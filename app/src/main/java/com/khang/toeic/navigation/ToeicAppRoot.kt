@@ -27,6 +27,12 @@ import com.khang.toeic.feature.bookmarks.BookmarksScreen
 import com.khang.toeic.feature.listening.DictationScreen
 import com.khang.toeic.feature.listening.DrillListScreen
 import com.khang.toeic.feature.listening.ShadowingScreen
+import com.khang.toeic.core.model.SwSkill
+import com.khang.toeic.feature.speakwrite.SpeakingTaskScreen
+import com.khang.toeic.feature.speakwrite.SwHubScreen
+import com.khang.toeic.feature.speakwrite.SwReviewScreen
+import com.khang.toeic.feature.speakwrite.SwTestScreen
+import com.khang.toeic.feature.speakwrite.WritingTaskScreen
 import com.khang.toeic.feature.debug.DebugDataScreen
 import com.khang.toeic.feature.grammar.GrammarLessonScreen
 import com.khang.toeic.feature.grammar.GrammarListScreen
@@ -71,6 +77,11 @@ private val FULL_SCREEN_ROUTES = listOf(
     DrillListRoute::class,
     DictationRoute::class,
     ShadowingRoute::class,
+    SwHubRoute::class,
+    SpeakingTaskRoute::class,
+    WritingTaskRoute::class,
+    SwTestRoute::class,
+    SwReviewRoute::class,
 )
 
 private fun NavDestination?.isFullScreen(): Boolean =
@@ -119,6 +130,7 @@ fun ToeicAppRoot(startDestination: Any) {
                     onOpenRoadmap = { navController.navigate(RoadmapRoute) },
                     onOpenStats = { navController.navigate(StatsRoute) },
                     onOpenDrills = { navController.navigate(DrillListRoute(it)) },
+                    onOpenSw = { navController.navigate(SwHubRoute(it)) },
                 )
             }
             composable<DrillListRoute> {
@@ -131,6 +143,29 @@ fun ToeicAppRoot(startDestination: Any) {
             }
             composable<DictationRoute> { DictationScreen(onBack = { navController.popIfResumed() }) }
             composable<ShadowingRoute> { ShadowingScreen(onBack = { navController.popIfResumed() }) }
+            composable<SwHubRoute> {
+                SwHubScreen(
+                    onBack = { navController.popIfResumed() },
+                    onOpenTask = { skill, taskId ->
+                        navController.navigate(if (skill == SwSkill.SPEAKING) SpeakingTaskRoute(taskId) else WritingTaskRoute(taskId))
+                    },
+                    onStartTest = { navController.navigate(SwTestRoute(it)) },
+                    onOpenResult = { navController.navigate(SwReviewRoute(it)) },
+                )
+            }
+            composable<SpeakingTaskRoute> { SpeakingTaskScreen(onBack = { navController.popIfResumed() }) }
+            composable<WritingTaskRoute> { WritingTaskScreen(onBack = { navController.popIfResumed() }) }
+            composable<SwTestRoute> {
+                SwTestScreen(
+                    onBack = { navController.popIfResumed() },
+                    onFinished = { id ->
+                        navController.navigate(SwReviewRoute(id)) {
+                            popUpTo<SwTestRoute> { inclusive = true }
+                        }
+                    },
+                )
+            }
+            composable<SwReviewRoute> { SwReviewScreen(onBack = { navController.popIfResumed() }) }
             composable<RoadmapRoute> {
                 RoadmapScreen(
                     onBack = { navController.popIfResumed() },
@@ -154,6 +189,7 @@ fun ToeicAppRoot(startDestination: Any) {
                     onOpenBookmarks = { navController.navigate(BookmarksRoute) },
                     onOpenGrammar = { navController.navigate(GrammarRoute) },
                     onOpenDrills = { navController.navigate(DrillListRoute(it)) },
+                    onOpenSw = { navController.navigate(SwHubRoute(it)) },
                     onResume = { navController.navigate(TestSessionRoute(attemptId = it)) },
                 )
             }
@@ -181,6 +217,7 @@ fun ToeicAppRoot(startDestination: Any) {
             composable<ExamRoute> {
                 ExamHubScreen(
                     onStartTest = { id, practice -> navController.navigate(TestSessionRoute(testId = id, practice = practice)) },
+                    onStartSwTest = { navController.navigate(SwTestRoute(it)) },
                     onResume = { navController.navigate(TestSessionRoute(attemptId = it)) },
                     onOpenResult = { navController.navigate(TestResultRoute(it)) },
                 )

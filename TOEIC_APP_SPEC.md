@@ -264,21 +264,21 @@ Mốc S&W: 0–90 / 100–120 / 130–150 / 160–180 / 190–200 (gắn mô t�
 
 ### 5.8 Speaking (P0 cho luyện tập, P1 cho AI)
 
-- [ ] Luyện từng dạng Q1–Q11 với **đồng hồ chuẩn bị & trả lời đúng chuẩn**, âm báo bắt đầu/kết thúc như thi thật.
-- [ ] Ghi âm câu trả lời, nghe lại, lưu lịch sử.
-- [ ] Transcript bằng SpeechRecognizer (hiển thị để tự đối chiếu).
-- [ ] Q1–2 (đọc to): so khớp transcript với văn bản gốc → % chính xác, từ đọc sai/bỏ sót, tốc độ (từ/phút).
-- [ ] Mỗi đề có **câu trả lời mẫu** (nghe bằng TTS) + **khung trả lời / template** + từ vựng gợi ý.
-- [ ] **Chấm AI** (nếu bật): gửi đề + transcript (+ số liệu tốc độ, độ dài, % khớp) → điểm theo thang chuẩn của câu, nhận xét về nội dung, ngữ pháp, từ vựng, mạch lạc, gợi ý bản nâng cấp. Lưu ý trong UI: AI chấm dựa trên transcript, **không đánh giá được ngữ điệu/phát âm chính xác**.
-- [ ] Không có AI: **tự chấm** theo checklist rubric của từng dạng câu.
+- [x] Luyện từng dạng Q1–Q11 với **đồng hồ chuẩn bị & trả lời đúng chuẩn**, âm báo bắt đầu/kết thúc như thi thật.
+- [x] Ghi âm câu trả lời, nghe lại, lưu lịch sử.
+- [x] Transcript bằng SpeechRecognizer (hiển thị để tự đối chiếu).
+- [x] Q1–2 (đọc to): so khớp transcript với văn bản gốc → % chính xác, từ đọc sai/bỏ sót, tốc độ (từ/phút).
+- [x] Mỗi đề có **câu trả lời mẫu** (nghe bằng TTS) + **khung trả lời / template** + từ vựng gợi ý.
+- [ ] ~~**Chấm AI**~~ (bỏ — xem mục 9, không tích hợp AI): gửi đề + transcript (+ số liệu tốc độ, độ dài, % khớp) → điểm theo thang chuẩn của câu, nhận xét về nội dung, ngữ pháp, từ vựng, mạch lạc, gợi ý bản nâng cấp. Lưu ý trong UI: AI chấm dựa trên transcript, **không đánh giá được ngữ điệu/phát âm chính xác**.
+- [x] Không có AI: **tự chấm** theo checklist rubric của từng dạng câu.
 
 ### 5.9 Writing (P0 cho luyện tập, P1 cho AI)
 
-- [ ] Luyện từng dạng Q1–Q8 với đồng hồ chuẩn, ô soạn thảo có đếm từ, tắt gợi ý bàn phím nếu có thể (`KeyboardOptions(autoCorrect = false)`).
-- [ ] Q1–5: ảnh + 2 từ bắt buộc → kiểm tra cục bộ câu có chứa đủ 2 từ (cho phép biến thể dạng từ).
-- [ ] Bài mẫu + template email/essay + cụm từ nối hay dùng.
-- [ ] **Chấm AI**: điểm theo thang câu, danh sách lỗi (đoạn gốc → sửa → giải thích tiếng Việt), nhận xét theo tiêu chí, bài viết lại ở mức cao hơn 1 bậc, ước tính điểm Writing 0–200.
-- [ ] Lưu lịch sử bài viết + điểm để xem tiến bộ.
+- [x] Luyện từng dạng Q1–Q8 với đồng hồ chuẩn, ô soạn thảo có đếm từ, tắt gợi ý bàn phím nếu có thể (`KeyboardOptions(autoCorrect = false)`).
+- [x] Q1–5: ảnh + 2 từ bắt buộc → kiểm tra cục bộ câu có chứa đủ 2 từ (cho phép biến thể dạng từ).
+- [x] Bài mẫu + template email/essay + cụm từ nối hay dùng.
+- [ ] ~~**Chấm AI**~~ (bỏ — mục 9): điểm theo thang câu, danh sách lỗi (đoạn gốc → sửa → giải thích tiếng Việt), nhận xét theo tiêu chí, bài viết lại ở mức cao hơn 1 bậc, ước tính điểm Writing 0–200.
+- [x] Lưu lịch sử bài viết + điểm để xem tiến bộ.
 
 ### 5.10 Sổ tay lỗi sai & Bookmark (P0)
 
@@ -629,11 +629,11 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 
 ### Giai đoạn 7 — Speaking & Writing (+ AI)
 
-- [ ] Màn luyện Speaking từng dạng: đồng hồ chuẩn bị/trả lời, âm báo, ghi âm, transcript, chỉ số cục bộ, bài mẫu, tự chấm theo rubric.
-- [ ] Màn luyện Writing: editor đếm từ, timer, kiểm tra cục bộ W1–5, bài mẫu, template.
-- [ ] Full test Speaking (11 câu liên tục) & Writing (8 câu); quy đổi điểm (6.7).
-- [ ] `AiClient` (Ktor) + prompt chấm + parse JSON + giới hạn/ngày + màn nhập/kiểm tra API key.
-- [ ] Hiển thị feedback AI (điểm, lỗi sửa, bài nâng cấp); lịch sử bài nói/viết.
+- [x] Màn luyện Speaking từng dạng: đồng hồ chuẩn bị/trả lời, âm báo, ghi âm, transcript, chỉ số cục bộ, bài mẫu, tự chấm theo rubric.
+- [x] Màn luyện Writing: editor đếm từ, timer, kiểm tra cục bộ W1–5, bài mẫu, template.
+- [x] Full test Speaking (11 câu liên tục) & Writing (8 câu); quy đổi điểm (6.7).
+- [ ] ~~`AiClient` (Ktor) + prompt chấm + parse JSON + giới hạn/ngày + màn nhập/kiểm tra API key.~~ Bỏ theo mục 9 (không tích hợp AI).
+- [x] ~~Hiển thị feedback AI (điểm, lỗi sửa, bài nâng cấp)~~ → thay bằng chỉ số cục bộ + bài mẫu + tự chấm; lịch sử bài nói/viết.
 - **Xong khi:** làm 1 đề Speaking + 1 đề Writing đầy đủ, có điểm (AI hoặc tự chấm) lưu lại.
 
 ### Giai đoạn 8 — Cài đặt, Sao lưu, Hoàn thiện
@@ -773,6 +773,11 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | 2026-12-05 | `dictation_log` thêm cột `mode` (DICTATION/SHADOWING) → DB v3 (AutoMigration 2→3 + test). Mỗi câu chấm +1 XP; thời gian học cộng giữa các thao tác, tối đa 2 phút/lần. Độ khớp của bài = trung bình kết quả mới nhất mỗi câu (câu chưa làm = 0) | Dùng một bảng cho cả hai chế độ; lịch sử từng câu vẫn đủ |
 | 2026-12-05 | Kế hoạch: ~35 % thời gian Listening mỗi ngày (≥ 3 phút) thành nhiệm vụ Chính tả (ngày chẵn, 1,5 câu/phút) hoặc Shadowing (ngày lẻ, 2 câu/phút); tự tick theo số câu đã chấm hôm nay | Theo ví dụ "1 bài dictation" ở 5.10 |
 | 2026-12-05 | Nút Back trên thanh tiêu đề chỉ pop khi màn đang RESUMED | Bấm Back 2 lần nhanh (hoặc Space trên bàn phím cứng) từng pop 2 màn giữa lúc chuyển cảnh → tab trống |
+| 2026-12-05 | GĐ7 không dùng AI (mục 9): Speaking/Writing chấm bằng chỉ số cục bộ + bài mẫu + **tự chấm theo checklist** 4 tiêu chí mỗi dạng; điểm gợi ý = số tiêu chí đạt / 4 × điểm tối đa câu (S: Q1–10 = 3, Q11 = 5; W: Q1–5 = 3, Q6–7 = 4, Q8 = 5), người học chọn điểm cuối. Quy đổi theo bảng 6.7, nội suy, làm tròn 10, ghi "ước tính" | Không phát sinh chi phí; tự chấm có khung giúp ổn định hơn chấm cảm tính |
+| 2026-12-05 | Speaking: chạy như đề thật (bíp → chuẩn bị → bíp → trả lời → bíp), được "Bỏ qua chuẩn bị"/"Kết thúc sớm" (bỏ qua lệnh dừng trong 1 s đầu phần trả lời để không lỡ tay). Trong lúc trả lời vừa ghi âm (m4a lưu ở files/sw_audio, tối đa 90 s) vừa nhận dạng liên tục từng câu; có công tắc tắt từng thứ vì một số máy không cho dùng micro song song. Q1–2: % đọc đúng bằng diff từ (6.6); mọi câu: số từ và từ/phút (110–170 = ổn) | Cần cả bản ghi để tự nghe lại lẫn transcript để đo; chưa kiểm chứng được micro song song trên emulator |
+| 2026-12-05 | Writing Q1–5 kiểm tra cục bộ: đủ 2 từ bắt buộc (chấp nhận -s/-es/-ed/-ing, -ies/-ied, gấp đôi phụ âm và ~50 động từ bất quy tắc), có động từ chia (trợ động từ/khuyết thiếu, quá khứ bất quy tắc, -ed, từ sau đại từ chủ ngữ, từ -s sau danh từ), viết hoa đầu, chấm cuối, chỉ 1 câu. Luyện riêng 1 câu Q1–5 được 1/5 của 8 phút; ô soạn tắt autocorrect | Heuristic đơn giản, ưu tiên không báo sai câu đúng |
+| 2026-12-05 | Đề đầy đủ: bảng mới `sw_test_result` (DB v4, AutoMigration 3→4 + test); câu trả lời là `sw_response` với `attemptId` = id đề. Writing chia 4 phần (Q1–5 chung 8 phút, Q6, Q7 10 phút, Q8 30 phút), hết giờ tự sang phần sau; câu bỏ trống vẫn lưu để chấm 0 nhưng không tính là "lần làm". Thoát giữa đề (hoặc app bị tắt) thì bỏ cả lượt. Làm xong sang màn tự chấm, chấm đủ mới tính điểm; chấm lại sau đó thì điểm tự cập nhật | Không đụng bảng attempt của L&R (thống kê L&R không bị lẫn) |
+| 2026-12-05 | Kế hoạch: phần S/W 10 % (khi kho có đề S/W) luân phiên Speaking (2 phút/câu) → Writing (4 phút/câu) → ôn câu sai (nếu còn câu sai); tự tick theo số câu S/W đã lưu hôm nay | Thay cho cách tạm ở GĐ5 (S/W → ôn câu sai/Listening) |
 
 ### 14.3 Tiến độ
 
@@ -785,7 +790,7 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | GĐ4 Từ vựng + Ngữ pháp | ✅ Xong (2026-12-04) | 62 unit + 19 instrumented test pass (ôn thẻ qua nhiều ngày bằng đồng hồ giả lập); đã thử trên emulator: học từ mới, 4 kiểu bài + trộn, sổ từ + tìm không dấu, chi tiết từ, thẻ đến hạn ở Trang chủ, bài giảng ngữ pháp → bài tập → độ chính xác. Mini-game + phát âm (P1) để sau |
 | GĐ5 Lộ trình + Thống kê | ✅ Xong (2026-12-04) | 89 unit + 25 instrumented test pass (kế hoạch, tự tick, bỏ lỡ 3 ngày, unit DONE/mở khóa). Đã thử trên emulator: thẻ Hôm nay + tự cập nhật tiến độ, Lộ trình/Unit/kiểm tra unit, Thống kê (Vico + heatmap), đổi kế hoạch ở Cá nhân, xin quyền + thông báo nhắc học hiện đúng giờ. Kho câu mẫu nhỏ nên một số nhiệm vụ (vd. 12 câu Part 5) chưa đủ câu |
 | GĐ6 Dictation + Shadowing | ✅ Xong (2026-12-05) | 99 unit + 28 instrumented test pass (diff từ, tách câu, migration v3, kế hoạch tự tick). Đã thử trên emulator: dictation trọn câu (gợi ý, tốc độ, tô màu diff, lịch sử), shadowing (karaoke + lặp A–B, xin quyền micro, ghi âm m4a, nghe lại/so sánh, nhận dạng giọng nói báo "không nghe rõ" vì mic emulator im lặng). Chấm % bằng giọng thật cần thử trên điện thoại |
-| GĐ7 Speaking + Writing + AI   | ⬜              |         |
+| GĐ7 Speaking + Writing (không AI) | ✅ Xong (2026-12-05) | 108 unit + 32 instrumented test pass (chấm/quy đổi, kiểm tra câu W1–5, kế hoạch S/W, repository, migration v4). Đã thử trên emulator: luyện Speaking Q1 (đếm giờ, bíp, ghi âm m4a, tự chấm, câu mẫu), Writing Q1 (kiểm tra trực tiếp), đề Writing 8 câu → tự chấm → ≈ 120/200, đề Speaking 11 câu → ≈ 130/200, thoát giữa đề, nhiệm vụ Speaking tự tick. Transcript giọng thật (và ghi âm + nhận dạng cùng lúc) cần thử trên điện thoại |
 | GĐ8 Cài đặt + Backup + Polish | ⬜              |         |
 | GĐ9 Nội dung                  | ⬜              |         |
 | GĐ10 Kiểm thử & Release       | ⬜              |         |

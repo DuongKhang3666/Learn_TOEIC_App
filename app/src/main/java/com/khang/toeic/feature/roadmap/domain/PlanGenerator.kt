@@ -29,6 +29,8 @@ data class PlanInput(
     val miniTestId: String? = null,
     val fullTestId: String? = null,
     val openMistakes: Int = 0,
+    /** Speaking/Writing tasks exist in the content store (GĐ7). */
+    val swAvailable: Boolean = false,
     /** Minutes missed on skipped days, spread over the next days (≤ 150 % of a normal day). */
     val backlogMinutes: Int = 0,
     val horizonDays: Int = PlanGenerator.HORIZON_DAYS,
@@ -61,6 +63,9 @@ object PlanGenerator {
     /** Sentences per minute: dictation ≈ 40 s per sentence (listen, type, check), shadowing ≈ 30 s. */
     private const val DICTATION_PER_MINUTE = 1.5
     private const val SHADOWING_PER_MINUTE = 2.0
+    /** An answer plus listening back and self-scoring. */
+    private const val SPEAKING_MINUTES_PER_ANSWER = 2
+    private const val WRITING_MINUTES_PER_ANSWER = 4
 
     enum class Area { VOCAB, GRAMMAR, LISTENING, READING, EXTRA }
 
@@ -69,7 +74,7 @@ object PlanGenerator {
         Area.GRAMMAR to 0.20,
         Area.LISTENING to 0.30,
         Area.READING to 0.15,
-        // Speaking/Writing (GĐ7 not built yet): used for the mistake notebook, else listening.
+        // Speaking/Writing; days without S/W content use it for the mistake notebook, else listening.
         Area.EXTRA to 0.10,
     )
 
@@ -126,7 +131,7 @@ object PlanGenerator {
             val extraArea = shares.getValue(Area.EXTRA)
             if (extraArea > 0) {
                 val m = part(dayMinutes, extraArea)
-                tasks += PlannedTask(date, PlanTaskType.MISTAKES, TaskSpec(count = minOf(input.openMistakes, maxOf(3, m * 2))), m)
+                tasks += extraTask(date, d, m, input)
             } else if (finalWeeks && input.openMistakes > 0) {
                 tasks += PlannedTask(date, PlanTaskType.MISTAKES, TaskSpec(count = minOf(input.openMistakes, 10)), 5)
             }
@@ -149,7 +154,7 @@ object PlanGenerator {
     /** Share of the day per area, after moving 10 % from the strongest to the weakest Part's area. */
     fun shares(input: PlanInput): Map<Area, Double> {
         val shares = BASE_SHARES.toMutableMap()
-        if (input.openMistakes <= 0) {
+        if (input.openMistakes <= 0 && !input.swAvailable) {
             shares[Area.LISTENING] = shares.getValue(Area.LISTENING) + shares.getValue(Area.EXTRA)
             shares[Area.EXTRA] = 0.0
         }
@@ -184,6 +189,18 @@ object PlanGenerator {
         val mini = input.miniTestId
         if (mini != null && day % 7 == 6) return PlanTaskType.MINI_TEST to mini
         return null
+    }
+
+    /** S/W area: Speaking, Writing and (with open mistakes) the mistake notebook in turn. */
+    private fun extraTask(date: LocalDate, day: Int, minutes: Int, input: PlanInput): PlannedTask {
+        val mistakes = PlannedTask(date, PlanTaskType.MISTAKES, TaskSpec(count = minOf(input.openMistakes, maxOf(3, minutes * 2))), minutes)
+        if (!input.swAvailable) return mistakes
+        val rotation = if (input.openMistakes > 0) listOf(PlanTaskType.SPEAKING, PlanTaskType.WRITING, PlanTaskType.MISTAKES) else listOf(PlanTaskType.SPEAKING, PlanTaskType.WRITING)
+        return when (rotation[day % rotation.size]) {
+            PlanTaskType.SPEAKING -> PlannedTask(date, PlanTaskType.SPEAKING, TaskSpec(count = maxOf(1, minutes / SPEAKING_MINUTES_PER_ANSWER)), minutes)
+            PlanTaskType.WRITING -> PlannedTask(date, PlanTaskType.WRITING, TaskSpec(count = maxOf(1, minutes / WRITING_MINUTES_PER_ANSWER)), minutes)
+            else -> mistakes
+        }
     }
 
     private fun drillTask(date: LocalDate, day: Int, minutes: Int): PlannedTask =
@@ -236,6 +253,9 @@ data class TodayActivity(
     /** Sentences checked today in dictation / shadowing. */
     val dictationSentences: Int = 0,
     val shadowingSentences: Int = 0,
+    /** Speaking / Writing answers saved today. */
+    val speakingAnswers: Int = 0,
+    val writingAnswers: Int = 0,
 )
 
 data class TaskProgress(val done: Int, val target: Int) {
@@ -255,6 +275,8 @@ object PlanProgress {
             PlanTaskType.MISTAKES -> today.mistakesRedone
             PlanTaskType.DICTATION -> today.dictationSentences
             PlanTaskType.SHADOWING -> today.shadowingSentences
+            PlanTaskType.SPEAKING -> today.speakingAnswers
+            PlanTaskType.WRITING -> today.writingAnswers
             PlanTaskType.MINI_TEST ->
                 return TaskProgress(if (AttemptKind.MINI in today.finishedTests) 1 else 0, 1)
             PlanTaskType.FULL_TEST ->

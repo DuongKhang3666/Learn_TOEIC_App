@@ -39,6 +39,7 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun ExamHubScreen(
     onStartTest: (testId: String, practice: Boolean) -> Unit,
+    onStartSwTest: (testId: String) -> Unit,
     onResume: (attemptId: Long) -> Unit,
     onOpenResult: (attemptId: Long) -> Unit,
     modifier: Modifier = Modifier,
@@ -59,7 +60,7 @@ fun ExamHubScreen(
         }
 
         item { Text(stringResource(R.string.exam_tests), style = MaterialTheme.typography.titleMedium) }
-        items(state.tests, key = { it.id }) { test -> TestCard(test, onStartTest) }
+        items(state.tests, key = { it.id }) { test -> TestCard(test, onStartTest, onStartSwTest) }
 
         item {
             Text(
@@ -102,7 +103,7 @@ fun ResumeCard(attempt: Attempt, title: String?, onResume: (Long) -> Unit, modif
 }
 
 @Composable
-private fun TestCard(test: TestDefinition, onStart: (String, Boolean) -> Unit) {
+private fun TestCard(test: TestDefinition, onStart: (String, Boolean) -> Unit, onStartSw: (String) -> Unit) {
     val lr = test.type != TestType.SPEAKING && test.type != TestType.WRITING
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -117,11 +118,7 @@ private fun TestCard(test: TestDefinition, onStart: (String, Boolean) -> Unit) {
                     OutlinedButton(onClick = { onStart(test.id, true) }) { Text(stringResource(R.string.exam_practice)) }
                 }
             } else {
-                Text(
-                    stringResource(R.string.exam_sw_soon),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Button(onClick = { onStartSw(test.id) }) { Text(stringResource(R.string.exam_sw_start)) }
             }
         }
     }

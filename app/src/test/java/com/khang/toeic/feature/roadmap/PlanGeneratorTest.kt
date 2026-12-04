@@ -153,4 +153,18 @@ class PlanGeneratorTest {
         assertTrue(PlanProgress.of(PlanTaskType.DICTATION, dictation.spec, done).complete)
         assertEquals(0, PlanProgress.of(PlanTaskType.SHADOWING, TaskSpec(count = 6), done).done)
     }
+
+    @Test
+    fun swAreaRotatesSpeakingWritingAndMistakes() {
+        val sw = input().copy(swAvailable = true)
+        assertTrue(PlanGenerator.shares(sw).getValue(Area.EXTRA) > 0.0)
+        val tasks = PlanGenerator.generate(sw).tasks
+        assertTrue(tasks.any { it.type == PlanTaskType.SPEAKING && it.spec.count >= 1 })
+        assertTrue(tasks.any { it.type == PlanTaskType.WRITING && it.spec.count >= 1 })
+        assertFalse(tasks.any { it.type == PlanTaskType.MISTAKES })
+        assertTrue(PlanGenerator.generate(input(mistakes = 5).copy(swAvailable = true)).tasks.any { it.type == PlanTaskType.MISTAKES })
+        val activity = TodayActivity(speakingAnswers = 2, writingAnswers = 1)
+        assertEquals(TaskProgress(2, 3), PlanProgress.of(PlanTaskType.SPEAKING, TaskSpec(count = 3), activity))
+        assertEquals(TaskProgress(1, 1), PlanProgress.of(PlanTaskType.WRITING, TaskSpec(count = 1), activity))
+    }
 }

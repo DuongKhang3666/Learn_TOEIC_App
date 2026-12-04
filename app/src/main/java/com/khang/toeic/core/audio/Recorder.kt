@@ -26,6 +26,9 @@ class Recorder @Inject constructor(
     /** Folder for drill recordings; cleared with the app cache. */
     fun fileFor(name: String): File = File(context.cacheDir, "recordings").apply { mkdirs() }.resolve("$name.m4a")
 
+    /** Folder for Speaking answers kept in the history (not cleared with the cache). */
+    fun keptFileFor(name: String): File = File(context.filesDir, "sw_audio").apply { mkdirs() }.resolve("$name.m4a")
+
     /** Starts recording into [file]; returns false if the microphone could not be opened. */
     @Synchronized
     fun start(file: File): Boolean {
@@ -87,7 +90,7 @@ class Recorder @Inject constructor(
         const val TAG = "Recorder"
         const val SAMPLE_RATE = 44_100
         const val BIT_RATE = 96_000
-        const val MAX_MS = 60_000
+        const val MAX_MS = 90_000 // Speaking Q11 answers last 60 s
         const val MIN_MS = 300L
     }
 }

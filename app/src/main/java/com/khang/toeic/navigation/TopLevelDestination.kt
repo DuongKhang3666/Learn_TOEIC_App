@@ -6,6 +6,7 @@ import com.khang.toeic.R
 import com.khang.toeic.feature.vocab.study.StudyKind
 import com.khang.toeic.feature.vocab.study.StudyMode
 import com.khang.toeic.core.model.DrillMode
+import com.khang.toeic.core.model.SwSkill
 import kotlinx.serialization.Serializable
 import kotlin.reflect.KClass
 
@@ -54,6 +55,13 @@ data class TestSessionRoute(
 @Serializable data class DrillListRoute(val mode: DrillMode)
 @Serializable data class DictationRoute(val groupId: String)
 @Serializable data class ShadowingRoute(val groupId: String)
+
+// Speaking & Writing (GĐ7)
+@Serializable data class SwHubRoute(val skill: SwSkill)
+@Serializable data class SpeakingTaskRoute(val taskId: String)
+@Serializable data class WritingTaskRoute(val taskId: String)
+@Serializable data class SwTestRoute(val testId: String)
+@Serializable data class SwReviewRoute(val resultId: Long)
 
 enum class TopLevelDestination(
     val route: Any,
