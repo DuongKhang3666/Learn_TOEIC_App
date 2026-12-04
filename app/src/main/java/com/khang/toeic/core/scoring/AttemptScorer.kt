@@ -17,7 +17,10 @@ data class TestScore(
     val listening: SectionResult?,
     val reading: SectionResult?,
     val parts: List<PartStat>,
-    /** Parts noticeably weaker than average: candidates for extra practice (spec 6.2 step 5). */
+    /**
+     * Parts that need extra practice (spec 6.2 step 5): noticeably weaker than the attempt's
+     * average, or simply low on their own (so a one-Part practice can still be weak).
+     */
     val weakParts: List<Int>,
 ) {
     /** Total range; a missing section counts as its minimum so the total stays comparable. */
@@ -71,12 +74,16 @@ object AttemptScorer {
             PartStat(part, list.count { it.third }, list.size)
         }
         val overall = if (items.isEmpty()) 0.0 else items.count { it.third }.toDouble() / items.size
-        val weak = parts.filter { it.total >= MIN_ITEMS_FOR_WEAKNESS && it.accuracy < overall - WEAKNESS_GAP }
-            .map { it.part }
+        val weak = parts.filter {
+            it.total >= MIN_ITEMS_FOR_WEAKNESS && (it.accuracy < overall - WEAKNESS_GAP || it.accuracy < WEAK_ACCURACY)
+        }.map { it.part }
 
         return TestScore(section(listening = true), section(listening = false), parts, weak)
     }
 
     private const val WEAKNESS_GAP = 0.15
     private const val MIN_ITEMS_FOR_WEAKNESS = 2
+
+    /** Below this accuracy a Part is weak whatever the others look like. */
+    private const val WEAK_ACCURACY = 0.6
 }

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -162,7 +163,7 @@ fun TestResultScreen(
                 Text(stringResource(R.string.result_by_part), style = MaterialTheme.typography.titleMedium)
                 details.score.parts.forEach { part ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(R.string.result_part_row, part.part), modifier = Modifier.width(64.dp))
+                        Text(stringResource(R.string.result_part_row, part.part), modifier = Modifier.widthIn(min = 64.dp).padding(end = 8.dp), softWrap = false)
                         LinearProgressIndicator(
                             progress = { part.accuracy.toFloat() },
                             color = if (part.part in details.score.weakParts) MaterialTheme.colorScheme.error else correctColor(),
@@ -170,7 +171,8 @@ fun TestResultScreen(
                         )
                         Text(
                             stringResource(R.string.result_part_value, part.correct, part.total),
-                            modifier = Modifier.padding(start = 12.dp).width(48.dp),
+                            modifier = Modifier.padding(start = 12.dp).widthIn(min = 48.dp),
+                            softWrap = false,
                             style = MaterialTheme.typography.labelLarge,
                         )
                     }

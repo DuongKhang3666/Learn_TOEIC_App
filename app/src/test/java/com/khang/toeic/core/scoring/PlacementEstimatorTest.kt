@@ -85,6 +85,16 @@ class PlacementEstimatorTest {
     }
 
     @Test
+    fun singlePartIsWeakWhenAccuracyIsLow() {
+        val groups = listOf(group("p5", 5, true, true, true, true, true, true, true, true, true, true))
+        val one = groups.flatMap { it.questions }.mapIndexed { i, q -> q.id to if (i == 0) 0 else 1 }.toMap()
+        assertEquals(listOf(5), AttemptScorer.score(groups, one, ScoringMethod.TABLE).weakParts)
+
+        val most = groups.flatMap { it.questions }.mapIndexed { i, q -> q.id to if (i < 8) 0 else 1 }.toMap()
+        assertEquals(emptyList<Int>(), AttemptScorer.score(groups, most, ScoringMethod.TABLE).weakParts)
+    }
+
+    @Test
     fun unansweredCountsAsWrongAndMissingSectionIsNull() {
         val groups = listOf(group("p5", 5, true, true))
         val score = AttemptScorer.score(groups, mapOf("p5_q0" to 0, "p5_q1" to null), ScoringMethod.IRT)

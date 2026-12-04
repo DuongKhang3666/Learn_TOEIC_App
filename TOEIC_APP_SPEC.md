@@ -785,6 +785,7 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | 2026-12-05 | Audio focus: mọi lần phát qua `ListeningPlayer` giữ focus (GAIN_TRANSIENT, bỏ qua duck); mất focus (cuộc gọi, app khác) hoặc rút tai nghe → dừng phát. Chế độ thi: dừng đồng hồ, lưu, hiện hộp "Âm thanh bị gián đoạn", bấm Tiếp tục thì phát lại đoạn nghe từ đầu; luyện tập: chỉ dừng, bấm phát lại | Giống xử lý khi rời app (5.5) |
 | 2026-12-05 | Cỡ chữ app = cỡ chữ hệ thống × hệ số trong Cài đặt (áp dụng qua `LocalDensity` ở MainActivity). Nhãn thanh điều hướng giới hạn 1,15× và 1 dòng; vòng chữ cái A–D to theo cỡ chữ | Cỡ "Lớn nhất" làm nhãn tab xuống dòng và chữ tràn khỏi vòng |
 | 2026-12-05 | Theme chuyển từ tab Cá nhân sang màn Cài đặt (Cá nhân có thẻ "Cài đặt"); giọng ưu tiên, tốc độ mặc định (0,5–1,5×), số thẻ mới/ôn tối đa mỗi ngày cũng ở đây | Gom cài đặt một chỗ |
+| 2026-12-05 | Part "cần luyện thêm" ở màn kết quả: có ≥ 2 câu và (thấp hơn mức chung của bài ≥ 15 điểm % **hoặc** dưới 60 %) | Bài chỉ có 1 Part (luyện tập) trước đây luôn báo "Tốt lắm!" kể cả khi đúng 1/10 |
 
 ### 14.3 Tiến độ
 
