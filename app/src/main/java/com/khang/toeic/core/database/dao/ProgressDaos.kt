@@ -32,6 +32,19 @@ interface AttemptDao {
     @Query("SELECT * FROM attempt WHERE id = :id")
     suspend fun getById(id: Long): AttemptEntity?
 
+    @Query("DELETE FROM attempt WHERE id = :id")
+    suspend fun delete(id: Long)
+
+    /** Only one attempt is resumable at a time; older unfinished ones are abandoned. */
+    @Query("UPDATE attempt SET status = 'INTERRUPTED' WHERE status = 'IN_PROGRESS'")
+    suspend fun abandonInProgress()
+
+    @Query(
+        "UPDATE attempt SET currentIndex = :currentIndex, elapsedMs = :elapsedMs, " +
+            "interrupted = :interrupted WHERE id = :id AND status = 'IN_PROGRESS'",
+    )
+    suspend fun updateProgress(id: Long, currentIndex: Int, elapsedMs: Long, interrupted: Boolean)
+
     @Query("SELECT * FROM attempt WHERE status = 'IN_PROGRESS' ORDER BY startedAt DESC LIMIT 1")
     fun observeLatestInProgress(): Flow<AttemptEntity?>
 

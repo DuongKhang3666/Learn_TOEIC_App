@@ -587,12 +587,12 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 
 ### Giai đoạn 2 — Test engine L&R + chấm điểm + Placement
 
-- [ ] `AudioPlayer` (ExoPlayer) + `TtsEngine` (đa giọng, đọc tuần tự transcript, khoảng lặng, callback tiến trình) + hàng đợi phát cho chế độ thi.
-- [ ] Màn làm bài chung (mục 10) cho cả 7 Part, chế độ Luyện tập & Thi; render graphic (bảng/lịch) bằng Compose.
-- [ ] Hẹn giờ, phiếu trả lời, flag, lưu/khôi phục bài dở (kể cả khi app bị kill — lưu sau mỗi câu).
-- [ ] `ScoreConverter` (6.1), `PlacementEstimator` (6.2) + unit test.
-- [ ] Onboarding + Placement test + màn kết quả.
-- [ ] Màn kết quả bài thi + Review từng câu (giải thích, transcript, dịch).
+- [x] `AudioPlayer` (ExoPlayer) + `TtsEngine` (đa giọng, đọc tuần tự transcript, khoảng lặng, callback tiến trình) + hàng đợi phát cho chế độ thi. → `core/audio`: `AudioScriptBuilder` (kịch bản thuần, có unit test), `TtsEngine`, `AudioClipPlayer`, `ListeningPlayer`.
+- [x] Màn làm bài chung (mục 10) cho cả 7 Part, chế độ Luyện tập & Thi; render graphic (bảng/lịch) bằng Compose.
+- [x] Hẹn giờ, phiếu trả lời, flag, lưu/khôi phục bài dở (kể cả khi app bị kill — lưu sau mỗi câu).
+- [x] `ScoreConverter` (6.1), `PlacementEstimator` (6.2) + unit test.
+- [x] Onboarding + Placement test + màn kết quả.
+- [x] Màn kết quả bài thi + Review từng câu (giải thích, transcript, dịch). Kèm tab Thi thử (danh sách đề, Thi/Luyện, lịch sử) và Trang chủ (bài dở, điểm gần nhất, mục tiêu).
 - **Xong khi:** làm trọn placement test trên điện thoại, ra điểm ước tính hợp lý; bài dở resume được.
 
 ### Giai đoạn 3 — Luyện tập theo Part, Sổ lỗi sai, Bookmark
@@ -734,6 +734,16 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | 2026-12-04 | Nạp lại nội dung = xóa mọi nội dung có `source != IMPORTED` rồi chèn lại trong 1 transaction | Đơn giản, nguyên tử; nội dung người dùng tự nhập được giữ |
 | 2026-12-04 | Nội dung lỗi validator → không nạp, app hiện màn lỗi; nội dung cũ giữ nguyên | Không bao giờ đưa dữ liệu hỏng vào DB |
 | 2026-12-04 | DAO/seeder test chạy instrumented trên emulator (không dùng Robolectric) | Room trên Android cần Context; tránh thêm thư viện |
+| 2026-12-04 | DB v2 bằng AutoMigration(1→2): thêm `attempt.mode` (EXAM/PRACTICE) và `attempt.interrupted`; có MigrationTest | Phân biệt Thi/Luyện, đánh dấu bài thi bị gián đoạn mà không mất dữ liệu cũ |
+| 2026-12-04 | Chỉ một bài dở được tiếp tục: bắt đầu bài mới thì các bài IN_PROGRESS khác chuyển INTERRUPTED | Trang chủ/tab Thi thử chỉ cần một nút "Làm tiếp", tránh rác |
+| 2026-12-04 | "Luyện" một đề lưu kind = PRACTICE (không tính là placement/mock) | Điểm ước tính ở Trang chủ chỉ lấy từ bài thi thật |
+| 2026-12-04 | Chế độ Thi: audio điều khiển trang phần nghe (phát 1 lần, hết đoạn tự sang trang, trang đã qua bị khóa); phần đọc chuyển trang tự do. Rời app giữa phần nghe → dừng audio, lưu `interrupted`, quay lại thì phát lại đoạn hiện tại từ đầu | Giống thi thật nhưng không phạt khi bị gián đoạn ngoài ý muốn |
+| 2026-12-04 | Đồng hồ chế độ Thi là đếm ngược cho cả đề (gồm phần nghe), tự nộp khi hết giờ; chế độ Luyện đếm lên | Đơn giản; đề mẫu 20 phút vẫn đủ (phần nghe trên emulator ≈ 9,5 phút) |
+| 2026-12-04 | Sổ lỗi sai cập nhật khi nộp bài: sai → OPEN (wrongCount+1, streak=0); đúng ở ngày khác lần đúng trước → streak+1, đủ 2 → FIXED; câu bỏ trống không vào sổ | Theo 5.10; câu bỏ trống thường là hết giờ, không phải lỗi kiến thức |
+| 2026-12-04 | Placement chấm bằng IRT (Rasch, MLE; MAP với prior N(0,1) khi đúng hết/sai hết); đề khác dùng bảng quy đổi theo % đúng | Placement ngắn, cần tận dụng độ khó từng câu |
+| 2026-12-04 | Giọng đọc: chọn voice theo accent (US/GB/AU/CA) và giới tính đoán từ tên voice Google TTS; thiếu voice thì dùng en-US + đổi cao độ (nam 0.85, nữ 1.15) | Emulator chỉ có voice en-US; vẫn phân biệt được người nói |
+| 2026-12-04 | Không có giọng TTS tiếng Anh → hộp thoại "Mở cài đặt giọng đọc" hoặc "Bỏ qua phần nghe" (Thi: chỉ chấm phần đọc) | Không chặn người dùng khi máy thiếu dữ liệu giọng |
+| 2026-12-04 | `Clock` được inject (TimeModule) | Test được quy tắc "khác ngày" của sổ lỗi sai |
 
 ### 14.3 Tiến độ
 
@@ -741,7 +751,7 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | ----------------------------- | --------------- | ------- |
 | GĐ0 Môi trường & khung | ✅ Xong (2026-12-04) | Đã kiểm tra trên emulator; còn cài thử lên điện thoại thật |
 | GĐ1 Dữ liệu & nội dung mẫu | ✅ Xong (2026-12-04) | 28 test pass; nội dung mẫu v1 |
-| GĐ2 Test engine + Placement   | ⬜              |         |
+| GĐ2 Test engine + Placement | ✅ Xong (2026-12-04) | 35 unit + 13 instrumented test pass; đã làm trọn placement trên emulator (ra kết quả, resume sau khi kill app); còn thử trên điện thoại thật |
 | GĐ3 Luyện Part + Lỗi sai      | ⬜              |         |
 | GĐ4 Từ vựng + Ngữ pháp        | ⬜              |         |
 | GĐ5 Lộ trình + Thống kê       | ⬜              |         |

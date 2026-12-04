@@ -49,9 +49,10 @@ class MainActivity : ComponentActivity() {
             }
 
             val seedState by viewModel.seedState.collectAsStateWithLifecycle()
+            val startDestination by viewModel.startDestination.collectAsStateWithLifecycle()
             ToeicTheme(darkTheme = darkTheme) {
                 ContentGate(state = seedState, onRetry = viewModel::seed) {
-                    ToeicAppRoot()
+                    startDestination?.let { ToeicAppRoot(startDestination = it) }
                 }
             }
         }

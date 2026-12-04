@@ -16,6 +16,23 @@ import kotlin.reflect.KClass
 // Secondary routes
 @Serializable data object DebugDataRoute
 
+/**
+ * Taking a test. Start a new attempt with [testId], or resume one with [attemptId].
+ * [practice] = practice mode (instant feedback) instead of exam rules.
+ */
+@Serializable
+data class TestSessionRoute(
+    val testId: String? = null,
+    val attemptId: Long = -1L,
+    val practice: Boolean = false,
+    /** The placement test started from onboarding: the result screen then leads to Home. */
+    val fromOnboarding: Boolean = false,
+)
+
+@Serializable data class TestResultRoute(val attemptId: Long, val fromOnboarding: Boolean = false)
+@Serializable data class ReviewRoute(val attemptId: Long)
+@Serializable data object OnboardingRoute
+
 enum class TopLevelDestination(
     val route: Any,
     val routeClass: KClass<*>,

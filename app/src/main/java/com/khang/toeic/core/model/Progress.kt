@@ -3,6 +3,20 @@ package com.khang.toeic.core.model
 /** Kinds of test/practice sessions stored in `attempt` (spec 7.3). */
 enum class AttemptKind { PLACEMENT, FULL, MINI, LISTENING, READING, PRACTICE, UNIT, REVIEW_MISTAKES }
 
+/** Attempt kind for an L&R test; null for Speaking/Writing sets, which are not scored this way. */
+fun TestType.toAttemptKind(): AttemptKind? = when (this) {
+    TestType.PLACEMENT -> AttemptKind.PLACEMENT
+    TestType.FULL -> AttemptKind.FULL
+    TestType.MINI -> AttemptKind.MINI
+    TestType.LISTENING -> AttemptKind.LISTENING
+    TestType.READING -> AttemptKind.READING
+    TestType.UNIT -> AttemptKind.UNIT
+    TestType.SPEAKING, TestType.WRITING -> null
+}
+
+/** EXAM: real-test rules (timer, audio once, results at the end). PRACTICE: instant feedback. */
+enum class SessionMode { EXAM, PRACTICE }
+
 enum class AttemptStatus { IN_PROGRESS, DONE, INTERRUPTED }
 
 enum class MistakeStatus { OPEN, FIXED }

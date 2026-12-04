@@ -1,5 +1,6 @@
 package com.khang.toeic.core.database.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -11,6 +12,7 @@ import com.khang.toeic.core.model.CardOrigin
 import com.khang.toeic.core.model.CardState
 import com.khang.toeic.core.model.MistakeStatus
 import com.khang.toeic.core.model.PlanTaskType
+import com.khang.toeic.core.model.SessionMode
 import com.khang.toeic.core.model.UnitStatus
 import java.time.LocalDate
 
@@ -28,6 +30,7 @@ data class AttemptEntity(
     val finishedAt: Long? = null,
     val status: AttemptStatus = AttemptStatus.IN_PROGRESS,
     val elapsedMs: Long = 0,
+    /** Index of the current page (question group) in the session. */
     val currentIndex: Int = 0,
     val listeningRaw: Int? = null,
     val listeningTotal: Int? = null,
@@ -37,6 +40,10 @@ data class AttemptEntity(
     val readingScaled: Int? = null,
     val estLow: Int? = null,
     val estHigh: Int? = null,
+    /** Added in DB v2. */
+    @ColumnInfo(defaultValue = "EXAM") val mode: SessionMode = SessionMode.EXAM,
+    /** True when the app was left mid-exam (audio stopped); shown on resume. Added in DB v2. */
+    @ColumnInfo(defaultValue = "0") val interrupted: Boolean = false,
 )
 
 @Entity(

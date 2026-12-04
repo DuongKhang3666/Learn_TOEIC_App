@@ -1,6 +1,8 @@
 package com.khang.toeic.core.di
 
+import com.khang.toeic.core.data.AttemptRepository
 import com.khang.toeic.core.data.ContentInfoRepository
+import com.khang.toeic.core.data.DefaultAttemptRepository
 import com.khang.toeic.core.data.DefaultContentInfoRepository
 import com.khang.toeic.core.data.DefaultGrammarRepository
 import com.khang.toeic.core.data.DefaultQuestionRepository
@@ -29,4 +31,5 @@ interface RepositoryModule {
     @Binds fun tests(impl: DefaultTestRepository): TestRepository
     @Binds fun roadmap(impl: DefaultRoadmapRepository): RoadmapRepository
     @Binds fun contentInfo(impl: DefaultContentInfoRepository): ContentInfoRepository
+    @Binds fun attempts(impl: DefaultAttemptRepository): AttemptRepository
 }

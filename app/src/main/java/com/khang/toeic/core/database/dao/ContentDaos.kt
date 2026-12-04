@@ -31,6 +31,9 @@ data class TestWithItems(
     val items: List<TestItemEntity>,
 )
 
+/** Which group a question belongs to. */
+data class QuestionGroupRef(val id: String, val groupId: String)
+
 data class PartCount(val part: Int, val count: Int)
 
 data class TopicCount(val topic: String, val count: Int)
@@ -137,6 +140,9 @@ interface QuestionDao {
 
     @Query("SELECT * FROM question WHERE id IN (:ids)")
     suspend fun getQuestions(ids: List<String>): List<QuestionEntity>
+
+    @Query("SELECT id, groupId FROM question WHERE id IN (:ids)")
+    suspend fun getGroupRefs(ids: List<String>): List<QuestionGroupRef>
 
     @Query("SELECT * FROM question WHERE skillTag = :skillTag ORDER BY difficulty, id")
     suspend fun getQuestionsBySkillTag(skillTag: String): List<QuestionEntity>

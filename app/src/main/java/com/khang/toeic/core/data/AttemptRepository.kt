@@ -1,0 +1,245 @@
+package com.khang.toeic.core.data
+
+import androidx.room.withTransaction
+import com.khang.toeic.core.database.AppDatabase
+import com.khang.toeic.core.database.entity.AttemptAnswerEntity
+import com.khang.toeic.core.database.entity.AttemptEntity
+import com.khang.toeic.core.database.entity.DailyStatEntity
+import com.khang.toeic.core.database.entity.MistakeEntity
+import com.khang.toeic.core.model.AttemptKind
+import com.khang.toeic.core.model.AttemptStatus
+import com.khang.toeic.core.model.MistakeStatus
+import com.khang.toeic.core.model.QuestionGroup
+import com.khang.toeic.core.model.SessionMode
+import com.khang.toeic.core.scoring.ScoreEstimate
+import com.khang.toeic.core.scoring.ScoreLevel
+import com.khang.toeic.core.scoring.TestScore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import java.time.Clock
+import java.time.Instant
+import java.time.LocalDate
+import javax.inject.Inject
+
+/** One test or practice session (domain view of `attempt`). */
+data class Attempt(
+    val id: Long,
+    val testId: String?,
+    val kind: AttemptKind,
+    val mode: SessionMode,
+    val partFilter: Int?,
+    val questionIds: List<String>,
+    val startedAt: Long,
+    val finishedAt: Long?,
+    val status: AttemptStatus,
+    val elapsedMs: Long,
+    val currentIndex: Int,
+    val interrupted: Boolean,
+    val listeningRaw: Int?,
+    val listeningTotal: Int?,
+    val readingRaw: Int?,
+    val readingTotal: Int?,
+    val listeningScaled: Int?,
+    val readingScaled: Int?,
+    val estLow: Int?,
+    val estHigh: Int?,
+) {
+    /** Estimated total L&R score, if the attempt was scored. */
+    val total: ScoreEstimate?
+        get() {
+            if (listeningScaled == null && readingScaled == null) return null
+            val score = (listeningScaled ?: 5) + (readingScaled ?: 5)
+            return ScoreEstimate(score, estLow ?: score, estHigh ?: score)
+        }
+
+    val level: ScoreLevel? get() = total?.let { ScoreLevel.forTotal(it.score) }
+}
+
+data class AttemptAnswer(
+    val questionId: String,
+    val selectedIndex: Int?,
+    val isCorrect: Boolean,
+    val timeMs: Long,
+    val flagged: Boolean,
+)
+
+interface AttemptRepository {
+    /**
+     * Creates an IN_PROGRESS attempt over [groups] (questions in display order). Any other
+     * unfinished attempt is marked INTERRUPTED: only the newest one can be resumed.
+     */
+    suspend fun start(
+        testId: String?,
+        kind: AttemptKind,
+        mode: SessionMode,
+        groups: List<QuestionGroup>,
+        partFilter: Int? = null,
+    ): Long
+
+    suspend fun getAttempt(id: Long): Attempt?
+    fun observeInProgress(): Flow<Attempt?>
+    fun observeFinished(limit: Int = 50): Flow<List<Attempt>>
+    fun observeFinishedByKinds(kinds: List<AttemptKind>): Flow<List<Attempt>>
+
+    suspend fun getAnswers(attemptId: Long): List<AttemptAnswer>
+    suspend fun saveAnswer(attemptId: Long, answer: AttemptAnswer)
+    suspend fun saveProgress(attemptId: Long, currentIndex: Int, elapsedMs: Long, interrupted: Boolean)
+
+    /**
+     * Marks the attempt DONE, stores the score, updates the mistake notebook and today's stats
+     * in one transaction.
+     */
+    suspend fun finish(attemptId: Long, elapsedMs: Long, score: TestScore?): Attempt
+
+    suspend fun discard(attemptId: Long)
+}
+
+class DefaultAttemptRepository @Inject constructor(
+    private val db: AppDatabase,
+    private val clock: Clock,
+) : AttemptRepository {
+
+    private val attemptDao = db.attemptDao()
+    private val mistakeDao = db.mistakeDao()
+    private val dailyStatDao = db.dailyStatDao()
+
+    override suspend fun start(
+        testId: String?,
+        kind: AttemptKind,
+        mode: SessionMode,
+        groups: List<QuestionGroup>,
+        partFilter: Int?,
+    ): Long {
+        require(groups.isNotEmpty()) { "an attempt needs at least one group" }
+        return db.withTransaction {
+            attemptDao.abandonInProgress()
+            attemptDao.insert(
+                AttemptEntity(
+                    testId = testId,
+                    kind = kind,
+                    mode = mode,
+                    partFilter = partFilter,
+                    questionIds = groups.flatMap { g -> g.questions.map { it.id } },
+                    startedAt = clock.millis(),
+                ),
+            )
+        }
+    }
+
+    override suspend fun getAttempt(id: Long) = attemptDao.getById(id)?.toModel()
+
+    override fun observeInProgress() = attemptDao.observeLatestInProgress().map { it?.toModel() }
+
+    override fun observeFinished(limit: Int) =
+        attemptDao.observeRecentFinished(limit).map { list -> list.map { it.toModel() } }
+
+    override fun observeFinishedByKinds(kinds: List<AttemptKind>) =
+        attemptDao.observeFinishedByKinds(kinds).map { list -> list.map { it.toModel() } }
+
+    override suspend fun getAnswers(attemptId: Long) = attemptDao.getAnswers(attemptId).map {
+        AttemptAnswer(it.questionId, it.selectedIndex, it.isCorrect, it.timeMs, it.flagged)
+    }
+
+    override suspend fun saveAnswer(attemptId: Long, answer: AttemptAnswer) {
+        val existing = attemptDao.getAnswer(attemptId, answer.questionId)
+        attemptDao.upsertAnswer(
+            AttemptAnswerEntity(
+                id = existing?.id ?: 0,
+                attemptId = attemptId,
+                questionId = answer.questionId,
+                selectedIndex = answer.selectedIndex,
+                isCorrect = answer.isCorrect,
+                timeMs = answer.timeMs,
+                flagged = answer.flagged,
+                answeredAt = clock.millis(),
+            ),
+        )
+    }
+
+    override suspend fun saveProgress(attemptId: Long, currentIndex: Int, elapsedMs: Long, interrupted: Boolean) =
+        attemptDao.updateProgress(attemptId, currentIndex, elapsedMs, interrupted)
+
+    override suspend fun finish(attemptId: Long, elapsedMs: Long, score: TestScore?): Attempt = db.withTransaction {
+        val attempt = checkNotNull(attemptDao.getById(attemptId)) { "attempt $attemptId not found" }
+        check(attempt.status == AttemptStatus.IN_PROGRESS) { "attempt $attemptId already finished" }
+        val now = clock.millis()
+        val total = score?.total
+        val finished = attempt.copy(
+            finishedAt = now,
+            status = AttemptStatus.DONE,
+            elapsedMs = elapsedMs,
+            interrupted = false,
+            listeningRaw = score?.listening?.correct,
+            listeningTotal = score?.listening?.total,
+            readingRaw = score?.reading?.correct,
+            readingTotal = score?.reading?.total,
+            listeningScaled = score?.listening?.estimate?.score,
+            readingScaled = score?.reading?.estimate?.score,
+            estLow = total?.low,
+            estHigh = total?.high,
+        )
+        attemptDao.update(finished)
+
+        val answers = attemptDao.getAnswers(attemptId).filter { it.selectedIndex != null }
+        val today = today(now)
+        answers.forEach { updateMistake(it, now, today) }
+
+        val stat = dailyStatDao.get(today) ?: DailyStatEntity(date = today)
+        val correct = answers.count { it.isCorrect }
+        dailyStatDao.upsert(
+            stat.copy(
+                studyMs = stat.studyMs + elapsedMs.coerceAtLeast(0),
+                questions = stat.questions + answers.size,
+                correct = stat.correct + correct,
+                xp = stat.xp + correct * XP_PER_CORRECT + XP_PER_SESSION,
+            ),
+        )
+        finished.toModel()
+    }
+
+    /** Spec 5.10: wrong → OPEN (again); right twice in a row on different days → FIXED. */
+    private suspend fun updateMistake(answer: AttemptAnswerEntity, now: Long, today: LocalDate) {
+        val existing = mistakeDao.get(answer.questionId)
+        if (!answer.isCorrect) {
+            mistakeDao.upsert(
+                existing?.copy(
+                    lastWrongAt = now,
+                    wrongCount = existing.wrongCount + 1,
+                    correctStreak = 0,
+                    status = MistakeStatus.OPEN,
+                ) ?: MistakeEntity(questionId = answer.questionId, firstWrongAt = now, lastWrongAt = now),
+            )
+            return
+        }
+        if (existing == null || existing.status == MistakeStatus.FIXED) return
+        val lastCorrectDay = existing.lastCorrectAt?.let { today(it) }
+        if (lastCorrectDay == today) return
+        val streak = existing.correctStreak + 1
+        mistakeDao.upsert(
+            existing.copy(
+                correctStreak = streak,
+                lastCorrectAt = now,
+                status = if (streak >= FIXED_AFTER_STREAK) MistakeStatus.FIXED else MistakeStatus.OPEN,
+            ),
+        )
+    }
+
+    override suspend fun discard(attemptId: Long) = attemptDao.delete(attemptId)
+
+    private fun today(millis: Long): LocalDate = Instant.ofEpochMilli(millis).atZone(clock.zone).toLocalDate()
+
+    private companion object {
+        const val FIXED_AFTER_STREAK = 2
+        const val XP_PER_CORRECT = 1
+        const val XP_PER_SESSION = 5
+    }
+}
+
+private fun AttemptEntity.toModel() = Attempt(
+    id = id, testId = testId, kind = kind, mode = mode, partFilter = partFilter,
+    questionIds = questionIds, startedAt = startedAt, finishedAt = finishedAt, status = status,
+    elapsedMs = elapsedMs, currentIndex = currentIndex, interrupted = interrupted,
+    listeningRaw = listeningRaw, listeningTotal = listeningTotal, readingRaw = readingRaw,
+    readingTotal = readingTotal, listeningScaled = listeningScaled, readingScaled = readingScaled,
+    estLow = estLow, estHigh = estHigh,
+)

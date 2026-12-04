@@ -6,9 +6,13 @@ import com.khang.toeic.core.content.ContentSeeder
 import com.khang.toeic.core.content.SeedState
 import com.khang.toeic.core.datastore.ThemeMode
 import com.khang.toeic.core.datastore.UserPreferencesRepository
+import com.khang.toeic.navigation.HomeRoute
+import com.khang.toeic.navigation.OnboardingRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -16,7 +20,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
-    preferences: UserPreferencesRepository,
+    private val preferences: UserPreferencesRepository,
     private val contentSeeder: ContentSeeder,
 ) : ViewModel() {
 
@@ -25,6 +29,11 @@ class MainViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.Eagerly, ThemeMode.SYSTEM)
 
     val seedState: StateFlow<SeedState> = contentSeeder.state
+
+    /** Decided once at launch: onboarding until it has been completed. Null while loading. */
+    val startDestination: StateFlow<Any?> = flow<Any?> {
+        emit(if (preferences.userPreferences.first().onboardingDone) HomeRoute else OnboardingRoute)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     init {
         seed()

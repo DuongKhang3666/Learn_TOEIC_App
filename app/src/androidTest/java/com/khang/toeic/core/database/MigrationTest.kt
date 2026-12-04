@@ -1,0 +1,43 @@
+package com.khang.toeic.core.database
+
+import androidx.room.testing.MigrationTestHelper
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** Every schema version must migrate forward without losing progress (spec 7.1). */
+@RunWith(AndroidJUnit4::class)
+class MigrationTest {
+
+    @get:Rule
+    val helper = MigrationTestHelper(
+        InstrumentationRegistry.getInstrumentation(),
+        AppDatabase::class.java,
+    )
+
+    @Test
+    fun migrate1To2_keepsAttemptsAndAddsDefaults() {
+        helper.createDatabase(DB, 1).use { db ->
+            db.execSQL(
+                "INSERT INTO attempt (id, testId, kind, partFilter, questionIds, startedAt, status, elapsedMs, currentIndex) " +
+                    "VALUES (7, 'mini_sample', 'MINI', NULL, '[\"q1\",\"q2\"]', 1000, 'IN_PROGRESS', 5000, 1)",
+            )
+        }
+        helper.runMigrationsAndValidate(DB, 2, true).use { db ->
+            db.query("SELECT id, mode, interrupted, elapsedMs FROM attempt").use { c ->
+                c.moveToFirst()
+                assertEquals(7, c.getLong(0))
+                assertEquals("EXAM", c.getString(1))
+                assertEquals(0, c.getInt(2))
+                assertEquals(5000, c.getLong(3))
+            }
+        }
+    }
+
+    private companion object {
+        const val DB = "migration-test.db"
+    }
+}

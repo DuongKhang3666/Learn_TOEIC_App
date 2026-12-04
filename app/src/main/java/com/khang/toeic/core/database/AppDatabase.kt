@@ -1,5 +1,6 @@
 package com.khang.toeic.core.database
 
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
@@ -49,8 +50,12 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
  * Migration with a migration test (spec 7.1). Schemas are exported to app/schemas/.
  */
 @Database(
-    version = 1,
+    version = 2,
     exportSchema = true,
+    autoMigrations = [
+        // v2: attempt.mode, attempt.interrupted
+        AutoMigration(from = 1, to = 2),
+    ],
     entities = [
         // Content
         QuestionGroupEntity::class,

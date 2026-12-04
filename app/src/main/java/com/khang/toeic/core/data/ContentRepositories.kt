@@ -32,6 +32,9 @@ interface QuestionRepository {
 
     /** Returns groups in the same order as [ids]; unknown ids are skipped. */
     suspend fun getGroups(ids: List<String>): List<QuestionGroup>
+
+    /** Groups containing [questionIds], ordered by first appearance (used to resume attempts). */
+    suspend fun getGroupsForQuestions(questionIds: List<String>): List<QuestionGroup>
 }
 
 class DefaultQuestionRepository @Inject constructor(
@@ -52,6 +55,14 @@ class DefaultQuestionRepository @Inject constructor(
             .flatMap { dao.getGroups(it) }
             .associate { it.group.id to it.toModel() }
         return ids.mapNotNull { byId[it] }
+    }
+
+    override suspend fun getGroupsForQuestions(questionIds: List<String>): List<QuestionGroup> {
+        if (questionIds.isEmpty()) return emptyList()
+        val groupOf = questionIds.chunked(SQLITE_MAX_VARS)
+            .flatMap { dao.getGroupRefs(it) }
+            .associate { it.id to it.groupId }
+        return getGroups(questionIds.mapNotNull { groupOf[it] }.distinct())
     }
 }
 

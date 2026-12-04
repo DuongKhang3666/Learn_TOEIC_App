@@ -12,11 +12,9 @@
     <!-- Placeholders (GĐ0) -->
     <string name="coming_soon">Sắp ra mắt</string>
     <string name="home_title">Hôm nay</string>
-    <string name="home_desc">Nhiệm vụ học trong ngày, điểm ước tính, chuỗi ngày học và lối tắt ôn tập sẽ hiển thị ở đây.</string>
     <string name="practice_title">Luyện tập theo kỹ năng</string>
     <string name="practice_desc">Listening Part 1–4, Reading Part 5–7, Speaking, Writing, Ngữ pháp, Nghe chép chính tả, Shadowing và Sổ lỗi sai.</string>
     <string name="exam_title">Thi thử</string>
-    <string name="exam_desc">Placement test, Mini test, Full test L&amp;R, đề Speaking và Writing có hẹn giờ như thi thật.</string>
     <string name="vocab_title">Từ vựng</string>
     <string name="vocab_desc">Flashcard lặp lại ngắt quãng, bộ từ theo chủ đề TOEIC, sổ từ cá nhân và mini-game.</string>
     <string name="profile_title">Cá nhân</string>
@@ -53,4 +51,163 @@
     <string name="debug_preview_part">Xem nhanh Part</string>
     <string name="debug_warnings">Cảnh báo nội dung</string>
     <string name="debug_answer">Đáp án: %1$s</string>
+    <!-- Test session -->
+    <string name="session_loading">Đang chuẩn bị đề…</string>
+    <string name="session_error">Không mở được bài làm: %1$s</string>
+    <string name="session_questions_range">Câu %1$d–%2$d · Part %3$d</string>
+    <string name="session_question_single">Câu %1$d · Part %2$d</string>
+    <string name="session_close">Thoát</string>
+    <string name="session_answer_sheet">Phiếu trả lời</string>
+    <string name="session_previous">Trước</string>
+    <string name="session_next">Sau</string>
+    <string name="session_submit">Nộp bài</string>
+    <string name="session_flag">Đánh dấu câu này</string>
+    <string name="session_unflag">Bỏ đánh dấu</string>
+    <string name="session_listening_playing">Phần nghe đang phát · trang tự chuyển khi hết đoạn</string>
+    <string name="session_listening_now">Đang phát đoạn nghe…</string>
+    <string name="session_listening_wait">Đang chuẩn bị phát…</string>
+    <string name="session_listening_locked">Đã qua phần nghe: không sửa được đáp án</string>
+    <string name="session_audio_play">Phát</string>
+    <string name="session_audio_pause">Tạm dừng</string>
+    <string name="session_audio_replay">Phát lại từ đầu</string>
+    <string name="session_show_transcript">Xem transcript</string>
+    <string name="session_hide_transcript">Ẩn transcript</string>
+    <string name="session_transcript">Transcript</string>
+    <string name="session_translation">Bản dịch</string>
+    <string name="session_explanation">Giải thích</string>
+    <string name="session_correct">Đúng</string>
+    <string name="session_wrong">Sai · Đáp án đúng: %1$s</string>
+    <string name="session_photo">Ảnh (mô tả)</string>
+    <string name="session_option_hidden">Nghe và chọn đáp án</string>
+    <string name="session_submit_title">Nộp bài?</string>
+    <string name="session_submit_unanswered">Bạn còn %1$d câu chưa trả lời. Câu bỏ trống tính là sai.</string>
+    <string name="session_submit_all_done">Bạn đã trả lời tất cả các câu.</string>
+    <string name="session_continue">Làm tiếp</string>
+    <string name="session_exit_title">Tạm dừng bài làm?</string>
+    <string name="session_exit_body">Tiến độ đã được lưu. Bạn có thể làm tiếp từ Trang chủ hoặc tab Thi thử.</string>
+    <string name="session_exit_confirm">Thoát và lưu</string>
+    <string name="session_time_warning">Còn 5 phút!</string>
+    <string name="session_interrupted">Bài thi bị gián đoạn: đoạn nghe hiện tại được phát lại từ đầu.</string>
+    <string name="session_tts_title">Chưa có giọng đọc tiếng Anh</string>
+    <string name="session_tts_body">Phần nghe dùng giọng đọc (TTS) của máy. Hãy cài dữ liệu giọng tiếng Anh trong cài đặt Chuyển văn bản thành giọng nói, rồi quay lại app.</string>
+    <string name="session_tts_install">Mở cài đặt giọng đọc</string>
+    <string name="session_tts_skip">Bỏ qua phần nghe</string>
+    <string name="session_submitting">Đang chấm điểm…</string>
+    <string name="session_legend_answered">Đã trả lời</string>
+    <string name="session_legend_flagged">Đánh dấu</string>
+    <string name="session_legend_locked">Đã khóa</string>
+    <string name="session_answered_count">Đã trả lời %1$d/%2$d</string>
+    <string name="session_speed">Tốc độ</string>
+    <!-- Levels (spec 5.2) -->
+    <string name="level_l0">Mất gốc</string>
+    <string name="level_l1">Nền tảng</string>
+    <string name="level_l2">Trung cấp</string>
+    <string name="level_l3">Khá</string>
+    <string name="level_l4">Giỏi</string>
+    <string name="level_l5">Xuất sắc</string>
+    <string name="level_label">Level %1$d · %2$s</string>
+    <string name="level_focus_l0">Phát âm, 500 từ cơ bản, thì cơ bản, từ loại, câu đơn; Part 1, 2, 5 dễ.</string>
+    <string name="level_focus_l1">600 từ TOEIC theo chủ đề, ngữ pháp cốt lõi, chiến thuật Part 1/2/5.</string>
+    <string name="level_focus_l2">Paraphrase, nghe ý chính Part 3/4, mệnh đề quan hệ, liên từ, Part 6, Part 7 đoạn đơn.</string>
+    <string name="level_focus_l3">Từ vựng nâng cao, câu graphic, ý định người nói, Part 7 đoạn kép, quản lý thời gian.</string>
+    <string name="level_focus_l4">Bẫy đáp án, collocation, đọc nhanh 150+ từ/phút, full test có hẹn giờ.</string>
+    <string name="level_focus_l5">Luyện đề khó, giảm lỗi bất cẩn, quen giọng Anh/Úc.</string>
+
+    <!-- Attempt kinds -->
+    <string name="kind_placement">Test đầu vào</string>
+    <string name="kind_full">Full test</string>
+    <string name="kind_mini">Mini test</string>
+    <string name="kind_listening">Listening test</string>
+    <string name="kind_reading">Reading test</string>
+    <string name="kind_practice">Luyện tập</string>
+    <string name="kind_unit">Kiểm tra unit</string>
+    <string name="kind_review_mistakes">Làm lại câu sai</string>
+    <string name="mode_exam">Thi</string>
+    <string name="mode_practice">Luyện</string>
+
+    <!-- Result -->
+    <string name="result_title">Kết quả</string>
+    <string name="result_estimated">Điểm ước tính</string>
+    <string name="result_total">≈ %1$d</string>
+    <string name="result_range">Khoảng %1$d–%2$d</string>
+    <string name="result_listening">Listening</string>
+    <string name="result_reading">Reading</string>
+    <string name="result_raw">%1$d/%2$d câu đúng</string>
+    <string name="result_section_score">≈ %1$d</string>
+    <string name="result_not_tested">Không làm</string>
+    <string name="result_by_part">Độ chính xác theo Part</string>
+    <string name="result_part_row">Part %1$d</string>
+    <string name="result_part_value">%1$d/%2$d</string>
+    <string name="result_weak_parts">Cần luyện thêm: %1$s</string>
+    <string name="result_no_weak_parts">Không có Part nào yếu hẳn so với mức chung. Tốt lắm!</string>
+    <string name="result_time">Thời gian: %1$s · trung bình %2$d giây/câu</string>
+    <string name="result_compare_up">Tăng %1$d điểm so với lần trước</string>
+    <string name="result_compare_down">Giảm %1$d điểm so với lần trước</string>
+    <string name="result_compare_same">Bằng lần trước</string>
+    <string name="result_disclaimer">Điểm là ước tính từ bảng quy đổi gần đúng, không phải điểm chính thức của ETS. Đề càng ngắn, khoảng sai số càng rộng.</string>
+    <string name="result_review">Xem lại bài</string>
+    <string name="result_home">Về trang chủ</string>
+    <string name="result_start_learning">Bắt đầu học</string>
+    <string name="result_level_now">Trình độ hiện tại</string>
+    <string name="result_correct_count">Đúng %1$d/%2$d câu</string>
+
+    <!-- Review -->
+    <string name="review_title">Xem lại bài</string>
+    <string name="review_filter_all">Tất cả</string>
+    <string name="review_filter_wrong">Sai</string>
+    <string name="review_filter_flagged">Đánh dấu</string>
+    <string name="review_filter_blank">Bỏ trống</string>
+    <string name="review_empty">Không có câu nào khớp bộ lọc.</string>
+    <string name="back">Quay lại</string>
+
+    <!-- Exam hub -->
+    <string name="exam_tests">Đề thi</string>
+    <string name="exam_history">Lịch sử làm bài</string>
+    <string name="exam_history_empty">Chưa có bài làm nào.</string>
+    <string name="exam_take">Thi</string>
+    <string name="exam_practice">Luyện</string>
+    <string name="exam_duration">%1$d phút</string>
+    <string name="exam_sw_soon">Speaking/Writing: có ở giai đoạn 6</string>
+    <string name="exam_resume_title">Bài đang làm dở</string>
+    <string name="exam_resume">Làm tiếp</string>
+    <string name="exam_resume_progress">%1$s · đã làm %2$s</string>
+    <string name="type_placement">Đầu vào</string>
+    <string name="type_full">Full</string>
+    <string name="type_mini">Mini</string>
+    <string name="type_listening">Listening</string>
+    <string name="type_reading">Reading</string>
+    <string name="type_speaking">Speaking</string>
+    <string name="type_writing">Writing</string>
+    <string name="type_unit">Unit</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Chào %1$s!</string>
+    <string name="home_greeting_anon">Chào bạn!</string>
+    <string name="home_placement_title">Bạn đang ở mức điểm nào?</string>
+    <string name="home_placement_body">Làm bài test đầu vào để app ước tính điểm TOEIC hiện tại và gợi ý lộ trình.</string>
+    <string name="home_placement_start">Làm bài test đầu vào</string>
+    <string name="home_score_title">Điểm ước tính gần nhất</string>
+    <string name="home_target">Mục tiêu: %1$d</string>
+    <string name="home_target_gap">Còn %1$d điểm nữa</string>
+    <string name="home_target_reached">Đã đạt mục tiêu 🎉</string>
+    <string name="home_exam_in">Ngày thi: %1$s (còn %2$d ngày)</string>
+    <string name="home_retake">Làm lại test đầu vào</string>
+    <string name="home_today_soon">Kế hoạch học mỗi ngày sẽ có ở giai đoạn 5.</string>
+    <!-- Onboarding -->
+    <string name="onboarding_welcome">Chào mừng bạn!</string>
+    <string name="onboarding_intro">Vài thông tin để app lên lộ trình học phù hợp. Có thể đổi lại sau trong tab Cá nhân.</string>
+    <string name="onboarding_name">Tên hiển thị</string>
+    <string name="onboarding_target">Điểm mục tiêu (L&amp;R)</string>
+    <string name="onboarding_exam_date">Ngày thi dự kiến (tùy chọn)</string>
+    <string name="onboarding_pick_date">Chọn ngày</string>
+    <string name="onboarding_clear_date">Bỏ chọn</string>
+    <string name="onboarding_daily">Thời gian học mỗi ngày</string>
+    <string name="onboarding_minutes">%1$d phút</string>
+    <string name="onboarding_next">Tiếp tục</string>
+    <string name="onboarding_placement_title">Bài test đầu vào</string>
+    <string name="onboarding_placement_body">Khoảng %1$d phút, gồm phần Nghe (Part 1–4) và Đọc (Part 5–7). Phần nghe phát một lần như thi thật, hãy đeo tai nghe và chọn nơi yên tĩnh. Kết quả cho biết điểm ước tính và trình độ hiện tại của bạn.</string>
+    <string name="onboarding_placement_start">Bắt đầu làm test</string>
+    <string name="onboarding_placement_later">Để sau</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Hủy</string>
 </resources>

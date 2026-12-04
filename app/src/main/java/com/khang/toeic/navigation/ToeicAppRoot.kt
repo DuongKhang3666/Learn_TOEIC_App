@@ -12,70 +12,145 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.khang.toeic.feature.debug.DebugDataScreen
 import com.khang.toeic.feature.home.HomeScreen
+import com.khang.toeic.feature.onboarding.OnboardingScreen
 import com.khang.toeic.feature.practice.PracticeScreen
 import com.khang.toeic.feature.settings.ProfileScreen
 import com.khang.toeic.feature.test.ExamHubScreen
+import com.khang.toeic.feature.test.result.TestResultScreen
+import com.khang.toeic.feature.test.review.ReviewScreen
+import com.khang.toeic.feature.test.session.TestSessionScreen
 import com.khang.toeic.feature.vocab.VocabScreen
 
+/** Full-screen flows without the bottom navigation bar. */
+private val FULL_SCREEN_ROUTES = listOf(
+    TestSessionRoute::class,
+    TestResultRoute::class,
+    ReviewRoute::class,
+    OnboardingRoute::class,
+)
+
+private fun NavDestination?.isFullScreen(): Boolean =
+    this != null && FULL_SCREEN_ROUTES.any { hasRoute(it) }
+
 @Composable
-fun ToeicAppRoot() {
+fun ToeicAppRoot(startDestination: Any) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
+    // Hide the bar until the first destination is known, so onboarding never flashes it.
+    val showBottomBar = currentDestination != null && !currentDestination.isFullScreen()
 
     Scaffold(
         bottomBar = {
-            NavigationBar {
-                TopLevelDestination.entries.forEach { destination ->
-                    val selected = currentDestination?.hierarchy
-                        ?.any { it.hasRoute(destination.routeClass) } == true
-                    NavigationBarItem(
-                        selected = selected,
-                        onClick = {
-                            navController.navigate(destination.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
-                        icon = {
-                            Icon(
-                                painter = painterResource(destination.iconRes),
-                                contentDescription = null,
-                            )
-                        },
-                        label = { Text(stringResource(destination.labelRes)) },
-                    )
+            if (showBottomBar) {
+                NavigationBar {
+                    TopLevelDestination.entries.forEach { destination ->
+                        val selected = currentDestination?.hierarchy
+                            ?.any { it.hasRoute(destination.routeClass) } == true
+                        NavigationBarItem(
+                            selected = selected,
+                            onClick = { navController.navigateToTab(destination.route) },
+                            icon = { Icon(painterResource(destination.iconRes), contentDescription = null) },
+                            label = { Text(stringResource(destination.labelRes)) },
+                        )
+                    }
                 }
             }
         },
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = HomeRoute,
+            startDestination = startDestination,
             modifier = Modifier
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding),
         ) {
-            composable<HomeRoute> { HomeScreen() }
+            composable<HomeRoute> {
+                HomeScreen(
+                    onStartTest = { navController.navigate(TestSessionRoute(testId = it)) },
+                    onResume = { navController.navigate(TestSessionRoute(attemptId = it)) },
+                    onOpenResult = { navController.navigate(TestResultRoute(it)) },
+                )
+            }
             composable<PracticeRoute> { PracticeScreen() }
-            composable<ExamRoute> { ExamHubScreen() }
+            composable<ExamRoute> {
+                ExamHubScreen(
+                    onStartTest = { id, practice -> navController.navigate(TestSessionRoute(testId = id, practice = practice)) },
+                    onResume = { navController.navigate(TestSessionRoute(attemptId = it)) },
+                    onOpenResult = { navController.navigate(TestResultRoute(it)) },
+                )
+            }
             composable<VocabRoute> { VocabScreen() }
             composable<ProfileRoute> {
                 ProfileScreen(onOpenDebugData = { navController.navigate(DebugDataRoute) })
             }
             composable<DebugDataRoute> { DebugDataScreen() }
+
+            composable<OnboardingRoute> {
+                OnboardingScreen(
+                    onStartPlacement = { testId ->
+                        navController.navigate(TestSessionRoute(testId = testId, fromOnboarding = true)) {
+                            popUpTo<OnboardingRoute> { inclusive = true }
+                        }
+                    },
+                    onSkip = { navController.navigateToHomeClearingStack() },
+                )
+            }
+            composable<TestSessionRoute> { entry ->
+                val route = entry.toRoute<TestSessionRoute>()
+                TestSessionScreen(
+                    onExit = navController::popOrGoHome,
+                    onFinished = { attemptId ->
+                        navController.navigate(TestResultRoute(attemptId, route.fromOnboarding)) {
+                            popUpTo<TestSessionRoute> { inclusive = true }
+                        }
+                    },
+                )
+            }
+            composable<TestResultRoute> {
+                TestResultScreen(
+                    onReview = { navController.navigate(ReviewRoute(it)) },
+                    onDone = {
+                        if (!navController.popBackStack<HomeRoute>(inclusive = false)) {
+                            navController.navigateToHomeClearingStack()
+                        }
+                    },
+                )
+            }
+            composable<ReviewRoute> { ReviewScreen(onBack = { navController.popBackStack() }) }
         }
+    }
+}
+
+private fun NavHostController.navigateToTab(route: Any) {
+    navigate(route) {
+        // Home is the root of the tabs (the start destination may be onboarding, already popped).
+        popUpTo<HomeRoute> { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
+/** Back to the previous screen, or Home when this screen is the only one left (after onboarding). */
+private fun NavHostController.popOrGoHome() {
+    if (previousBackStackEntry != null) popBackStack() else navigateToHomeClearingStack()
+}
+
+/** After onboarding the start destination (onboarding) is gone: make Home the only entry. */
+private fun NavHostController.navigateToHomeClearingStack() {
+    navigate(HomeRoute) {
+        popUpTo(graph.id) { inclusive = true }
+        launchSingleTop = true
     }
 }
