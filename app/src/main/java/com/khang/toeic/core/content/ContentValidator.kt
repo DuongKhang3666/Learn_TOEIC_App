@@ -246,6 +246,9 @@ class ContentValidator {
                 if (t.type == TestType.FULL && t.items.any { groups[it]?.usage == ContentUsage.PRACTICE }) {
                     ctx.warn(t.id, "full test đang dùng câu PRACTICE (sẽ bị lộ khi luyện tập)")
                 }
+                if (t.type != TestType.PLACEMENT && t.items.any { groups[it]?.usage == ContentUsage.PLACEMENT }) {
+                    ctx.warn(t.id, "đề đang dùng câu PLACEMENT (chỉ dành cho bài test đầu vào)")
+                }
             }
         }
     }

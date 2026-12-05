@@ -260,3 +260,13 @@ private fun AttemptEntity.toModel() = Attempt(
     readingTotal = readingTotal, listeningScaled = listeningScaled, readingScaled = readingScaled,
     estLow = estLow, estHigh = estHigh,
 )
+
+/**
+ * Of several equivalent tests (placement forms, mini tests...), the one to offer next: one never
+ * taken, otherwise the one taken longest ago, so repeats rotate instead of reusing the same test.
+ * [finishedNewestFirst] is a list of finished attempts, newest first.
+ */
+fun leastRecentlyTaken(testIds: List<String>, finishedNewestFirst: List<Attempt>): String? =
+    testIds.maxByOrNull { id ->
+        finishedNewestFirst.indexOfFirst { it.testId == id }.let { if (it < 0) Int.MAX_VALUE else it }
+    }

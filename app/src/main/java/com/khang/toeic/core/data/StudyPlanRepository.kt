@@ -163,6 +163,8 @@ class DefaultStudyPlanRepository @Inject constructor(
 
         val current = progress.observeCurrentScore().first()?.score
         val units = roadmap.observeUnits().first()
+        val finished = attempts.observeFinishedByKinds(listOf(AttemptKind.MINI, AttemptKind.FULL)).first()
+        suspend fun nextTest(type: TestType) = leastRecentlyTaken(tests.observeTestsByType(type).first().map { it.id }, finished)
         val input = PlanInput(
             today = date,
             currentScore = current,
@@ -171,8 +173,8 @@ class DefaultStudyPlanRepository @Inject constructor(
             dailyMinutes = prefs.dailyMinutes,
             partAccuracy = progress.observePartAccuracy(DefaultLearningProgressRepository.PRACTICE_DAYS).first(),
             unitsPerLevel = units.groupingBy { it.level }.eachCount(),
-            miniTestId = tests.observeTestsByType(TestType.MINI).first().firstOrNull()?.id,
-            fullTestId = tests.observeTestsByType(TestType.FULL).first().firstOrNull()?.id,
+            miniTestId = nextTest(TestType.MINI),
+            fullTestId = nextTest(TestType.FULL),
             openMistakes = mistakes.getOpenIds().size,
             swAvailable = db.swTaskDao().observeCount(SwSkill.SPEAKING).first() + db.swTaskDao().observeCount(SwSkill.WRITING).first() > 0,
             backlogMinutes = plan?.let { backlog(it, date, prefs.dailyMinutes) } ?: 0,

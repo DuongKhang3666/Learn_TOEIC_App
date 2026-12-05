@@ -88,11 +88,11 @@ class ContentDatabaseTest {
     @Test
     fun tests_keepItemOrder() = runTest {
         seeder.ensureSeeded()
-        val placement = db.testDao().getTestWithItems("placement_sample")?.toModel()
+        val placement = db.testDao().getTestWithItems("placement_1")?.toModel()
         assertNotNull(placement)
         assertEquals(TestType.PLACEMENT, placement!!.type)
-        assertEquals("p1_g0001", placement.items.first())
-        assertEquals("p7_g0004", placement.items.last())
+        assertEquals("pl1_p1_01", placement.items.first())
+        assertEquals("pl1_p7_03", placement.items.last())
     }
 
     @Test
@@ -113,7 +113,7 @@ class ContentDatabaseTest {
         seeder.ensureSeeded()
         val now = System.currentTimeMillis()
         val attemptId = db.attemptDao().insert(
-            AttemptEntity(testId = "placement_sample", kind = AttemptKind.PLACEMENT, partFilter = null,
+            AttemptEntity(testId = "placement_1", kind = AttemptKind.PLACEMENT, partFilter = null,
                 questionIds = listOf("p1_g0001_q1"), startedAt = now),
         )
         db.mistakeDao().upsert(MistakeEntity("p5_0001_q1", firstWrongAt = now, lastWrongAt = now))

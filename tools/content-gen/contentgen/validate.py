@@ -298,9 +298,25 @@ def _tests(bundle: dict, r: Report):
             for part, need in FULL_TEST_PARTS.items():
                 if counts[part] != need:
                     r.warn(tid, f"Part {part}: {counts[part]} questions (real test: {need})")
+        if t["type"] == "LISTENING" and any(p > 4 for p in parts):
+            r.err(tid, "listening test uses a Reading group")
+        if t["type"] == "READING" and any(p < 5 for p in parts):
+            r.err(tid, "reading test uses a Listening group")
+        for i in t["items"]:
+            usage = groups[i].get("usage", "PRACTICE") if i in groups else None
+            if t["type"] == "PLACEMENT" and usage != "PLACEMENT":
+                r.err(tid, f"placement test uses non-PLACEMENT group {i}")
+            if t["type"] != "PLACEMENT" and usage == "PLACEMENT":
+                r.err(tid, f"PLACEMENT group {i} used outside the placement test")
+            if t["type"] in ("MINI", "LISTENING", "READING") and usage == "PRACTICE":
+                r.warn(tid, f"{i} is a PRACTICE group (already seen in practice)")
+        if t["type"] in ("MINI", "LISTENING", "READING"):
+            n = sum(len(groups[i]["questions"]) for i in t["items"] if i in groups)
+            if n != 100:
+                r.warn(tid, f"{n} questions (expected 100)")
     for g in bundle["groups"]:
-        if g.get("usage") == "TEST" and g["id"] not in used_test_groups:
-            r.warn(g["id"], "TEST group not used by any test")
+        if g.get("usage") in ("TEST", "PLACEMENT") and g["id"] not in used_test_groups:
+            r.warn(g["id"], f"{g['usage']} group not used by any test")
 
 
 def _roadmap(bundle: dict, r: Report):

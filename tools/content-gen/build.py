@@ -75,12 +75,14 @@ def collect() -> tuple[dict, set[str]]:
 
 
 def _resolve_tests(bundle: dict):
-    """A test may list `itemsPrefix` instead of items: every group with that id prefix, in Part order."""
+    """A test may list `itemsPrefix` instead of items: every group with that id prefix, in Part order,
+    optionally limited to `parts` (e.g. [1, 2, 3, 4] for a Listening test)."""
     groups = bundle["groups"]
     for t in bundle["tests"]:
         prefix = t.pop("itemsPrefix", None)
+        parts = set(t.pop("parts", range(1, 8)))
         if prefix:
-            chosen = sorted((g for g in groups if g["id"].startswith(prefix)), key=lambda g: (g["part"], g["id"]))
+            chosen = sorted((g for g in groups if g["id"].startswith(prefix) and g["part"] in parts), key=lambda g: (g["part"], g["id"]))
             t["items"] = [g["id"] for g in chosen]
 
 

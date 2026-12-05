@@ -1,78 +1,23 @@
 [
-  {
-    "id": "placement_sample", "type": "PLACEMENT", "title": "Bài test đầu vào (bản mẫu)", "durationSec": 1200,
-    "items": [
-      "p1_g0001", "p1_g0004",
-      "p2_g0001", "p2_g0005", "p2_g0007", "p2_g0010",
-      "p3_g0001", "p3_g0003",
-      "p4_g0002", "p4_g0003",
-      "p5_0001", "p5_0002", "p5_0004", "p5_0006", "p5_0009", "p5_0010",
-      "p6_g0002",
-      "p7_g0003", "p7_g0004"
-    ]
-  },
-  {
-    "id": "mini_sample", "type": "MINI", "title": "Mini test mẫu (toàn bộ câu mẫu)", "durationSec": 3600,
-    "items": [
-      "p1_g0001", "p1_g0002", "p1_g0003", "p1_g0004", "p1_g0005", "p1_g0006", "p1_g0007", "p1_g0008", "p1_g0009", "p1_g0010",
-      "p2_g0001", "p2_g0002", "p2_g0003", "p2_g0004", "p2_g0005", "p2_g0006", "p2_g0007", "p2_g0008", "p2_g0009", "p2_g0010",
-      "p3_g0001", "p3_g0002", "p3_g0003", "p3_g0004",
-      "p4_g0001", "p4_g0002", "p4_g0003", "p4_g0004",
-      "p5_0001", "p5_0002", "p5_0003", "p5_0004", "p5_0005", "p5_0006", "p5_0007", "p5_0008", "p5_0009", "p5_0010",
-      "p6_g0001", "p6_g0002",
-      "p7_g0001", "p7_g0002", "p7_g0003", "p7_g0004"
-    ]
-  },
-  {
-    "id": "unit_l1_u1_test", "type": "UNIT", "title": "Kiểm tra cuối unit: Từ loại", "durationSec": 300, "level": 1,
-    "items": ["p5_0001", "p5_0005", "p5_0009", "p6_g0002"]
-  },
-  {
-    "id": "speaking_set1", "type": "SPEAKING", "title": "Đề Speaking số 1", "durationSec": 1200,
-    "items": ["sp_s1_q01", "sp_s1_q02", "sp_s1_q03", "sp_s1_q04", "sp_s1_q05", "sp_s1_q06", "sp_s1_q07", "sp_s1_q08", "sp_s1_q09", "sp_s1_q10", "sp_s1_q11"]
-  },
-  {
-    "id": "writing_set1", "type": "WRITING", "title": "Đề Writing số 1", "durationSec": 3480,
-    "items": ["wr_s1_q01", "wr_s1_q02", "wr_s1_q03", "wr_s1_q04", "wr_s1_q05", "wr_s1_q06", "wr_s1_q07", "wr_s1_q08"]
-  },
-  {
-    "id": "speaking_set2", "type": "SPEAKING", "title": "Đề Speaking số 2", "durationSec": 1200,
-    "items": ["sp_s2_q01", "sp_s2_q02", "sp_s2_q03", "sp_s2_q04", "sp_s2_q05", "sp_s2_q06", "sp_s2_q07", "sp_s2_q08", "sp_s2_q09", "sp_s2_q10", "sp_s2_q11"]
-  },
-  {
-    "id": "writing_set2", "type": "WRITING", "title": "Đề Writing số 2", "durationSec": 3480,
-    "items": ["wr_s2_q01", "wr_s2_q02", "wr_s2_q03", "wr_s2_q04", "wr_s2_q05", "wr_s2_q06", "wr_s2_q07", "wr_s2_q08"]
-  },
-  {
-    "id": "speaking_set3", "type": "SPEAKING", "title": "Đề Speaking số 3", "durationSec": 1200,
-    "items": ["sp_s3_q01", "sp_s3_q02", "sp_s3_q03", "sp_s3_q04", "sp_s3_q05", "sp_s3_q06", "sp_s3_q07", "sp_s3_q08", "sp_s3_q09", "sp_s3_q10", "sp_s3_q11"]
-  },
-  {
-    "id": "writing_set3", "type": "WRITING", "title": "Đề Writing số 3", "durationSec": 3480,
-    "items": ["wr_s3_q01", "wr_s3_q02", "wr_s3_q03", "wr_s3_q04", "wr_s3_q05", "wr_s3_q06", "wr_s3_q07", "wr_s3_q08"]
-  },
-  {
-    "id": "speaking_set4", "type": "SPEAKING", "title": "Đề Speaking số 4", "durationSec": 1200,
-    "items": ["sp_s4_q01", "sp_s4_q02", "sp_s4_q03", "sp_s4_q04", "sp_s4_q05", "sp_s4_q06", "sp_s4_q07", "sp_s4_q08", "sp_s4_q09", "sp_s4_q10", "sp_s4_q11"]
-  },
-  {
-    "id": "writing_set4", "type": "WRITING", "title": "Đề Writing số 4", "durationSec": 3480,
-    "items": ["wr_s4_q01", "wr_s4_q02", "wr_s4_q03", "wr_s4_q04", "wr_s4_q05", "wr_s4_q06", "wr_s4_q07", "wr_s4_q08"]
-  },
-  {
-    "id": "speaking_set5", "type": "SPEAKING", "title": "Đề Speaking số 5", "durationSec": 1200,
-    "items": ["sp_s5_q01", "sp_s5_q02", "sp_s5_q03", "sp_s5_q04", "sp_s5_q05", "sp_s5_q06", "sp_s5_q07", "sp_s5_q08", "sp_s5_q09", "sp_s5_q10", "sp_s5_q11"]
-  },
-  {
-    "id": "writing_set5", "type": "WRITING", "title": "Đề Writing số 5", "durationSec": 3480,
-    "items": ["wr_s5_q01", "wr_s5_q02", "wr_s5_q03", "wr_s5_q04", "wr_s5_q05", "wr_s5_q06", "wr_s5_q07", "wr_s5_q08"]
-  },
-  {
-    "id": "full_test_1", "type": "FULL", "title": "Đề thi thử số 1 (200 câu)", "durationSec": 7200,
-    "itemsPrefix": "f1_"
-  },
-  {
-    "id": "full_test_2", "type": "FULL", "title": "Đề thi thử số 2 (200 câu)", "durationSec": 7200,
-    "itemsPrefix": "f2_"
-  }
+  {"id": "placement_1", "type": "PLACEMENT", "title": "Bài test đầu vào — đề A (50 câu)", "durationSec": 2100, "itemsPrefix": "pl1_"},
+  {"id": "placement_2", "type": "PLACEMENT", "title": "Bài test đầu vào — đề B (50 câu)", "durationSec": 2100, "itemsPrefix": "pl2_"},
+  {"id": "mini_test_1", "type": "MINI", "title": "Mini test số 1 (100 câu)", "durationSec": 3600, "items": ["f1_p1_01", "f1_p1_03", "f1_p1_05", "f1_p2_01", "f1_p2_02", "f1_p2_03", "f1_p2_05", "f1_p2_07", "f1_p2_09", "f1_p2_11", "f1_p2_13", "f1_p2_15", "f1_p2_17", "f1_p2_19", "f1_p2_21", "f1_p2_23", "f1_p2_25", "f1_p3_01", "f1_p3_03", "f1_p3_05", "f1_p3_07", "f1_p3_09", "f1_p3_11", "f1_p4_01", "f1_p4_03", "f1_p4_05", "f1_p4_07", "f1_p4_09", "f1_p5_01", "f1_p5_03", "f1_p5_05", "f1_p5_07", "f1_p5_09", "f1_p5_11", "f1_p5_13", "f1_p5_15", "f1_p5_17", "f1_p5_19", "f1_p5_21", "f1_p5_23", "f1_p5_25", "f1_p5_27", "f1_p5_29", "f1_p6_01", "f1_p6_03", "f1_p7_01", "f1_p7_03", "f1_p7_04", "f1_p7_06", "f1_p7_08", "f1_p7_10", "f1_p7_11", "f1_p7_13"]},
+  {"id": "mini_test_2", "type": "MINI", "title": "Mini test số 2 (100 câu)", "durationSec": 3600, "items": ["f2_p1_01", "f2_p1_03", "f2_p1_05", "f2_p2_01", "f2_p2_02", "f2_p2_03", "f2_p2_05", "f2_p2_07", "f2_p2_09", "f2_p2_11", "f2_p2_13", "f2_p2_15", "f2_p2_17", "f2_p2_19", "f2_p2_21", "f2_p2_23", "f2_p2_25", "f2_p3_01", "f2_p3_03", "f2_p3_05", "f2_p3_07", "f2_p3_09", "f2_p3_11", "f2_p4_01", "f2_p4_03", "f2_p4_05", "f2_p4_07", "f2_p4_09", "f2_p5_01", "f2_p5_03", "f2_p5_05", "f2_p5_07", "f2_p5_09", "f2_p5_11", "f2_p5_13", "f2_p5_15", "f2_p5_17", "f2_p5_19", "f2_p5_21", "f2_p5_23", "f2_p5_25", "f2_p5_27", "f2_p5_29", "f2_p6_01", "f2_p6_03", "f2_p7_01", "f2_p7_03", "f2_p7_04", "f2_p7_06", "f2_p7_08", "f2_p7_10", "f2_p7_11", "f2_p7_13"]},
+  {"id": "listening_test_1", "type": "LISTENING", "title": "Đề Listening số 1 (100 câu)", "durationSec": 2700, "itemsPrefix": "f1_", "parts": [1, 2, 3, 4]},
+  {"id": "listening_test_2", "type": "LISTENING", "title": "Đề Listening số 2 (100 câu)", "durationSec": 2700, "itemsPrefix": "f2_", "parts": [1, 2, 3, 4]},
+  {"id": "reading_test_1", "type": "READING", "title": "Đề Reading số 1 (100 câu)", "durationSec": 4500, "itemsPrefix": "f1_", "parts": [5, 6, 7]},
+  {"id": "reading_test_2", "type": "READING", "title": "Đề Reading số 2 (100 câu)", "durationSec": 4500, "itemsPrefix": "f2_", "parts": [5, 6, 7]},
+  {"id": "unit_l1_u1_test", "type": "UNIT", "title": "Kiểm tra cuối unit: Từ loại", "durationSec": 300, "level": 1, "items": ["p5_0001", "p5_0005", "p5_0009", "p6_g0002"]},
+  {"id": "speaking_set1", "type": "SPEAKING", "title": "Đề Speaking số 1", "durationSec": 1200, "items": ["sp_s1_q01", "sp_s1_q02", "sp_s1_q03", "sp_s1_q04", "sp_s1_q05", "sp_s1_q06", "sp_s1_q07", "sp_s1_q08", "sp_s1_q09", "sp_s1_q10", "sp_s1_q11"]},
+  {"id": "writing_set1", "type": "WRITING", "title": "Đề Writing số 1", "durationSec": 3480, "items": ["wr_s1_q01", "wr_s1_q02", "wr_s1_q03", "wr_s1_q04", "wr_s1_q05", "wr_s1_q06", "wr_s1_q07", "wr_s1_q08"]},
+  {"id": "speaking_set2", "type": "SPEAKING", "title": "Đề Speaking số 2", "durationSec": 1200, "items": ["sp_s2_q01", "sp_s2_q02", "sp_s2_q03", "sp_s2_q04", "sp_s2_q05", "sp_s2_q06", "sp_s2_q07", "sp_s2_q08", "sp_s2_q09", "sp_s2_q10", "sp_s2_q11"]},
+  {"id": "writing_set2", "type": "WRITING", "title": "Đề Writing số 2", "durationSec": 3480, "items": ["wr_s2_q01", "wr_s2_q02", "wr_s2_q03", "wr_s2_q04", "wr_s2_q05", "wr_s2_q06", "wr_s2_q07", "wr_s2_q08"]},
+  {"id": "speaking_set3", "type": "SPEAKING", "title": "Đề Speaking số 3", "durationSec": 1200, "items": ["sp_s3_q01", "sp_s3_q02", "sp_s3_q03", "sp_s3_q04", "sp_s3_q05", "sp_s3_q06", "sp_s3_q07", "sp_s3_q08", "sp_s3_q09", "sp_s3_q10", "sp_s3_q11"]},
+  {"id": "writing_set3", "type": "WRITING", "title": "Đề Writing số 3", "durationSec": 3480, "items": ["wr_s3_q01", "wr_s3_q02", "wr_s3_q03", "wr_s3_q04", "wr_s3_q05", "wr_s3_q06", "wr_s3_q07", "wr_s3_q08"]},
+  {"id": "speaking_set4", "type": "SPEAKING", "title": "Đề Speaking số 4", "durationSec": 1200, "items": ["sp_s4_q01", "sp_s4_q02", "sp_s4_q03", "sp_s4_q04", "sp_s4_q05", "sp_s4_q06", "sp_s4_q07", "sp_s4_q08", "sp_s4_q09", "sp_s4_q10", "sp_s4_q11"]},
+  {"id": "writing_set4", "type": "WRITING", "title": "Đề Writing số 4", "durationSec": 3480, "items": ["wr_s4_q01", "wr_s4_q02", "wr_s4_q03", "wr_s4_q04", "wr_s4_q05", "wr_s4_q06", "wr_s4_q07", "wr_s4_q08"]},
+  {"id": "speaking_set5", "type": "SPEAKING", "title": "Đề Speaking số 5", "durationSec": 1200, "items": ["sp_s5_q01", "sp_s5_q02", "sp_s5_q03", "sp_s5_q04", "sp_s5_q05", "sp_s5_q06", "sp_s5_q07", "sp_s5_q08", "sp_s5_q09", "sp_s5_q10", "sp_s5_q11"]},
+  {"id": "writing_set5", "type": "WRITING", "title": "Đề Writing số 5", "durationSec": 3480, "items": ["wr_s5_q01", "wr_s5_q02", "wr_s5_q03", "wr_s5_q04", "wr_s5_q05", "wr_s5_q06", "wr_s5_q07", "wr_s5_q08"]},
+  {"id": "full_test_1", "type": "FULL", "title": "Đề thi thử số 1 (200 câu)", "durationSec": 7200, "itemsPrefix": "f1_"},
+  {"id": "full_test_2", "type": "FULL", "title": "Đề thi thử số 2 (200 câu)", "durationSec": 7200, "itemsPrefix": "f2_"}
 ]

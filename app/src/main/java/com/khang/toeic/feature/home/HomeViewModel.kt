@@ -13,6 +13,7 @@ import com.khang.toeic.core.data.TestRepository
 import com.khang.toeic.core.data.TodayPlan
 import com.khang.toeic.core.data.TodayTask
 import com.khang.toeic.core.data.VocabStudyRepository
+import com.khang.toeic.core.data.leastRecentlyTaken
 import com.khang.toeic.core.datastore.UserPreferencesRepository
 import com.khang.toeic.core.model.DrillMode
 import com.khang.toeic.core.model.SwSkill
@@ -91,7 +92,7 @@ class HomeViewModel @Inject constructor(
             inProgress = inProgress,
             inProgressTitle = inProgress?.testId?.let { id -> allTests.firstOrNull { it.id == id }?.title },
             latestScored = scored.firstOrNull { it.total != null },
-            placementTestId = allTests.firstOrNull { it.type == TestType.PLACEMENT }?.id,
+            placementTestId = leastRecentlyTaken(allTests.filter { it.type == TestType.PLACEMENT }.map { it.id }, scored),
             openMistakes = openMistakes,
         )
     }

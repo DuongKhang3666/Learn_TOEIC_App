@@ -56,7 +56,7 @@ class AttemptRepositoryTest {
         clock = MutableClock(Instant.parse("2026-12-01T08:00:00Z"))
         repo = DefaultAttemptRepository(db, clock)
         questions = DefaultQuestionRepository(db.questionDao())
-        val test = DefaultTestRepository(db.testDao()).getTest("placement_sample")!!
+        val test = DefaultTestRepository(db.testDao()).getTest("placement_1")!!
         groups = questions.getGroups(test.items)
     }
 
@@ -65,7 +65,7 @@ class AttemptRepositoryTest {
 
     @Test
     fun startSaveAndResume_restoresSameOrderAndAnswers() = runTest {
-        val id = repo.start("placement_sample", AttemptKind.PLACEMENT, SessionMode.EXAM, groups)
+        val id = repo.start("placement_1", AttemptKind.PLACEMENT, SessionMode.EXAM, groups)
         val first = groups.first().questions.first()
         repo.saveAnswer(id, AttemptAnswer(first.id, 1, first.answer == 1, 4_000, flagged = true))
         repo.saveAnswer(id, AttemptAnswer(first.id, first.answer, true, 6_000, flagged = false))
@@ -87,7 +87,7 @@ class AttemptRepositoryTest {
 
     @Test
     fun finish_storesScoreMistakesAndDailyStat() = runTest {
-        val id = repo.start("placement_sample", AttemptKind.PLACEMENT, SessionMode.EXAM, groups)
+        val id = repo.start("placement_1", AttemptKind.PLACEMENT, SessionMode.EXAM, groups)
         val all = groups.flatMap { it.questions }
         // Right on even positions, wrong on odd ones, last question left blank.
         val chosen = all.mapIndexed { i, q ->

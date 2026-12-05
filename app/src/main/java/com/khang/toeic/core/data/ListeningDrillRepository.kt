@@ -5,6 +5,7 @@ import com.khang.toeic.core.database.AppDatabase
 import com.khang.toeic.core.database.entity.DailyStatEntity
 import com.khang.toeic.core.database.entity.DictationLogEntity
 import com.khang.toeic.core.datastore.UserPreferencesRepository
+import com.khang.toeic.core.model.ContentUsage
 import com.khang.toeic.core.model.DrillMode
 import com.khang.toeic.core.model.QuestionGroup
 import com.khang.toeic.feature.listening.domain.DrillSentence
@@ -50,7 +51,10 @@ class DefaultListeningDrillRepository @Inject constructor(
     private val dao = db.dictationDao()
 
     override fun observeGroups(): Flow<List<DrillGroup>> {
-        val groups = combine((1..4).map { questions.observeGroupsByPart(it) }) { parts -> parts.flatMap { it } }
+        // Practice items only: test and placement transcripts must stay unseen.
+        val groups = combine((1..4).map { questions.observeGroupsByPart(it) }) { parts ->
+            parts.flatMap { it }.filter { it.usage == ContentUsage.PRACTICE }
+        }
         return combine(groups, dao.observeAll(), preferences.userPreferences.map { it.preferredAccent }) { list, logs, accent ->
             val byGroup = logs.groupBy { it.groupId }
             list.mapNotNull { group ->
