@@ -1,0 +1,821 @@
+// Full test 1 — Listening (Parts 1-4). TEST usage: never shown in practice.
+// Part 1 — 6 photographs
+@f1_p1_01 p=1 d=1 t=office u=TEST
+img: A woman is sitting at a desk, typing on a keyboard. A cup of coffee and a small plant are next to her monitor.
+? _ | listening.photo_action |
+* She's working at a computer.
+- She's watering a plant.
+- She's pouring some coffee.
+- She's hanging up a picture.
+= Người phụ nữ đang gõ bàn phím → "working at a computer". Cây và cà phê có trong ảnh nhưng cô ấy không tưới cây hay rót cà phê.
+~ keyboard, monitor
+
+@f1_p1_02 p=1 d=1 t=transportation u=TEST
+img: Several bicycles are parked in a metal rack on a sidewalk. No people are in the picture.
+? _ | listening.photo_state | person_absent
+* Some bicycles have been left in a rack.
+- Some people are riding bicycles.
+- A bicycle is being repaired.
+- A rack is being painted.
+= Không có người → loại các câu có hành động. "have been left in a rack" mô tả trạng thái.
+~ rack, sidewalk
+
+@f1_p1_03 p=1 d=2 t=dining u=TEST
+img: Two men are sitting across from each other at a café table, looking at a menu together.
+? _ | listening.photo_action |
+* They're looking at a menu.
+- They're cleaning a table.
+- They're carrying some trays.
+- They're standing in line.
+= Hai người đang cùng xem thực đơn.
+~ menu, across from
+
+@f1_p1_04 p=1 d=2 t=facilities u=TEST
+img: A worker wearing gloves is sweeping leaves from a path in front of a building. A wheelbarrow stands nearby.
+? _ | listening.photo_action | related_object
+* A man is sweeping a walkway.
+- A man is pushing a wheelbarrow.
+- A man is planting some trees.
+- A man is removing his gloves.
+= Anh ấy đang quét lối đi. Xe cút kít chỉ đứng gần đó, không ai đẩy.
+~ sweep, wheelbarrow
+
+@f1_p1_05 p=1 d=3 t=retail u=TEST
+img: Rows of shoes are displayed on shelves along the wall of an empty store.
+? _ | listening.photo_state | person_absent
+* Some footwear has been arranged on shelves.
+- A customer is trying on shoes.
+- Some boxes are being unloaded.
+- A clerk is stocking some shelves.
+= Cửa hàng trống → không có người. "footwear has been arranged" mô tả trạng thái giày trên kệ.
+~ footwear, display
+
+@f1_p1_06 p=1 d=3 t=events u=TEST
+img: A speaker is standing at a podium addressing an audience. Some audience members are taking notes.
+? _ | listening.photo_action |
+* Some people are listening to a presentation.
+- A man is setting up a microphone.
+- The audience is leaving the room.
+- Some chairs are being stacked.
+= Diễn giả đang nói, khán giả đang ghi chép → đang nghe bài thuyết trình.
+~ podium, audience
+
+// Part 2 — 25 questions
+@f1_p2_01 p=2 d=1 t=office u=TEST
+> W US: When does the staff meeting start?
+? _ | listening.wh_question | wrong_wh
+* At ten thirty, I think.
+- In the meeting room upstairs.
+- Mostly about the new budget.
+= Hỏi When → cần thời gian.
+
+@f1_p2_02 p=2 d=1 t=office u=TEST
+> M UK: Who's in charge of ordering supplies?
+? _ | listening.wh_question | wrong_wh
+* Ms. Park handles that.
+- Yes, we need more paper.
+- They were delivered on Monday.
+= Hỏi Who → cần người: "Ms. Park".
+
+@f1_p2_03 p=2 d=1 t=travel u=TEST
+> W AU: Where can I buy a train ticket?
+? _ | listening.wh_question | wrong_wh
+* From the machine by the entrance.
+- About fifteen dollars each way.
+- It leaves in twenty minutes.
+= Hỏi Where → cần nơi chốn.
+
+@f1_p2_04 p=2 d=2 t=office u=TEST
+> M CA: Why was the client meeting moved?
+? _ | listening.wh_question | similar_sound
+* The client had a scheduling conflict.
+- I'll move the boxes later.
+- Yes, at two o'clock.
+= Hỏi Why → cần lý do. "move the boxes" lặp từ "move" (bẫy).
+
+@f1_p2_05 p=2 d=2 t=retail u=TEST
+> W US: How much does the extended warranty cost?
+? _ | listening.wh_question | wrong_wh
+* It's an extra forty dollars.
+- It lasts for two years.
+- At the customer service desk.
+= Hỏi How much → cần giá. "lasts for two years" trả lời thời hạn.
+
+@f1_p2_06 p=2 d=2 t=hr u=TEST
+> M AU: Which candidate did you decide to hire?
+? _ | listening.wh_question |
+* The one with the marketing background.
+- I hired a car for the trip.
+- The interviews took all day.
+= "Which" → chọn một người cụ thể. "hired a car" là bẫy nghĩa khác của "hire".
+
+@f1_p2_07 p=2 d=2 t=office u=TEST
+> W UK: Have you finished the quarterly report?
+? _ | listening.yes_no |
+* I'm just checking the last few pages.
+- Every three months.
+- A report on sales figures.
+= Trả lời gián tiếp: sắp xong. "Every three months" lấy ý "quarterly" (bẫy).
+
+@f1_p2_08 p=2 d=2 t=facilities u=TEST
+> M US: Is the elevator working again?
+? _ | listening.yes_no |
+* The technician fixed it this morning.
+- On the fifth floor.
+- I usually take the stairs to work.
+= Trả lời gián tiếp "Yes": kỹ thuật viên đã sửa sáng nay.
+
+@f1_p2_09 p=2 d=2 t=dining u=TEST
+> W CA: Would you like to sit inside or on the patio?
+? _ | listening.choice |
+* Outside, since the weather's nice.
+- Yes, I would.
+- For four people, please.
+= Câu hỏi lựa chọn → không trả lời Yes/No; chọn "Outside".
+
+@f1_p2_10 p=2 d=2 t=office u=TEST
+> M UK: Could you forward me the signed agreement from Hartley Logistics?
+? _ | listening.request |
+* Sure, I'll e-mail it right away.
+- No, it was a verbal agreement.
+- It's on page six of the manual.
+= Yêu cầu → đồng ý "Sure, I'll e-mail it".
+
+@f1_p2_11 p=2 d=3 t=office u=TEST
+> W US: The copier on the fourth floor keeps jamming this week.
+? _ | listening.statement |
+* I'll ask a technician to look at it.
+- I made twenty copies of it.
+- No, it was on the fifth floor.
+= Câu trần thuật nêu vấn đề (máy photo kẹt giấy) → phản hồi đưa giải pháp.
+
+@f1_p2_12 p=2 d=3 t=finance u=TEST
+> M AU: Didn't we approve this budget last week?
+? _ | listening.negative_question |
+* Only the first draft.
+- The approval form is blue.
+- No, it was more than that.
+= Câu hỏi phủ định → trả lời "chỉ bản nháp đầu tiên" (tức chưa duyệt bản cuối).
+
+@f1_p2_13 p=2 d=3 t=events u=TEST
+> W UK: How many people have registered for the workshop?
+? _ | listening.wh_question |
+* We're still counting the online forms.
+- It's in Room 4B.
+- Yes, I registered yesterday.
+= Trả lời gián tiếp: chưa đếm xong.
+
+@f1_p2_14 p=2 d=3 t=travel u=TEST
+> M CA: You've been to the Seoul office before, haven't you?
+? _ | listening.tag_question |
+* Twice, actually.
+- It opens at nine.
+- No, I'm from the office.
+= Câu hỏi đuôi → xác nhận "Twice, actually" (đã đến hai lần).
+
+@f1_p2_15 p=2 d=3 t=office u=TEST
+> W US: Why don't we take a short break?
+? _ | listening.suggestion |
+* Good idea, I need some coffee.
+- Because it's broken.
+- The brakes were replaced.
+= "Why don't we…" là lời đề nghị, không hỏi lý do. "Because" và "brakes" là bẫy.
+
+@f1_p2_16 p=2 d=3 t=marketing u=TEST
+> M UK: Should we advertise on the radio or online?
+? _ | listening.choice |
+* Our customers mostly use social media.
+- Yes, we should.
+- The advertisement was too long.
+= Lựa chọn gián tiếp: khách dùng mạng xã hội → chọn online.
+
+@f1_p2_17 p=2 d=3 t=hr u=TEST
+> W AU: Who's going to train the new interns?
+? _ | listening.wh_question |
+* That hasn't been decided yet.
+- The train leaves at noon.
+- They start on Monday.
+= Trả lời "chưa quyết định". "train" (tàu) là bẫy đồng âm.
+
+@f1_p2_18 p=2 d=3 t=shipping u=TEST
+> M US: When will the shipment arrive?
+? _ | listening.wh_question |
+* Let me check the tracking number.
+- From our warehouse in Ohio.
+- Twenty boxes in total.
+= Trả lời gián tiếp: để tôi kiểm tra mã vận đơn.
+
+@f1_p2_19 p=2 d=4 t=office u=TEST
+> W CA: I can't find the file for the Tanaka account.
+? _ | listening.statement |
+* Mr. Ross borrowed it this morning.
+- Yes, I can find it.
+- A new bank account.
+= Phản hồi giải thích tập hồ sơ đang ở đâu.
+
+@f1_p2_20 p=2 d=4 t=office u=TEST
+> M AU: Do you know if the new software has been installed?
+? _ | listening.indirect_question |
+* The IT team is doing it tonight.
+- Yes, I know him well.
+- It's a soft material.
+= Câu hỏi gián tiếp → trả lời về việc cài đặt: tối nay IT sẽ làm.
+
+@f1_p2_21 p=2 d=4 t=dining u=TEST
+> W UK: Isn't the restaurant closed on Mondays?
+? _ | listening.negative_question |
+* Not anymore — they changed their hours.
+- I'd like the soup, please.
+- It's close to the station.
+= Câu hỏi phủ định → "không còn nữa, họ đổi giờ". "close to" là bẫy âm.
+
+@f1_p2_22 p=2 d=4 t=finance u=TEST
+> M CA: The invoice hasn't been paid yet.
+? _ | listening.statement |
+* I'll remind the accounting team.
+- It's a voice message.
+- A payment of two hundred.
+= Câu trần thuật nêu vấn đề → hành động xử lý. "voice" là bẫy âm với "invoice".
+
+@f1_p2_23 p=2 d=4 t=events u=TEST
+> W US: Would you mind helping me set up the chairs?
+? _ | listening.request |
+* Not at all. Where do they go?
+- I don't mind the color.
+- Yes, they're very comfortable.
+= "Would you mind…?" → "Not at all" = đồng ý giúp.
+
+@f1_p2_24 p=2 d=5 t=management u=TEST
+> M UK: Where should we hold this year's company retreat?
+? _ | listening.wh_question |
+* Didn't the committee already choose a place?
+- About three days.
+- It was a great retreat.
+= Trả lời bằng câu hỏi ngược lại (đã có ủy ban chọn rồi). Đây là dạng trả lời gián tiếp.
+
+@f1_p2_25 p=2 d=5 t=office u=TEST
+> W AU: How was the training session yesterday?
+? _ | listening.wh_question |
+* I had to leave before it ended.
+- Yes, by train.
+- For new employees.
+= Trả lời gián tiếp: tôi phải về sớm (nên không đánh giá được).
+
+// Part 3 — 13 conversations
+@f1_p3_01 p=3 d=2 t=office u=TEST
+> W US: Hi, Tom. Are you going to the training session on the new expense software this afternoon?
+> M CA: I wanted to, but a client just asked to move our call to two o'clock. That's exactly when the training starts.
+> W US: That's too bad. I heard they're recording it, though. You could watch the video later.
+> M CA: Oh, great. I'll ask the trainer to send me the link.
+? What are the speakers mainly discussing? | listening.main_idea |
+* A training session
+- A client's complaint
+- A software purchase
+- A travel expense report
+= Họ nói về buổi đào tạo phần mềm chi phí.
+? Why can't the man attend? | listening.reason |
+* He has a call with a client.
+- He is leaving on a business trip.
+- He has already used the software.
+- He is not feeling well.
+= "a client just asked to move our call to two o'clock".
+? What will the man probably do next? | listening.next_action |
+* Request a video link
+- Reschedule his call
+- Install some software
+- Visit the trainer's office
+= "I'll ask the trainer to send me the link".
+~ expense, recording
+
+@f1_p3_02 p=3 d=2 t=retail u=TEST
+> M UK: Excuse me, I bought this jacket here last week, but the zipper broke after I wore it twice.
+> W AU: I'm sorry to hear that. Do you have your receipt?
+> M UK: Yes, here it is. I'd like to exchange it for the same jacket in the same size, if possible.
+> W AU: Let me check our stock room. I think we received a new delivery of that style yesterday.
+? What problem does the man mention? | listening.problem |
+* An item is damaged.
+- A price is incorrect.
+- A size is too small.
+- An order is late.
+= "the zipper broke".
+? What does the man want to do? | listening.request |
+* Get a replacement
+- Receive a refund
+- Speak to a manager
+- Buy a second jacket
+= "I'd like to exchange it for the same jacket".
+? What does the woman say she will do? | listening.next_action |
+* Look for an item in storage
+- Repair the zipper
+- Call another store
+- Print a new receipt
+= "Let me check our stock room".
+~ zipper, exchange, stock room
+
+@f1_p3_03 p=3 d=3 t=hr u=TEST
+> W CA: Raj, I've finished reviewing the applications for the graphic designer position. There are three people I'd like to interview.
+> M US: Great. When are you thinking of doing the interviews?
+> W CA: Next Tuesday, if possible. But I'd like someone from your team to join me, since they'll be working closely with the new designer.
+> M US: Sure. Elena has the most design experience. I'll ask her to clear her schedule.
+? What position are the speakers trying to fill? | listening.detail |
+* Graphic designer
+- Team manager
+- Software developer
+- Sales associate
+= "the graphic designer position".
+? Why does the woman want someone from the man's team to attend? | listening.reason |
+* They will work with the new employee.
+- They wrote the job description.
+- They know the candidates personally.
+- They need interview practice.
+= "since they'll be working closely with the new designer".
+? What does the man say about Elena? | listening.detail |
+* She is the most experienced in design.
+- She will be on vacation next week.
+- She recommended one of the candidates.
+- She recently joined the company.
+= "Elena has the most design experience".
+~ application, clear one's schedule
+
+@f1_p3_04 p=3 d=3 t=dining u=TEST
+> M AU: Thank you for calling Bella Cucina. How can I help you?
+> W UK: Hi, I'd like to book a table for eight people this Saturday at seven. It's for my mother's birthday.
+> M AU: Let me see... I'm afraid we're fully booked at seven, but we could seat you at eight thirty.
+> W UK: Hmm, that's a bit late for my parents. I'll have to call my family and get back to you.
+? Why is the woman calling? | listening.purpose |
+* To make a reservation
+- To order a birthday cake
+- To ask about the menu
+- To cancel a booking
+= "I'd like to book a table for eight people".
+? What problem does the man mention? | listening.problem |
+* The requested time is not available.
+- The restaurant is closed on Saturday.
+- The group is too large.
+- The kitchen is being renovated.
+= "we're fully booked at seven".
+? What does the woman imply when she says, "that's a bit late for my parents"? | listening.implied_meaning | d=4
+* She may not accept the offered time.
+- Her parents will arrive late.
+- She wants a table near the door.
+- Her parents prefer a quieter restaurant.
+= Ngụ ý giờ 8:30 không phù hợp → có thể không nhận; cô sẽ hỏi gia đình rồi gọi lại.
+~ fully booked, get back to
+
+@f1_p3_05 p=3 d=3 t=technology u=TEST
+> W US: Kevin, my laptop keeps shutting down when I open large files. I have a presentation for the board tomorrow.
+> M UK: It's probably overheating. Those older models have that problem. Can you leave it with me for an hour?
+> W US: I really need it to finish my slides.
+> M UK: Then take this spare laptop for now. Your files are saved on the company server, so you can open them from any machine.
+? What problem does the woman have? | listening.problem |
+* Her computer keeps turning off.
+- She cannot find her slides.
+- Her password does not work.
+- The server is down.
+= "my laptop keeps shutting down".
+? What does the man say is the likely cause? | listening.detail |
+* The device is overheating.
+- The files are corrupted.
+- The battery is old.
+- A program needs updating.
+= "It's probably overheating".
+? What does the man offer the woman? | listening.offer |
+* A temporary computer
+- A new charger
+- Help with her presentation
+- Extra storage space
+= "take this spare laptop for now".
+~ overheating, spare, server
+
+@f1_p3_06 p=3 d=3 t=travel u=TEST
+> M1 CA: OK, so the conference in Denver is from June 3 to 5. Have we booked flights yet?
+> W US: Not yet. I was waiting to see who else from the sales team is going. Mike, are you coming?
+> M2 AU: I am, but I can only stay for the first two days. I have a client visit on the fifth.
+> W US: All right. Then I'll book a separate return flight for you on the evening of the fourth.
+? What event are the speakers discussing? | listening.main_idea |
+* A conference
+- A product launch
+- A client visit
+- A sales training
+= "the conference in Denver".
+? Why can't Mike stay for the whole event? | listening.reason |
+* He has a meeting with a client.
+- He is moving to a new office.
+- His flight was cancelled.
+- He is presenting at another event.
+= "I have a client visit on the fifth".
+? When will Mike fly home? | listening.detail |
+* On June 4
+- On June 3
+- On June 5
+- On June 6
+= "a separate return flight for you on the evening of the fourth".
+~ separate, return flight
+
+@f1_p3_07 p=3 d=3 t=manufacturing u=TEST
+> W AU: Carlos, the quality inspection found scratches on about ten percent of yesterday's phone cases.
+> M CA: Ten percent? That's much higher than usual. Did they say which production line?
+> W AU: Line 3. The inspector thinks one of the molds might be worn out.
+> M CA: Let's stop Line 3 and have maintenance check the molds before we produce anything else.
+? What problem are the speakers discussing? | listening.problem |
+* Some products are damaged.
+- A shipment is delayed.
+- An inspector is absent.
+- A machine is too noisy.
+= "found scratches on about ten percent".
+? What does the inspector think caused the problem? | listening.reason |
+* A mold needs replacing.
+- Workers need more training.
+- The materials are low quality.
+- The line is running too fast.
+= "one of the molds might be worn out".
+? What does the man suggest? | listening.suggestion |
+* Stopping a production line
+- Contacting a supplier
+- Hiring more inspectors
+- Delaying a delivery
+= "Let's stop Line 3".
+~ inspection, mold, worn out
+
+@f1_p3_08 p=3 d=3 t=housing u=TEST
+> M US: Hi, I'm calling about the apartment on Elm Street. Is it still available?
+> W CA: Yes, it is. It's a one-bedroom on the third floor, and it's available from the first of next month.
+> M US: Is there parking? I'll need a space for my car.
+> W CA: There's a garage behind the building, but spaces cost an extra fifty dollars a month. Would you like to come and see the apartment?
+? What is the man interested in? | listening.main_idea |
+* Renting an apartment
+- Selling a car
+- Buying a house
+- Repairing a garage
+= Hỏi về căn hộ trên phố Elm.
+? What does the man ask about? | listening.detail |
+* Parking
+- Pets
+- Utilities
+- Furniture
+= "Is there parking?"
+? What does the woman say about the garage? | listening.detail |
+* It costs extra.
+- It is full.
+- It is being repaired.
+- It is in front of the building.
+= "spaces cost an extra fifty dollars a month".
+~ available, garage
+
+@f1_p3_09 p=3 d=4 t=marketing u=TEST
+g: Social Media Campaign — Weekly Results
+g| Week | New followers
+g| Week 1 | 850
+g| Week 2 | 1,200
+g| Week 3 | 640
+g| Week 4 | 1,500
+> W UK: Here are the results from our social media campaign. Overall, it went well.
+> M AU: Yes, but look at this week. We gained fewer followers than in any other week. What happened?
+> W UK: That was the week our video ad was paused because of a technical problem with the platform.
+> M AU: I see. Well, let's make sure the video runs the whole time in the next campaign. Can you prepare a proposal for the next quarter?
+? What are the speakers mainly discussing? | listening.main_idea |
+* The results of a campaign
+- A new product design
+- A company's hiring plan
+- The cost of a video
+= Họ thảo luận kết quả chiến dịch mạng xã hội.
+? Look at the graphic. Which week does the man ask about? | listening.graphic | d=4
+* Week 3
+- Week 1
+- Week 2
+- Week 4
+= "fewer followers than in any other week" → tuần có số thấp nhất là Week 3 (640).
+? What does the man ask the woman to do? | listening.request |
+* Prepare a proposal
+- Contact the platform
+- Make a new video
+- Post more photos
+= "Can you prepare a proposal for the next quarter?"
+~ campaign, follower, proposal
+
+@f1_p3_10 p=3 d=4 t=finance u=TEST
+> M CA: Sara, I noticed that our office supply costs went up by almost thirty percent this quarter.
+> W US: Yes, our usual supplier raised its prices in January. I've been comparing other companies.
+> M CA: Have you found a cheaper one?
+> W US: Two of them offer lower prices, but only if we sign a one-year contract. I'll send you the details so we can decide together.
+? What problem does the man mention? | listening.problem |
+* Costs have increased.
+- An order was incorrect.
+- A supplier went out of business.
+- A contract has expired.
+= "costs went up by almost thirty percent".
+? According to the woman, what is required to get lower prices? | listening.detail |
+* Agreeing to a long-term contract
+- Ordering larger quantities
+- Paying in advance
+- Picking up orders in person
+= "only if we sign a one-year contract".
+? What will the woman send the man? | listening.next_action |
+* Information about suppliers
+- A list of office supplies
+- A signed contract
+- A budget report
+= "I'll send you the details".
+~ supplier, quarter, contract
+
+@f1_p3_11 p=3 d=4 t=events u=TEST
+> W AU: Daniel, the caterer just called. They can't deliver the lunch for our sales conference until twelve thirty.
+> M UK: But lunch is scheduled for twelve. The afternoon sessions start at one.
+> W AU: I know. What if we move the panel discussion before lunch and push lunch to twelve thirty?
+> M UK: That could work. The panel speakers are already here. I'll let them know about the change.
+? What problem does the woman report? | listening.problem |
+* A food delivery will be late.
+- A speaker has cancelled.
+- A room is double-booked.
+- The conference is over budget.
+= "They can't deliver the lunch… until twelve thirty".
+? What does the woman suggest? | listening.suggestion |
+* Changing the order of events
+- Finding a different caterer
+- Ending the conference early
+- Serving lunch in another room
+= Đề nghị đưa phần thảo luận lên trước bữa trưa.
+? What does the man mean when he says, "The panel speakers are already here"? | listening.implied_meaning | d=5
+* The schedule change is possible.
+- The room is getting too crowded.
+- The speakers want to have lunch.
+- The panel has already started.
+= Diễn giả đã có mặt → có thể dời phần thảo luận lên sớm hơn.
+~ caterer, panel
+
+@f1_p3_12 p=3 d=4 t=shipping u=TEST
+> M AU: Hello, I'm calling from Fernwood Bakery. We ordered fifty bags of flour from you, but only thirty were delivered this morning.
+> W CA: I'm sorry about that. Let me look up your order... It seems the rest are on back order. They should arrive at our warehouse on Thursday.
+> M AU: We really need them before the weekend. It's our busiest time.
+> W CA: I understand. I'll arrange for express delivery on Thursday afternoon at no extra charge.
+? Where does the man work? | listening.speaker_identity |
+* At a bakery
+- At a warehouse
+- At a farm
+- At a grocery store
+= "I'm calling from Fernwood Bakery".
+? What is the problem with the order? | listening.problem |
+* It was incomplete.
+- It was sent to the wrong address.
+- It contained damaged items.
+- It was charged twice.
+= Đặt 50 bao nhưng chỉ nhận 30.
+? What does the woman offer to do? | listening.offer |
+* Send the rest quickly for free
+- Give the man a refund
+- Find a different supplier
+- Deliver the items on the weekend
+= "express delivery on Thursday afternoon at no extra charge".
+~ back order, express delivery
+
+@f1_p3_13 p=3 d=5 t=management u=TEST
+> W UK: Peter, I've been thinking about letting staff work from home on Fridays. Several people have asked for it.
+> M US: I'm open to the idea. But how will we make sure customer calls are still answered?
+> W UK: We could create a schedule so that two people are always in the office. The others could forward their phones to their laptops.
+> M US: Let's try it for one month and then ask the team and our customers for feedback.
+? What are the speakers discussing? | listening.main_idea |
+* A flexible work arrangement
+- A new phone system
+- A customer survey
+- An office relocation
+= Cho nhân viên làm việc tại nhà vào thứ Sáu.
+? What concern does the man raise? | listening.problem |
+* Customer calls might be missed.
+- Laptops are too expensive.
+- Staff might work fewer hours.
+- The office will be too quiet.
+= "how will we make sure customer calls are still answered?"
+? What do the speakers agree to do? | listening.next_action |
+* Try a plan temporarily
+- Hire more staff
+- Close the office on Fridays
+- Buy new phones
+= "Let's try it for one month".
+~ forward, feedback
+
+// Part 4 — 10 talks
+@f1_p4_01 p=4 d=2 t=transportation u=TEST
+> M US: Attention, passengers. The 4:15 train to Riverside has been delayed by approximately twenty minutes due to a signal problem near Oak Street. We expect it to depart from platform 6 at around 4:35. Passengers traveling to the airport may wish to take the express bus instead, which leaves from the main entrance every fifteen minutes. We apologize for the inconvenience.
+? What is the announcement mainly about? | listening.main_idea |
+* A train delay
+- A platform change
+- A ticket price increase
+- A new bus route
+= Tàu 4:15 bị trễ khoảng 20 phút.
+? What caused the problem? | listening.reason |
+* A signal problem
+- Bad weather
+- A staff shortage
+- Track repairs
+= "due to a signal problem near Oak Street".
+? What does the speaker suggest some passengers do? | listening.suggestion |
+* Take a bus
+- Buy a new ticket
+- Go to platform 4
+- Wait in the lounge
+= Người đi sân bay có thể đi xe buýt tốc hành.
+~ approximately, depart
+
+@f1_p4_02 p=4 d=2 t=office u=TEST
+> W UK: Hi, Mark. This is Julia from accounting. I'm calling about the expense report you submitted for your trip to Chicago. Everything looks fine, but the receipt for your hotel is missing. Could you scan it and e-mail it to me by Friday? Once I have it, I can process your reimbursement. Thanks.
+? Why is the speaker calling? | listening.purpose |
+* To request a missing document
+- To book a hotel
+- To approve a trip
+- To explain a new policy
+= Thiếu hóa đơn khách sạn.
+? What does the speaker ask the listener to do? | listening.request |
+* Send a receipt
+- Call the hotel
+- Fill out a form
+- Visit her office
+= "Could you scan it and e-mail it to me by Friday?"
+? What will happen after the speaker receives the item? | listening.next_action |
+* The listener will be paid back.
+- A trip will be scheduled.
+- A report will be rewritten.
+- The listener will get a new card.
+= "I can process your reimbursement".
+~ reimbursement, submit
+
+@f1_p4_03 p=4 d=3 t=retail u=TEST
+> M AU: Looking for a new sofa? Comfort Home Furniture is having its biggest sale of the year this weekend only. All sofas and armchairs are thirty percent off, and dining tables are twenty percent off. Plus, if you spend more than five hundred dollars, we'll deliver your furniture for free. Visit our store on Maple Avenue, open Saturday and Sunday from nine to eight.
+? What is being advertised? | listening.main_idea |
+* A furniture sale
+- A store opening
+- A delivery service
+- A design class
+= Chương trình giảm giá nội thất.
+? What discount is offered on dining tables? | listening.detail |
+* Twenty percent
+- Ten percent
+- Thirty percent
+- Fifty percent
+= "dining tables are twenty percent off".
+? How can customers get free delivery? | listening.detail |
+* By spending over a certain amount
+- By ordering online
+- By visiting on Saturday
+- By becoming a member
+= "if you spend more than five hundred dollars".
+~ armchair, delivery
+
+@f1_p4_04 p=4 d=3 t=management u=TEST
+> W US: Good morning, everyone. Before we start, I have some good news. Our team's customer satisfaction scores increased by fifteen percent this quarter, the highest in the company. I want to especially thank Leo, who designed the new follow-up e-mail system. To celebrate, lunch will be provided in the break room on Friday. Now, let's look at the agenda for today's meeting.
+? Where most likely is the speaker? | listening.speaker_identity |
+* At a team meeting
+- At a job interview
+- At a restaurant
+- At a training workshop
+= "let's look at the agenda for today's meeting".
+? Why does the speaker thank Leo? | listening.reason |
+* He created a new system.
+- He organized a lunch.
+- He hired new staff.
+- He led a training session.
+= "who designed the new follow-up e-mail system".
+? What will happen on Friday? | listening.detail |
+* A meal will be served.
+- A survey will be sent.
+- A report will be due.
+- An award will be given.
+= "lunch will be provided in the break room on Friday".
+~ satisfaction, agenda
+
+@f1_p4_05 p=4 d=3 t=health u=TEST
+> M CA: You've reached the Greenway Medical Clinic. Our office is currently closed. Our regular hours are Monday through Friday, eight A.M. to six P.M., and Saturday from nine to noon. If you would like to schedule an appointment, you can also do so through our Web site. If this is a medical emergency, please hang up and call your local emergency number.
+? What kind of business recorded the message? | listening.speaker_identity |
+* A medical clinic
+- A pharmacy
+- A fitness center
+- An insurance company
+= "Greenway Medical Clinic".
+? When is the business open on Saturday? | listening.detail |
+* In the morning
+- All day
+- In the afternoon
+- In the evening
+= "Saturday from nine to noon".
+? According to the message, what can listeners do online? | listening.detail |
+* Make an appointment
+- Pay a bill
+- Order medicine
+- Speak with a doctor
+= "schedule an appointment… through our Web site".
+~ appointment, emergency
+
+@f1_p4_06 p=4 d=3 t=travel u=TEST
+> W AU: Welcome aboard this afternoon's tour of the historic harbor district. My name is Grace, and I'll be your guide. Our walk will take about ninety minutes. We'll start at the old lighthouse, then visit the maritime museum, and finish at the fish market, where you can try some local seafood. Please stay with the group, and feel free to ask questions at any time.
+? Who most likely is the speaker? | listening.speaker_identity |
+* A tour guide
+- A museum curator
+- A fisherman
+- A ship captain
+= "I'll be your guide".
+? How long will the tour last? | listening.detail |
+* About an hour and a half
+- About thirty minutes
+- About two hours
+- About one hour
+= "about ninety minutes".
+? Where will the tour end? | listening.detail |
+* At a market
+- At a lighthouse
+- At a museum
+- At a restaurant
+= "finish at the fish market".
+~ harbor, maritime
+
+@f1_p4_07 p=4 d=4 t=news u=TEST
+> M UK: In business news, Atlas Motors announced today that it will build a new electric vehicle factory just outside of Millbrook. The factory is expected to create around two thousand jobs when it opens in three years. Local officials welcomed the news, saying it will bring new life to the area's economy. However, some residents have expressed concerns about increased traffic on the region's roads.
+? What is the news report mainly about? | listening.main_idea |
+* Plans for a new factory
+- A car company's sales results
+- A change in local officials
+- A new road project
+= Atlas Motors sẽ xây nhà máy xe điện mới.
+? According to the speaker, what will the project create? | listening.detail |
+* Jobs
+- Parks
+- Housing
+- Schools
+= "create around two thousand jobs".
+? What concern do some residents have? | listening.problem |
+* More traffic
+- Higher taxes
+- Air pollution
+- Noise at night
+= "concerns about increased traffic".
+~ electric vehicle, economy
+
+@f1_p4_08 p=4 d=4 t=events u=TEST
+g: Workshop Schedule
+g| Time | Session
+g| 9:00 | Writing Effective E-mails
+g| 10:30 | Time Management
+g| 1:00 | Public Speaking
+g| 2:30 | Negotiation Skills
+> W CA: Good morning and welcome to the Professional Skills Workshop. Before we begin, one quick update. Unfortunately, the trainer for the session right after lunch is stuck at the airport due to a flight delay. So we will switch that session with the last one of the day. Everything else remains the same. Coffee and snacks are available at the back of the room throughout the day.
+? What is the purpose of the announcement? | listening.purpose |
+* To explain a schedule change
+- To introduce a speaker
+- To describe a lunch menu
+- To ask for volunteers
+= Thông báo thay đổi lịch.
+? Look at the graphic. Which session will now begin at 2:30? | listening.graphic | d=5
+* Public Speaking
+- Writing Effective E-mails
+- Time Management
+- Negotiation Skills
+= Phiên ngay sau bữa trưa (1:00, Public Speaking) đổi chỗ với phiên cuối (2:30) → Public Speaking chuyển sang 2:30.
+? What does the speaker say about refreshments? | listening.detail |
+* They are available all day.
+- They will be served at noon.
+- They cost extra.
+- They are in another room.
+= "Coffee and snacks are available… throughout the day".
+~ trainer, refreshments
+
+@f1_p4_09 p=4 d=4 t=hr u=TEST
+> M US: Hello, everyone, and welcome to your first day at Brightwater Insurance. I'm Sam from Human Resources. This morning, you'll complete some paperwork and receive your employee ID cards. After lunch, your managers will take you to your departments and introduce you to your teams. Please note that your ID card is needed to enter the building, so keep it with you at all times.
+? Who is the audience for this talk? | listening.audience |
+* New employees
+- Insurance customers
+- Department managers
+- Job applicants
+= "welcome to your first day".
+? What will the listeners do in the afternoon? | listening.detail |
+* Meet their coworkers
+- Complete paperwork
+- Get their ID cards
+- Take a tour of the city
+= Sau bữa trưa quản lý sẽ giới thiệu họ với nhóm.
+? Why should listeners keep their ID cards with them? | listening.reason |
+* They are needed to enter the building.
+- They are used to pay for lunch.
+- They show their department.
+- They will be checked by managers.
+= "your ID card is needed to enter the building".
+~ paperwork, department
+
+@f1_p4_10 p=4 d=5 t=technology u=TEST
+> W UK: Hi, Raymond, it's Olivia. I've just finished testing the new version of our mobile app. Most of the features work well, but the payment page still loads very slowly on older phones. I know the launch is scheduled for next Monday. Well, our biggest customers mostly use newer devices. Still, I'd like to discuss this with the developers tomorrow before we make a final decision. Let me know when you're free.
+? What has the speaker just finished doing? | listening.detail |
+* Testing an application
+- Buying a new phone
+- Meeting with customers
+- Writing a report
+= "I've just finished testing the new version of our mobile app".
+? What problem does the speaker mention? | listening.problem |
+* A page loads slowly.
+- A launch was cancelled.
+- A payment was rejected.
+- Some customers complained.
+= "the payment page still loads very slowly on older phones".
+? Why does the speaker say, "our biggest customers mostly use newer devices"? | listening.implied_meaning | d=5
+* To suggest the problem may not be serious
+- To recommend buying new phones
+- To explain why sales have increased
+- To propose delaying the launch
+= Khách hàng lớn dùng máy mới → lỗi trên máy cũ có thể không quá nghiêm trọng.
+~ launch, developer

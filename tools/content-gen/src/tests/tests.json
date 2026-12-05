@@ -66,5 +66,9 @@
   {
     "id": "writing_set5", "type": "WRITING", "title": "Đề Writing số 5", "durationSec": 3480,
     "items": ["wr_s5_q01", "wr_s5_q02", "wr_s5_q03", "wr_s5_q04", "wr_s5_q05", "wr_s5_q06", "wr_s5_q07", "wr_s5_q08"]
+  },
+  {
+    "id": "full_test_1", "type": "FULL", "title": "Đề thi thử số 1 (200 câu)", "durationSec": 7200,
+    "itemsPrefix": "f1_"
   }
 ]
