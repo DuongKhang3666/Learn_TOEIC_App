@@ -1,0 +1,37 @@
+## t=hr l=1
+employee | n | /ɪmˈplɔɪiː/ | nhân viên | a person who works for a company | The company has more than 500 employees. | Công ty có hơn 500 nhân viên. | full-time employee | employ; employer; employment | staff member
+salary | n | /ˈsæləri/ | lương (tháng/năm) | a fixed amount of money paid for work | The position offers a competitive salary. | Vị trí này có mức lương cạnh tranh. | annual salary; salary increase | | pay
+interview | n | /ˈɪntərvjuː/ | buổi phỏng vấn | a formal meeting to assess a job candidate | Her interview is scheduled for Tuesday morning. | Buổi phỏng vấn của cô ấy được lên lịch sáng thứ Ba. | job interview; conduct an interview | interviewer; interviewee | 
+position | n | /pəˈzɪʃn/ | vị trí, chức vụ | a job in an organization | We are looking to fill the position quickly. | Chúng tôi muốn tuyển người cho vị trí này nhanh chóng. | fill a position; apply for a position | | post
+hire | v | /ˈhaɪər/ | thuê, tuyển dụng | to give someone a job | The store plans to hire ten new cashiers. | Cửa hàng dự định tuyển mười thu ngân mới. | hire staff | hiring | employ
+retire | v | /rɪˈtaɪər/ | nghỉ hưu | to stop working because of age | Mr. Brown will retire at the end of the year. | Ông Brown sẽ nghỉ hưu vào cuối năm. | retire early | retirement; retiree | 
+shift | n | /ʃɪft/ | ca làm việc | a period of work time | I work the night shift on weekends. | Tôi làm ca đêm vào cuối tuần. | night shift; cover a shift | | 
+training | n | /ˈtreɪnɪŋ/ | sự đào tạo | the process of learning skills for a job | All new staff must complete safety training. | Mọi nhân viên mới phải hoàn thành khóa đào tạo an toàn. | training session; on-the-job training | train; trainee; trainer | instruction
+## t=hr l=2
+candidate | n | /ˈkændɪdət/ | ứng viên | a person being considered for a job | We interviewed five candidates for the role. | Chúng tôi đã phỏng vấn năm ứng viên cho vai trò này. | qualified candidate; ideal candidate | candidacy | applicant
+vacancy | n | /ˈveɪkənsi/ | vị trí trống | a job that is available | There is a vacancy in the sales department. | Có một vị trí trống ở phòng kinh doanh. | fill a vacancy | vacant | opening
+reference | n | /ˈrefrəns/ | thư giới thiệu; người giới thiệu | a statement about a person's character or ability | Please provide two professional references. | Vui lòng cung cấp hai người giới thiệu trong công việc. | letter of reference | refer | recommendation
+payroll | n | /ˈpeɪroʊl/ | bảng lương | a list of employees and their pay | The payroll department processes salaries every two weeks. | Bộ phận tính lương xử lý lương hai tuần một lần. | on the payroll | | 
+personnel | n | /ˌpɜːrsəˈnel/ | nhân sự | the people employed in an organization | Only authorized personnel may enter this area. | Chỉ nhân sự được phép mới được vào khu vực này. | personnel department | | staff
+performance | n | /pərˈfɔːrməns/ | hiệu suất, thành tích | how well a person does a job | Managers review each employee's performance yearly. | Quản lý đánh giá hiệu suất của mỗi nhân viên hằng năm. | performance review; job performance | perform; performer | 
+transfer | v | /trænsˈfɜːr/ | thuyên chuyển | to move someone to another place of work | Ms. Kato was transferred to the Tokyo office. | Cô Kato được chuyển sang văn phòng Tokyo. | transfer to | transfer (n); transferable | relocate
+mentor | n | /ˈmentɔːr/ | người hướng dẫn | an experienced person who advises a new one | Each intern is paired with a mentor. | Mỗi thực tập sinh được ghép với một người hướng dẫn. | | mentoring; mentorship | adviser
+intern | n | /ˈɪntɜːrn/ | thực tập sinh | a student working to gain experience | The intern helped organize the product files. | Thực tập sinh đã giúp sắp xếp hồ sơ sản phẩm. | summer intern | internship | trainee
+leave | n | /liːv/ | thời gian nghỉ phép | time away from work with permission | Mr. Diaz is on sick leave this week. | Anh Diaz đang nghỉ ốm tuần này. | annual leave; on leave; maternity leave | | time off
+workforce | n | /ˈwɜːrkfɔːrs/ | lực lượng lao động | all the workers in a company or country | The company plans to expand its workforce by 20 percent. | Công ty dự định tăng lực lượng lao động thêm 20%. | skilled workforce | | labor force
+evaluate | v | /ɪˈvæljueɪt/ | đánh giá | to judge the quality of something | The panel will evaluate each proposal carefully. | Hội đồng sẽ đánh giá kỹ từng đề xuất. | evaluate performance | evaluation | assess
+qualified | adj | /ˈkwɑːlɪfaɪd/ | đủ năng lực, đủ tiêu chuẩn | having the right skills or experience | We are looking for qualified engineers. | Chúng tôi đang tìm kỹ sư có năng lực. | highly qualified | qualify; qualification | competent
+flexible | adj | /ˈfleksəbl/ | linh hoạt | able to change easily | The company offers flexible working hours. | Công ty có giờ làm việc linh hoạt. | flexible schedule | flexibility | adaptable
+## t=hr l=3
+compensation | n | /ˌkɑːmpenˈseɪʃn/ | lương thưởng; bồi thường | money paid for work or for a loss | The compensation package includes health insurance. | Gói lương thưởng bao gồm bảo hiểm y tế. | compensation package | compensate | remuneration
+incentive | n | /ɪnˈsentɪv/ | sự khuyến khích, khoản thưởng | something that encourages a person to do something | Sales staff receive incentives for meeting targets. | Nhân viên bán hàng nhận thưởng khi đạt chỉ tiêu. | offer an incentive | | bonus
+probation | n | /proʊˈbeɪʃn/ | thời gian thử việc | a trial period for a new employee | New hires are on probation for three months. | Nhân viên mới thử việc trong ba tháng. | probation period | probationary | trial period
+turnover | n | /ˈtɜːrnoʊvər/ | tỷ lệ nghỉ việc; doanh thu | the rate at which employees leave a company | High staff turnover increases training costs. | Tỷ lệ nghỉ việc cao làm tăng chi phí đào tạo. | staff turnover | | 
+appraisal | n | /əˈpreɪzl/ | sự đánh giá (nhân viên) | a meeting to discuss an employee's work | Annual appraisals take place in December. | Đánh giá hằng năm diễn ra vào tháng Mười Hai. | performance appraisal | appraise | evaluation
+seniority | n | /ˌsiːniˈɔːrəti/ | thâm niên | the length of time someone has worked somewhere | Vacation days increase with seniority. | Số ngày nghỉ tăng theo thâm niên. | | senior | 
+dismiss | v | /dɪsˈmɪs/ | sa thải; bác bỏ | to remove someone from their job | The employee was dismissed for breaking safety rules. | Nhân viên đó bị sa thải vì vi phạm quy tắc an toàn. | dismiss an idea | dismissal | fire
+recognition | n | /ˌrekəɡˈnɪʃn/ | sự ghi nhận, công nhận | praise for someone's work | She received recognition for her outstanding service. | Cô ấy được ghi nhận vì sự phục vụ xuất sắc. | in recognition of | recognize | acknowledgment
+diligent | adj | /ˈdɪlɪdʒənt/ | siêng năng, cần mẫn | working hard and carefully | Mr. Ito is a diligent and reliable worker. | Anh Ito là người làm việc cần mẫn và đáng tin cậy. | | diligence; diligently | hardworking
+## t=hr l=4
+aptitude | n | /ˈæptɪtuːd/ | năng khiếu, khả năng | a natural ability to do something | Applicants must show an aptitude for problem solving. | Ứng viên phải thể hiện khả năng giải quyết vấn đề. | aptitude test | apt | talent
+retention | n | /rɪˈtenʃn/ | sự giữ chân (nhân viên) | keeping employees in a company | The new benefits are designed to improve employee retention. | Các phúc lợi mới nhằm cải thiện việc giữ chân nhân viên. | employee retention | retain | 

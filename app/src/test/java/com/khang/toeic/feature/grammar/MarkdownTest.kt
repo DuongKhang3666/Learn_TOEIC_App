@@ -93,7 +93,7 @@ class MarkdownTest {
     @Test
     fun bundledLessonsParse() {
         // Every bundled lesson must render to something (guards against format drift).
-        val json = java.io.File("src/main/assets/content/grammar_sample.json").readText()
+        val json = java.io.File("src/main/assets/content/grammar.json").readText()
         val bodies = kotlinx.serialization.json.Json.parseToJsonElement(json).jsonArray
             .map { it.jsonObject.getValue("contentMd").jsonPrimitive.content }
         assertTrue(bodies.isNotEmpty())

@@ -221,6 +221,8 @@ def _vocab(vocab: list[dict], r: Report):
             r.warn(v["id"], "no example sentence")
         else:
             head = v["word"].lower().split()[0][:4]
+            if len(head) == 4 and head.endswith("e"):  # wipe → wiping, face → facing
+                head = head[:3]
             if head not in ex.lower():
                 r.warn(v["id"], f"example does not seem to use '{v['word']}'")
 

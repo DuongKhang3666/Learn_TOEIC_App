@@ -317,6 +317,15 @@
     <string name="topic_finance">Tài chính</string>
     <string name="topic_hr">Nhân sự</string>
     <string name="topic_travel">Du lịch</string>
+    <string name="topic_general">Từ cơ bản</string>
+    <string name="topic_shipping">Mua hàng &amp; vận chuyển</string>
+    <string name="topic_manufacturing">Sản xuất</string>
+    <string name="topic_technology">Công nghệ</string>
+    <string name="topic_dining">Nhà hàng &amp; ẩm thực</string>
+    <string name="topic_health">Sức khỏe</string>
+    <string name="topic_housing">Nhà ở &amp; bất động sản</string>
+    <string name="topic_events">Sự kiện &amp; hội nghị</string>
+    <string name="topic_retail">Bán lẻ &amp; dịch vụ khách hàng</string>
     <string name="word_status_unstarted">Chưa học</string>
     <string name="word_status_new">Mới</string>
     <string name="word_status_learning">Đang học</string>
