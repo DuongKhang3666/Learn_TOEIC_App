@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "grammar_topic",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "title",
+      "level",
+      "order",
+      "skillTag",
+      "contentMd"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "level": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5
+      },
+      "order": {
+        "type": "integer"
+      },
+      "skillTag": {
+        "type": "string",
+        "minLength": 1
+      },
+      "contentMd": {
+        "type": "string",
+        "minLength": 1
+      },
+      "source": {
+        "enum": [
+          "HANDMADE",
+          "GENERATED",
+          "IMPORTED"
+        ]
+      }
+    }
+  }
+}

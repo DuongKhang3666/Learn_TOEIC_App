@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sw_task",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "setId",
+      "skill",
+      "taskNo",
+      "prompt",
+      "prepSec",
+      "responseSec",
+      "sampleAnswer",
+      "difficulty"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "setId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "skill": {
+        "enum": [
+          "SPEAKING",
+          "WRITING"
+        ]
+      },
+      "taskNo": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 11
+      },
+      "prompt": {
+        "type": "string",
+        "minLength": 1
+      },
+      "prepSec": {
+        "type": "integer"
+      },
+      "responseSec": {
+        "type": "integer"
+      },
+      "sampleAnswer": {
+        "type": "string",
+        "minLength": 1
+      },
+      "difficulty": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5
+      },
+      "imageRef": {
+        "type": "string"
+      },
+      "imageDescription": {
+        "type": "string"
+      },
+      "infoText": {
+        "type": "string"
+      },
+      "requiredWords": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "template": {
+        "type": "string"
+      },
+      "usefulPhrases": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "usage": {
+        "enum": [
+          "PRACTICE",
+          "PLACEMENT",
+          "TEST"
+        ]
+      },
+      "source": {
+        "enum": [
+          "HANDMADE",
+          "GENERATED",
+          "IMPORTED"
+        ]
+      }
+    }
+  }
+}

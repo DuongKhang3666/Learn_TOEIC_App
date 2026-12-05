@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vocab",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "word",
+      "pos",
+      "meaningVi",
+      "topic",
+      "level"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "word": {
+        "type": "string",
+        "minLength": 1
+      },
+      "pos": {
+        "type": "string",
+        "minLength": 1
+      },
+      "meaningVi": {
+        "type": "string",
+        "minLength": 1
+      },
+      "topic": {
+        "type": "string",
+        "minLength": 1
+      },
+      "level": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5
+      },
+      "ipaUs": {
+        "type": "string"
+      },
+      "ipaUk": {
+        "type": "string"
+      },
+      "definitionEn": {
+        "type": "string"
+      },
+      "exampleEn": {
+        "type": "string"
+      },
+      "exampleVi": {
+        "type": "string"
+      },
+      "collocations": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "wordFamily": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "synonyms": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "source": {
+        "enum": [
+          "HANDMADE",
+          "GENERATED",
+          "IMPORTED"
+        ]
+      }
+    }
+  }
+}

@@ -482,6 +482,8 @@ DataStore: display_name, target_score, exam_date, daily_minutes, onboarding_done
 
 ### 8.3 Quy trình sinh nội dung (`tools/content-gen/`)
 
+> **Đã thay đổi ở GĐ9 (xem 14.2):** không gọi Claude API (mục 9). Nội dung được viết tay bằng định dạng gọn (`.q`, `.v`, `.md`, `.sw`) trong `tools/content-gen/src/`, `build.py` kiểm tra + xuất assets; các bước 2, 4, 6 và "kiểm tra chéo bằng AI" ở bước 3 bỏ qua. Hướng dẫn: `tools/content-gen/README.md`.
+
 1. **Schema trước**: viết JSON Schema cho từng loại (bắt buộc đủ trường, `answer_index` hợp lệ, số phương án đúng theo Part: P2 = 3, còn lại = 4).
 2. **Sinh bằng Claude API** (script Python, chạy trên PC, dùng API key của chủ dự án đặt trong biến môi trường `ANTHROPIC_API_KEY`, **không commit key**):
    - Prompt riêng cho từng Part (trong `prompts/`), yêu cầu output JSON theo schema, kèm giải thích tiếng Việt, độ khó, topic, skill_tag, trap_tag.
@@ -646,9 +648,9 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 
 ### Giai đoạn 9 — Mở rộng nội dung (chạy song song từ GĐ3)
 
-- [ ] Viết `tools/content-gen` hoàn chỉnh (schema, prompt, generate, validate, kiểm tra chéo, build_assets).
-- [ ] Đạt số lượng **MVP** ở bảng 8.2, sau đó tăng dần tới mức "Đầy đủ".
-- [ ] 2 → 10 full test không trùng ngân hàng luyện tập.
+- [x] Viết `tools/content-gen` hoàn chỉnh (schema, ~~prompt, generate~~, validate, ~~kiểm tra chéo~~, build). *(không AI: nội dung viết tay, xem 14.2)*
+- [x] Đạt số lượng **MVP** ở bảng 8.2 *(P1 30 · P2 150 · P3 40 · P4 30 · P5 300 · P6 30 · P7 60 + 15 · từ vựng 602 · ngữ pháp 30 chủ đề ≥ 10 câu · S/W 5 + 5 bộ)*, sau đó tăng dần tới mức "Đầy đủ". *(mức Đầy đủ: làm dần sau)*
+- [x] 2 → 10 full test không trùng ngân hàng luyện tập. *(đã có 2 đề × 200 câu, chỉ dùng cho thi)*
 - **Xong khi:** đủ nội dung MVP, validator pass 100%, tỉ lệ `needs_review` đã xử lý hết.
 
 ### Giai đoạn 10 — Kiểm thử tổng & bản phát hành cá nhân
@@ -786,6 +788,11 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | 2026-12-05 | Cỡ chữ app = cỡ chữ hệ thống × hệ số trong Cài đặt (áp dụng qua `LocalDensity` ở MainActivity). Nhãn thanh điều hướng giới hạn 1,15× và 1 dòng; vòng chữ cái A–D to theo cỡ chữ | Cỡ "Lớn nhất" làm nhãn tab xuống dòng và chữ tràn khỏi vòng |
 | 2026-12-05 | Theme chuyển từ tab Cá nhân sang màn Cài đặt (Cá nhân có thẻ "Cài đặt"); giọng ưu tiên, tốc độ mặc định (0,5–1,5×), số thẻ mới/ôn tối đa mỗi ngày cũng ở đây | Gom cài đặt một chỗ |
 | 2026-12-05 | Part "cần luyện thêm" ở màn kết quả: có ≥ 2 câu và (thấp hơn mức chung của bài ≥ 15 điểm % **hoặc** dưới 60 %) | Bài chỉ có 1 Part (luyện tập) trước đây luôn báo "Tốt lắm!" kể cả khi đúng 1/10 |
+| 2026-12-06 | GĐ9 không dùng AI (mục 9): `tools/content-gen` là bộ parse + validate + build cho nội dung **viết tay** ở định dạng gọn (`.q` câu hỏi, `.v` từ vựng, `.md` ngữ pháp, `.sw` Speaking/Writing; tests/roadmap vẫn JSON). Bỏ prompt/generate, kiểm tra chéo bằng AI và `needs_review`; thay bằng validator chặt hơn (cấu trúc từng Part, trùng id, gần trùng nội dung, giải thích không được nhắc "(A)–(D)", phân bố đáp án ±5 %, đáp án đúng không được dài nhất quá 45 %, ví dụ từ vựng phải chứa từ, chủ đề ngữ pháp ≥ 10 câu, đủ task mỗi bộ S/W, full test chỉ dùng nhóm TEST và đúng số câu mỗi Part) | Không phát sinh chi phí; mọi câu đều được viết và soát bằng tay, không copy đề ETS |
+| 2026-12-06 | Vị trí đáp án đúng không do người viết chọn: luôn viết đáp án đúng trước, build đặt nó ở `sha1(SLOT_SALT + id) % số phương án`. Ổn định theo id (sửa câu khác không làm xê dịch); `SLOT_SALT = "s90:"` được chọn (dò 300 giá trị) để mọi Part lệch ≤ 4 % so với đều. Phương án dạng vị trí `[1]`..`[4]` (câu chèn P7) giữ thứ tự tự nhiên | Người viết hay vô thức dồn đáp án vào A/B; đổi salt thì toàn bộ vị trí đổi theo, lần này chấp nhận vì app chưa dùng thật |
+| 2026-12-06 | Full test: nhóm câu `u=TEST` có id `f1_` / `f2_`, `tests.json` dùng `itemsPrefix` để tự gom theo Part. Full test không có dòng dịch `tr:` (giải thích tiếng Việt vẫn đủ); kho luyện có dịch | Giảm khối lượng viết; khi xem lại đề vẫn có giải thích từng câu |
+| 2026-12-06 | Placement giữ nguyên đề mẫu 19 nhóm từ GĐ2 (không mở rộng lên pool 120 câu ở GĐ9) | Thang quy đổi placement đã hiệu chỉnh theo đề này; mở rộng pool để sau |
+| 2026-12-06 | Lộ trình mở rộng lên 22 unit (giữ nguyên id 7 unit cũ để không mất tiến độ), mỗi chủ đề ngữ pháp thuộc đúng 1 unit; chỉ `u_l1_01` có unit test riêng, các unit khác hoàn thành theo phần luyện | Đủ phủ 30 chủ đề; unit test cho mọi unit cần thêm nhóm câu riêng, làm sau |
 
 ### 14.3 Tiến độ
 
@@ -800,5 +807,5 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | GĐ6 Dictation + Shadowing | ✅ Xong (2026-12-05) | 99 unit + 28 instrumented test pass (diff từ, tách câu, migration v3, kế hoạch tự tick). Đã thử trên emulator: dictation trọn câu (gợi ý, tốc độ, tô màu diff, lịch sử), shadowing (karaoke + lặp A–B, xin quyền micro, ghi âm m4a, nghe lại/so sánh, nhận dạng giọng nói báo "không nghe rõ" vì mic emulator im lặng). Chấm % bằng giọng thật cần thử trên điện thoại |
 | GĐ7 Speaking + Writing (không AI) | ✅ Xong (2026-12-05) | 108 unit + 32 instrumented test pass (chấm/quy đổi, kiểm tra câu W1–5, kế hoạch S/W, repository, migration v4). Đã thử trên emulator: luyện Speaking Q1 (đếm giờ, bíp, ghi âm m4a, tự chấm, câu mẫu), Writing Q1 (kiểm tra trực tiếp), đề Writing 8 câu → tự chấm → ≈ 120/200, đề Speaking 11 câu → ≈ 130/200, thoát giữa đề, nhiệm vụ Speaking tự tick. Transcript giọng thật (và ghi âm + nhận dạng cùng lúc) cần thử trên điện thoại |
 | GĐ8 Cài đặt + Backup + Polish | ✅ Xong (2026-12-05) | 108 unit + 39 instrumented test pass (sao lưu → xoá → khôi phục giống hệt, file hỏng không đụng dữ liệu, giữ 4 bản tự động, import gói + media + trùng id + gói hỏng). Đã thử trên emulator: sao lưu ra Downloads → gỡ app → cài lại → khôi phục → tiến độ + theme tối + cỡ chữ còn nguyên; nhập gói .zip; tạo bản tự động; xoá tiến độ 2 bước; xoay màn hình; cỡ chữ lớn nhất. Mất audio focus do cuộc gọi thật cần thử trên điện thoại |
-| GĐ9 Nội dung                  | ⬜              |         |
+| GĐ9 Nội dung | ✅ Xong MVP (2026-12-06) | Nội dung viết tay, không AI. Kho luyện: P1 30 nhóm, P2 150, P3 40 (120 câu), P4 30 (90), P5 300, P6 30 (120), P7 60 đoạn đơn + 15 đoạn kép/ba; 2 full test × 200 câu (TEST-only, đúng 6/25/39/30/30/16/54); 602 từ / 15 chủ đề; 30 chủ đề ngữ pháp; 5 bộ Speaking + 5 bộ Writing; lộ trình 22 unit phủ đủ 30 chủ đề. Validator: 0 lỗi, 0 cảnh báo. 109 unit + 39 instrumented test pass (BundledContentTest kiểm tra assets bằng ContentValidator của app). Emulator: app seed content v14 (861 nhóm) không lỗi. Placement giữ nguyên bản mẫu (19 nhóm); mức "Đầy đủ" của 8.2 làm dần sau |
 | GĐ10 Kiểm thử & Release       | ⬜              |         |

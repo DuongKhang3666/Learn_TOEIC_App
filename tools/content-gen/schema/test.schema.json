@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "test",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "type",
+      "title",
+      "durationSec",
+      "items"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "type": {
+        "enum": [
+          "PLACEMENT",
+          "FULL",
+          "MINI",
+          "LISTENING",
+          "READING",
+          "SPEAKING",
+          "WRITING",
+          "UNIT"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "durationSec": {
+        "type": "integer"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "level": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5
+      },
+      "source": {
+        "enum": [
+          "HANDMADE",
+          "GENERATED",
+          "IMPORTED"
+        ]
+      }
+    }
+  }
+}

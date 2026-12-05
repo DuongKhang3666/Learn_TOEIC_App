@@ -152,7 +152,7 @@ class StudyPlanRepositoryTest {
         val unit = roadmap.getUnit("u_l0_01")!!
         val before = withContext(Dispatchers.Default) { progress.observeUnitStates().first() }
         assertEquals(UnitStatus.OPEN, before.first { it.unit.id == unit.id }.status)
-        assertEquals(UnitStatus.LOCKED, before.first { it.unit.id == "u_l1_01" }.status)
+        assertEquals(UnitStatus.LOCKED, before.first { it.unit.id == "u_l0_02" }.status)
 
         val attemptId = launcher.startUnitCheck(unit)
         assertNotNull(attemptId)
@@ -167,7 +167,7 @@ class StudyPlanRepositoryTest {
         val state = after.first { it.unit.id == unit.id }
         assertEquals(UnitStatus.DONE, state.status)
         assertEquals(100, state.bestPercent)
-        assertEquals(UnitStatus.OPEN, after.first { it.unit.id == "u_l1_01" }.status)
+        assertEquals(UnitStatus.OPEN, after.first { it.unit.id == "u_l0_02" }.status)
     }
 
     @Test
