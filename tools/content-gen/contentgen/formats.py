@@ -20,9 +20,12 @@ class FormatError(Exception):
         super().__init__(f"{path.name}:{line}: {msg}")
 
 
+SLOT_SALT = "k:"  # chosen so every Part's answer letters stay within a few % of uniform (validate.py checks)
+
+
 def answer_slot(question_id: str, n: int) -> int:
     """Stable position of the correct option: a hash of the id, so editing other items never moves it."""
-    return int(hashlib.sha1(question_id.encode("utf-8")).hexdigest(), 16) % n
+    return int(hashlib.sha1((SLOT_SALT + question_id).encode("utf-8")).hexdigest(), 16) % n
 
 
 def _header(path: Path, no: int, line: str) -> tuple[str, dict[str, str]]:
