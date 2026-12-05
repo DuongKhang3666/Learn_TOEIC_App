@@ -1,9 +1,27 @@
 {
-  "version": 2,
-  "questionFiles": ["listening_sample.json", "reading_sample.json"],
-  "vocabFiles": ["vocab_sample.json"],
-  "grammarFiles": ["grammar_sample.json"],
-  "swTaskFiles": ["sw_sample.json"],
-  "testFiles": ["tests_sample.json"],
-  "roadmapFiles": ["roadmap_sample.json"]
+  "version": 5,
+  "questionFiles": [
+    "q_part1.json",
+    "q_part2.json",
+    "q_part3.json",
+    "q_part4.json",
+    "q_part5.json",
+    "q_part6.json",
+    "q_part7.json"
+  ],
+  "vocabFiles": [
+    "vocab.json"
+  ],
+  "grammarFiles": [
+    "grammar.json"
+  ],
+  "swTaskFiles": [
+    "sw.json"
+  ],
+  "testFiles": [
+    "tests.json"
+  ],
+  "roadmapFiles": [
+    "roadmap.json"
+  ]
 }
