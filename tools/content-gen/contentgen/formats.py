@@ -12,6 +12,7 @@ from pathlib import Path
 
 ACCENTS = {"US", "UK", "AU", "CA"}
 P5_BLANK = "-------"
+POSITION = re.compile(r"^\[\d\]$")
 DIRECTIVE = re.compile(r"^(@|>|\?|\*|-|=|~|#|g:|g\||img:|tr:|//)")
 
 
@@ -60,9 +61,14 @@ def parse_questions(path: Path) -> list[dict]:
         wrong = [t for ok, t in options if not ok]
         if len(correct) != 1:
             raise FormatError(path, no, f"{q['id']}: needs exactly one '*' option")
-        slot = answer_slot(q["id"], len(options))
-        q["options"] = wrong[:slot] + correct + wrong[slot:]
-        q["answer"] = slot
+        if all(POSITION.match(t) for _, t in options):
+            # "[1]".."[4]" sentence-position items keep their natural order
+            q["options"] = sorted(t for _, t in options)
+            q["answer"] = q["options"].index(correct[0])
+        else:
+            slot = answer_slot(q["id"], len(options))
+            q["options"] = wrong[:slot] + correct + wrong[slot:]
+            q["answer"] = slot
         if not q.get("explanationVi"):
             raise FormatError(path, no, f"{q['id']}: missing '=' explanation")
         g["questions"].append(q)
