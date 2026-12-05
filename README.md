@@ -29,27 +29,20 @@ Instrumented tests run through the Android Test Orchestrator, which clears app d
 every test: **running them on your phone erases the app's progress there.** Use an emulator
 (`emulator -avd <name>`), or make a backup first.
 
-## Release build (personal keystore)
+## Release build
 
-1. Create a keystore **outside the repo**, once, and keep it with its passwords somewhere safe
-   (losing it means you can no longer update the installed app, only reinstall it):
+```
+./gradlew assembleRelease   # app/build/outputs/apk/release/app-release.apk (R8 minify + resource shrinking)
+./gradlew installRelease    # build and install on the connected phone
+```
 
-   ```
-   keytool -genkeypair -v -keystore D:\keys\toeic-release.jks -alias toeic -keyalg RSA -keysize 2048 -validity 10000
-   ```
+There is no personal keystore: this app is never published, so the release build is signed with
+the debug key Android Studio/Gradle creates on this computer (`~/.android/debug.keystore`).
+Debug and release builds therefore replace each other without uninstalling.
 
-2. Create `keystore.properties` in the repo root (git-ignored, never commit it):
-
-   ```
-   storeFile=D:/keys/toeic-release.jks
-   storePassword=...
-   keyAlias=toeic
-   keyPassword=...
-   ```
-
-3. Build: `./gradlew assembleRelease` gives `app/build/outputs/apk/release/app-release.apk`
-   (R8 minify + resource shrinking). Without `keystore.properties` the build still runs but
-   outputs `app-release-unsigned.apk`, which cannot be installed.
+The catch: updates only install over an app signed with the **same** key. On a new computer (or
+after deleting `~/.android`), make a backup in the app first, then uninstall and reinstall, then
+restore. Copying the old `debug.keystore` to the new computer avoids this.
 
 When you add an enum as an argument of a navigation route (`navigation/TopLevelDestination.kt`),
 annotate it with `@Keep` (`androidx.annotation.Keep`), or the release build crashes at start.
@@ -59,11 +52,9 @@ annotate it with `@Keep` (`androidx.annotation.Keep`), or the release build cras
 1. On the phone: Settings → About → tap *Build number* 7 times; then Developer options →
    enable *USB debugging*. Connect by USB and accept the prompt.
 2. `adb devices` should list the phone.
-3. Install: `adb install -r app/build/outputs/apk/release/app-release.apk`
-   (or `./gradlew installDebug` for a debug build).
+3. Install: `./gradlew installRelease` (or `adb install -r app/build/outputs/apk/release/app-release.apk`).
 
-Debug and release builds share the application id but are signed with different keys. To switch
-from one to the other, make a backup in the app, uninstall, install the other build, then restore.
+Debug and release builds are signed with the same key, so either one can be installed over the other.
 
 ## Updating the content
 

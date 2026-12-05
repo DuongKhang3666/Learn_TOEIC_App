@@ -1,5 +1,3 @@
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -7,13 +5,6 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.room)
-}
-
-// Release signing: keystore.properties at the repo root (git-ignored) points to a keystore kept
-// outside the repo. Without it, assembleRelease still runs R8 but produces an unsigned APK.
-val keystoreProps = Properties().apply {
-    val file = rootProject.file("keystore.properties")
-    if (file.exists()) file.inputStream().use { load(it) }
 }
 
 android {
@@ -40,20 +31,11 @@ android {
         execution = "ANDROIDX_TEST_ORCHESTRATOR"
     }
 
-    signingConfigs {
-        if (keystoreProps.getProperty("storeFile") != null) {
-            create("release") {
-                storeFile = file(keystoreProps.getProperty("storeFile"))
-                storePassword = keystoreProps.getProperty("storePassword")
-                keyAlias = keystoreProps.getProperty("keyAlias")
-                keyPassword = keystoreProps.getProperty("keyPassword")
-            }
-        }
-    }
-
     buildTypes {
         release {
-            signingConfig = signingConfigs.findByName("release")
+            // Personal app, never published: the release build is signed with this computer's debug
+            // key, so no keystore is needed and debug/release builds can replace each other.
+            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
