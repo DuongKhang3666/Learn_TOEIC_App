@@ -2,8 +2,14 @@
   {
     "id": "u_l0_01", "level": 0, "order": 1, "title": "Làm quen với bài thi TOEIC",
     "description": "Cấu trúc đề, cách tính điểm, nhận diện từ loại cơ bản và làm quen Part 1, Part 2.",
-    "grammarTopicIds": ["gr_word_form"], "vocabTopic": "office",
+    "grammarTopicIds": ["gr_word_form"], "vocabTopic": "general",
     "practice": [{"part": 1, "count": 5, "difficultyMax": 2}, {"part": 2, "count": 5, "difficultyMax": 2}]
+  },
+  {
+    "id": "u_l0_02", "level": 0, "order": 2, "title": "Mô tả tranh và câu hỏi Wh- (Part 1, 2)",
+    "description": "Từ vựng chỉ hành động, vị trí; bẫy âm giống nhau; câu hỏi Who/What/Where/When.",
+    "grammarTopicIds": ["gr_preposition"], "vocabTopic": "office",
+    "practice": [{"part": 1, "count": 6, "difficultyMax": 2}, {"part": 2, "count": 8, "difficultyMax": 2}]
   },
   {
     "id": "u_l1_01", "level": 1, "order": 1, "title": "Từ loại và Part 5 cơ bản",
@@ -19,10 +25,52 @@
     "practice": [{"part": 2, "count": 10}, {"part": 5, "count": 10}]
   },
   {
+    "id": "u_l1_03", "level": 1, "order": 3, "title": "Hòa hợp chủ ngữ – động từ, đại từ",
+    "description": "Chia động từ theo chủ ngữ; chọn đại từ nhân xưng, sở hữu, phản thân.",
+    "grammarTopicIds": ["gr_subject_verb", "gr_pronoun"], "vocabTopic": "retail",
+    "practice": [{"part": 5, "count": 12, "difficultyMax": 3}, {"part": 1, "count": 4}]
+  },
+  {
+    "id": "u_l1_04", "level": 1, "order": 4, "title": "Từ chỉ lượng và giới từ",
+    "description": "Mạo từ, each/every/all/much/many; giới từ chỉ thời gian và nơi chốn.",
+    "grammarTopicIds": ["gr_quantifier", "gr_preposition"], "vocabTopic": "dining",
+    "practice": [{"part": 5, "count": 12, "difficultyMax": 3}, {"part": 2, "count": 8}]
+  },
+  {
+    "id": "u_l1_05", "level": 1, "order": 5, "title": "Động từ khuyết thiếu và so sánh",
+    "description": "can/must/should + V nguyên mẫu; so sánh hơn, nhất, bằng và từ nhấn mạnh.",
+    "grammarTopicIds": ["gr_modal", "gr_comparison"], "vocabTopic": "housing",
+    "practice": [{"part": 5, "count": 12, "difficultyMax": 3}, {"part": 3, "count": 2, "difficultyMax": 3}]
+  },
+  {
     "id": "u_l2_01", "level": 2, "order": 1, "title": "Giới từ, liên từ và Part 6",
     "description": "Phân biệt giới từ và liên từ; từ nối đoạn văn; câu chèn vào đoạn văn Part 6.",
     "grammarTopicIds": ["gr_prep_conj"], "vocabTopic": "contracts",
     "practice": [{"part": 5, "count": 10}, {"part": 6, "count": 2}]
+  },
+  {
+    "id": "u_l2_02", "level": 2, "order": 2, "title": "Mệnh đề quan hệ và V-ing / to V",
+    "description": "who/which/whose/that; động từ theo sau bởi V-ing hay to V.",
+    "grammarTopicIds": ["gr_relative_clause", "gr_gerund_infinitive"], "vocabTopic": "events",
+    "practice": [{"part": 5, "count": 12}, {"part": 3, "count": 3}]
+  },
+  {
+    "id": "u_l2_03", "level": 2, "order": 3, "title": "Từ nối và bị động",
+    "description": "However/Therefore/In addition trong Part 6; câu bị động ở các thì.",
+    "grammarTopicIds": ["gr_connector", "gr_passive"], "vocabTopic": "shipping",
+    "practice": [{"part": 5, "count": 10}, {"part": 6, "count": 3}]
+  },
+  {
+    "id": "u_l2_04", "level": 2, "order": 4, "title": "Phân từ và câu điều kiện",
+    "description": "V-ing/V-ed làm tính từ, rút gọn mệnh đề; điều kiện loại 1, 2, 3.",
+    "grammarTopicIds": ["gr_participle", "gr_conditional"], "vocabTopic": "manufacturing",
+    "practice": [{"part": 5, "count": 12}, {"part": 4, "count": 3}]
+  },
+  {
+    "id": "u_l2_05", "level": 2, "order": 5, "title": "Mệnh đề trạng ngữ, liên từ tương quan, cụm động từ",
+    "description": "when/once/as soon as; both…and, either…or; phrasal verb hay gặp.",
+    "grammarTopicIds": ["gr_adverb_clause", "gr_correlative", "gr_phrasal_verb"], "vocabTopic": "technology",
+    "practice": [{"part": 5, "count": 12}, {"part": 7, "count": 2, "difficultyMax": 3}]
   },
   {
     "id": "u_l3_01", "level": 3, "order": 1, "title": "Hội thoại và bài nói có biểu đồ (Part 3, 4)",
@@ -31,15 +79,57 @@
     "practice": [{"part": 3, "count": 3, "difficultyMin": 2}, {"part": 4, "count": 3, "difficultyMin": 2}]
   },
   {
-    "id": "u_l4_01", "level": 4, "order": 1, "title": "Đoạn kép Part 7 và quản lý thời gian",
-    "description": "Câu hỏi nối thông tin giữa hai văn bản, câu NOT, câu từ đồng nghĩa; đọc lướt tìm ý.",
+    "id": "u_l3_02", "level": 3, "order": 2, "title": "Mệnh đề danh từ và đảo ngữ",
+    "description": "that/whether/what/how làm chủ ngữ, tân ngữ; đảo ngữ với Should/Had/Not only/Rarely.",
+    "grammarTopicIds": ["gr_noun_clause", "gr_inversion"], "vocabTopic": "hr",
+    "practice": [{"part": 5, "count": 12, "difficultyMin": 3}, {"part": 3, "count": 3, "difficultyMin": 3}]
+  },
+  {
+    "id": "u_l3_03", "level": 3, "order": 3, "title": "Câu giả định và cấu trúc sai khiến",
+    "description": "recommend/insist that S + V nguyên mẫu; have/get/make/let.",
+    "grammarTopicIds": ["gr_subjunctive", "gr_causative"], "vocabTopic": "health",
+    "practice": [{"part": 5, "count": 12, "difficultyMin": 3}, {"part": 4, "count": 3, "difficultyMin": 3}]
+  },
+  {
+    "id": "u_l3_04", "level": 3, "order": 4, "title": "Danh từ ghép, giới từ đi kèm, trạng từ thời gian",
+    "description": "safety regulations, sales figures; responsible for, comply with; already/yet/since/by the time.",
+    "grammarTopicIds": ["gr_compound_noun", "gr_prep_collocation", "gr_time_adverb"], "vocabTopic": "office",
+    "practice": [{"part": 5, "count": 12, "difficultyMin": 3}, {"part": 6, "count": 3, "difficultyMin": 3}]
+  },
+  {
+    "id": "u_l4_01", "level": 4, "order": 1, "title": "Đọc hiểu đoạn đơn (Part 7)",
+    "description": "Câu hỏi chi tiết, mục đích, suy luận và câu chèn vị trí trong đoạn đơn.",
     "vocabTopic": "finance",
     "practice": [{"part": 7, "count": 3, "difficultyMin": 3}]
   },
   {
-    "id": "u_l5_01", "level": 5, "order": 1, "title": "Luyện đề tổng hợp",
-    "description": "Làm đề có hẹn giờ, phân tích bẫy, giảm lỗi bất cẩn.",
+    "id": "u_l4_02", "level": 4, "order": 2, "title": "Từ vựng theo nghĩa: danh từ và động từ",
+    "description": "Chọn danh từ/động từ theo ngữ cảnh và collocation (conduct a survey, meet a deadline).",
+    "grammarTopicIds": ["gr_vocab_noun", "gr_vocab_verb"], "vocabTopic": "marketing",
+    "practice": [{"part": 5, "count": 12, "difficultyMin": 3}, {"part": 7, "count": 3, "difficultyMin": 3}]
+  },
+  {
+    "id": "u_l4_03", "level": 4, "order": 3, "title": "Từ vựng theo nghĩa: tính từ và trạng từ",
+    "description": "Tính từ/trạng từ đi kèm thường gặp; phân biệt nghĩa gần nhau.",
+    "grammarTopicIds": ["gr_vocab_adj", "gr_vocab_adverb"], "vocabTopic": "contracts",
+    "practice": [{"part": 5, "count": 12, "difficultyMin": 3}, {"part": 6, "count": 3, "difficultyMin": 3}]
+  },
+  {
+    "id": "u_l4_04", "level": 4, "order": 4, "title": "Đoạn kép và đoạn ba (Part 7)",
+    "description": "Nối thông tin giữa nhiều văn bản: e-mail, bảng giá, lịch trình, biểu mẫu.",
+    "vocabTopic": "shipping",
+    "practice": [{"part": 7, "count": 3, "difficultyMin": 4}]
+  },
+  {
+    "id": "u_l5_01", "level": 5, "order": 1, "title": "Nghe – đọc nâng cao",
+    "description": "Câu hỏi hàm ý người nói, câu hỏi biểu đồ, đoạn văn nhiều thông tin.",
     "vocabTopic": "marketing",
     "practice": [{"part": 3, "count": 3, "difficultyMin": 3}, {"part": 7, "count": 4, "difficultyMin": 3}]
+  },
+  {
+    "id": "u_l5_02", "level": 5, "order": 2, "title": "Từ dễ nhầm lẫn và câu khó Part 5",
+    "description": "affect/effect, rise/raise, considerate/considerable… và câu Part 5 độ khó cao.",
+    "grammarTopicIds": ["gr_confusable"], "vocabTopic": "finance",
+    "practice": [{"part": 5, "count": 15, "difficultyMin": 4}, {"part": 4, "count": 3, "difficultyMin": 4}]
   }
 ]

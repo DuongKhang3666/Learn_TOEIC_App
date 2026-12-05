@@ -70,5 +70,9 @@
   {
     "id": "full_test_1", "type": "FULL", "title": "Đề thi thử số 1 (200 câu)", "durationSec": 7200,
     "itemsPrefix": "f1_"
+  },
+  {
+    "id": "full_test_2", "type": "FULL", "title": "Đề thi thử số 2 (200 câu)", "durationSec": 7200,
+    "itemsPrefix": "f2_"
   }
 ]
