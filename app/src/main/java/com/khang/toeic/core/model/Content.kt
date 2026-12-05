@@ -1,5 +1,6 @@
 package com.khang.toeic.core.model
 
+import androidx.annotation.Keep
 import kotlinx.serialization.Serializable
 
 /*
@@ -121,6 +122,8 @@ data class GrammarTopic(
 )
 
 @Serializable
+// @Keep: used as a navigation route argument, resolved by class name at runtime (R8).
+@Keep
 enum class SwSkill { SPEAKING, WRITING }
 
 /** One Speaking (Q1–11) or Writing (Q1–8) task. */

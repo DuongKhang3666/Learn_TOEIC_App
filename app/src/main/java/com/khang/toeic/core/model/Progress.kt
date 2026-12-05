@@ -1,5 +1,7 @@
 package com.khang.toeic.core.model
 
+import androidx.annotation.Keep
+
 /** Kinds of test/practice sessions stored in `attempt` (spec 7.3). */
 enum class AttemptKind { PLACEMENT, FULL, MINI, LISTENING, READING, PRACTICE, UNIT, REVIEW_MISTAKES }
 
@@ -31,6 +33,8 @@ enum class CardOrigin { SYSTEM, USER }
 enum class UnitStatus { LOCKED, OPEN, DONE }
 
 /** Sentence drills of the Listening section (spec 5.7). */
+// @Keep: used as a navigation route argument, resolved by class name at runtime (R8).
+@Keep
 enum class DrillMode { DICTATION, SHADOWING }
 
 enum class PlanTaskType {

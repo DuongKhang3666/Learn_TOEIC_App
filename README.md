@@ -52,7 +52,7 @@ every test: **running them on your phone erases the app's progress there.** Use 
    outputs `app-release-unsigned.apk`, which cannot be installed.
 
 When you add an enum as an argument of a navigation route (`navigation/TopLevelDestination.kt`),
-add a `-keepnames` line for it in `app/proguard-rules.pro`, or the release build crashes at start.
+annotate it with `@Keep` (`androidx.annotation.Keep`), or the release build crashes at start.
 
 ## Install on the phone
 

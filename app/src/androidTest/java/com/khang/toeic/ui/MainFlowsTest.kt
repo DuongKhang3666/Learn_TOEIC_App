@@ -81,6 +81,11 @@ class MainFlowsTest {
 
         waitFor(str(R.string.result_level_now))
         rule.onNodeWithText(str(R.string.result_estimated)).assertExists()
+
+        // The result is the only screen left after onboarding: Back must land on Home, not close the app.
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        waitFor(str(R.string.nav_practice))
+        assert(!rule.activity.isFinishing) { "Back closed the app" }
     }
 
     @Test

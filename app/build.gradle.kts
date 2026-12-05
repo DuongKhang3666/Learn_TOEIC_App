@@ -30,7 +30,7 @@ android {
         minSdk = 26
         targetSdk = 37
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Every instrumented test starts from a fresh install (UI flow tests need onboarding state).
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
@@ -71,6 +71,11 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+
+    lint {
+        // UI strings are Vietnamese, which has no plural forms: <plurals> would add nothing.
+        disable += "PluralsCandidate"
     }
 }
 

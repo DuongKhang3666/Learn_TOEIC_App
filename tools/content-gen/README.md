@@ -20,6 +20,7 @@ warnings) is written to `out/report.md` (git-ignored). Errors stop the build; wa
 | `src/questions/p1..p7/` | `.q` | practice groups → `q_part1..7.json` |
 | `src/questions/tests/` | `.q` with `u=TEST` | full-test groups (`f1_`, `f2_`), never shown in practice |
 | `src/questions/placement/` | `.q` with `u=PLACEMENT` | placement forms A/B (`pl1_`, `pl2_`), only used by the placement tests |
+| `src/questions/unit/` | `.q` with `u=TEST` | end-of-unit tests (`ut_l1_01_`... → `unit_lX_uY_test`, linked by `unitTestId` in the roadmap) |
 | `src/questions/legacy/` | `.json` | sample items from earlier phases (practice) |
 | `src/vocab/` | `.v` | `vocab.json` |
 | `src/grammar/` | `.md` | `grammar.json` |

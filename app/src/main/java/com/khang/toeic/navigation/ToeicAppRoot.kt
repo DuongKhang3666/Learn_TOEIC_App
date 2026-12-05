@@ -1,5 +1,6 @@
 package com.khang.toeic.navigation
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -287,6 +288,11 @@ fun ToeicAppRoot(startDestination: Any) {
                 )
             }
             composable<TestResultRoute> {
+                // After the onboarding placement the result is the only entry: system Back goes Home
+                // instead of closing the app.
+                BackHandler(enabled = navController.previousBackStackEntry == null) {
+                    navController.navigateToHomeClearingStack()
+                }
                 TestResultScreen(
                     onReview = { navController.navigate(ReviewRoute(it)) },
                     onDone = {
