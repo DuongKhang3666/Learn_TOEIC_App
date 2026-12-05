@@ -2,9 +2,10 @@ package com.khang.toeic.core.database
 
 import androidx.room.AutoMigration
 import androidx.room.Database
+import androidx.room.DeleteTable
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
-import com.khang.toeic.core.database.dao.AiUsageDao
+import androidx.room.migration.AutoMigrationSpec
 import com.khang.toeic.core.database.dao.AttemptDao
 import com.khang.toeic.core.database.dao.BookmarkDao
 import com.khang.toeic.core.database.dao.ContentDao
@@ -21,7 +22,6 @@ import com.khang.toeic.core.database.dao.TestDao
 import com.khang.toeic.core.database.dao.UnitProgressDao
 import com.khang.toeic.core.database.dao.VocabCardDao
 import com.khang.toeic.core.database.dao.VocabDao
-import com.khang.toeic.core.database.entity.AiUsageEntity
 import com.khang.toeic.core.database.entity.AttemptAnswerEntity
 import com.khang.toeic.core.database.entity.AttemptEntity
 import com.khang.toeic.core.database.entity.BookmarkEntity
@@ -51,7 +51,7 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
  * Migration with a migration test (spec 7.1). Schemas are exported to app/schemas/.
  */
 @Database(
-    version = 4,
+    version = 5,
     exportSchema = true,
     autoMigrations = [
         // v2: attempt.mode, attempt.interrupted
@@ -60,6 +60,8 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
         AutoMigration(from = 2, to = 3),
         // v4: sw_test_result (full Speaking / Writing tests)
         AutoMigration(from = 3, to = 4),
+        // v5: drop ai_usage (no AI features, spec 9)
+        AutoMigration(from = 4, to = 5, spec = AppDatabase.DropAiUsage::class),
     ],
     entities = [
         // Content
@@ -87,7 +89,6 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
         StudyPlanEntity::class,
         PlanTaskEntity::class,
         DailyStatEntity::class,
-        AiUsageEntity::class,
     ],
 )
 @TypeConverters(Converters::class)
@@ -109,7 +110,9 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun unitProgressDao(): UnitProgressDao
     abstract fun planDao(): PlanDao
     abstract fun dailyStatDao(): DailyStatDao
-    abstract fun aiUsageDao(): AiUsageDao
+
+    @DeleteTable(tableName = "ai_usage")
+    class DropAiUsage : AutoMigrationSpec
 
     companion object {
         const val NAME = "toeic.db"

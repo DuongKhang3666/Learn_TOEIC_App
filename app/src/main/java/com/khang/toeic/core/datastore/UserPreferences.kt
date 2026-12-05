@@ -5,7 +5,7 @@ import java.time.LocalDate
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
-/** Lightweight user settings kept in DataStore (spec 7.3). The API key is NOT here: see ApiKeyRepository. */
+/** Lightweight user settings kept in DataStore (spec 7.3). */
 data class UserPreferences(
     val displayName: String = "",
     /** Target TOEIC L&R score; null until onboarding sets it. */

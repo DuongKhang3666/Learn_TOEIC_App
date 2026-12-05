@@ -5,7 +5,6 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import androidx.room.Upsert
-import com.khang.toeic.core.database.entity.AiUsageEntity
 import com.khang.toeic.core.database.entity.AttemptAnswerEntity
 import com.khang.toeic.core.database.entity.AttemptEntity
 import com.khang.toeic.core.database.entity.BookmarkEntity
@@ -344,13 +343,4 @@ interface DailyStatDao {
 
     @Query("SELECT * FROM daily_stat ORDER BY date")
     fun observeAll(): Flow<List<DailyStatEntity>>
-}
-
-@Dao
-interface AiUsageDao {
-
-    @Insert suspend fun insert(usage: AiUsageEntity)
-
-    @Query("SELECT COUNT(*) FROM ai_usage WHERE createdAt >= :since")
-    suspend fun countSince(since: Long): Int
 }

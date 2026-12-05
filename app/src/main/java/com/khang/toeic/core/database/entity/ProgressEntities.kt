@@ -220,12 +220,3 @@ data class DailyStatEntity(
     val cardsReviewed: Int = 0,
     val xp: Int = 0,
 )
-
-@Entity(tableName = "ai_usage", indices = [Index("createdAt")])
-data class AiUsageEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val feature: String,
-    val createdAt: Long,
-    val inputTokens: Int? = null,
-    val outputTokens: Int? = null,
-)

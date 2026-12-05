@@ -76,6 +76,24 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun migrate4To5_dropsAiUsageAndKeepsProgress() {
+        helper.createDatabase(DB, 4).use { db ->
+            db.execSQL("INSERT INTO ai_usage (id, feature, createdAt) VALUES (1, 'writing_feedback', 1000)")
+            db.execSQL("INSERT INTO mistake (questionId, firstWrongAt, lastWrongAt, wrongCount, correctStreak, status) VALUES ('p5_0001', 1, 2, 3, 0, 'OPEN')")
+        }
+        helper.runMigrationsAndValidate(DB, 5, true).use { db ->
+            db.query("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'ai_usage'").use { c ->
+                c.moveToFirst()
+                assertEquals(0, c.getInt(0))
+            }
+            db.query("SELECT wrongCount FROM mistake WHERE questionId = 'p5_0001'").use { c ->
+                c.moveToFirst()
+                assertEquals(3, c.getInt(0))
+            }
+        }
+    }
+
     private companion object {
         const val DB = "migration-test.db"
     }

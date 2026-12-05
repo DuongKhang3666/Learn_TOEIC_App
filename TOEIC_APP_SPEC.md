@@ -103,14 +103,14 @@ Giọng đọc Listening: **Mỹ, Anh, Canada, Úc** xen kẽ.
 | Bất đồng bộ           | Coroutines + Flow / StateFlow                                                                                |                                                              |
 | Database              | **Room (SQLite)** + FTS4 cho tìm kiếm từ vựng                                                                | Offline, có migration, query bằng Flow.                      |
 | Cài đặt nhẹ           | **DataStore (Preferences)**                                                                                  | Mục tiêu điểm, giờ nhắc, theme, tốc độ audio…                |
-| Bí mật (API key)      | **Android Keystore** + mã hóa AES-GCM, lưu ciphertext trong DataStore                                        | `EncryptedSharedPreferences` đã deprecated.                  |
+| ~~Bí mật (API key)~~  | ~~Android Keystore + AES-GCM~~ — đã gỡ (2026-12-06, không dùng AI, mục 9)                                     |                                                              |
 | Điều hướng            | **Navigation Compose** (type-safe routes với `@Serializable`)                                                |                                                              |
 | JSON                  | **kotlinx.serialization**                                                                                    | Đọc content JSON, backup/restore.                            |
 | Audio phát            | **Media3 ExoPlayer**                                                                                         | Phát mp3 có sẵn, đổi tốc độ 0.5–2.0x, lặp A-B.               |
 | Audio sinh giọng      | **Android TextToSpeech** (offline) với nhiều locale en-US/en-GB/en-AU/en-CA; hỗ trợ file mp3 sinh sẵn nếu có | Không cần file audio có bản quyền.                           |
 | Ghi âm                | **MediaRecorder** (AAC/m4a)                                                                                  | Cho phần Speaking, Shadowing.                                |
 | Nhận dạng giọng nói   | **Android SpeechRecognizer** (ưu tiên on-device nếu máy hỗ trợ)                                              | Ra transcript để chấm Nói, kiểm tra phát âm.                 |
-| Mạng (chỉ cho AI)     | **Ktor Client** (OkHttp engine)                                                                              | Gọi Claude API khi bật AI.                                   |
+| ~~Mạng (chỉ cho AI)~~ | ~~Ktor Client~~ — đã gỡ (2026-12-06): app không gọi mạng                                                     |                                                              |
 | Ảnh                   | **Coil 3**                                                                                                   | Load ảnh Part 1, Speaking 3–4, Writing 1–5 từ assets/bộ nhớ. |
 | Biểu đồ               | **Vico** (Compose charts)                                                                                    | Biểu đồ điểm theo thời gian, độ chính xác theo Part.         |
 | Tác vụ nền            | **WorkManager**                                                                                              | Nhắc học hằng ngày, tính streak, backup tự động.             |
@@ -148,7 +148,6 @@ Learn_TOEIC/
 │        │  ├─ content/         ← ContentSeeder, ContentValidator, JSON DTO
 │        │  ├─ audio/           ← AudioPlayer (ExoPlayer), TtsEngine, Recorder
 │        │  ├─ speech/          ← SpeechToText
-│        │  ├─ ai/              ← AiClient (Claude), prompts, DTO, SecureKeyStore
 │        │  ├─ scoring/         ← ScoreConverter, PlacementEstimator, SwScoring
 │        │  ├─ srs/             ← SM-2 scheduler
 │        │  ├─ designsystem/    ← theme, color, typography, component chung
@@ -192,13 +191,13 @@ Ký hiệu ưu tiên: **P0** = bắt buộc cho bản dùng được đầu tiê
 ### 5.1 Onboarding & Placement test (P0)
 
 - [ ] Màn chào: nhập tên hiển thị, **điểm mục tiêu** (chọn mốc: 450/550/650/750/850/900+ hoặc nhập số), **ngày thi dự kiến** (tùy chọn), **số phút học/ngày** (15/30/45/60/90).
-- [ ] **Placement test L&R** (~35 phút, 50 câu, đủ 7 Part):
+- [x] **Placement test L&R** (~35 phút, 50 câu, đủ 7 Part): *(2 đề A/B × 50 câu PLACEMENT-only: L 25 = P1 3, P2 7, P3 9, P4 6; R 25 = P5 12, P6 4, P7 9 — 3 đoạn đơn 2/3/4 câu. Làm lại thì luân phiên đề lâu chưa làm nhất thay cho rút ngẫu nhiên)*
   - Listening 22 câu: P1 ×3, P2 ×7, P3 ×6 (2 hội thoại), P4 ×6 (2 bài nói).
   - Reading 28 câu: P5 ×12, P6 ×4 (1 đoạn), P7 ×12 (3 đoạn đơn ×2–3 câu + 1 bộ đoạn kép ×5 câu).
   - Câu hỏi phân bố độ khó 1–5 (xem 6.2), rút ngẫu nhiên từ ngân hàng placement, không trùng với lần làm trước nếu đủ câu.
 - [ ] **Placement S&W rút gọn** (tùy chọn, ~10 phút): Speaking Q1 (đọc to), Q3 (tả ảnh), Q11 (nêu quan điểm); Writing Q1–2 (câu theo ảnh), Q6 (email). Chấm bằng AI nếu đã bật, không thì tự chấm theo rubric.
 - [ ] Màn kết quả: điểm ước tính L/R/tổng (dạng khoảng, vd. "≈ 485 (440–530)"), điểm S/W nếu có, **trình độ hiện tại** theo mốc, điểm mạnh/yếu theo Part, nút "Tạo lộ trình".
-- [ ] Có thể làm lại placement test bất kỳ lúc nào từ màn Thi thử.
+- [x] Có thể làm lại placement test bất kỳ lúc nào từ màn Thi thử.
 
 ### 5.2 Lộ trình theo mốc điểm & kế hoạch học (P0)
 
@@ -232,8 +231,8 @@ Mốc S&W: 0–90 / 100–120 / 130–150 / 160–180 / 190–200 (gắn mô t�
 ### 5.4 Thi thử (P0)
 
 - [ ] **Full test L&R**: 200 câu, 120 phút, đúng thứ tự Part, audio phát 1 lần liên tục (không tua, không dừng) như thi thật; Reading tự do chuyển câu.
-- [ ] **Mini test**: 100 câu / 60 phút (nửa đề, đủ Part).
-- [ ] **Test theo kỹ năng**: chỉ Listening (100 câu) hoặc chỉ Reading (100 câu).
+- [x] **Mini test**: 100 câu / 60 phút (nửa đề, đủ Part). *(2 đề, lấy nửa mỗi Part của full test 1/2)*
+- [x] **Test theo kỹ năng**: chỉ Listening (100 câu) hoặc chỉ Reading (100 câu). *(2 đề mỗi loại = phần L/R của full test 1/2)*
 - [ ] Phiếu trả lời (answer sheet) dạng lưới, đánh dấu (flag) câu cần xem lại, đồng hồ đếm ngược, cảnh báo còn 5 phút, tự nộp khi hết giờ.
 - [ ] **Lưu tiến trình** nếu thoát giữa chừng (tiếp tục sau; với full test thi thật thì cho phép nhưng đánh dấu "bị gián đoạn").
 - [ ] Kết quả: điểm quy đổi L/R/tổng (6.1), số câu đúng từng Part, thời gian trung bình/câu, so sánh với lần trước, biểu đồ.
@@ -444,7 +443,7 @@ Mỗi câu có `difficulty` 1–5 (1 ≈ mức 200–300, 3 ≈ 550–650, 5 ≈
 | **study_plan**       | id, created_at, start_score, target_score, exam_date, daily_minutes, active                                                                                                                                                                                                                                               |
 | **plan_task**        | id, plan_id, date, type (`VOCAB/GRAMMAR/PRACTICE/DICTATION/SHADOWING/SPEAKING/WRITING/MINI_TEST/FULL_TEST/MISTAKES`), spec (JSON), minutes, done, done_at?                                                                                                                                                                |
 | **daily_stat**       | date PK (yyyy-MM-dd), study_ms, questions, correct, cards_reviewed, xp                                                                                                                                                                                                                                                    |
-| **ai_usage**         | id, feature, created_at, input_tokens?, output_tokens? (để giới hạn số lần gọi/ngày)                                                                                                                                                                                                                                      |
+| ~~**ai_usage**~~     | Đã xoá ở DB v5 (2026-12-06, không dùng AI)                                                                                                                                                                                                                                                                                 |
 
 DataStore: display_name, target_score, exam_date, daily_minutes, onboarding_done, theme, font_scale, preferred_accent, tts_rate, reminder_time, reminder_enabled, new_cards_per_day, max_reviews_per_day, ai_enabled, ai_model, ai_daily_limit, encrypted_api_key.
 
@@ -473,7 +472,7 @@ DataStore: display_name, target_score, exam_date, daily_minutes, onboarding_done
 | Part 5         | 300 câu                               | 1.000         |
 | Part 6         | 30 đoạn (120 câu)                     | 100 đoạn      |
 | Part 7         | 60 đoạn đơn + 15 bộ đoạn kép/ba       | 200 + 60      |
-| Placement pool | 120 câu (dư để random)                | 300           |
+| Placement pool | 120 câu (dư để random) — hiện 100 (2 đề × 50) | 300           |
 | Full test      | 2 đề (200 câu, không trùng luyện tập) | 10 đề         |
 | Từ vựng        | 600                                   | 2.000+        |
 | Ngữ pháp       | 30 chủ đề × 10 câu                    | 30 × 20       |
@@ -510,7 +509,7 @@ DataStore: display_name, target_score, exam_date, daily_minutes, onboarding_done
 
 - **App vẫn dùng đầy đủ khi không có AI** (trừ chấm điểm tự động Nói/Viết → thay bằng tự chấm + bài mẫu).
 - Nhà cung cấp: **Claude API** (Anthropic Messages API, `POST https://api.anthropic.com/v1/messages`, header `x-api-key`, `anthropic-version`). Model mặc định cho chấm: `claude-sonnet-5-5`; lựa chọn tiết kiệm: `claude-haiku-5-5`. Cho phép đổi trong Cài đặt. Trước khi code phần này, kiểm tra lại tài liệu API hiện hành (định dạng request, structured output/JSON).
-- API key do chủ dự án nhập trong Cài đặt → mã hóa bằng Android Keystore. Không hardcode, không log key, không đưa vào backup.
+- ~~API key do chủ dự án nhập trong Cài đặt → mã hóa bằng Android Keystore.~~ Không còn API key (không dùng AI); app không xin quyền INTERNET.
 - Dùng cho:
   1. Chấm Speaking (theo transcript + chỉ số cục bộ) → JSON `{score, max, criteria:{...}, feedback_vi, improved_answer}`.
   2. Chấm Writing → JSON `{score, max, errors:[{original, corrected, explanation_vi}], feedback_vi, improved_version, estimated_scaled}`.
@@ -581,7 +580,7 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 ### Giai đoạn 1 — Lớp dữ liệu & nội dung mẫu
 
 - [x] Entities + DAOs + Database + converters + migration framework (mục 7). → 23 bảng, schema xuất ra `app/schemas/`; bảng FTS4 `vocab_fts` (tokenizer unicode61, gõ không dấu vẫn tìm được).
-- [x] DataStore `UserPreferences`; `SecureKeyStore` (Keystore AES-GCM) + `ApiKeyRepository`.
+- [x] DataStore `UserPreferences`; `SecureKeyStore` (Keystore AES-GCM) + `ApiKeyRepository`. *(gỡ 2026-12-06 cùng Ktor và bảng `ai_usage`, vì không tích hợp AI)*
 - [x] JSON Schema + DTO + `ContentSeeder` (seed lần đầu & khi version tăng, chạy trong coroutine, có màn loading) + `ContentValidator` (chạy trong unit test với toàn bộ assets). → "Schema" chính là các class `@Serializable` trong `core/model/Content.kt`, parse strict (sai tên trường là lỗi).
 - [x] Bộ nội dung **mẫu nhỏ** viết tay để phát triển: mỗi Part 10 câu, 50 từ vựng, 3 chủ đề ngữ pháp, 1 bộ Speaking, 1 bộ Writing, 1 mini placement. → 75 câu L&R (P1 10, P2 10, P3 12, P4 12, P5 10, P6 8, P7 13), 50 từ, 3 bài ngữ pháp, 11 câu Speaking, 8 câu Writing, 5 đề, 7 unit lộ trình.
 - [x] Repository cho từng miền. → Repository nội dung (câu hỏi, từ vựng, ngữ pháp, S/W, đề, lộ trình). Repository tiến độ (attempt, mistake, SRS…) sẽ viết cùng tính năng ở GĐ2+ (DAO đã có).
@@ -791,11 +790,16 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | 2026-12-06 | GĐ9 không dùng AI (mục 9): `tools/content-gen` là bộ parse + validate + build cho nội dung **viết tay** ở định dạng gọn (`.q` câu hỏi, `.v` từ vựng, `.md` ngữ pháp, `.sw` Speaking/Writing; tests/roadmap vẫn JSON). Bỏ prompt/generate, kiểm tra chéo bằng AI và `needs_review`; thay bằng validator chặt hơn (cấu trúc từng Part, trùng id, gần trùng nội dung, giải thích không được nhắc "(A)–(D)", phân bố đáp án ±5 %, đáp án đúng không được dài nhất quá 45 %, ví dụ từ vựng phải chứa từ, chủ đề ngữ pháp ≥ 10 câu, đủ task mỗi bộ S/W, full test chỉ dùng nhóm TEST và đúng số câu mỗi Part) | Không phát sinh chi phí; mọi câu đều được viết và soát bằng tay, không copy đề ETS |
 | 2026-12-06 | Vị trí đáp án đúng không do người viết chọn: luôn viết đáp án đúng trước, build đặt nó ở `sha1(SLOT_SALT + id) % số phương án`. Ổn định theo id (sửa câu khác không làm xê dịch); `SLOT_SALT = "s90:"` được chọn (dò 300 giá trị) để mọi Part lệch ≤ 4 % so với đều. Phương án dạng vị trí `[1]`..`[4]` (câu chèn P7) giữ thứ tự tự nhiên | Người viết hay vô thức dồn đáp án vào A/B; đổi salt thì toàn bộ vị trí đổi theo, lần này chấp nhận vì app chưa dùng thật |
 | 2026-12-06 | Full test: nhóm câu `u=TEST` có id `f1_` / `f2_`, `tests.json` dùng `itemsPrefix` để tự gom theo Part. Full test không có dòng dịch `tr:` (giải thích tiếng Việt vẫn đủ); kho luyện có dịch | Giảm khối lượng viết; khi xem lại đề vẫn có giải thích từng câu |
-| 2026-12-06 | Placement giữ nguyên đề mẫu 19 nhóm từ GĐ2 (không mở rộng lên pool 120 câu ở GĐ9) | Thang quy đổi placement đã hiệu chỉnh theo đề này; mở rộng pool để sau |
+| 2026-12-06 | ~~Placement giữ nguyên đề mẫu 19 nhóm từ GĐ2 (không mở rộng lên pool 120 câu ở GĐ9)~~ — thay bằng quyết định "2 đề placement" bên dưới | Thang quy đổi placement đã hiệu chỉnh theo đề này; mở rộng pool để sau |
 | 2026-12-06 | Lộ trình mở rộng lên 22 unit (giữ nguyên id 7 unit cũ để không mất tiến độ), mỗi chủ đề ngữ pháp thuộc đúng 1 unit; chỉ `u_l1_01` có unit test riêng, các unit khác hoàn thành theo phần luyện | Đủ phủ 30 chủ đề; unit test cho mọi unit cần thêm nhóm câu riêng, làm sau |
 | 2026-12-06 | UI test chính (`MainFlowsTest`) chạy trên app thật (Hilt + DB thật + nội dung đóng gói), không giả lập. Bật Android Test Orchestrator với `clearPackageData` để mỗi test bắt đầu như lần cài đầu (onboarding + seed). Máy không có giọng TTS tiếng Anh thì test bấm "Bỏ qua phần nghe"; placement nộp sớm qua Phiếu trả lời | Kiểm tra đúng luồng người dùng; orchestrator xoá dữ liệu nên README cảnh báo không chạy instrumented test trên điện thoại đang dùng thật |
 | 2026-12-06 | R8: giữ tên (`-keepnames`) các enum dùng làm tham số route (DrillMode, SwSkill, StudyKind, StudyMode) | Navigation type-safe tìm enum theo tên lớp lúc dựng graph; bản release bị crash ngay khi mở app |
 | 2026-12-06 | Ký release: `keystore.properties` ở gốc repo (đã gitignore) trỏ tới keystore ngoài repo; thiếu file thì build ra APK chưa ký (không lặng lẽ ký bằng khoá debug). Claude không tạo keystore/mật khẩu thay chủ dự án; README có lệnh `keytool`. Bản release để kiểm thử được ký tạm bằng khoá debug trong thư mục tạm, không commit | Mật khẩu keystore chỉ chủ dự án biết; tránh cài nhầm bản ký debug rồi không cập nhật được bằng khoá thật |
+| 2026-12-06 | Placement = 2 đề A/B × 50 câu (`pl1_`, `pl2_`), usage PLACEMENT (không xuất hiện ở luyện tập, chép chính tả hay đề khác), 35 phút. Bố cục L 25 (P1 3, P2 7, P3 3 hội thoại, P4 2 bài nói) + R 25 (P5 12, P6 1 đoạn, P7 3 đoạn đơn 2/3/4 câu) — khác 22/28 của 5.1 để cân hai kỹ năng cho IRT; mỗi Part rải độ khó 1–5 (độ khó từng câu qua `d=`). Onboarding dùng đề A; "Làm lại" ở Trang chủ chọn đề lâu chưa làm nhất (`leastRecentlyTaken`) thay cho rút ngẫu nhiên | Đề cố định dễ kiểm định hơn câu rút ngẫu nhiên; 2 đề đủ để làm lại không trùng câu; pool 120 câu làm dần |
+| 2026-12-06 | Mini test 1–2 (100 câu/60 phút) = nửa mỗi Part của full test 1/2 (nhóm lẻ, P2 thêm câu 02, P7 6 đoạn đơn + 2 bộ đa đoạn); Listening/Reading test 1–2 = phần L/R của full test 1/2 (`itemsPrefix` + `parts`). Không viết câu mới | Đáp ứng 5.3 ngay với kho TEST có sẵn; đổi lại các đề này trùng câu với full test cùng số (ghi rõ trong tiêu đề số đề) |
+| 2026-12-06 | Kế hoạch tuần chọn mini/full test lâu chưa làm nhất thay cho luôn đề đầu tiên | Tránh làm lại cùng một mini test mỗi tuần |
+| 2026-12-06 | Chép chính tả / shadowing chỉ lấy nhóm PRACTICE | Trước đó liệt kê cả hội thoại của full test, làm lộ đề |
+| 2026-12-06 | Gỡ phần AI còn sót: `ApiKeyRepository`, `SecureKeyStore` (+ test), bảng `ai_usage` (DB v5, AutoMigration 4→5 với `@DeleteTable`, có migration test), thư viện Ktor | Mục 9 đã chốt không tích hợp AI; bớt code chết và quyền/thư viện mạng không dùng |
 
 ### 14.3 Tiến độ
 
@@ -811,4 +815,4 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | GĐ7 Speaking + Writing (không AI) | ✅ Xong (2026-12-05) | 108 unit + 32 instrumented test pass (chấm/quy đổi, kiểm tra câu W1–5, kế hoạch S/W, repository, migration v4). Đã thử trên emulator: luyện Speaking Q1 (đếm giờ, bíp, ghi âm m4a, tự chấm, câu mẫu), Writing Q1 (kiểm tra trực tiếp), đề Writing 8 câu → tự chấm → ≈ 120/200, đề Speaking 11 câu → ≈ 130/200, thoát giữa đề, nhiệm vụ Speaking tự tick. Transcript giọng thật (và ghi âm + nhận dạng cùng lúc) cần thử trên điện thoại |
 | GĐ8 Cài đặt + Backup + Polish | ✅ Xong (2026-12-05) | 108 unit + 39 instrumented test pass (sao lưu → xoá → khôi phục giống hệt, file hỏng không đụng dữ liệu, giữ 4 bản tự động, import gói + media + trùng id + gói hỏng). Đã thử trên emulator: sao lưu ra Downloads → gỡ app → cài lại → khôi phục → tiến độ + theme tối + cỡ chữ còn nguyên; nhập gói .zip; tạo bản tự động; xoá tiến độ 2 bước; xoay màn hình; cỡ chữ lớn nhất. Mất audio focus do cuộc gọi thật cần thử trên điện thoại |
 | GĐ9 Nội dung | ✅ Xong MVP (2026-12-06) | Nội dung viết tay, không AI. Kho luyện: P1 30 nhóm, P2 150, P3 40 (120 câu), P4 30 (90), P5 300, P6 30 (120), P7 60 đoạn đơn + 15 đoạn kép/ba; 2 full test × 200 câu (TEST-only, đúng 6/25/39/30/30/16/54); 602 từ / 15 chủ đề; 30 chủ đề ngữ pháp; 5 bộ Speaking + 5 bộ Writing; lộ trình 22 unit phủ đủ 30 chủ đề. Validator: 0 lỗi, 0 cảnh báo. 109 unit + 39 instrumented test pass (BundledContentTest kiểm tra assets bằng ContentValidator của app). Emulator: app seed content v14 (861 nhóm) không lỗi. Placement giữ nguyên bản mẫu (19 nhóm); mức "Đầy đủ" của 8.2 làm dần sau |
-| GĐ10 Kiểm thử & Release | 🟡 Đang làm (2026-12-06) | Xong: 109 unit + 42 instrumented test pass (thêm `MainFlowsTest`: onboarding → placement → kết quả, luyện Part 5, học thẻ từ mới; chạy qua Test Orchestrator xoá dữ liệu trước mỗi test), lint 0 lỗi, `assembleRelease` có R8 (APK ≈ 4 MB). Đã chạy bản release (ký tạm bằng khoá debug) trên emulator: sửa crash khởi động do R8 đổi tên enum tham số route; các màn chính, full test, sao lưu/khôi phục đều chạy. README.md xong. Còn: chủ dự án tạo keystore + `keystore.properties`, build release, cài lên điện thoại và dùng thật 7 ngày không crash |
+| GĐ10 Kiểm thử & Release | 🟡 Đang làm (2026-12-06) | Xong: 109 unit + 42 instrumented test pass (thêm `MainFlowsTest`: onboarding → placement → kết quả, luyện Part 5, học thẻ từ mới; chạy qua Test Orchestrator xoá dữ liệu trước mỗi test), lint 0 lỗi, `assembleRelease` có R8 (APK ≈ 4 MB). Đã chạy bản release (ký tạm bằng khoá debug) trên emulator: sửa crash khởi động do R8 đổi tên enum tham số route; các màn chính, full test, sao lưu/khôi phục đều chạy. README.md xong. Còn: chủ dự án tạo keystore + `keystore.properties`, build release, cài lên điện thoại và dùng thật 7 ngày không crash. Sau rà soát: placement 2 đề × 50 câu, mini/Listening/Reading test 100 câu, gỡ AI (DB v5) — 114 unit + 40 instrumented test pass, đã thử placement A → làm lại ra đề B và danh sách đề trên emulator |

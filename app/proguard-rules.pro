@@ -1,5 +1,5 @@
 # Project-specific R8 rules. Libraries used here (kotlinx.serialization, Room, Hilt,
-# Ktor, Media3) ship their own consumer rules; add rules below only when needed.
+# Media3) ship their own consumer rules; add rules below only when needed.
 
 # Type-safe Navigation resolves enum route arguments by their class name at runtime
 # (NavType for enums uses Class.forName). Keep the names of every enum used in a route

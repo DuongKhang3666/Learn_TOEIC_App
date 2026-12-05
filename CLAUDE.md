@@ -8,7 +8,7 @@ phase, tick checklists, and log new decisions in section 14.
 
 ## Stack
 Kotlin · Jetpack Compose (Material 3) · Hilt · Room · DataStore · Navigation Compose (type-safe
-routes) · Media3 · Coil · Ktor (AI only) · Vico. Single `app` module, package `com.khang.toeic`.
+routes) · Media3 · Coil · Vico. No network, no AI. Single `app` module, package `com.khang.toeic`.
 Versions live in `gradle/libs.versions.toml`.
 
 ## Commands (run from repo root, PowerShell or Git Bash)

@@ -19,11 +19,12 @@ warnings) is written to `out/report.md` (git-ignored). Errors stop the build; wa
 |---|---|---|
 | `src/questions/p1..p7/` | `.q` | practice groups → `q_part1..7.json` |
 | `src/questions/tests/` | `.q` with `u=TEST` | full-test groups (`f1_`, `f2_`), never shown in practice |
-| `src/questions/legacy/` | `.json` | sample items from earlier phases (placement test uses them) |
+| `src/questions/placement/` | `.q` with `u=PLACEMENT` | placement forms A/B (`pl1_`, `pl2_`), only used by the placement tests |
+| `src/questions/legacy/` | `.json` | sample items from earlier phases (practice) |
 | `src/vocab/` | `.v` | `vocab.json` |
 | `src/grammar/` | `.md` | `grammar.json` |
 | `src/sw/` | `.sw` (+ legacy `.json`) | `sw.json` |
-| `src/tests/tests.json` | JSON | `tests.json` (`itemsPrefix` expands to every group with that id prefix) |
+| `src/tests/tests.json` | JSON | `tests.json` (`itemsPrefix` expands to every group with that id prefix, optionally limited by `"parts": [1, 2, 3, 4]`) |
 | `src/roadmap/roadmap.json` | JSON | `roadmap.json` |
 
 ## `.q` — questions
@@ -81,5 +82,6 @@ a line break. Speaking sets have 11 tasks, Writing sets 8; add a matching `speak
 Structure per Part (question counts, speakers, blanks, passages), duplicate ids, near-duplicate
 texts, letter references in explanations, answer-letter balance (±5%), "the key is the longest
 option" (> 45%), vocab examples that don't use the word, grammar topics with too few questions,
-SW set completeness, and full tests: TEST-only groups and real-test question counts per Part
-(6/25/39/30/30/16/54).
+SW set completeness, full tests (TEST-only groups, real-test question counts per Part
+6/25/39/30/30/16/54), placement tests (PLACEMENT-only groups, never reused elsewhere),
+LISTENING/READING tests (right Parts) and 100 questions for mini/Listening/Reading tests.

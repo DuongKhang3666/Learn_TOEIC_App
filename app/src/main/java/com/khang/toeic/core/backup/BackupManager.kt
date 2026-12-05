@@ -274,7 +274,7 @@ class BackupManager @Inject constructor(
         const val AUTO_KEEP = 4
         private val STAMP: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")
 
-        /** Learning progress tables, parents before children (spec 7.2). ai_usage is not progress. */
+        /** Learning progress tables, parents before children (spec 7.2). */
         val USER_TABLES = listOf(
             "attempt", "attempt_answer", "mistake", "bookmark", "vocab_card", "vocab_review_log",
             "sw_test_result", "sw_response", "dictation_log", "unit_progress", "study_plan", "plan_task",
@@ -297,6 +297,6 @@ class BackupManager @Inject constructor(
         )
 
         /** Tables deliberately left out of backups. */
-        val EXCLUDED_TABLES = setOf("ai_usage", "content_meta", "vocab_fts")
+        val EXCLUDED_TABLES = setOf("content_meta", "vocab_fts")
     }
 }
