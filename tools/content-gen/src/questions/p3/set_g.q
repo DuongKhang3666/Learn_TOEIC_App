@@ -4,6 +4,10 @@
 > W UK: I know. I've been wearing my jacket all morning.
 > M US: Should we ask building maintenance to adjust it?
 > W UK: Yes. I'll call them now. Their number is on the list by the door.
+tr: M: Chào Wendy. Máy lạnh trong văn phòng mình lại quá lạnh.
+tr: W: Tôi biết. Tôi mặc áo khoác suốt buổi sáng.
+tr: M: Mình có nên nhờ bảo trì tòa nhà chỉnh lại không?
+tr: W: Có. Tôi gọi họ ngay. Số của họ có trong danh sách cạnh cửa.
 ? What problem are the speakers discussing? | listening.problem |
 * The office is too cold.
 - The lights are too bright.
@@ -29,6 +33,10 @@
 > M AU: Would you like a smaller size or your money back?
 > W CA: A smaller size, please, if you have one in blue.
 > M AU: We only have it in black in your size, but more blue ones arrive on Friday.
+tr: W: Xin chào, tôi muốn trả lại chiếc áo này. Nó hơi rộng.
+tr: M: Chị muốn đổi cỡ nhỏ hơn hay lấy lại tiền?
+tr: W: Cỡ nhỏ hơn, nếu có màu xanh.
+tr: M: Cỡ của chị chỉ còn màu đen, nhưng thứ Sáu sẽ có thêm màu xanh.
 ? Why does the woman want to return the item? | listening.reason |
 * It does not fit well.
 - It is damaged.
@@ -54,6 +62,10 @@
 > W US: I'm sorry. Can I see your baggage tag?
 > M UK: Here it is. I'm staying at the Grand Plaza Hotel downtown.
 > W US: Thank you. It seems your bag is still in Rome. We'll deliver it to your hotel tomorrow.
+tr: M: Xin lỗi, vali của tôi không ra ở băng chuyền hành lý. Tôi đi chuyến bay từ Rome.
+tr: W: Rất tiếc. Cho tôi xem thẻ hành lý được không?
+tr: M: Đây. Tôi ở khách sạn Grand Plaza ở trung tâm.
+tr: W: Cảm ơn anh. Có vẻ hành lý vẫn ở Rome. Ngày mai chúng tôi sẽ giao đến khách sạn anh.
 ? Where most likely are the speakers? | listening.location | d=2
 * At an airport
 - At a hotel
@@ -79,6 +91,10 @@
 > M CA: Is the current one causing problems?
 > W US: It's slow, and it doesn't connect with our online store, so we enter sales by hand.
 > M CA: That wastes a lot of time. Let's ask for a demonstration of a few programs.
+tr: W: Mark, kế toán của mình khuyên nên nâng cấp lên phần mềm kế toán mới.
+tr: M: Phần mềm hiện tại có vấn đề à?
+tr: W: Nó chậm, và không kết nối với cửa hàng trực tuyến, nên mình phải nhập doanh số bằng tay.
+tr: M: Mất nhiều thời gian quá. Hãy xin xem trình diễn thử vài chương trình.
 ? What are the speakers discussing? | listening.main_idea | d=3
 * Changing software
 - Hiring an accountant
@@ -104,6 +120,10 @@
 > W CA: Sure. We're out of blueberry muffins, but we have banana and chocolate.
 > M AU: I'll have banana, then.
 > W CA: OK. That's six fifty. You can tap your card here.
+tr: M: Chào chị, cho tôi một ly cà phê lớn và một bánh muffin việt quất.
+tr: W: Vâng. Muffin việt quất hết rồi, nhưng còn vị chuối và sô-cô-la.
+tr: M: Vậy cho tôi vị chuối.
+tr: W: Được. Tổng là sáu đô năm mươi. Anh quẹt thẻ ở đây.
 ? Where most likely are the speakers? | listening.location |
 * At a café
 - At a grocery store
@@ -129,6 +149,10 @@
 > M US: I'm open to it, as long as our customers still get quick responses.
 > W UK: We could try it for two months and track response times.
 > M US: Good. Please write up a short proposal for the managers' meeting.
+tr: W: Ông Silva, vài nhân viên hỏi về việc làm việc tại nhà vào thứ Sáu.
+tr: M: Tôi sẵn sàng cân nhắc, miễn là khách hàng vẫn được phản hồi nhanh.
+tr: W: Mình có thể thử trong hai tháng và theo dõi thời gian phản hồi.
+tr: M: Tốt. Chị viết một đề xuất ngắn cho cuộc họp quản lý nhé.
 ? What have employees asked about? | listening.main_idea | d=3
 * Remote work
 - Higher pay
@@ -154,6 +178,10 @@
 > W US: Are you on the guest network or the staff network?
 > M CA: The guest network, I think.
 > W US: That one's weak in this part of the building. I'll give you the staff network password.
+tr: M: Amy, điện thoại mới của tôi cứ mất kết nối Internet trong văn phòng.
+tr: W: Anh dùng mạng khách hay mạng nhân viên?
+tr: M: Tôi nghĩ là mạng khách.
+tr: W: Mạng đó yếu ở khu này của tòa nhà. Tôi sẽ cho anh mật khẩu mạng nhân viên.
 ? What problem does the man have? | listening.problem |
 * His phone loses its connection.
 - His phone screen is broken.
@@ -179,6 +207,10 @@
 > M UK: What was the problem?
 > W US: Several people said it sounds like a cleaning product.
 > M UK: Hmm, we can't launch with that. Let's ask the branding team for three new names by next week.
+tr: W: Leo, nhóm khảo sát không thích cái tên mình chọn cho nước tăng lực mới.
+tr: M: Vấn đề là gì?
+tr: W: Vài người nói nó nghe giống sản phẩm tẩy rửa.
+tr: M: Hừm, mình không thể ra mắt với tên đó. Hãy nhờ nhóm thương hiệu đưa ba tên mới trước tuần sau.
 ? What did the focus group comment on? | listening.detail | d=3
 * A product name
 - A price
@@ -204,6 +236,10 @@
 > W CA: Dr. Kim is fully booked this month. Would you see Dr. Ramos instead?
 > M US: That's fine. Any day next week in the morning.
 > W CA: How about Tuesday at eight thirty?
+tr: M: Xin chào, tôi gọi để đặt lịch khám tổng quát với bác sĩ Kim.
+tr: W: Tháng này bác sĩ Kim đã kín lịch. Anh có muốn khám với bác sĩ Ramos không?
+tr: M: Được. Ngày nào tuần sau vào buổi sáng cũng được.
+tr: W: Thứ Ba lúc tám giờ rưỡi thì sao?
 ? Why is the man calling? | listening.purpose | d=2
 * To book an appointment
 - To cancel an appointment
@@ -229,6 +265,10 @@
 > M AU: Let me check. It was supposed to arrive yesterday, right?
 > W UK: Yes, and we need those parts for orders going out today.
 > M AU: I see the truck had engine trouble. I'll send another driver now. It should arrive within two hours.
+tr: W: Xin chào, tôi gọi từ Lark Electronics. Lô linh kiện máy tính của chúng tôi chưa đến.
+tr: M: Để tôi kiểm tra. Lẽ ra hàng đến hôm qua phải không?
+tr: W: Vâng, và chúng tôi cần linh kiện cho các đơn giao hôm nay.
+tr: M: Tôi thấy xe tải bị hỏng động cơ. Tôi sẽ cử tài xế khác ngay. Hàng sẽ đến trong vòng hai tiếng.
 ? Why is the woman calling? | listening.purpose |
 * A delivery has not arrived.
 - An order was damaged.
@@ -254,6 +294,10 @@
 > W US: Sixty so far. The room only holds fifty.
 > M CA: Can we use the larger hall on the first floor?
 > W US: It's booked in the morning, but free after noon. I could move the workshop to the afternoon.
+tr: M: Rebecca, bao nhiêu người đã đăng ký hội thảo thứ Bảy?
+tr: W: Đến giờ là sáu mươi. Phòng chỉ chứa năm mươi.
+tr: M: Mình dùng hội trường lớn ở tầng một được không?
+tr: W: Buổi sáng đã có người đặt, nhưng sau trưa thì trống. Tôi có thể dời hội thảo sang buổi chiều.
 ? What problem does the woman mention? | listening.problem |
 * A room is too small.
 - A speaker canceled.
@@ -279,6 +323,10 @@
 > M UK: Sure. I could come by tomorrow to give you an estimate.
 > W US: Tomorrow works. I'm home after four.
 > M UK: Great. I'll bring some color samples too.
+tr: W: Chào anh, tôi thấy quảng cáo thợ sơn nhà của anh. Tôi cần sơn phòng khách và nhà bếp.
+tr: M: Vâng. Ngày mai tôi có thể ghé để báo giá.
+tr: W: Ngày mai được. Tôi ở nhà sau bốn giờ.
+tr: M: Tốt. Tôi sẽ mang theo vài mẫu màu.
 ? Who most likely is the man? | listening.speaker_identity | d=2
 * A painter
 - A real estate agent
@@ -304,6 +352,10 @@
 > W CA: That's great, but can the factory keep up?
 > M US: Not at the current pace. We'll need a second shift.
 > W CA: Then let's start hiring. I'll contact the staffing agency today.
+tr: M: Kate, doanh số giày leo núi đã tăng gấp đôi từ khi có bài đánh giá trên tạp chí.
+tr: W: Tuyệt, nhưng nhà máy có theo kịp không?
+tr: M: Với tốc độ hiện tại thì không. Mình cần thêm ca thứ hai.
+tr: W: Vậy bắt đầu tuyển người thôi. Hôm nay tôi sẽ liên hệ công ty cung ứng nhân sự.
 ? What caused sales to increase? | listening.reason | d=3
 * A magazine review
 - A price cut
@@ -329,6 +381,10 @@
 > M AU: No, my meeting was moved to tomorrow.
 > W CA: Great. I need it for a call with a client.
 > M AU: Go ahead. Just update the booking calendar.
+tr: W: Chào Paul. Anh có dùng phòng họp nhỏ lúc mười giờ không?
+tr: M: Không, cuộc họp của tôi dời sang ngày mai rồi.
+tr: W: Tốt quá. Tôi cần phòng để gọi cho khách hàng.
+tr: M: Chị cứ dùng. Nhớ cập nhật lịch đặt phòng.
 ? What does the woman want to use? | listening.detail |
 * A meeting room
 - A laptop
@@ -354,6 +410,10 @@
 > W US: Any problems?
 > M UK: Just one. It says we're responsible for all roof repairs. That could be expensive.
 > W US: Let's ask the owner to share that cost. I'll call her this afternoon.
+tr: M: Chị Rivera, tôi đã xem hợp đồng thuê nhà kho mới.
+tr: W: Có vấn đề gì không?
+tr: M: Chỉ một. Hợp đồng ghi mình chịu trách nhiệm mọi việc sửa mái. Có thể rất tốn kém.
+tr: W: Hãy đề nghị chủ nhà chia sẻ chi phí đó. Chiều nay tôi sẽ gọi bà ấy.
 ? What are the speakers discussing? | listening.main_idea | d=3
 * A lease agreement
 - A construction project
@@ -379,6 +439,10 @@
 > M US: Certainly. Will you need airport pickup?
 > W AU: Yes, please. My flight lands at eleven at night.
 > M US: No problem. Our driver will meet you at the arrival gate with a sign.
+tr: W: Xin chào, tôi muốn đặt phòng khách sạn ở Singapore tuần đầu tháng Năm.
+tr: M: Vâng. Chị có cần đón ở sân bay không?
+tr: W: Có. Chuyến bay của tôi hạ cánh lúc mười một giờ đêm.
+tr: M: Không vấn đề. Tài xế của chúng tôi sẽ cầm biển chờ chị ở cửa đến.
 ? What does the woman want to do? | listening.purpose | d=2
 * Reserve a room
 - Change a flight
@@ -404,6 +468,10 @@
 > M CA: Excellent. Did they agree to the lower interest rate?
 > W US: Not quite. They offered five percent instead of four, but we could get four with a larger down payment.
 > M CA: We have enough cash right now. Let's increase the down payment.
+tr: W: James, ngân hàng đã duyệt khoản vay mua xe giao hàng mới.
+tr: M: Tuyệt. Họ có đồng ý mức lãi suất thấp hơn không?
+tr: W: Không hẳn. Họ đưa năm phần trăm thay vì bốn, nhưng mình có thể được bốn nếu trả trước nhiều hơn.
+tr: M: Hiện mình đủ tiền mặt. Tăng khoản trả trước đi.
 ? What did the bank approve? | listening.main_idea | d=3
 * A loan
 - A new account
@@ -429,6 +497,10 @@
 > W UK: We sold the last white one this morning. I can order one for you.
 > M US: How long would it take?
 > W UK: About five days. We can deliver it to your home for free.
+tr: M: Xin lỗi, cây đèn này có màu trắng không? Tôi chỉ thấy màu đen.
+tr: W: Chiếc màu trắng cuối cùng đã bán sáng nay. Tôi có thể đặt hàng cho anh.
+tr: M: Mất bao lâu?
+tr: W: Khoảng năm ngày. Chúng tôi giao tận nhà miễn phí.
 ? What is the man looking for? | listening.detail |
 * A lamp in a different color
 - A cheaper lamp
@@ -454,6 +526,10 @@
 > M AU: The dinner is in three days! What happened?
 > W CA: Their kitchen failed a health inspection. They have to close for a week.
 > M AU: My friend runs a catering company. Let me see if she's available.
+tr: W: Jake, bên cung cấp đồ ăn cho tiệc trao giải vừa hủy.
+tr: M: Ba ngày nữa là tiệc rồi! Chuyện gì vậy?
+tr: W: Bếp của họ không qua kiểm tra vệ sinh. Họ phải đóng cửa một tuần.
+tr: M: Bạn tôi có công ty cung cấp tiệc. Để tôi xem cô ấy có rảnh không.
 ? What problem does the woman report? | listening.problem | d=3
 * A caterer canceled.
 - A venue is closed.
@@ -479,6 +555,10 @@
 > W US: Great. Did you test it on mobile phones?
 > M UK: Mostly. The menu looks strange on some older phones.
 > W US: Most of our customers use newer models, so let's launch on time and fix that next week.
+tr: M: Erin, website mới đã sẵn sàng ra mắt vào thứ Hai.
+tr: W: Tuyệt. Anh đã thử trên điện thoại chưa?
+tr: M: Gần hết rồi. Menu hiển thị lạ trên một số điện thoại cũ.
+tr: W: Phần lớn khách dùng máy đời mới, nên cứ ra mắt đúng hạn và sửa lỗi đó tuần sau.
 ? What will happen on Monday? | listening.main_idea | d=3
 * A Web site will launch.
 - A phone will be released.

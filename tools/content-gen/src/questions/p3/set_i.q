@@ -4,6 +4,10 @@
 > W US: Yes. It's at ten thirty, right?
 > M CA: That's right. We all have to meet in the parking lot.
 > W US: OK. I'll make sure my team knows.
+tr: M: Chào buổi sáng, Ellen. Chị nhận được e-mail về buổi diễn tập cháy chưa?
+tr: W: Rồi. Lúc mười giờ rưỡi phải không?
+tr: M: Đúng. Mọi người phải tập trung ở bãi đỗ xe.
+tr: W: Được. Tôi sẽ báo cho nhóm mình.
 ? What are the speakers discussing? | listening.main_idea |
 * A fire drill
 - A parking problem
@@ -29,6 +33,10 @@
 > M US: These bags here all fit fifteen inches. The gray one is our most popular.
 > W UK: It's nice, but I need something waterproof. I ride my bike to work.
 > M US: Then I'd recommend this black one. It has a waterproof cover inside.
+tr: W: Chào anh, tôi đang tìm túi laptop vừa máy mười lăm inch.
+tr: M: Các túi ở đây đều vừa mười lăm inch. Cái màu xám bán chạy nhất.
+tr: W: Đẹp đấy, nhưng tôi cần loại chống nước. Tôi đạp xe đi làm.
+tr: M: Vậy tôi gợi ý cái màu đen này. Bên trong có lớp phủ chống nước.
 ? What is the woman shopping for? | listening.detail | d=2
 * A laptop bag
 - A bicycle
@@ -54,6 +62,10 @@
 > W CA: The next one leaves at two fifteen, but it's full. The three o'clock still has seats.
 > M US: I'll take the three o'clock, then. Which gate?
 > W CA: Gate six. Boarding starts fifteen minutes before departure.
+tr: M: Chào chị, cho tôi một vé chuyến xe buýt tiếp theo đi Riverside.
+tr: W: Chuyến tiếp theo khởi hành lúc hai giờ mười lăm, nhưng đã đầy. Chuyến ba giờ vẫn còn chỗ.
+tr: M: Vậy tôi đi chuyến ba giờ. Cổng nào ạ?
+tr: W: Cổng sáu. Lên xe bắt đầu mười lăm phút trước giờ khởi hành.
 ? Where most likely are the speakers? | listening.location | d=2
 * At a bus station
 - At an airport
@@ -79,6 +91,10 @@
 > M AU: Oh, yes. Are you thinking of signing up?
 > W US: I am, but it runs for six Fridays, and I lead the client calls on Fridays.
 > M AU: Hmm. Maybe Pedro could lead those calls. He's been asking for more responsibility.
+tr: W: Jonathan, tôi muốn bàn về khóa đào tạo kỹ năng lãnh đạo.
+tr: M: À, vâng. Chị định đăng ký à?
+tr: W: Đúng, nhưng khóa học diễn ra sáu ngày thứ Sáu, mà tôi phụ trách các cuộc gọi khách hàng vào thứ Sáu.
+tr: M: Hừm. Có lẽ Pedro có thể dẫn các cuộc gọi đó. Cậu ấy đang muốn nhận thêm trách nhiệm.
 ? What does the woman want to discuss? | listening.main_idea | d=3
 * A training course
 - A client complaint
@@ -104,6 +120,10 @@
 > W AU: Yes, until three o'clock. Would you like a table or a seat at the counter?
 > M UK: The counter's fine. I'm in a bit of a hurry.
 > W AU: Then I'd suggest the soup of the day. It comes out right away.
+tr: M: Chào chị, quán còn phục vụ bữa trưa không?
+tr: W: Còn, đến ba giờ. Anh muốn ngồi bàn hay ngồi quầy?
+tr: M: Quầy là được. Tôi hơi vội.
+tr: W: Vậy tôi gợi ý món súp trong ngày. Món đó ra ngay.
 ? What does the man ask about? | listening.detail |
 * Whether lunch is still served
 - The price of soup
@@ -129,6 +149,10 @@
 > W CA: Impressive. Should we install one on the other lines?
 > M US: I think so, but each one costs around eighty thousand dollars.
 > W CA: Let's prepare a cost analysis for the board. If they approve, we'll start next quarter.
+tr: M: Sandra, cánh tay robot mới ở dây chuyền ba đã tăng sản lượng hai mươi phần trăm.
+tr: W: Ấn tượng thật. Mình có nên lắp ở các dây chuyền khác không?
+tr: M: Tôi nghĩ là có, nhưng mỗi cái giá khoảng tám mươi nghìn đô.
+tr: W: Hãy chuẩn bị bản phân tích chi phí cho hội đồng. Nếu họ duyệt, quý sau mình bắt đầu.
 ? What are the speakers discussing? | listening.main_idea | d=3
 * New equipment
 - A safety rule
@@ -154,6 +178,10 @@
 > M CA: Let me check. It's a fee for going below the minimum balance of five hundred dollars.
 > W UK: I didn't know about that.
 > M CA: Since it's the first time, I can remove it. But please keep at least five hundred in the account.
+tr: W: Xin chào, tôi muốn biết tại sao tài khoản tôi bị trừ phí mười lăm đô.
+tr: M: Để tôi kiểm tra. Đó là phí khi số dư dưới mức tối thiểu năm trăm đô.
+tr: W: Tôi không biết điều đó.
+tr: M: Vì là lần đầu, tôi có thể bỏ phí này. Nhưng chị nhớ giữ ít nhất năm trăm trong tài khoản.
 ? Why is the woman calling? | listening.purpose |
 * To ask about a fee
 - To open an account
@@ -179,6 +207,10 @@
 > W US: Yes. I like the colors, but the letters are a bit small.
 > M AU: The designer said that larger letters wouldn't fit with the logo.
 > W US: Maybe we could put the logo above the name instead of beside it.
+tr: M: Chloe, chị xem thiết kế biển hiệu mới của cửa hàng chưa?
+tr: W: Rồi. Tôi thích màu sắc, nhưng chữ hơi nhỏ.
+tr: M: Nhà thiết kế nói chữ to hơn sẽ không hợp với logo.
+tr: W: Có lẽ mình đặt logo phía trên tên thay vì bên cạnh.
 ? What are the speakers discussing? | listening.main_idea | d=2
 * A sign design
 - A store opening
@@ -204,6 +236,10 @@
 > M US: May I have your name and date of birth, please?
 > W CA: Sophia Grant, March second, 1990.
 > M US: Thank you. The results are in, but the doctor would like to discuss them with you. Can you come in tomorrow?
+tr: W: Chào anh, tôi gọi hỏi kết quả xét nghiệm máu.
+tr: M: Chị cho tôi xin tên và ngày sinh.
+tr: W: Sophia Grant, ngày hai tháng Ba năm 1990.
+tr: M: Cảm ơn chị. Đã có kết quả, nhưng bác sĩ muốn trao đổi trực tiếp với chị. Ngày mai chị đến được không?
 ? Why is the woman calling? | listening.purpose | d=2
 * To ask about test results
 - To book a blood test
@@ -229,6 +265,10 @@
 > W UK: Has it shipped yet? Let me check... No, it's still in our warehouse.
 > M US: Good. Please send it to my office instead: 200 Pine Road.
 > W UK: Done. You'll get an updated confirmation by e-mail.
+tr: M: Chào chị, tôi cần đổi địa chỉ giao hàng cho đơn đặt hôm qua.
+tr: W: Đã giao đi chưa nhỉ? Để tôi kiểm tra... Chưa, vẫn còn trong kho.
+tr: M: Tốt. Chị gửi đến văn phòng tôi nhé: số 200 đường Pine.
+tr: W: Xong rồi. Anh sẽ nhận xác nhận cập nhật qua e-mail.
 ? What does the man want to do? | listening.purpose |
 * Change a delivery address
 - Cancel an order
@@ -254,6 +294,10 @@
 > M CA: The survey says many people found the hotel too far from the airport.
 > W US: We also raised the registration fee.
 > M CA: Then next year let's choose a location near the airport and keep the price the same as before.
+tr: W: Brad, năm nay số người dự hội nghị thường niên giảm hai mươi phần trăm.
+tr: M: Khảo sát cho thấy nhiều người thấy khách sạn quá xa sân bay.
+tr: W: Mình cũng đã tăng phí đăng ký.
+tr: M: Vậy năm sau chọn địa điểm gần sân bay và giữ giá như trước.
 ? What problem does the woman mention? | listening.problem | d=3
 * Fewer people attended an event.
 - A hotel canceled a booking.
@@ -279,6 +323,10 @@
 > W CA: Is there a lot of water?
 > M AU: Not much, but it's getting worse. I put a bucket under it.
 > W CA: Good. Our plumber can come this afternoon around three.
+tr: M: Chào chị, tôi gọi vì bồn rửa bếp trong căn hộ bị rò nước.
+tr: W: Nước có nhiều không?
+tr: M: Không nhiều, nhưng đang tệ hơn. Tôi đã đặt một cái xô bên dưới.
+tr: W: Tốt. Thợ sửa ống nước của chúng tôi có thể đến chiều nay khoảng ba giờ.
 ? What problem does the man report? | listening.problem |
 * A leaking sink
 - A broken window
@@ -304,6 +352,10 @@
 > M US: It should be, but you'll need a plug adapter.
 > W UK: Also, can I access our company files from abroad?
 > M US: Yes, but only through the secure connection app. I'll install it on your laptop today.
+tr: W: Chào Victor. Tuần sau tôi đi Đức. Laptop công ty của tôi dùng ở đó được không?
+tr: M: Được, nhưng chị cần một bộ chuyển đổi phích cắm.
+tr: W: Ngoài ra, tôi có truy cập được tệp công ty từ nước ngoài không?
+tr: M: Được, nhưng chỉ qua ứng dụng kết nối bảo mật. Hôm nay tôi sẽ cài lên laptop của chị.
 ? Where is the woman going? | listening.location | d=2
 * Germany
 - Spain
@@ -329,6 +381,10 @@
 > W US: Our contract says we own all the photos, doesn't it?
 > M CA: Yes, but she's asking for permission for just five pictures.
 > W US: I don't see a problem, as long as our products aren't shown before the catalog comes out.
+tr: M: Chị Okada, nhiếp ảnh gia chụp catalog muốn dùng một số ảnh trong hồ sơ năng lực của cô ấy.
+tr: W: Hợp đồng ghi mình sở hữu toàn bộ ảnh phải không?
+tr: M: Đúng, nhưng cô ấy chỉ xin phép năm tấm.
+tr: W: Tôi thấy không vấn đề gì, miễn là sản phẩm của mình không bị lộ trước khi catalog phát hành.
 ? What does the photographer want to do? | listening.main_idea | d=3
 * Use some photos in her portfolio
 - Raise her fee
@@ -354,6 +410,10 @@
 > M AU: Again? I'll put a sign on it.
 > W US: Should we call the repair company?
 > M AU: Yes. Actually, I think it's time we bought a new one.
+tr: W: Chào Kevin. Máy pha cà phê ở phòng nghỉ lại hỏng rồi.
+tr: M: Lại nữa à? Tôi sẽ dán biển lên đó.
+tr: W: Mình có nên gọi công ty sửa chữa không?
+tr: M: Có. Thật ra tôi nghĩ đã đến lúc mua cái mới.
 ? What problem does the woman mention? | listening.problem |
 * A machine is broken.
 - The break room is closed.
@@ -379,6 +439,10 @@
 > W US: Great choice. It includes the hotel, meals, and a guided hike.
 > M UK: Does it include transportation from the city?
 > W US: Yes, a bus leaves from the central station every Saturday morning.
+tr: M: Chào chị, tôi quan tâm đến tour trọn gói ba ngày lên núi.
+tr: W: Lựa chọn tuyệt vời. Tour bao gồm khách sạn, bữa ăn và một chuyến đi bộ có hướng dẫn.
+tr: M: Có bao gồm xe đưa đón từ thành phố không?
+tr: W: Có, xe buýt khởi hành từ ga trung tâm mỗi sáng thứ Bảy.
 ? What is the man interested in? | listening.purpose | d=2
 * A package tour
 - A hiking club
@@ -404,6 +468,10 @@
 > M US: Mostly on weekends, right?
 > W CA: Yes, between eleven and two.
 > M US: Let's open the two extra registers during those hours and see if it helps.
+tr: W: Ông Lee, chúng ta nhận được nhiều phàn nàn về việc xếp hàng dài ở quầy thanh toán.
+tr: M: Chủ yếu vào cuối tuần phải không?
+tr: W: Vâng, từ mười một giờ đến hai giờ.
+tr: M: Hãy mở thêm hai quầy thu ngân vào khung giờ đó và xem có cải thiện không.
 ? What have customers complained about? | listening.problem | d=3
 * Long waiting times
 - Rude staff
@@ -429,6 +497,10 @@
 > W UK: That's a long time. Can we afford to wait that long for payment?
 > M US: Our cash is tight, but the contract would double our sales.
 > W UK: Then let's talk to the bank about a short-term credit line to cover the gap.
+tr: M: Ana, mình được mời ký hợp đồng với một nhà bán lẻ lớn, nhưng họ muốn chín mươi ngày mới thanh toán.
+tr: W: Lâu quá. Mình có chờ được lâu như vậy không?
+tr: M: Tiền mặt của mình đang eo hẹp, nhưng hợp đồng này sẽ làm doanh số tăng gấp đôi.
+tr: W: Vậy hãy bàn với ngân hàng về hạn mức tín dụng ngắn hạn để bù khoảng trống.
 ? What does the retailer want? | listening.detail | d=3
 * A long payment period
 - A lower price
@@ -454,6 +526,10 @@
 > M CA: There's a small lot, but it fills up fast. The street parking is free on Sundays.
 > W US: Good to know. Should I bring my own camera?
 > M CA: Yes, please. Any camera is fine, even a phone camera.
+tr: W: Chào anh, tôi gọi về hội thảo nhiếp ảnh Chủ nhật. Trung tâm cộng đồng có chỗ đỗ xe không?
+tr: M: Có bãi nhỏ, nhưng đầy nhanh lắm. Đỗ xe trên đường miễn phí vào Chủ nhật.
+tr: W: Tốt quá. Tôi có nên mang máy ảnh riêng không?
+tr: M: Có, chị mang nhé. Máy nào cũng được, kể cả máy ảnh điện thoại.
 ? What event is the woman attending? | listening.main_idea | d=2
 * A photography workshop
 - A community meeting
@@ -479,6 +555,10 @@
 > W CA: Do we need to do anything before then?
 > M AU: Yes. Please label your boxes with your name and new desk number.
 > W CA: OK. And when will we be able to start working in the new office?
+tr: M: Fiona, công ty chuyển nhà sẽ đóng gói đồ của phòng mình vào thứ Sáu.
+tr: W: Mình có cần làm gì trước đó không?
+tr: M: Có. Chị dán nhãn tên và số bàn mới lên các thùng của mình.
+tr: W: Được. Khi nào mình bắt đầu làm việc ở văn phòng mới được?
 ? What will happen on Friday? | listening.main_idea | d=3
 * An office move
 - A department meeting
