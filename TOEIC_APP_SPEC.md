@@ -463,6 +463,8 @@ DataStore: display_name, target_score, exam_date, daily_minutes, onboarding_done
 
 ### 8.2 Mục tiêu số lượng
 
+> Hiện có (2026-12-06, sau đợt bổ sung 1): P1 60 ảnh, P2 250, P3 40, P4 30, P5 510, P6 30, P7 60 + 15, placement 100, full test 2, mini 2, Listening/Reading 2 + 2, đề cuối unit 20, từ vựng 800, S/W 5 + 5 bộ. Bổ sung theo đợt, ưu tiên kho cạn sớm nhất trong kế hoạch hằng ngày.
+
 | Loại           | MVP (Giai đoạn 1–3)                   | Đầy đủ        |
 | -------------- | ------------------------------------- | ------------- |
 | Part 1         | 30 ảnh                                | 120           |
@@ -805,6 +807,7 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | 2026-12-06 | Lint: tắt `PluralsCandidate` (tiếng Việt không có số nhiều). Enum tham số route giữ tên bằng `@Keep` tại khai báo thay cho `-keepnames` trong proguard. versionName 1.0.0 | Hết cảnh báo không có ý nghĩa; quy tắc giữ tên nằm cạnh code |
 | 2026-12-06 | Giữ Kotlin 2.4.21: đã thử 2.5.0 nhưng Hilt 2.61 báo "Metadata version 2.5.0, maximum supported 2.4.0" | Chờ Hilt bản hỗ trợ Kotlin 2.5 |
 | 2026-12-06 | Bản release ký bằng khoá debug của máy (`signingConfigs.debug`), bỏ cấu hình keystore riêng | Chủ dự án chỉ dùng cá nhân, không phát hành; không phải giữ keystore/mật khẩu. Đổi lại: sang máy tính khác phải sao lưu → gỡ → cài → khôi phục (hoặc chép `~/.android/debug.keystore`) |
+| 2026-12-06 | Bổ sung nội dung theo đợt hướng tới mức "Đầy đủ" của 8.2, ưu tiên kho cạn sớm nhất theo kế hoạch hằng ngày (P1/P2/P5 12 câu/ngày, 15 từ mới/ngày). Đợt 1: P5 +210 (7 câu × 30 chủ đề, mỗi chủ đề ≥ 15 câu), P2 +100, P1 +30, từ vựng +198. Vị trí đáp án vẫn băm theo id; khi một Part lệch chữ cái thì đổi id vài câu mới thay vì đổi SLOT_SALT (đổi salt sẽ xáo đáp án của mọi câu cũ) | Kho P1/P2 cạn sau 3 ngày/2 tuần, P5 sau ~1 tháng; viết tay nên phải chia đợt |
 
 ### 14.3 Tiến độ
 
