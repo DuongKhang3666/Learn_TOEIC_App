@@ -21,7 +21,7 @@ class FormatError(Exception):
         super().__init__(f"{path.name}:{line}: {msg}")
 
 
-SLOT_SALT = "k:"  # chosen so every Part's answer letters stay within a few % of uniform (validate.py checks)
+SLOT_SALT = "s90:"  # chosen so every Part's answer letters stay within a few % of uniform (validate.py checks)
 
 
 def answer_slot(question_id: str, n: int) -> int:
