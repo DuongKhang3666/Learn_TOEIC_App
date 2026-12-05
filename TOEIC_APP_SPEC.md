@@ -655,9 +655,9 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 
 ### Giai đoạn 10 — Kiểm thử tổng & bản phát hành cá nhân
 
-- [ ] Chạy toàn bộ unit test + UI test chính (onboarding → placement → kết quả; làm 1 Part; ôn thẻ).
-- [ ] Tạo keystore release cá nhân (lưu ngoài repo), build `assembleRelease` có R8/minify, cài lên điện thoại.
-- [ ] Viết `README.md`: cách build, cài, cập nhật nội dung, backup.
+- [x] Chạy toàn bộ unit test + UI test chính (onboarding → placement → kết quả; làm 1 Part; ôn thẻ). *(109 unit + 42 instrumented, gồm `MainFlowsTest` 3 luồng chạy trên app thật)*
+- [ ] Tạo keystore release cá nhân (lưu ngoài repo), build `assembleRelease` có R8/minify, cài lên điện thoại. *(đã có: signing config đọc `keystore.properties`, R8 + shrink resources, bản release đã chạy thử trên emulator. Còn lại: chủ dự án tự tạo keystore bằng lệnh trong README rồi cài lên điện thoại)*
+- [x] Viết `README.md`: cách build, cài, cập nhật nội dung, backup.
 - **Xong khi:** dùng thật liên tục 7 ngày không crash (kiểm tra bằng log/ghi nhận của chủ dự án).
 
 **Thứ tự MVP dùng được sớm nhất:** GĐ0 → 1 → 2 → 3 → 4 (+ nội dung MVP từ GĐ9). Sau đó GĐ5 → 6 → 7 → 8 → 10.
@@ -793,6 +793,9 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | 2026-12-06 | Full test: nhóm câu `u=TEST` có id `f1_` / `f2_`, `tests.json` dùng `itemsPrefix` để tự gom theo Part. Full test không có dòng dịch `tr:` (giải thích tiếng Việt vẫn đủ); kho luyện có dịch | Giảm khối lượng viết; khi xem lại đề vẫn có giải thích từng câu |
 | 2026-12-06 | Placement giữ nguyên đề mẫu 19 nhóm từ GĐ2 (không mở rộng lên pool 120 câu ở GĐ9) | Thang quy đổi placement đã hiệu chỉnh theo đề này; mở rộng pool để sau |
 | 2026-12-06 | Lộ trình mở rộng lên 22 unit (giữ nguyên id 7 unit cũ để không mất tiến độ), mỗi chủ đề ngữ pháp thuộc đúng 1 unit; chỉ `u_l1_01` có unit test riêng, các unit khác hoàn thành theo phần luyện | Đủ phủ 30 chủ đề; unit test cho mọi unit cần thêm nhóm câu riêng, làm sau |
+| 2026-12-06 | UI test chính (`MainFlowsTest`) chạy trên app thật (Hilt + DB thật + nội dung đóng gói), không giả lập. Bật Android Test Orchestrator với `clearPackageData` để mỗi test bắt đầu như lần cài đầu (onboarding + seed). Máy không có giọng TTS tiếng Anh thì test bấm "Bỏ qua phần nghe"; placement nộp sớm qua Phiếu trả lời | Kiểm tra đúng luồng người dùng; orchestrator xoá dữ liệu nên README cảnh báo không chạy instrumented test trên điện thoại đang dùng thật |
+| 2026-12-06 | R8: giữ tên (`-keepnames`) các enum dùng làm tham số route (DrillMode, SwSkill, StudyKind, StudyMode) | Navigation type-safe tìm enum theo tên lớp lúc dựng graph; bản release bị crash ngay khi mở app |
+| 2026-12-06 | Ký release: `keystore.properties` ở gốc repo (đã gitignore) trỏ tới keystore ngoài repo; thiếu file thì build ra APK chưa ký (không lặng lẽ ký bằng khoá debug). Claude không tạo keystore/mật khẩu thay chủ dự án; README có lệnh `keytool`. Bản release để kiểm thử được ký tạm bằng khoá debug trong thư mục tạm, không commit | Mật khẩu keystore chỉ chủ dự án biết; tránh cài nhầm bản ký debug rồi không cập nhật được bằng khoá thật |
 
 ### 14.3 Tiến độ
 
@@ -808,4 +811,4 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | GĐ7 Speaking + Writing (không AI) | ✅ Xong (2026-12-05) | 108 unit + 32 instrumented test pass (chấm/quy đổi, kiểm tra câu W1–5, kế hoạch S/W, repository, migration v4). Đã thử trên emulator: luyện Speaking Q1 (đếm giờ, bíp, ghi âm m4a, tự chấm, câu mẫu), Writing Q1 (kiểm tra trực tiếp), đề Writing 8 câu → tự chấm → ≈ 120/200, đề Speaking 11 câu → ≈ 130/200, thoát giữa đề, nhiệm vụ Speaking tự tick. Transcript giọng thật (và ghi âm + nhận dạng cùng lúc) cần thử trên điện thoại |
 | GĐ8 Cài đặt + Backup + Polish | ✅ Xong (2026-12-05) | 108 unit + 39 instrumented test pass (sao lưu → xoá → khôi phục giống hệt, file hỏng không đụng dữ liệu, giữ 4 bản tự động, import gói + media + trùng id + gói hỏng). Đã thử trên emulator: sao lưu ra Downloads → gỡ app → cài lại → khôi phục → tiến độ + theme tối + cỡ chữ còn nguyên; nhập gói .zip; tạo bản tự động; xoá tiến độ 2 bước; xoay màn hình; cỡ chữ lớn nhất. Mất audio focus do cuộc gọi thật cần thử trên điện thoại |
 | GĐ9 Nội dung | ✅ Xong MVP (2026-12-06) | Nội dung viết tay, không AI. Kho luyện: P1 30 nhóm, P2 150, P3 40 (120 câu), P4 30 (90), P5 300, P6 30 (120), P7 60 đoạn đơn + 15 đoạn kép/ba; 2 full test × 200 câu (TEST-only, đúng 6/25/39/30/30/16/54); 602 từ / 15 chủ đề; 30 chủ đề ngữ pháp; 5 bộ Speaking + 5 bộ Writing; lộ trình 22 unit phủ đủ 30 chủ đề. Validator: 0 lỗi, 0 cảnh báo. 109 unit + 39 instrumented test pass (BundledContentTest kiểm tra assets bằng ContentValidator của app). Emulator: app seed content v14 (861 nhóm) không lỗi. Placement giữ nguyên bản mẫu (19 nhóm); mức "Đầy đủ" của 8.2 làm dần sau |
-| GĐ10 Kiểm thử & Release       | ⬜              |         |
+| GĐ10 Kiểm thử & Release | 🟡 Đang làm (2026-12-06) | Xong: 109 unit + 42 instrumented test pass (thêm `MainFlowsTest`: onboarding → placement → kết quả, luyện Part 5, học thẻ từ mới; chạy qua Test Orchestrator xoá dữ liệu trước mỗi test), lint 0 lỗi, `assembleRelease` có R8 (APK ≈ 4 MB). Đã chạy bản release (ký tạm bằng khoá debug) trên emulator: sửa crash khởi động do R8 đổi tên enum tham số route; các màn chính, full test, sao lưu/khôi phục đều chạy. README.md xong. Còn: chủ dự án tạo keystore + `keystore.properties`, build release, cài lên điện thoại và dùng thật 7 ngày không crash |
