@@ -304,7 +304,7 @@ def parse_sw(path: Path) -> list[dict]:
                 t[k] = [s.strip() for s in t[k].split(";") if s.strip()]
         for k, v in list(t.items()):
             if isinstance(v, str):
-                t[k] = v.strip()
+                t[k] = v.replace("\\n", "\n").strip()  # a literal \n in a .sw field is a line break
         tasks.append({k: v for k, v in t.items() if not (v is None or v == [] or v == "" or (k == "usage" and v == "PRACTICE"))})
 
     for no, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):

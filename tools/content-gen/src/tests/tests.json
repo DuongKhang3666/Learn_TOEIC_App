@@ -34,5 +34,37 @@
   {
     "id": "writing_set1", "type": "WRITING", "title": "Đề Writing số 1", "durationSec": 3480,
     "items": ["wr_s1_q01", "wr_s1_q02", "wr_s1_q03", "wr_s1_q04", "wr_s1_q05", "wr_s1_q06", "wr_s1_q07", "wr_s1_q08"]
+  },
+  {
+    "id": "speaking_set2", "type": "SPEAKING", "title": "Đề Speaking số 2", "durationSec": 1200,
+    "items": ["sp_s2_q01", "sp_s2_q02", "sp_s2_q03", "sp_s2_q04", "sp_s2_q05", "sp_s2_q06", "sp_s2_q07", "sp_s2_q08", "sp_s2_q09", "sp_s2_q10", "sp_s2_q11"]
+  },
+  {
+    "id": "writing_set2", "type": "WRITING", "title": "Đề Writing số 2", "durationSec": 3480,
+    "items": ["wr_s2_q01", "wr_s2_q02", "wr_s2_q03", "wr_s2_q04", "wr_s2_q05", "wr_s2_q06", "wr_s2_q07", "wr_s2_q08"]
+  },
+  {
+    "id": "speaking_set3", "type": "SPEAKING", "title": "Đề Speaking số 3", "durationSec": 1200,
+    "items": ["sp_s3_q01", "sp_s3_q02", "sp_s3_q03", "sp_s3_q04", "sp_s3_q05", "sp_s3_q06", "sp_s3_q07", "sp_s3_q08", "sp_s3_q09", "sp_s3_q10", "sp_s3_q11"]
+  },
+  {
+    "id": "writing_set3", "type": "WRITING", "title": "Đề Writing số 3", "durationSec": 3480,
+    "items": ["wr_s3_q01", "wr_s3_q02", "wr_s3_q03", "wr_s3_q04", "wr_s3_q05", "wr_s3_q06", "wr_s3_q07", "wr_s3_q08"]
+  },
+  {
+    "id": "speaking_set4", "type": "SPEAKING", "title": "Đề Speaking số 4", "durationSec": 1200,
+    "items": ["sp_s4_q01", "sp_s4_q02", "sp_s4_q03", "sp_s4_q04", "sp_s4_q05", "sp_s4_q06", "sp_s4_q07", "sp_s4_q08", "sp_s4_q09", "sp_s4_q10", "sp_s4_q11"]
+  },
+  {
+    "id": "writing_set4", "type": "WRITING", "title": "Đề Writing số 4", "durationSec": 3480,
+    "items": ["wr_s4_q01", "wr_s4_q02", "wr_s4_q03", "wr_s4_q04", "wr_s4_q05", "wr_s4_q06", "wr_s4_q07", "wr_s4_q08"]
+  },
+  {
+    "id": "speaking_set5", "type": "SPEAKING", "title": "Đề Speaking số 5", "durationSec": 1200,
+    "items": ["sp_s5_q01", "sp_s5_q02", "sp_s5_q03", "sp_s5_q04", "sp_s5_q05", "sp_s5_q06", "sp_s5_q07", "sp_s5_q08", "sp_s5_q09", "sp_s5_q10", "sp_s5_q11"]
+  },
+  {
+    "id": "writing_set5", "type": "WRITING", "title": "Đề Writing số 5", "durationSec": 3480,
+    "items": ["wr_s5_q01", "wr_s5_q02", "wr_s5_q03", "wr_s5_q04", "wr_s5_q05", "wr_s5_q06", "wr_s5_q07", "wr_s5_q08"]
   }
 ]
