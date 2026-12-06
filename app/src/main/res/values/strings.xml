@@ -554,14 +554,14 @@
 
     <!-- Speaking & Writing (GĐ7) -->
     <string name="practice_sw">Speaking &amp; Writing</string>
-    <string name="practice_speaking_sub">11 dạng câu, ghi âm, tự chấm</string>
-    <string name="practice_writing_sub">8 câu, đếm từ, kiểm tra câu</string>
+    <string name="practice_speaking_sub">11 dạng câu, ghi âm, nhận xét tự động</string>
+    <string name="practice_writing_sub">8 câu, chính tả, nhận xét tự động</string>
     <string name="sw_speaking">Speaking</string>
     <string name="sw_writing">Writing</string>
     <string name="sw_speaking_task_title">Speaking · Câu %1$d</string>
     <string name="sw_writing_task_title">Writing · Câu %1$d</string>
-    <string name="sw_hub_intro_speaking">Luyện 11 dạng câu Speaking với giờ chuẩn bị/trả lời như đề thật, có bíp, ghi âm và nhận dạng giọng nói. Bạn tự chấm theo checklist rồi so với câu mẫu.</string>
-    <string name="sw_hub_intro_writing">Luyện 8 câu Writing với đồng hồ và đếm từ. Câu 1–5 được kiểm tra tự động (từ bắt buộc, động từ, viết hoa, dấu chấm); câu dài hơn thì tự chấm theo checklist.</string>
+    <string name="sw_hub_intro_speaking">Luyện 11 dạng câu Speaking với giờ chuẩn bị/trả lời như đề thật, có bíp, ghi âm và nhận dạng giọng nói. App nhận xét tốc độ, khoảng lặng, từ đệm, ý chính so với câu mẫu; bạn tự chấm theo checklist và có thể gửi bài cho giáo viên.</string>
+    <string name="sw_hub_intro_writing">Luyện 8 câu Writing với đồng hồ và đếm từ. Câu 1–5 được kiểm tra tự động (từ bắt buộc, động từ, viết hoa, dấu chấm); câu 6–8 có nhận xét tự động (chính tả, độ dài, từ lặp, từ nối, lời chào/kết thư) rồi tự chấm theo checklist.</string>
     <string name="sw_full_tests">Đề đầy đủ</string>
     <string name="sw_results">Kết quả đề đã làm</string>
     <string name="sw_by_type">Luyện từng dạng</string>
@@ -796,4 +796,40 @@
     <string name="settings_voice_pack_installed">Đã cài %1$d câu thu sẵn bằng giọng neural. Câu nào thiếu sẽ đọc bằng TTS của máy.</string>
     <string name="settings_voice_pack_none">Chưa cài. Nhập file toeic-voice-*.zip ở mục Nhập gói nội dung để nghe giọng tự nhiên hơn (không cần mạng).</string>
     <string name="settings_voice_pack_delete">Xóa gói giọng đọc</string>
+    <!-- Rule-based S/W feedback (weakness #5) -->
+    <string name="coach_title">Nhận xét tự động</string>
+    <string name="coach_checking">Đang kiểm tra chính tả…</string>
+    <string name="coach_empty">Chưa có gì để nhận xét.</string>
+    <string name="coach_disclaimer">Nhận xét dựa trên luật đơn giản, không thay được giám khảo: dùng để soát lỗi rồi tự chấm theo rubric.</string>
+    <string name="coach_length_range">%1$d từ (nên %2$d–%3$d từ).</string>
+    <string name="coach_length_min">%1$d từ (nên ít nhất %2$d từ).</string>
+    <string name="coach_sentence_length">Câu dài trung bình %1$d từ, câu dài nhất %2$d từ (dễ đọc khi trung bình 10–25 và không câu nào quá 40).</string>
+    <string name="coach_repeated">Lặp từ nhiều: %1$s. Thử dùng từ đồng nghĩa hoặc đại từ.</string>
+    <string name="coach_linking_none">Chưa có từ nối (however, for example, as a result…). Nên dùng ít nhất %1$d.</string>
+    <string name="coach_linking">Từ nối: %1$d/%2$d (%3$s).</string>
+    <string name="coach_phrases">Dùng %1$d/%2$d cụm từ gợi ý của đề.</string>
+    <string name="coach_spelling_ok">Không thấy lỗi chính tả.</string>
+    <string name="coach_spelling">%1$d từ có thể sai chính tả: %2$s.</string>
+    <string name="coach_spelling_unavailable">Máy không có trình kiểm tra chính tả tiếng Anh (bật trong Cài đặt máy → Ngôn ngữ → Trình kiểm tra chính tả).</string>
+    <string name="coach_greeting_ok">Có lời chào đầu thư và lời kết.</string>
+    <string name="coach_greeting_both">Thiếu lời chào (Dear …,) và lời kết (Best regards, …).</string>
+    <string name="coach_greeting_missing">Thiếu lời chào đầu thư (Dear …,).</string>
+    <string name="coach_closing_missing">Thiếu lời kết thư (Best regards, Sincerely, …).</string>
+    <string name="coach_questions">Câu hỏi trong thư: %1$d (đề yêu cầu %2$d).</string>
+    <string name="coach_paragraphs">%1$d đoạn (nên có mở bài, %2$d đoạn trở lên gồm 2 lý do và kết luận).</string>
+    <string name="coach_example_ok">Có ví dụ minh họa (for example / for instance).</string>
+    <string name="coach_example_missing">Chưa có ví dụ cụ thể: thêm \"For example, …\" để ý kiến thuyết phục hơn.</string>
+    <string name="coach_rate">Tốc độ %1$d từ/phút (tự nhiên khoảng 110–170).</string>
+    <string name="coach_silence">Khoảng lặng ước tính %1$d%% thời gian trả lời (nên dưới 30%%).</string>
+    <string name="coach_fillers_none">Không nghe thấy từ đệm (um, uh, like…).</string>
+    <string name="coach_fillers">Từ đệm: %1$s. Thay bằng ngắt nghỉ ngắn.</string>
+    <string name="coach_keywords_all">Nói đủ %1$d/%2$d ý chính của câu mẫu.</string>
+    <string name="coach_keywords">Ý chính của câu mẫu: nói được %1$d/%2$d. Còn thiếu: %3$s.</string>
+    <string name="coach_send">Gửi cho giáo viên</string>
+    <string name="coach_report_header">TOEIC %1$s – câu %2$d</string>
+    <string name="coach_report_prompt">Đề bài:</string>
+    <string name="coach_report_answer">Bài làm:</string>
+    <string name="coach_report_auto">Nhận xét tự động của app:</string>
+    <string name="coach_report_self">Tự chấm: %1$s/%2$d</string>
+    <string name="coach_report_teacher">Nhận xét của giáo viên:</string>
 </resources>

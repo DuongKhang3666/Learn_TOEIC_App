@@ -34,6 +34,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -239,7 +240,10 @@ fun SpeakingTaskScreen(onBack: () -> Unit, viewModel: SpeakingTaskViewModel = hi
                                 }
                                 SpeakingFeedback(result.transcript, result.metrics, result.diff)
                             }
+                            if (result.transcript.isNotBlank()) InfoCard { CoachCard(result.remarks) }
                             RubricCard(type, state.rubric.checked, state.rubric.score, viewModel::toggleCriterion, viewModel::setScore)
+                            val res = LocalContext.current.resources
+                            SendToTeacherButton { teacherReport(res, task, result.transcript, result.remarks, state.rubric.score) }
                             OutlinedButton(onClick = viewModel::again) {
                                 Icon(painterResource(R.drawable.ic_replay), contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
@@ -293,7 +297,10 @@ fun WritingTaskScreen(onBack: () -> Unit, viewModel: WritingTaskViewModel = hilt
                             Text(stringResource(R.string.sw_checks), style = MaterialTheme.typography.titleSmall)
                             WritingFeedback(state.metrics, state.metrics?.sentenceCheck, task.requiredWords)
                         }
+                        InfoCard { CoachCard(state.remarks) }
                         RubricCard(type, state.rubric.checked, state.rubric.score, viewModel::toggleCriterion, viewModel::setScore)
+                        val res = LocalContext.current.resources
+                        SendToTeacherButton { teacherReport(res, task, state.text, state.remarks.orEmpty(), state.rubric.score) }
                         OutlinedButton(onClick = viewModel::again) {
                             Icon(painterResource(R.drawable.ic_replay), contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))

@@ -27,11 +27,14 @@ import com.khang.toeic.core.model.TestType
 import com.khang.toeic.feature.listening.domain.WordDiffResult
 import com.khang.toeic.feature.speakwrite.domain.SentenceCheck
 import com.khang.toeic.feature.speakwrite.domain.SpeakingAnalyzer
+import com.khang.toeic.feature.speakwrite.domain.Remark
 import com.khang.toeic.feature.speakwrite.domain.SpeakingMetrics
+import com.khang.toeic.feature.speakwrite.domain.SwCoach
 import com.khang.toeic.feature.speakwrite.domain.SwTaskType
 import com.khang.toeic.feature.speakwrite.domain.SwTiming
 import com.khang.toeic.feature.speakwrite.domain.WritingAnalyzer
 import com.khang.toeic.feature.speakwrite.domain.WritingMetrics
+import com.khang.toeic.core.text.DeviceSpellChecker
 import com.khang.toeic.navigation.SpeakingTaskRoute
 import com.khang.toeic.navigation.SwHubRoute
 import com.khang.toeic.navigation.SwReviewRoute
@@ -155,6 +158,9 @@ data class SpeakingResult(
     val transcript: String,
     val metrics: SpeakingMetrics,
     val diff: WordDiffResult?,
+    /** Rule-based remarks (weakness #5). */
+    val remarks: List<Remark> = emptyList(),
+    val durationMs: Long = 0,
 )
 
 data class SpeakingTaskUiState(
@@ -231,6 +237,8 @@ class SpeakingTaskViewModel @Inject constructor(
                         transcript = capture.transcript,
                         metrics = metrics,
                         diff = readText?.takeIf { capture.transcript.isNotBlank() }?.let { t -> SpeakingAnalyzer.readAloud(t, capture.transcript) },
+                        remarks = SwCoach.reviewSpeaking(capture.transcript, capture.durationMs, task, SwTaskType.of(task.skill, task.taskNo)),
+                        durationMs = capture.durationMs,
                     ),
                 )
             }
@@ -299,6 +307,8 @@ data class WritingTaskUiState(
     val started: Boolean = false,
     val submitted: Boolean = false,
     val metrics: WritingMetrics? = null,
+    /** Rule-based remarks, filled in after the spell check (weakness #5). */
+    val remarks: List<Remark>? = null,
     val responseId: Long? = null,
     val rubric: RubricState = RubricState(),
     val playing: Playing? = null,
@@ -319,6 +329,7 @@ class WritingTaskViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: SpeakWriteRepository,
     private val audio: SwAudio,
+    private val spellChecker: DeviceSpellChecker,
 ) : ViewModel() {
     private val taskId = savedStateHandle.toRoute<WritingTaskRoute>().taskId
     private val _state = MutableStateFlow(WritingTaskUiState())
@@ -366,7 +377,12 @@ class WritingTaskViewModel @Inject constructor(
         timer?.cancel()
         val duration = if (startedAt == 0L) 0L else System.currentTimeMillis() - startedAt
         val metrics = WritingAnalyzer.metrics(s.text, task.requiredWords, isSentenceTask = task.taskNo <= 5)
-        _state.update { it.copy(submitted = true, metrics = metrics) }
+        _state.update { it.copy(submitted = true, metrics = metrics, remarks = null) }
+        viewModelScope.launch {
+            val typos = runCatching { spellChecker.misspelled(s.text) }.getOrNull()
+            val remarks = SwCoach.reviewWriting(s.text, task, SwTaskType.of(task.skill, task.taskNo), typos)
+            _state.update { if (it.submitted) it.copy(remarks = remarks) else it }
+        }
         viewModelScope.launch {
             val id = repository.saveWriting(task, null, s.text.trim(), duration, metrics)
             repository.addStudyTime(duration.coerceAtMost(s.totalSec * 1000L + MAX_EXTRA_MS))
@@ -378,7 +394,7 @@ class WritingTaskViewModel @Inject constructor(
         timer?.cancel()
         startedAt = 0L
         _state.update {
-            it.copy(text = "", started = false, submitted = false, metrics = null, responseId = null, rubric = RubricState(), remainingSec = it.totalSec)
+            it.copy(text = "", started = false, submitted = false, metrics = null, remarks = null, responseId = null, rubric = RubricState(), remainingSec = it.totalSec)
         }
     }
 
