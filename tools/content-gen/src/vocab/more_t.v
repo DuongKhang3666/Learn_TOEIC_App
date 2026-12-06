@@ -16,7 +16,7 @@ drive | v | /draɪv/ | lái xe | to operate a car | I drive to work every day. |
 enter | v | /ˈentər/ | vào; nhập | to go into; to type in | Enter your password. | Nhập mật khẩu. | | entrance; entry | type in
 fix | v | /fɪks/ | sửa | to repair | The technician fixed the printer. | Kỹ thuật viên sửa máy in. | | | repair
 forget | v | /fərˈɡet/ | quên | to not remember | Don't forget your umbrella. | Đừng quên ô. | | forgetful |
-hold | v | /hoʊld/ | tổ chức; giữ | to organize an event; to keep | The event will be held in the lobby. | Sự kiện tổ chức ở sảnh. | hold a meeting | | host
+hold | v | /hoʊld/ | tổ chức; giữ | to organize an event; to keep | We will hold the event in the lobby. | Chúng tôi sẽ tổ chức sự kiện ở sảnh. | hold a meeting | | host
 join | v | /dʒɔɪn/ | tham gia | to become a member; to go with | Will you join us for lunch? | Bạn ăn trưa với chúng tôi nhé? | | | participate
 meet | v | /miːt/ | gặp; đáp ứng | to see someone; to satisfy | We need to meet the deadline. | Chúng ta cần kịp hạn chót. | meet a deadline | meeting |
 miss | v | /mɪs/ | lỡ | to fail to catch or attend | I missed the bus. | Tôi lỡ xe buýt. | | |
