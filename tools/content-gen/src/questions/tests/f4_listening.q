@@ -262,29 +262,29 @@ img: A group of people are seated around a conference table. One woman is standi
 = Phản hồi bằng giải pháp.
 
 // Part 3 — 13 conversations
-@f4_p3_01 p=3 d=2 t=office u=TEST
+@f4_p3_01 p=3 d=3 t=office u=TEST
 > W US: Jason, do you have a minute? I'm trying to book a meeting room for tomorrow morning, but the online system won't let me log in.
 > M UK: Oh, they changed the system last week. You need to reset your password first.
 > W US: I didn't know that. How do I do it?
 > M UK: Click the link at the bottom of the login page. You'll get an e-mail with instructions.
-? What is the woman trying to do? | listening.main_idea |
-* Reserve a room
-- Send an e-mail
-- Register for a course
-- Order supplies
-= Đặt phòng họp.
-? According to the man, what happened last week? | listening.detail |
-* A system was changed.
-- A meeting was canceled.
-- A room was renovated.
-- A new employee started.
-= "they changed the system last week".
-? What does the man tell the woman to do? | listening.suggestion |
-* Click a link
-- Call technical support
-- Ask a manager
-- Use a different computer
-= Nhấn đường link cuối trang đăng nhập.
+? What is the woman trying to do? | listening.main_idea | word_repeat
+* Book a space for a meeting
+- Reset her e-mail password
+- Install a new online system
+- Reschedule a meeting to tomorrow
+= Đặt phòng họp cho sáng mai. B, C lặp "password", "system" — đó là cách giải quyết/nguyên nhân.
+? Why is the woman unable to log in? | listening.reason | time_shift
+* A system was recently updated.
+- Her account was closed last week.
+- The meeting rooms are fully booked.
+- She typed the wrong e-mail address.
+= "they changed the system last week. You need to reset your password first."
+? What does the man tell the woman to do? | listening.suggestion | word_repeat
+* Follow a link on a Web page
+- Wait for an e-mail from a manager
+- Book the room by phone
+- Log in from a different page
+= "Click the link at the bottom of the login page." B lặp "e-mail" nhưng e-mail sẽ tới sau khi nhấn link.
 
 @f4_p3_02 p=3 d=2 t=retail u=TEST
 > M CA: Hi, I'm looking for a gift for my sister. She loves gardening.
@@ -335,30 +335,30 @@ img: A group of people are seated around a conference table. One woman is standi
 - Near a park
 = "in front of the bank".
 
-@f4_p3_04 p=3 d=3 t=hr u=TEST
+@f4_p3_04 p=3 d=4 t=hr u=TEST
 > M UK: Hi, Angela. I wanted to talk to you about the leadership training program. Are you still interested?
 > W CA: Definitely. But I heard it's three full days. I'm worried about my project deadline.
 > M UK: The next session isn't until October, so you'd have time to finish the project first.
 > W CA: In that case, I'd love to join. Should I fill out an application?
 > M UK: Yes, it's on the intranet. Submit it by the end of the month.
-? What are the speakers discussing? | listening.main_idea |
-* A training program
-- A job opening
-- A company trip
-- A client project
-= Chương trình đào tạo lãnh đạo.
-? Why is the woman worried? | listening.problem |
-* She has a deadline.
-- She lacks experience.
-- She cannot travel.
-- She missed a session.
-= Lo hạn chót dự án.
-? Where can the woman find an application? | listening.detail |
-* On the company intranet
-- At the front desk
-- In her mailbox
-- From a coworker
-= "it's on the intranet".
+? What are the speakers discussing? | listening.main_idea | word_repeat
+* A professional development opportunity
+- A deadline for a client project
+- An application for a new position
+- A schedule change for October
+= Chương trình đào tạo lãnh đạo. B, C lặp "project deadline", "application".
+? Why does the woman hesitate at first? | listening.problem |
+* She is concerned about her workload.
+- She does not want to travel.
+- She thinks the program is too expensive.
+- She has already attended the program.
+= Lo khoá kéo dài ba ngày ảnh hưởng hạn chót dự án.
+? What does the man ask the woman to do by the end of the month? | listening.request | time_shift
+* Submit a form
+- Finish her project
+- Attend the first session
+- Talk to her supervisor
+= "Submit it (the application) by the end of the month." B: dự án có thể làm xong trước tháng Mười.
 
 @f4_p3_05 p=3 d=3 t=dining u=TEST
 > W AU: Thanks for calling Sunrise Catering. How can I help?
@@ -409,30 +409,30 @@ img: A group of people are seated around a conference table. One woman is standi
 - A new password
 = Danh sách thư mục cần sao chép.
 
-@f4_p3_07 p=3 d=3 t=construction u=TEST
+@f4_p3_07 p=3 d=4 t=construction u=TEST
 > W UK: Mr. Hassan, this is Joanne from Brightway Builders. We're scheduled to start your kitchen renovation on Monday.
 > M AU: Yes, I'm looking forward to it.
 > W UK: Unfortunately, the cabinets you ordered won't arrive until Wednesday. We can still start removing the old ones on Monday, though.
 > M AU: That's fine. Will this delay the finish date?
 > W UK: Maybe by a day or two. I'll call you on Wednesday with an update.
-? Why is the woman calling? | listening.purpose |
-* To report a delivery delay
-- To cancel a project
-- To ask for a payment
-- To recommend a designer
-= Tủ bếp giao trễ.
-? What will happen on Monday? | listening.detail |
-* Old cabinets will be removed.
-- New cabinets will be installed.
-- A designer will visit.
-- A payment will be made.
-= Vẫn tháo tủ cũ vào thứ Hai.
-? What does the woman say she will do on Wednesday? | listening.next_action |
-* Give an update
-- Send an invoice
-- Order more materials
-- Visit the store
-= Gọi cập nhật.
+? Why is the woman calling? | listening.purpose | word_repeat
+* To inform the man about a late shipment
+- To cancel a renovation project
+- To ask the man to choose new cabinets
+- To change the start date to Wednesday
+= Tủ bếp giao trễ tới thứ Tư. D lặp "Wednesday" nhưng công việc vẫn bắt đầu thứ Hai.
+? What will the workers do on Monday? | listening.detail | word_repeat
+* Take out the existing cabinets
+- Install the new cabinets
+- Deliver some materials
+- Measure the kitchen
+= "start removing the old ones on Monday". B sai vì tủ mới thứ Tư mới tới.
+? What does the woman say about the finish date? | listening.detail |
+* It might be slightly later than planned.
+- It will be moved to Wednesday.
+- It cannot be decided until Monday.
+- It will not change.
+= "Maybe by a day or two."
 
 @f4_p3_08 p=3 d=4 t=travel u=TEST
 g: Flights to Madrid — Friday
@@ -495,24 +495,24 @@ g| SA 590 | 8:30 P.M. | $310
 > M AU: Maybe we could hire a freelance designer for the graphics.
 > M CA: That's a good idea, Carl. Can you contact the agency we used last year?
 > M AU: Sure, I'll call them after lunch.
-? What change has the client requested? | listening.detail |
-* An earlier deadline
-- A lower price
-- A new design style
-- Additional pages
-= Hoàn thành sớm hai tuần.
-? What does Carl suggest? | listening.suggestion |
-* Hiring a temporary worker
-- Asking for more time
-- Canceling another project
-- Working on weekends
-= Thuê thiết kế tự do.
-? What will Carl do after lunch? | listening.next_action |
-* Call an agency
-- Meet the client
-- Send a contract
-- Review the designs
-= Gọi cho công ty môi giới.
+? What problem does the man mention? | listening.problem |
+* A client wants a project completed sooner.
+- A client has rejected a design.
+- The team has lost a designer.
+- Another project is over budget.
+= Khách muốn xong sớm hai tuần.
+? Why does the woman say, "We're already working on three other projects"? | listening.implied_meaning | implied_meaning
+* To express concern about the team's capacity
+- To suggest the client choose another agency
+- To explain why a project was late last year
+- To ask for permission to hire more staff
+= Ý: nhóm đã quá tải, khó rút ngắn hai tuần. D sai: người đề xuất thuê là Carl.
+? What will Carl do after lunch? | listening.next_action | wrong_speaker
+* Get in touch with a company they worked with before
+- Meet with the client to discuss the schedule
+- Design the website graphics himself
+- Hire a full-time employee
+= "Can you contact the agency we used last year?" — "I'll call them after lunch".
 
 @f4_p3_11 p=3 d=4 t=retail u=TEST
 g: Store Directory
@@ -615,26 +615,26 @@ g| 4 | Electronics
 - Use a mobile app
 = Gặp nhân viên tại quầy dịch vụ.
 
-@f4_p4_02 p=4 d=2 t=retail u=TEST
+@f4_p4_02 p=4 d=3 t=retail u=TEST
 > W UK: Hello, this message is for Mr. Silva. This is Danielle from Parker Furniture. The sofa you ordered has arrived at our warehouse. We can deliver it this Thursday or Friday between nine and noon. Please call us back at 555-0177 to let us know which day works best for you. Thank you for shopping with Parker Furniture.
-? What is the message mainly about? | listening.main_idea |
-* Arranging a delivery
-- Returning a product
-- Changing an order
-- Paying a bill
-= Sắp xếp giao ghế sofa.
-? When can the delivery take place? | listening.detail |
-* In the morning
-- In the evening
-- On the weekend
-- Next month
-= Từ 9 giờ đến trưa.
+? Why is the speaker calling? | listening.purpose | word_repeat
+* To schedule the delivery of a purchase
+- To say an item is out of stock
+- To ask Mr. Silva to visit the warehouse
+- To confirm a payment
+= Sofa đã về kho, sắp xếp ngày giao. C lặp "warehouse".
+? What is said about the delivery? | listening.detail |
+* It would take place before noon.
+- It would cost extra on Friday.
+- It requires a signature online.
+- It is planned for next week.
+= "between nine and noon".
 ? What is Mr. Silva asked to do? | listening.request |
-* Choose a day
-- Visit the warehouse
-- Pay a deposit
-- Confirm his address online
-= Gọi lại để chọn ngày.
+* Let the store know his preferred day
+- Choose a different sofa
+- Pick up the sofa on Thursday
+- Visit the store's Web site
+= Gọi lại để báo ngày phù hợp.
 
 @f4_p4_03 p=4 d=3 t=media u=TEST
 > M AU: Good morning, and welcome to City Morning News. Traffic is heavy on Highway 9 this morning because of a lane closure near the Westgate exit. Drivers heading downtown should consider using River Road instead. In weather news, expect sunshine this morning, with rain arriving in the late afternoon, so don't forget your umbrella.
@@ -678,26 +678,26 @@ g| 4 | Electronics
 - On a notice board
 = E-mail từ phòng nhân sự.
 
-@f4_p4_05 p=4 d=3 t=events u=TEST
+@f4_p4_05 p=4 d=4 t=events u=TEST
 > M UK: Welcome to the Greenfield Art Gallery. Today's tour will last about one hour. We'll start with our collection of modern sculptures on the first floor, and then move upstairs to the new photography exhibition, which opened just last week. Please note that photos are not allowed in the photography room. At the end of the tour, you'll receive a coupon for ten percent off in our gift shop.
-? Where is the talk taking place? | listening.location |
-* At an art gallery
-- At a photography studio
-- At a gift shop
-- At a history museum
-= "Greenfield Art Gallery".
-? What does the speaker say about the photography exhibition? | listening.detail |
-* It opened recently.
-- It is closing soon.
-- It requires a ticket.
+? Who most likely is the speaker? | listening.speaker_identity | word_repeat
+* A tour guide
+- A photographer
+- A gift shop clerk
+- A sculptor
+= Dẫn tour trong phòng tranh. B, C, D lặp "photography", "gift shop", "sculptures".
+? What does the speaker say about the photography exhibition? | listening.detail | word_repeat
+* It has just opened.
 - It is on the first floor.
-= Mới mở tuần trước.
+- Visitors may take pictures there.
+- It will close next week.
+= "opened just last week". C ngược lại: không được chụp ảnh.
 ? What will the listeners receive at the end of the tour? | listening.detail |
-* A discount coupon
-- A free photo
-- A guidebook
-- A poster
-= Phiếu giảm 10%.
+* A reduced price on items in a shop
+- A free photograph
+- A guide to the sculptures
+- A ticket for another exhibition
+= Phiếu giảm 10% ở cửa hàng quà tặng.
 
 @f4_p4_06 p=4 d=3 t=hr u=TEST
 > W AU: Hi, Tom, it's Elaine from human resources. I'm calling about the job posting for the warehouse supervisor position. You asked me to post it on our website, but I noticed that the salary range isn't included. Many applicants want to see that information before applying. Could you send me the salary range by tomorrow so I can update the posting? Thanks.
@@ -749,24 +749,24 @@ g| Line 4 | 5,000
 
 @f4_p4_08 p=4 d=4 t=finance u=TEST
 > W US: Thank you all for attending this workshop on personal finance. Today, we'll focus on creating a monthly budget. Many people think budgeting means cutting out everything fun, but that's not true. It's really about knowing where your money goes. In a moment, I'll hand out a worksheet. Please write down everything you spent money on last week, even small things like coffee.
-? What is the topic of the workshop? | listening.main_idea |
-* Making a budget
-- Buying a home
-- Investing in stocks
-- Starting a business
-= Lập ngân sách hằng tháng.
-? According to the speaker, what do many people believe? | listening.detail |
-* Budgeting removes enjoyment.
-- Budgeting is too complicated.
-- Coffee is too expensive.
-- Banks charge high fees.
-= Nghĩ lập ngân sách là bỏ hết thú vui.
-? What will the listeners do next? | listening.next_action |
-* Record their spending
-- Open a bank account
-- Watch a video
-- Form small groups
-= Ghi lại chi tiêu tuần trước.
+? Who most likely are the listeners? | listening.listener |
+* Participants in a class
+- Bank employees
+- Coffee shop owners
+- Financial advisers
+= "Thank you all for attending this workshop".
+? What does the speaker imply about budgeting? | listening.implied_meaning | inference
+* It does not have to stop people from enjoying themselves.
+- It is mainly useful for large purchases.
+- It requires the help of an expert.
+- It takes several months to learn.
+= "Many people think budgeting means cutting out everything fun, but that's not true."
+? What will the listeners do next? | listening.next_action | time_shift
+* List their recent expenses
+- Plan next week's purchases
+- Buy coffee during a break
+- Open a savings account
+= Ghi mọi khoản đã chi "last week". B đổi thời gian thành tuần tới.
 
 @f4_p4_09 p=4 d=4 t=technology u=TEST
 > M CA: Thanks for calling Nexa Electronics customer support. Due to a high number of calls, wait times are currently longer than usual. You can also find answers to common questions on our website, or chat with an agent online, which is often faster. If you're calling about the recent software update for the Nexa X5 phone, please press 3 to hear instructions.

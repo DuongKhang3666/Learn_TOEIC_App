@@ -17,25 +17,25 @@ Please note that Café Bellini will be closed on Thursday, November 27. On Frida
 - On Sunday
 = Thứ Sáu mở lúc 10 giờ.
 
-@f4_p7_02 p=7 d=2 t=office u=TEST
+@f4_p7_02 p=7 d=3 t=office u=TEST
 # text_message | Text message chain
 Leah Grant [11:02 A.M.]: Hi Victor, are you still at the supply store?
 Victor Hale [11:03 A.M.]: Yes, just paying now.
 Leah Grant [11:04 A.M.]: Could you also pick up two boxes of blue pens? We're almost out.
 Victor Hale [11:05 A.M.]: Sure thing. Anything else?
 Leah Grant [11:06 A.M.]: That's it, thanks!
-? Where is Mr. Hale? | reading.detail |
-* At a store
-- At the office
-- At a bank
-- At home
-= "at the supply store".
-? At 11:05 A.M., what does Mr. Hale mean when he writes, "Sure thing"? | reading.implied_meaning |
-* He will buy the pens.
-- He is sure about the price.
-- He has finished shopping.
-- He knows where the pens are.
-= Đồng ý mua bút.
+? What is suggested about Mr. Hale? | reading.inference | inference
+* He has not left the store yet.
+- He forgot to buy pens.
+- He works at the supply store.
+- He is waiting at a bank.
+= "just paying now" → vẫn ở cửa hàng.
+? At 11:05 A.M., what does Mr. Hale mean when he writes, "Sure thing"? | reading.implied_meaning | implied_meaning
+* He agrees to an additional purchase.
+- He is certain that the office has enough pens.
+- He has already paid for the pens.
+- He knows that blue pens are on sale.
+= Đồng ý mua thêm hai hộp bút xanh.
 
 @f4_p7_03 p=7 d=2 t=events u=TEST
 # advertisement | Advertisement
@@ -85,31 +85,31 @@ Silverline Bank
 - Using a credit card
 = Gửi lương trực tiếp.
 
-@f4_p7_05 p=7 d=3 t=hr u=TEST
+@f4_p7_05 p=7 d=4 t=hr u=TEST
 # notice | Job Posting
 Part-Time Delivery Driver — Fresh Basket Market
 Hours: Weekends, 8 A.M. to 4 P.M.
 Requirements: valid driver's license, clean driving record, ability to lift up to 20 kilograms.
 We offer competitive pay and a 15% employee discount on all groceries.
 Apply in person at our customer service desk or online at freshbasket.com/jobs.
-? What is the position? | reading.main_idea |
-* A delivery job
-- A cashier job
-- A store manager job
-- A warehouse supervisor job
-= Tài xế giao hàng bán thời gian.
+? What is indicated about the position? | reading.inference | word_repeat
+* It does not involve weekday work.
+- It is located at a customer service desk.
+- It is a full-time position.
+- It offers free groceries.
+= Chỉ cuối tuần. B lặp "customer service desk" (nơi nộp đơn); D: chỉ giảm 15%.
 ? What is a requirement for the job? | reading.detail |
-* Being able to carry items
-- Having retail experience
-- Working on weekdays
-- Owning a vehicle
-= Nâng được 20 kg.
-? What benefit is mentioned? | reading.detail |
-* A discount on purchases
-- Health insurance
-- Free meals
-- Paid vacations
-= Giảm giá 15%.
+* Physical strength to handle loads
+- Previous work at a market
+- A personal delivery van
+- Experience as a cashier
+= Nâng được tới 20 kg.
+? How can people apply for the position? | reading.detail | not_mentioned
+* By visiting the store or a Web site
+- By sending an e-mail to the manager
+- By calling the store
+- By mailing a résumé
+= "in person ... or online".
 
 @f4_p7_06 p=7 d=3 t=travel u=TEST
 # email | To: Jessica Lowe | From: Mountain View Lodge | Date: May 2 | Subject: Reservation confirmation
@@ -167,7 +167,7 @@ Three local restaurants are taking part in the trial, which will run until Decem
 - A food critic
 = Chủ quán Green Plate Café.
 
-@f4_p7_08 p=7 d=4 t=office u=TEST
+@f4_p7_08 p=7 d=5 t=office u=TEST
 # email | To: All Employees | From: Brian Cole | Date: June 3 | Subject: Parking garage
 Dear colleagues,
 
@@ -181,30 +181,30 @@ Thank you for your understanding. — [4] —
 
 Brian Cole
 Facilities Manager
-? Why was the e-mail sent? | reading.purpose |
-* To explain temporary parking arrangements
-- To announce a new building
-- To promote cycling to work
-- To introduce a new manager
-= Sắp xếp đỗ xe tạm thời.
+? Why was the e-mail sent? | reading.purpose | word_repeat
+* To describe changes during a construction project
+- To encourage employees to bike to work
+- To announce the opening of a new parking garage
+- To introduce a shuttle service to a train station
+= Gara sửa chữa, sắp xếp đỗ xe tạm. B lặp "bike"; C sai: gara được sửa, không phải mới.
 ? What is indicated about the Lincoln Street lot? | reading.detail |
-* It is within walking distance.
-- It charges a daily fee.
-- It is open 24 hours.
-- It is under construction.
-= Cách văn phòng 10 phút đi bộ.
-? What is NOT mentioned about the shuttle bus? | reading.not_true |
-* It requires a pass.
-- It is free.
-- It runs every fifteen minutes.
-- It operates in the morning and evening.
-= Không nhắc đến thẻ đi xe.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Those racks will not be affected by the repairs." | reading.sentence_insertion |
+* Employees can reach the office from it on foot.
+- It will be repaired after June 16.
+- It is beneath the office building.
+- It charges employees a small fee.
+= "about a ten-minute walk from our office".
+? What is NOT mentioned about the shuttle bus? | reading.not_true | not_mentioned
+* Who will drive it
+- How often it runs
+- What it costs
+- Where it stops
+= Có nêu: miễn phí, 15 phút/chuyến, bãi xe ↔ cửa chính. Không nói tài xế.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Those racks will not be affected by the repairs." | reading.insertion | sentence_insert
 * [3]
 - [1]
 - [2]
 - [4]
-= Nói về giá để xe đạp → sau câu về xe đạp.
+= "Those racks" chỉ "bicycle racks" ngay trước [3].
 
 @f4_p7_09 p=7 d=4 t=marketing u=TEST
 # review | Product Review
@@ -313,7 +313,7 @@ Doris Kent
 - Borrowing a laptop
 = Hỏi có được đến muộn không.
 
-@f4_p7_12 p=7 d=4 t=retail u=TEST
+@f4_p7_12 p=7 d=5 t=retail u=TEST
 # form | Order Confirmation
 Homestyle Online — Order #55821
 Customer: Ryan Patel
@@ -332,36 +332,36 @@ I would like to exchange the lamp for the correct color. Could you send me a ret
 
 Thanks,
 Ryan Patel
-? What is indicated about Mr. Patel's order? | reading.cross_reference |
-* He did not pay for shipping.
-- He ordered three pillows.
-- He chose express delivery.
-- It included a mirror.
-= Tổng $97 > $75 → miễn phí vận chuyển.
-? How much did the pillows cost in total? | reading.detail |
+? What is indicated about Mr. Patel's order? | reading.cross_reference | cross_reference
+* It qualified for free shipping.
+- It included three throw pillows.
+- It was sent by express delivery.
+- It contained a white lamp.
+= Tổng $97 > $75 → miễn phí. D: lamp đặt là màu đen.
+? What was the total cost of the pillows? | reading.detail | word_repeat
 * $36
 - $18
 - $34
-- $27
-= 2 × $18 = $36.
+- $75
+= 2 × $18. B là giá một cái, D là mức miễn phí vận chuyển.
 ? What problem does Mr. Patel report? | reading.problem |
-* An item is the wrong color.
-- An item was broken.
-- The delivery was late.
-- He was charged twice.
-= Đèn màu trắng thay vì đen.
-? How long did the delivery take? | reading.cross_reference |
-* One week
-- Two days
-- Three days
-- Two weeks
-= Đặt ngày 2, nhận ngày 9.
-? What does Mr. Patel request? | reading.request |
-* A shipping label
-- A refund
-- A discount
-- A catalog
-= "send me a return label".
+* He received an item in a different color.
+- One of his items was missing.
+- His wall clock was damaged.
+- He was charged for shipping.
+= Nhận đèn trắng thay vì đen.
+? What is suggested about the delivery? | reading.cross_reference | cross_reference
+* It arrived within the expected time.
+- It arrived earlier than expected.
+- It was later than promised.
+- It took two business days.
+= Đặt 2/3, nhận 9/3 ≈ 5 ngày làm việc, trong khoảng 5–7.
+? What does Mr. Patel want? | reading.request | word_repeat
+* To replace an item
+- To get his money back
+- To change his shipping method
+- To order a second lamp
+= "exchange the lamp for the correct color".
 
 @f4_p7_13 p=7 d=5 t=hr u=TEST
 # notice | Training Schedule
