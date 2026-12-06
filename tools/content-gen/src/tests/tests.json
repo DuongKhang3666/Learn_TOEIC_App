@@ -37,6 +37,8 @@
   {"id": "reading_test_6", "type": "READING", "title": "Đề Reading số 6 (100 câu)", "durationSec": 4500, "itemsPrefix": "f6_", "parts": [5, 6, 7]},
   {"id": "listening_test_7", "type": "LISTENING", "title": "Đề Listening số 7 (100 câu)", "durationSec": 2700, "itemsPrefix": "f7_", "parts": [1, 2, 3, 4]},
   {"id": "reading_test_7", "type": "READING", "title": "Đề Reading số 7 (100 câu)", "durationSec": 4500, "itemsPrefix": "f7_", "parts": [5, 6, 7]},
+  {"id": "listening_test_8", "type": "LISTENING", "title": "Đề Listening số 8 (100 câu)", "durationSec": 2700, "itemsPrefix": "f8_", "parts": [1, 2, 3, 4]},
+  {"id": "reading_test_8", "type": "READING", "title": "Đề Reading số 8 (100 câu)", "durationSec": 4500, "itemsPrefix": "f8_", "parts": [5, 6, 7]},
   {"id": "speaking_set1", "type": "SPEAKING", "title": "Đề Speaking số 1", "durationSec": 1200, "items": ["sp_s1_q01", "sp_s1_q02", "sp_s1_q03", "sp_s1_q04", "sp_s1_q05", "sp_s1_q06", "sp_s1_q07", "sp_s1_q08", "sp_s1_q09", "sp_s1_q10", "sp_s1_q11"]},
   {"id": "writing_set1", "type": "WRITING", "title": "Đề Writing số 1", "durationSec": 3480, "items": ["wr_s1_q01", "wr_s1_q02", "wr_s1_q03", "wr_s1_q04", "wr_s1_q05", "wr_s1_q06", "wr_s1_q07", "wr_s1_q08"]},
   {"id": "speaking_set2", "type": "SPEAKING", "title": "Đề Speaking số 2", "durationSec": 1200, "items": ["sp_s2_q01", "sp_s2_q02", "sp_s2_q03", "sp_s2_q04", "sp_s2_q05", "sp_s2_q06", "sp_s2_q07", "sp_s2_q08", "sp_s2_q09", "sp_s2_q10", "sp_s2_q11"]},
@@ -83,5 +85,6 @@
   {"id": "full_test_4", "type": "FULL", "title": "Đề thi thử số 4 (200 câu)", "durationSec": 7200, "itemsPrefix": "f4_"},
   {"id": "full_test_5", "type": "FULL", "title": "Đề thi thử số 5 (200 câu)", "durationSec": 7200, "itemsPrefix": "f5_"},
   {"id": "full_test_6", "type": "FULL", "title": "Đề thi thử số 6 (200 câu)", "durationSec": 7200, "itemsPrefix": "f6_"},
-  {"id": "full_test_7", "type": "FULL", "title": "Đề thi thử số 7 (200 câu)", "durationSec": 7200, "itemsPrefix": "f7_"}
+  {"id": "full_test_7", "type": "FULL", "title": "Đề thi thử số 7 (200 câu)", "durationSec": 7200, "itemsPrefix": "f7_"},
+  {"id": "full_test_8", "type": "FULL", "title": "Đề thi thử số 8 (200 câu)", "durationSec": 7200, "itemsPrefix": "f8_"}
 ]
