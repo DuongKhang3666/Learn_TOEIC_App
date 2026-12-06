@@ -4,7 +4,7 @@
 tr: Bạn muốn tôi xếp các thùng vật tư này ở đâu?
 ? _ | listening.wh_question | indirect_answer
 * In the storage room, please.
-- About twenty boxes.
+- About twenty boxes arrived this morning.
 - Yes, I put them on.
 = Where → nơi chốn: "Trong kho".
 
@@ -49,7 +49,7 @@ tr: Sao máy in không hoạt động?
 tr: Bạn giúp tôi chuyển cái bàn này được không?
 ? _ | listening.request | indirect_answer
 * Sure, where do you want it?
-- It's a new desk lamp.
+- It's a new desk lamp from the catalog.
 - I moved here last year.
 = Đồng ý giúp.
 
@@ -59,7 +59,7 @@ tr: Ngân sách vẫn chưa được duyệt à?
 ? _ | listening.negative_question | indirect_answer
 * The board meets on Thursday.
 - I approve of the plan.
-- A new budget airline.
+- It's a new budget airline from Europe.
 = Gián tiếp: hội đồng họp thứ Năm (chưa duyệt).
 
 @p2_c_008 p=2 d=2 t=retail
@@ -67,7 +67,7 @@ tr: Ngân sách vẫn chưa được duyệt à?
 tr: Chiếc áo khoác da này giá bao nhiêu?
 ? _ | listening.wh_question | wrong_wh
 * It's on sale for sixty dollars.
-- I'll take a medium.
+- I'll take a medium in the blue color.
 - Very much, thank you.
 = How much → giá.
 
@@ -85,7 +85,7 @@ tr: Quảng cáo mới đang thu hút nhiều sự chú ý.
 tr: Hội nghị bắt đầu lúc mấy giờ?
 ? _ | listening.wh_question | wrong_wh
 * Registration opens at eight.
-- At the convention center.
+- At the convention center downtown, I think.
 - It started raining.
 = Gián tiếp thời gian.
 
@@ -94,7 +94,7 @@ tr: Hội nghị bắt đầu lúc mấy giờ?
 tr: Bạn đã gặp ông Chen rồi phải không?
 ? _ | listening.tag_question | indirect_answer
 * Yes, at last month's meeting.
-- He's meeting us at noon.
+- He's meeting us for lunch at noon today.
 - No, it doesn't.
 = Xác nhận đã gặp.
 
@@ -103,7 +103,7 @@ tr: Bạn đã gặp ông Chen rồi phải không?
 tr: Lô hàng đến chưa?
 ? _ | listening.yes_no | indirect_answer
 * It's expected this afternoon.
-- I shipped it myself.
+- I shipped it myself from the main office.
 - The arrival gate.
 = Gián tiếp: chưa, dự kiến chiều nay.
 
@@ -113,7 +113,7 @@ tr: Sao chúng ta không dừng vài phút để duỗi người?
 ? _ | listening.suggestion | indirect_answer
 * Good idea, my back is sore.
 - It's broken again.
-- Because I took it.
+- Because I took it to the repair shop.
 = Đồng ý: lưng tôi đang mỏi.
 
 @p2_c_014 p=2 d=2 t=travel
@@ -122,7 +122,7 @@ tr: Bạn có biết chỗ đón taxi ở đâu không?
 ? _ | listening.indirect_question | indirect_answer
 * Just outside the main exit.
 - Yes, I'll stand up.
-- About thirty dollars.
+- It's about thirty dollars for the ride.
 = Chỉ nơi.
 
 @p2_c_015 p=2 d=3 t=finance
@@ -130,7 +130,7 @@ tr: Bạn có biết chỗ đón taxi ở đâu không?
 tr: Chúng ta trả hóa đơn bây giờ hay đợi tháng sau?
 ? _ | listening.choice | indirect_answer
 * It's due on Friday.
-- Yes, we should.
+- Yes, we should hire more temporary office workers.
 - A monthly voice call.
 = Gián tiếp: hạn thứ Sáu → trả ngay.
 
@@ -139,7 +139,7 @@ tr: Chúng ta trả hóa đơn bây giờ hay đợi tháng sau?
 tr: Nhà hàng mới thế nào?
 ? _ | listening.wh_question | indirect_answer
 * The food was great, but slow.
-- About ten minutes away.
+- It's about ten minutes away on foot.
 - I'll have the soup.
 = Nhận xét.
 
@@ -149,7 +149,7 @@ tr: Tôi không tìm thấy chương trình họp.
 ? _ | listening.statement | indirect_answer
 * I'll e-mail it to you again.
 - The meeting went well.
-- They found a new office.
+- They found a new office near the station.
 = Đề nghị gửi lại.
 
 @p2_c_018 p=2 d=2 t=retail
@@ -166,7 +166,7 @@ tr: Cửa hàng này có mở Chủ nhật không?
 tr: Ai phụ trách cập nhật website?
 ? _ | listening.wh_question | indirect_answer
 * I think it's the design team.
-- Next Tuesday.
+- Next Tuesday at the latest, I think.
 - Yes, it's charged.
 = Who → người/nhóm.
 
@@ -194,7 +194,7 @@ tr: Chúng ta dùng phòng họp nào?
 ? _ | listening.wh_question | wrong_wh
 * The one on the fourth floor.
 - At two o'clock.
-- About twelve people.
+- About twelve people from the sales team.
 = Which → cái nào.
 
 @p2_c_023 p=2 d=3 t=marketing
@@ -238,7 +238,7 @@ tr: Hãy đặt pizza cho bữa trưa của nhóm.
 tr: Sao giao hàng trễ?
 ? _ | listening.wh_question | indirect_answer
 * There was heavy traffic downtown.
-- It was delivered to Room 5.
+- It was delivered to Room 5 on the second floor.
 - Later this week.
 = Lý do.
 
@@ -247,7 +247,7 @@ tr: Sao giao hàng trễ?
 tr: Tôi trả bằng thẻ tín dụng được không?
 ? _ | listening.yes_no | indirect_answer
 * We accept all major cards.
-- It's a greeting card.
+- It's a birthday greeting card for Ms. Lee.
 - I paid last week.
 = Đồng ý gián tiếp.
 
@@ -256,7 +256,7 @@ tr: Tôi trả bằng thẻ tín dụng được không?
 tr: Giám đốc khu vực mới khi nào bắt đầu làm?
 ? _ | listening.wh_question | indirect_answer
 * That hasn't been decided yet.
-- In the main office.
+- In the main office on the first floor.
 - He started the car.
 = Chưa quyết định.
 
@@ -410,7 +410,7 @@ tr: Tiệc trao giải tổ chức ở đâu?
 ? _ | listening.wh_question | wrong_wh
 * At the Grand Hotel.
 - Next Saturday.
-- Several awards.
+- Several awards for the best employees.
 = Where → nơi.
 
 @p2_c_047 p=2 d=3 t=shipping
@@ -428,7 +428,7 @@ tr: Máy photo lại kẹt giấy.
 ? _ | listening.statement | indirect_answer
 * I'll call the technician.
 - Make ten copies.
-- Strawberry jam, please.
+- I'd like strawberry jam on my toast, please.
 = Giải pháp.
 
 @p2_c_049 p=2 d=3 t=technology
@@ -445,6 +445,6 @@ tr: Bạn chỉ tôi cách dùng phần mềm này được không?
 tr: Ai duyệt khoản chi này?
 ? _ | listening.wh_question | indirect_answer
 * It should be in the system.
-- About two hundred dollars.
+- It was about two hundred dollars in total.
 - Yes, it's expensive.
 = Gián tiếp: xem trong hệ thống.
