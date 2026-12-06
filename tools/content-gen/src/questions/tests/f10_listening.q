@@ -1,64 +1,64 @@
 // Full test 10 — Listening (Parts 1-4). TEST usage: never shown in practice.
 // Part 1 — 6 photographs
-@f10_p1_01 p=1 d=1 t=office u=TEST
-img: A woman is watering a potted plant on a windowsill in an office.
-? _ | listening.photo_action |
-* She's watering a plant.
-- She's opening a window.
-- She's moving a pot.
-- She's cleaning a desk.
-= Cô ấy tưới chậu cây.
-~ windowsill, potted
-
-@f10_p1_02 p=1 d=1 t=transportation u=TEST
-img: A row of taxis is waiting at a curb outside a train station. No passengers are visible.
+@f10_p1_01 p=1 d=1 t=office u=TEST img=f10_p1_01.jpg
+img: A small potted plant in a basket sits on a windowsill. Through the window, a rooftop and a brick building can be seen.
 ? _ | listening.photo_state | person_absent
-* Some taxis are lined up by a curb.
-- Passengers are getting into taxis.
-- A driver is loading luggage.
-- A road is being repaved.
-= Taxi xếp hàng bên lề.
-~ curb, line up
+* A plant has been placed on a windowsill.
+- A woman is watering a plant.
+- A window is being cleaned.
+- Some flowers are being planted.
+= Không có người → loại câu hành động. Chậu cây đặt trên bậu cửa sổ.
+~ windowsill, potted plant
 
-@f10_p1_03 p=1 d=2 t=dining u=TEST
-img: A man is wiping down a table in an empty café with a cloth.
-? _ | listening.photo_action |
-* He's cleaning a table.
-- He's setting down a tray.
-- He's ordering a drink.
-- He's arranging some chairs.
-= Anh ấy lau bàn.
-~ wipe, cloth
+@f10_p1_02 p=1 d=1 t=transportation u=TEST img=f10_p1_02.jpg
+img: A taxi is parked at the curb of a street lined with trees. A man is standing on the sidewalk next to it. Other cars are parked farther down the street.
+? _ | listening.photo_state |
+* A vehicle is parked by the curb.
+- A man is washing a taxi.
+- Some trees are being cut down.
+- Passengers are crossing the street.
+= Taxi đậu sát lề đường. Người đàn ông chỉ đứng, không rửa xe; không ai qua đường.
+~ curb, sidewalk
 
-@f10_p1_04 p=1 d=2 t=retail u=TEST
-img: A woman is examining a vase while holding it up to the light in a gift shop.
-? _ | listening.photo_action | related_object
-* She's looking closely at a vase.
-- She's wrapping a vase.
-- She's putting flowers in a vase.
-- She's paying for a vase.
-= Cô ấy giơ bình lên xem kỹ.
-~ examine, vase
-
-@f10_p1_05 p=1 d=3 t=outdoors u=TEST
-img: Picnic tables are arranged under a large tree in a park. Leaves cover the ground. No one is there.
+@f10_p1_03 p=1 d=2 t=dining u=TEST img=f10_p1_03.jpg
+img: A café has leather chairs around a low table with magazines on it. Shelves of products line the back wall. No one is in the café.
 ? _ | listening.photo_state | person_absent
-* Some tables have been placed under a tree.
-- People are having a picnic.
-- Leaves are being raked.
-- A tree is being trimmed.
-= Bàn đặt dưới gốc cây, không ai.
-~ picnic table, leaves
+* Some magazines have been left on a table.
+- A customer is reading a magazine.
+- A server is wiping a table.
+- Some chairs are being stacked.
+= Không có người → loại câu hành động. Tạp chí đã được để trên bàn.
+~ magazine, leather chair
 
-@f10_p1_06 p=1 d=3 t=manufacturing u=TEST
-img: A worker wearing goggles is operating a drill press in a workshop. Metal parts are lined up on a bench.
+@f10_p1_04 p=1 d=2 t=retail u=TEST img=f10_p1_04.jpg
+img: A gift shop on a street corner has a bright blue front with large windows. Goods are displayed in the windows, and the door is closed.
+? _ | listening.photo_state | person_absent
+* Some items are displayed in a shop window.
+- A shopkeeper is painting a storefront.
+- Some people are entering a shop.
+- A sign is being taken down.
+= Không có người. Hàng hóa được trưng bày ở cửa sổ (trạng thái).
+~ storefront, display
+
+@f10_p1_05 p=1 d=3 t=outdoors u=TEST img=f10_p1_05.jpg
+img: A wooden picnic table with benches stands on the grass near a road. Trees with fresh green leaves are behind it. No one is there.
+? _ | listening.photo_state | person_absent
+* A picnic table has been placed on the grass.
+- Some people are having a picnic.
+- Some grass is being mowed.
+- A bench is being repaired.
+= Không có người → loại câu hành động. Bàn picnic đặt trên bãi cỏ.
+~ picnic table, bench
+
+@f10_p1_06 p=1 d=3 t=manufacturing u=TEST img=f10_p1_06.jpg
+img: In a large workshop, a worker in overalls is standing beside a tall saw machine, cutting a long wooden beam. Lumber is stacked on the floor.
 ? _ | listening.photo_action | related_object
 * A worker is operating a machine.
-- A worker is taking off his goggles.
+- A worker is stacking some lumber.
 - A worker is sweeping the floor.
-- Some parts are being packed in boxes.
-= Công nhân vận hành máy khoan.
-~ goggles, operate
+- A machine is being delivered.
+= Công nhân đang vận hành máy cưa. Gỗ chất sẵn trên sàn, không ai đang xếp.
+~ operate, lumber
 
 // Part 2 — 25 question-response items
 @f10_p2_01 p=2 d=1 t=office u=TEST

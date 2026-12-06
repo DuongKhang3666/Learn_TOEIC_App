@@ -1,64 +1,64 @@
 // Full test 9 — Listening (Parts 1-4). TEST usage: never shown in practice.
 // Part 1 — 6 photographs
-@f9_p1_01 p=1 d=1 t=office u=TEST
-img: A man is pouring water from a jug into a glass at a meeting table. Papers are spread out in front of him.
-? _ | listening.photo_action |
-* He's pouring some water.
-- He's collecting some papers.
-- He's washing a glass.
-- He's setting up a table.
-= Anh ấy rót nước vào ly.
-~ jug, pour
-
-@f9_p1_02 p=1 d=1 t=outdoors u=TEST
-img: Bicycles are leaning against a stone wall in front of a café. The street is empty.
-? _ | listening.photo_state | person_absent
-* Some bicycles are propped against a wall.
-- Cyclists are riding down a street.
-- A wall is being repaired.
-- Tables are being set up outside.
-= Xe đạp dựa vào tường.
-~ prop, lean
-
-@f9_p1_03 p=1 d=2 t=retail u=TEST
-img: A woman is scanning items at a self-checkout machine in a supermarket.
-? _ | listening.photo_action |
-* She's scanning some items.
-- She's filling a shopping cart.
-- She's stocking a shelf.
-- She's handing money to a cashier.
-= Cô ấy quét hàng tại máy tự thanh toán.
-~ scan, self-checkout
-
-@f9_p1_04 p=1 d=2 t=transportation u=TEST
-img: Two workers in orange vests are directing traffic around a section of road that is being repaired.
+@f9_p1_01 p=1 d=1 t=office u=TEST img=f9_p1_01.jpg
+img: A woman in a jacket is typing on a laptop at a table. A glass of water is beside the laptop.
 ? _ | listening.photo_action | related_object
-* Some workers are directing traffic.
-- Some workers are painting a road.
-- Cars are parked along a road.
-- A road is being closed with a fence.
-= Công nhân điều tiết giao thông.
-~ direct, vest
+* She's working on a laptop.
+- She's drinking from a glass.
+- She's closing a laptop.
+- She's taking off her jacket.
+= Cô ấy đang gõ laptop. Ly nước có trong ảnh nhưng cô ấy không uống.
+~ laptop, glass
 
-@f9_p1_05 p=1 d=3 t=dining u=TEST
-img: Several cakes and pies are displayed in a glass case at a bakery. No one is behind the counter.
+@f9_p1_02 p=1 d=1 t=outdoors u=TEST img=f9_p1_02.jpg
+img: Two bicycles are leaning against a brick wall in a narrow alley. Some cars are parked in the background. No one is visible.
 ? _ | listening.photo_state | person_absent
-* Some baked goods are on display.
+* Some bicycles are leaning against a wall.
+- A man is locking a bicycle.
+- Some cars are being towed away.
+- A wall is being built.
+= Không có người. Xe đạp dựa vào tường gạch (trạng thái).
+~ lean against, alley
+
+@f9_p1_03 p=1 d=2 t=retail u=TEST img=f9_p1_03.jpg
+img: A row of self-checkout machines stands against a red wall in a store. A clock hangs on the wall above them. No customers are using them.
+? _ | listening.photo_state | person_absent
+* Some machines are lined up along a wall.
+- A customer is scanning some items.
+- A clock is being repaired.
+- A cashier is handing over a receipt.
+= Không có người → loại câu hành động. Các máy tự thanh toán xếp thành hàng dọc tường.
+~ self-checkout, line up
+
+@f9_p1_04 p=1 d=2 t=transportation u=TEST img=f9_p1_04.jpg
+img: Workers are laying paving stones on a street lined with shops. Piles of stones are on the ground beside them.
+? _ | listening.photo_action |
+* A street is being paved.
+- Some shops are being painted.
+- Some workers are directing traffic.
+- Cars are driving along a street.
+= Công nhân đang lát đá → bị động tiếp diễn "is being paved". Không có xe chạy hay người điều khiển giao thông.
+~ pave, paving stone
+
+@f9_p1_05 p=1 d=3 t=dining u=TEST img=f9_p1_05.jpg
+img: Rows of cakes and desserts with small labels are displayed on the shelves of a glass case at a bakery. No one is behind the counter.
+? _ | listening.photo_state | person_absent
+* Some desserts are arranged in a display case.
 - A baker is decorating a cake.
-- Customers are lining up.
-- Pies are being taken out of an oven.
-= Bánh trưng bày trong tủ kính.
-~ baked goods, case
+- Some labels are being printed.
+- A customer is pointing at a cake.
+= Không có người. Bánh được xếp trong tủ kính (trạng thái).
+~ dessert, label
 
-@f9_p1_06 p=1 d=3 t=office u=TEST
-img: A woman is kneeling to plug in a power cord under a desk. Cables run along the floor.
-? _ | listening.photo_action | related_object
-* She's reaching under a desk.
-- She's sweeping the floor.
-- She's moving a computer.
-- She's cutting a cable.
-= Cô ấy với tay dưới bàn cắm điện.
-~ power cord, kneel
+@f9_p1_06 p=1 d=3 t=office u=TEST img=f9_p1_06.jpg
+img: A large hall with a wooden floor is empty. A staircase leads up to a balcony, and a tall cabinet stands near the wall.
+? _ | listening.photo_state | person_absent
+* A staircase leads to an upper level.
+- A floor is being polished.
+- Some people are climbing the stairs.
+- Some furniture is being moved in.
+= Không có người → loại các câu hành động. Cầu thang dẫn lên tầng trên.
+~ staircase, upper level
 
 // Part 2 — 25 question-response items
 @f9_p2_01 p=2 d=1 t=office u=TEST

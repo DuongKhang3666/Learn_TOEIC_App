@@ -2,6 +2,48 @@
   "_comment": "Real Part 1 photos (weakness #2). One entry per group: the original file in originals/ (not committed), where it came from and its license. Only Pexels, Unsplash or CC0 photos. After adding an entry, add img=<group>.jpg to the group header in the .q file and rewrite the four statements to match the photo.",
   "photos": [
     {
+      "group": "f10_p1_01",
+      "file": "f10_p1_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Wicker_plant_and_big_window_(Unsplash).jpg",
+      "author": "Amanda Mocci amandamocci",
+      "license": "cc0"
+    },
+    {
+      "group": "f10_p1_02",
+      "file": "f10_p1_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Biota_St_SCIP_taxi_rank_Inala_P1040648.jpg",
+      "author": "John Robert McPherson",
+      "license": "cc0"
+    },
+    {
+      "group": "f10_p1_03",
+      "file": "f10_p1_03.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Seats_in_Cafe_%26_Laundrette,_East_Reach,_Taunton_2025-07-26.jpg",
+      "author": "Andy Li",
+      "license": "cc0"
+    },
+    {
+      "group": "f10_p1_04",
+      "file": "f10_p1_04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:National_Trust_Gift_Shop_Goodramgate_York_Jun25_02.jpg",
+      "author": "Malcolmxl5",
+      "license": "cc0"
+    },
+    {
+      "group": "f10_p1_05",
+      "file": "f10_p1_05.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Picnic_table_Hoveniersdreef_Heverlee.jpg",
+      "author": "Landolso",
+      "license": "cc0"
+    },
+    {
+      "group": "f10_p1_06",
+      "file": "f10_p1_06.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Islington_Railways_Workshop_Men_on_Machine(GN06173).jpg",
+      "author": "State Government Photographer",
+      "license": "cc0"
+    },
+    {
       "group": "f1_p1_01",
       "file": "f1_p1_01.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Apple-blogging-coder-36990.jpg",
@@ -335,6 +377,48 @@
       "file": "f8_p1_06.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Mechanic_repairing_car_engine.jpg",
       "author": "Bembety",
+      "license": "cc0"
+    },
+    {
+      "group": "f9_p1_01",
+      "file": "f9_p1_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Businesswoman_working_at_table_(Unsplash).jpg",
+      "author": "rawpixel.com rawpixel",
+      "license": "cc0"
+    },
+    {
+      "group": "f9_p1_02",
+      "file": "f9_p1_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bicycles_against_wall_in_23_Foster_St_car_park_(Unsplash).jpg",
+      "author": "Myles Tan mylestan",
+      "license": "cc0"
+    },
+    {
+      "group": "f9_p1_03",
+      "file": "f9_p1_03.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Self_checkout_station_(Ica_Supermarket).JPG",
+      "author": "Xanor",
+      "license": "cc0"
+    },
+    {
+      "group": "f9_p1_04",
+      "file": "f9_p1_04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Paving_in_Haikou_02.jpg",
+      "author": "Anna Frodesiak",
+      "license": "cc0"
+    },
+    {
+      "group": "f9_p1_05",
+      "file": "f9_p1_05.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Desserts_displayed_for_sale_in_Jacob%27s_Bakery_%2B_Cafe,_Gloucester_Place,_Brighton_2025-06-19.jpg",
+      "author": "Andy Li",
+      "license": "cc0"
+    },
+    {
+      "group": "f9_p1_06",
+      "file": "f9_p1_06.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%9D%D0%9C%D0%91_%2B.jpg",
+      "author": "AlexChirkin",
       "license": "cc0"
     }
   ]
