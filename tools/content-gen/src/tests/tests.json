@@ -57,6 +57,8 @@
   {"id": "writing_set14", "type": "WRITING", "title": "Đề Writing số 14", "durationSec": 3480, "items": ["wr_s14_q01", "wr_s14_q02", "wr_s14_q03", "wr_s14_q04", "wr_s14_q05", "wr_s14_q06", "wr_s14_q07", "wr_s14_q08"]},
   {"id": "speaking_set15", "type": "SPEAKING", "title": "Đề Speaking số 15", "durationSec": 1200, "items": ["sp_s15_q01", "sp_s15_q02", "sp_s15_q03", "sp_s15_q04", "sp_s15_q05", "sp_s15_q06", "sp_s15_q07", "sp_s15_q08", "sp_s15_q09", "sp_s15_q10", "sp_s15_q11"]},
   {"id": "writing_set15", "type": "WRITING", "title": "Đề Writing số 15", "durationSec": 3480, "items": ["wr_s15_q01", "wr_s15_q02", "wr_s15_q03", "wr_s15_q04", "wr_s15_q05", "wr_s15_q06", "wr_s15_q07", "wr_s15_q08"]},
+  {"id": "speaking_set16", "type": "SPEAKING", "title": "Đề Speaking số 16", "durationSec": 1200, "items": ["sp_s16_q01", "sp_s16_q02", "sp_s16_q03", "sp_s16_q04", "sp_s16_q05", "sp_s16_q06", "sp_s16_q07", "sp_s16_q08", "sp_s16_q09", "sp_s16_q10", "sp_s16_q11"]},
+  {"id": "writing_set16", "type": "WRITING", "title": "Đề Writing số 16", "durationSec": 3480, "items": ["wr_s16_q01", "wr_s16_q02", "wr_s16_q03", "wr_s16_q04", "wr_s16_q05", "wr_s16_q06", "wr_s16_q07", "wr_s16_q08"]},
   {"id": "full_test_1", "type": "FULL", "title": "Đề thi thử số 1 (200 câu)", "durationSec": 7200, "itemsPrefix": "f1_"},
   {"id": "full_test_2", "type": "FULL", "title": "Đề thi thử số 2 (200 câu)", "durationSec": 7200, "itemsPrefix": "f2_"}
 ]
