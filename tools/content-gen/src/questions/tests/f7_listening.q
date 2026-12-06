@@ -262,29 +262,29 @@ img: A woman is writing on a whiteboard while several people sit at desks facing
 = Hỏi lại ngân sách.
 
 // Part 3 — 13 conversations
-@f7_p3_01 p=3 d=2 t=office u=TEST
+@f7_p3_01 p=3 d=3 t=office u=TEST
 > M UK: Sophie, did you get the agenda for tomorrow's board meeting?
 > W CA: Not yet. Was it sent by e-mail?
 > M UK: Yes, this morning. Maybe it went into your spam folder.
 > W CA: Let me check. Oh, there it is. Thanks. I'll print copies for everyone.
-? What are the speakers discussing? | listening.main_idea |
-* A meeting agenda
-- A project budget
-- A client contract
-- A spam filter
-= Chương trình họp.
-? What does the man suggest? | listening.suggestion |
-* Checking a spam folder
-- Calling the board members
-- Rescheduling the meeting
-- Asking for a new copy
-= Kiểm tra thư rác.
-? What will the woman do? | listening.next_action |
-* Print some copies
-- Send an e-mail
-- Book a room
-- Call a manager
-= In bản sao.
+? What problem does the woman have? | listening.problem | word_repeat
+* She cannot find a document that was sent to her.
+- Her e-mail account is full.
+- She missed a board meeting this morning.
+- Her printer is not working.
+= Chưa thấy chương trình họp gửi qua e-mail. C lặp "board meeting", "this morning".
+? Why does the man mention a spam folder? | listening.reason |
+* To suggest where a message might be
+- To complain about junk e-mail
+- To explain why he sent the agenda late
+- To recommend a new e-mail program
+= "Maybe it went into your spam folder."
+? What will the woman most likely do next? | listening.next_action | wrong_speaker
+* Make copies of the agenda
+- Send the agenda to the man
+- Call the board members
+- Write tomorrow's agenda
+= "I'll print copies for everyone." B: người gửi là anh ấy.
 
 @f7_p3_02 p=3 d=2 t=retail u=TEST
 > W US: Hi, I'm looking for a gift for my coworker. She's retiring next week.
@@ -334,29 +334,29 @@ img: A woman is writing on a whiteboard while several people sit at desks facing
 - Buy a new ticket
 = Đi nhanh qua sảnh.
 
-@f7_p3_04 p=3 d=3 t=hr u=TEST
+@f7_p3_04 p=3 d=4 t=hr u=TEST
 > W AU: Hi, Ryan. I'm reviewing the schedule for next month, and I see you've requested a week off in the middle of our busiest period.
 > M US: Yes, my sister's wedding is in Spain. I booked the flights months ago.
 > W AU: I understand. Could you finish the inventory report before you leave?
 > M US: Of course. I'll have it done by the Friday before.
-? What is the woman reviewing? | listening.detail |
-* A work schedule
-- A travel itinerary
-- A wedding invitation
-- A budget report
-= Lịch làm việc.
-? Why did the man request time off? | listening.reason |
-* To attend a family event
-- To take a training course
-- To move to a new home
-- To visit a doctor
-= Đám cưới chị/em gái.
-? What does the woman ask the man to do? | listening.request |
-* Complete a report
-- Change his flight
-- Find a replacement
-- Work on a weekend
-= Hoàn thành báo cáo tồn kho.
+? What concern does the woman raise? | listening.problem |
+* The man's absence would be at a demanding time.
+- The man has not finished a report.
+- The man booked the wrong flights.
+- The man has used all of his vacation days.
+= Xin nghỉ đúng giai đoạn bận nhất.
+? Why does the man say, "I booked the flights months ago"? | listening.implied_meaning | implied_meaning
+* To indicate that his plans are hard to change
+- To complain about the price of tickets
+- To ask for help booking a hotel
+- To explain why he forgot to tell her
+= Ý: kế hoạch đã cố định, khó dời.
+? What does the man agree to do? | listening.next_action | time_shift
+* Finish a task before his trip
+- Return from Spain early
+- Work on the Friday after the wedding
+- Change the date of his vacation
+= Hoàn thành báo cáo tồn kho trước thứ Sáu trước khi đi.
 
 @f7_p3_05 p=3 d=3 t=dining u=TEST
 > M UK: Hi, I'm calling from Morgan & Lee Law Firm. We'd like to order lunch for a meeting tomorrow.
@@ -406,29 +406,29 @@ img: A woman is writing on a whiteboard while several people sit at desks facing
 - The app will be removed.
 = Bản cập nhật sẵn sàng.
 
-@f7_p3_07 p=3 d=3 t=construction u=TEST
+@f7_p3_07 p=3 d=4 t=construction u=TEST
 > M AU: Ms. Kim, this is Harold from Summit Roofing. We were planning to replace your roof on Wednesday, but heavy rain is expected.
 > W UK: I see. When can you do it instead?
 > M AU: The forecast is clear for Friday and Saturday. Would either day work?
 > W UK: Saturday is better. I'll be home all day.
 ? Why is the man calling? | listening.purpose |
-* To reschedule some work
-- To request a payment
-- To offer a discount
-- To report damage
-= Đổi lịch thay mái.
-? Why will the work not happen on Wednesday? | listening.reason |
-* Bad weather is expected.
-- Materials have not arrived.
-- A worker is sick.
-- The woman is away.
-= Dự báo mưa lớn.
-? When will the work most likely take place? | listening.detail |
-* On Saturday
-- On Wednesday
-- On Thursday
-- On Friday
-= Chọn thứ Bảy.
+* To change the date of a home repair
+- To report storm damage to a roof
+- To ask for payment in advance
+- To recommend a different roofing material
+= Đổi lịch thay mái vì trời mưa.
+? What does the man say about Friday and Saturday? | listening.detail | word_repeat
+* The weather should be good.
+- His crew is fully booked.
+- Heavy rain is expected.
+- Ms. Kim will be away.
+= "The forecast is clear for Friday and Saturday." C là thứ Tư.
+? Why does the woman prefer Saturday? | listening.reason |
+* She will be at home.
+- It costs less on weekends.
+- Friday is a holiday.
+- The rain will stop on Saturday.
+= "I'll be home all day."
 
 @f7_p3_08 p=3 d=4 t=office u=TEST
 g: Office Supply Order
@@ -490,24 +490,24 @@ g| Folders | 30
 > W US: I think so. People could see the items and plan their bids in advance.
 > W UK: Good idea. Jenna, can you take photos of the items this week?
 > W US: Sure. I'll start tomorrow.
-? What event are the speakers discussing? | listening.main_idea |
-* A charity auction
-- A trade fair
-- A sports event
-- A product launch
-= Đấu giá từ thiện.
-? What does the man suggest? | listening.suggestion |
-* Showing items online
-- Asking for more donations
-- Moving the event
-- Selling tickets
-= Trưng bày trực tuyến.
-? What will Jenna do? | listening.next_action |
-* Photograph the items
-- Contact donors
-- Design a website
-- Print a catalog
-= Chụp ảnh các món.
+? What are the speakers mainly discussing? | listening.main_idea | word_repeat
+* Preparations for a fund-raising event
+- How to take better photographs
+- Donating items to a museum
+- Building a Web site for a store
+= Đấu giá từ thiện tháng sau.
+? According to the second woman, what is an advantage of the man's idea? | listening.reason | wrong_speaker
+* People could decide what to bid on ahead of time.
+- More items would be donated.
+- The auction could be held online only.
+- Fewer volunteers would be needed.
+= "People could see the items and plan their bids in advance."
+? What will Jenna begin doing tomorrow? | listening.next_action | time_shift
+* Taking pictures of donated items
+- Posting items online
+- Collecting more donations
+- Holding the auction
+= "can you take photos of the items this week?" — "I'll start tomorrow."
 
 @f7_p3_11 p=3 d=4 t=transportation u=TEST
 g: Train Departures — Platform Information
@@ -610,26 +610,26 @@ g| Brighton | 9
 - Medical devices
 = Vitamin và thực phẩm bổ sung.
 
-@f7_p4_02 p=4 d=2 t=office u=TEST
+@f7_p4_02 p=4 d=3 t=office u=TEST
 > M US: Hi, Janet, this is Phil from accounting. I'm looking at your expense report for the Boston trip. Everything looks fine, but you forgot to attach the receipt for your hotel. Could you scan it and e-mail it to me by Wednesday? Then I can process your reimbursement this week.
-? What is the message about? | listening.main_idea |
-* An expense report
-- A hotel reservation
-- A business trip schedule
-- A new accounting system
-= Báo cáo chi phí.
-? What is missing? | listening.problem |
-* A receipt
-- A signature
-- A plane ticket
-- A form
-= Biên lai khách sạn.
+? Who most likely is the speaker? | listening.speaker_identity | word_repeat
+* An accounting employee
+- A hotel receptionist
+- A travel agent
+- Janet's manager in Boston
+= "Phil from accounting".
+? What problem does the speaker mention? | listening.problem | word_repeat
+* A document was not included.
+- A hotel bill was too high.
+- A trip was canceled.
+- The report was sent to the wrong person.
+= Quên đính kèm biên lai khách sạn.
 ? What will the speaker do after receiving the document? | listening.next_action |
-* Process a payment
-- Book a hotel
-- Call the hotel
-- Meet with Janet
-= Xử lý hoàn tiền.
+* Pay the listener back for expenses
+- Book a hotel in Boston
+- Send Janet a new form
+- Meet with Janet on Wednesday
+= "process your reimbursement this week". D lặp "Wednesday".
 
 @f7_p4_03 p=4 d=3 t=transportation u=TEST
 > W UK: Good afternoon, passengers. This is your captain. We'll be landing in Dublin in about twenty minutes. The weather there is rainy, with a temperature of nine degrees. Flight attendants will now be collecting any remaining trash. Please make sure your seat belt is fastened and your tray table is in the upright position.
@@ -673,26 +673,26 @@ g| Brighton | 9
 - The room is small.
 = Giới hạn 20 người.
 
-@f7_p4_05 p=4 d=3 t=media u=TEST
+@f7_p4_05 p=4 d=4 t=media u=TEST
 > W US: Welcome back to Tech Talk. Today's guest is Raj Malhotra, founder of SmartHome Solutions. His company makes devices that let people control their lights, heating, and security systems with their phones. Last year, the company's sales grew by forty percent. Raj will tell us about his latest product and give advice for new entrepreneurs.
-? Who is Raj Malhotra? | listening.detail |
-* A company founder
-- A radio host
-- A security guard
-- An electrician
-= Nhà sáng lập công ty.
-? What does Mr. Malhotra's company make? | listening.detail |
-* Home control devices
-- Mobile phones
-- Lighting fixtures
-- Heating systems
-= Thiết bị điều khiển nhà thông minh.
-? What happened last year? | listening.detail |
-* Sales increased.
-- A new office opened.
-- A product was recalled.
-- The company was sold.
-= Doanh số tăng 40%.
+? Who is Raj Malhotra? | listening.detail | word_repeat
+* A person who started a business
+- The host of Tech Talk
+- A home security expert
+- A phone designer
+= "founder of SmartHome Solutions".
+? What do the company's products allow people to do? | listening.detail | word_repeat
+* Operate household systems remotely
+- Make cheaper phone calls
+- Install their own lights
+- Monitor their energy bills
+= Điều khiển đèn, sưởi, an ninh bằng điện thoại.
+? What will Mr. Malhotra do on the program? | listening.next_action |
+* Offer advice to people starting businesses
+- Announce an increase in sales
+- Demonstrate a security system
+- Take calls from listeners
+= "give advice for new entrepreneurs" và giới thiệu sản phẩm mới.
 
 @f7_p4_06 p=4 d=3 t=finance u=TEST
 > M CA: Hello, Ms. Davis. This is Andrew from First City Bank. I'm calling about your mortgage application. We've reviewed your documents, and I'm happy to tell you it's been approved. We'd like to schedule a meeting to sign the final paperwork. Please call me back at 555-0198 to choose a time that works for you.
@@ -745,23 +745,23 @@ g| 3:00 | Networking Reception
 @f7_p4_08 p=4 d=4 t=manufacturing u=TEST
 > M UK: Good afternoon, team. I have an update on the new production line. The installation is almost complete, and testing will begin on Monday. During testing, the line will run at half speed. We'll need volunteers to work overtime on Saturday to help with the final setup. If you're interested, please let your supervisor know by Thursday.
 ? What is the speaker mainly discussing? | listening.main_idea |
-* A new production line
-- A factory closing
-- A safety inspection
-- A new product
-= Dây chuyền sản xuất mới.
-? What will happen on Monday? | listening.detail |
-* Testing will start.
-- A new shift will begin.
-- Workers will be trained.
-- A client will visit.
-= Bắt đầu chạy thử.
-? What does the speaker ask for? | listening.request |
-* Volunteers for extra work
-- Ideas for improvement
-- A list of supplies
-- Feedback on a schedule
-= Tình nguyện làm thêm giờ.
+* Progress on new equipment
+- A change to shift times
+- A factory inspection
+- Results of a product test
+= Cập nhật lắp đặt dây chuyền mới.
+? What does the speaker say about the testing period? | listening.detail | word_repeat
+* The line will not operate at full speed.
+- It will begin on Saturday.
+- It will require new supervisors.
+- Workers will be paid double.
+= "the line will run at half speed". B lặp "Saturday" — ngày làm thêm.
+? What should interested listeners do by Thursday? | listening.request | time_shift
+* Inform their supervisors
+- Work overtime
+- Complete the installation
+- Start testing the line
+= "let your supervisor know by Thursday".
 
 @f7_p4_09 p=4 d=4 t=travel u=TEST
 > W CA: Thank you for calling Horizon Travel. Our offices are currently closed. Our business hours are Monday through Friday, nine A.M. to six P.M. If you're calling about a booking for travel within the next forty-eight hours, please press 1 to reach our emergency line. For all other questions, please visit our website or leave a message after the tone.

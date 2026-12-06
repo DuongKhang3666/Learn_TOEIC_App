@@ -623,7 +623,7 @@ g| 10:00 A.M. | 10:40 A.M.
 - The listener's order will be canceled.
 - A sale will begin.
 = "We expect a new shipment on Thursday."
-? What does the speaker suggest the listener do if she cannot wait? | listening.suggestion | word_repeat
+? What does the speaker suggest if the listener cannot wait? | listening.suggestion | word_repeat
 * Choose a comparable product
 - Order Ocean Blue online
 - Visit another hardware store

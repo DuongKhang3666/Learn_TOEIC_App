@@ -19,24 +19,24 @@ The visitor parking lot will be closed on Saturday, August 9, while new lines ar
 - At a nearby mall
 = Đỗ miễn phí trên phố Elm.
 
-@f7_p7_02 p=7 d=2 t=office u=TEST
+@f7_p7_02 p=7 d=3 t=office u=TEST
 # text_message | Text message chain
 Ben Tracy [3:20 P.M.]: Hi Ana, the client from Hanson Foods just arrived early for the 4 o'clock meeting.
 Ana Reyes [3:21 P.M.]: Oh! I'm still at the bank. I'll be back in 15 minutes.
 Ben Tracy [3:22 P.M.]: No worries. I'll offer him some coffee and show him the new product samples.
 Ana Reyes [3:23 P.M.]: Perfect, thanks.
-? Why does Mr. Tracy contact Ms. Reyes? | reading.purpose |
-* A visitor arrived earlier than expected.
-- A meeting was canceled.
-- Some samples are missing.
-- A client wants coffee.
-= Khách đến sớm.
-? What will Mr. Tracy most likely do next? | reading.next_action |
-* Entertain the client
-- Go to the bank
-- Cancel the meeting
-- Prepare a contract
-= Mời cà phê, cho xem mẫu.
+? Why does Mr. Tracy contact Ms. Reyes? | reading.purpose | word_repeat
+* A guest came before the scheduled time.
+- A 4 o'clock meeting was moved.
+- He needs money from the bank.
+- Some product samples have not arrived.
+= Khách đến sớm cho cuộc họp 4 giờ.
+? What is suggested about Ms. Reyes? | reading.inference | inference
+* She expects to return before the meeting begins.
+- She forgot about the meeting.
+- She works at a bank.
+- She will meet the client at the bank.
+= 3:21 + 15 phút ≈ 3:36, trước 4 giờ.
 
 @f7_p7_03 p=7 d=2 t=retail u=TEST
 # advertisement | Advertisement
@@ -90,7 +90,7 @@ Design Director
 - Design samples
 = Giấy tờ có ảnh.
 
-@f7_p7_05 p=7 d=3 t=events u=TEST
+@f7_p7_05 p=7 d=4 t=events u=TEST
 # form | Registration Form
 Hillside Marathon — Registration
 Name: Carla Diaz
@@ -100,24 +100,24 @@ Emergency contact: Luis Diaz, 555-0181
 Registration fee: $45 (includes T-shirt and finisher's medal)
 Early registration discount (before May 1): −$10
 Amount paid: $35
-? Which race will Ms. Diaz participate in? | reading.detail |
-* The half marathon
+? Which race will Ms. Diaz run? | reading.detail | word_repeat
+* A 21-kilometer race
 - The full marathon
-- A 5 km race
-- A relay race
-= Bán marathon.
-? What is included in the registration fee? | reading.detail |
-* A shirt
-- Transportation
-- A meal
-- Running shoes
-= Áo phông và huy chương.
-? What can be inferred about Ms. Diaz? | reading.inference |
-* She registered before May 1.
-- She has run this race before.
-- She is a professional runner.
+- A 10-kilometer race
+- A 45-kilometer race
+= Half Marathon (21 km). D lặp số 45 (phí).
+? What is NOT included in the registration fee? | reading.detail | not_mentioned
+* A meal
+- A T-shirt
+- A medal
+- Race entry
+= "includes T-shirt and finisher's medal".
+? What can be inferred about Ms. Diaz? | reading.inference | inference
+* She signed up before May.
 - She will run with Luis Diaz.
-= Được giảm giá đăng ký sớm.
+- She paid the full registration fee.
+- She ordered a large T-shirt.
+= Được giảm $10 cho đăng ký trước 1/5.
 
 @f7_p7_06 p=7 d=3 t=finance u=TEST
 # article | Business Brief
@@ -170,7 +170,7 @@ I stayed at the Parkside Hotel for a conference. The location is excellent — i
 - Booked a taxi
 = In slide miễn phí.
 
-@f7_p7_08 p=7 d=4 t=manufacturing u=TEST
+@f7_p7_08 p=7 d=5 t=manufacturing u=TEST
 # article | Industry News
 Carver Plastics Goes Green
 
@@ -179,30 +179,30 @@ Carver Plastics, a manufacturer of food containers, announced yesterday that it 
 The company has invested $5 million in new equipment that can clean and process used plastic. — [2] — According to CEO Lisa Carver, the change will reduce the company's carbon emissions by nearly 30 percent.
 
 Several large supermarket chains have already expressed interest in the new products. — [3] — Carver Plastics also plans to open a recycling collection center in town next spring. — [4] —
-? What is the article mainly about? | reading.main_idea |
-* A company's environmental plan
-- A new supermarket chain
-- A company's financial losses
-- A change in leadership
-= Chuyển sang nhựa tái chế.
-? What has the company invested in? | reading.detail |
-* New machinery
-- A new factory building
-- Advertising
-- Employee training
-= Thiết bị mới.
-? What is indicated about supermarket chains? | reading.inference |
-* They may buy the new products.
-- They will stop using plastic.
-- They have invested in the company.
-- They are opening recycling centers.
-= Đã bày tỏ quan tâm.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Residents will be able to drop off plastic bottles and containers there." | reading.sentence_insertion |
+? What is the article mainly about? | reading.main_idea | word_repeat
+* A manufacturer's plan to use reused materials
+- A supermarket's new recycling program
+- A company's change of chief executive
+- The opening of a new plastics factory
+= Chuyển sang 100% nhựa tái chế.
+? According to Ms. Carver, what will be a result of the change? | reading.detail |
+* Lower emissions
+- Higher prices
+- More jobs
+- Faster production
+= Giảm khí thải gần 30%.
+? What is indicated about supermarket chains? | reading.inference | word_repeat
+* Some may become customers.
+- They will open collection centers.
+- They have invested $5 million.
+- They will stop selling plastic containers.
+= "expressed interest in the new products". B, C lặp chi tiết của Carver Plastics.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Residents will be able to drop off plastic bottles and containers there." | reading.insertion | sentence_insert
 * [4]
 - [1]
 - [2]
 - [3]
-= Nói về trung tâm thu gom → sau câu cuối.
+= "there" chỉ "recycling collection center" ngay trước [4].
 
 @f7_p7_09 p=7 d=4 t=office u=TEST
 # email | To: All Employees | From: Diane Ward | Date: March 3 | Subject: New coffee machines
@@ -317,7 +317,7 @@ Oliver Grant
 - The class requires a camera.
 = Lớp gốm đã bao gồm vật liệu.
 
-@f7_p7_12 p=7 d=4 t=office u=TEST
+@f7_p7_12 p=7 d=5 t=office u=TEST
 # notice | Office Notice
 Printer Use Policy — Effective October 1
 • Color printing must be approved by a department manager.
@@ -333,35 +333,35 @@ I need to print 150 copies of a two-page color brochure for a client meeting on 
 Thanks,
 Grace Lin
 ? What is the purpose of the notice? | reading.purpose |
-* To explain printing rules
-- To announce a new printer
-- To introduce IT staff
-- To request supplies
-= Quy định in ấn.
-? What has Ms. Lin already done? | reading.cross_reference |
-* Received approval for color printing
-- Sent the job to the copy center
-- Printed the brochures
-- Contacted the client
+* To explain new rules for office printing
+- To announce the opening of a copy center
+- To introduce a new IT employee
+- To request that staff stop printing in color
+= Quy định dùng máy in từ 1/10. D sai: in màu vẫn được nếu có duyệt.
+? What has Ms. Lin already done? | reading.cross_reference | cross_reference
+* Met one requirement of the policy
+- Sent her job to the copy center
+- Printed a sample brochure
+- Called IT at extension 300
 = Quản lý đã duyệt in màu.
-? Where should Ms. Lin's print job most likely be sent? | reading.cross_reference |
-* To the copy center
+? Where should Ms. Lin's print job most likely be sent? | reading.cross_reference | cross_reference
+* To the ground floor
 - To the printer on her floor
-- To an outside print shop
 - To the IT department
-= 300 trang > 100 → trung tâm sao chụp.
-? What is suggested about Mr. Evans? | reading.inference |
-* He is a department manager.
+- To the client's office
+= 150 bản × 2 trang = 300 trang > 100 → trung tâm sao chụp tầng trệt.
+? What is suggested about Mr. Evans? | reading.inference | inference
+* He manages a department.
 - He works in IT.
-- He is a client.
-- He runs the copy center.
-= Người duyệt in màu là quản lý phòng.
-? When is the client meeting? | reading.detail |
-* On Thursday
-- On October 1
-- On October 6
-- On Monday
-= Cuộc họp thứ Năm.
+- He is the client.
+- He operates the copy center.
+= Chỉ quản lý phòng mới được duyệt in màu.
+? What is true about Ms. Lin's request? | reading.cross_reference | word_repeat
+* It was made after the policy took effect.
+- It was made before October 1.
+- It is for a meeting on October 6.
+- It is for black-and-white copies.
+= Gửi 6/10, sau ngày áp dụng 1/10. C lặp "October 6" (ngày gửi e-mail).
 
 @f7_p7_13 p=7 d=5 t=travel u=TEST
 # advertisement | Advertisement
