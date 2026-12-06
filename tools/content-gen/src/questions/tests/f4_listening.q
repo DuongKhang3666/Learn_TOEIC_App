@@ -86,9 +86,9 @@ img: A group of people are seated around a conference table. One woman is standi
 = Hỏi What time → giờ.
 
 @f4_p2_04 p=2 d=1 t=office u=TEST
-> M AU: Is this your umbrella?
+> M AU: Is this green umbrella by the door yours?
 ? _ | listening.yes_no |
-* No, mine is black.
+* No, mine is the black one.
 - It's raining heavily.
 - Yes, I'll bring it.
 = Trả lời Yes/No + giải thích.
@@ -134,11 +134,11 @@ img: A group of people are seated around a conference table. One woman is standi
 = Hỏi When → thời gian (đã dời sang tháng Năm).
 
 @f4_p2_10 p=2 d=2 t=retail u=TEST
-> M AU: Do you have this shirt in a larger size?
+> M AU: Do you carry these hiking boots in a size eleven?
 ? _ | listening.yes_no |
 * Let me check in the back.
-- It's a nice color.
-- Yes, it's on the shelf above.
+- They're good for walking.
+- Yes, I hiked there last year.
 = Trả lời gián tiếp: để kiểm tra kho.
 
 @f4_p2_11 p=2 d=2 t=transportation u=TEST
@@ -182,7 +182,7 @@ img: A group of people are seated around a conference table. One woman is standi
 = Hỏi Which → chỉ định cái nào.
 
 @f4_p2_16 p=2 d=3 t=office u=TEST
-> M AU: You've met our new director, haven't you?
+> M AU: You've already met the new finance director, haven't you?
 ? _ | listening.tag_question |
 * Not yet, but I'm looking forward to it.
 - A new direction for the company.
@@ -206,10 +206,10 @@ img: A group of people are seated around a conference table. One woman is standi
 = Hỏi What → nguyên nhân.
 
 @f4_p2_19 p=2 d=3 t=office u=TEST
-> W UK: Would you mind closing the window?
+> W UK: Would you mind closing the blinds in the meeting room?
 ? _ | listening.request |
 * Not at all.
-- It's a nice view.
+- The meeting went well.
 - Yes, it's closed on Sundays.
 = "Would you mind…?" → "Not at all" = sẵn lòng.
 
