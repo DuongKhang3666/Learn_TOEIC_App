@@ -1,0 +1,812 @@
+// Full test 7 — Listening (Parts 1-4). TEST usage: never shown in practice.
+// Part 1 — 6 photographs
+@f7_p1_01 p=1 d=1 t=office u=TEST
+img: A man is adjusting the height of an office chair at his desk. A computer monitor is turned on.
+? _ | listening.photo_action |
+* He's adjusting a chair.
+- He's turning off a monitor.
+- He's carrying a desk.
+- He's cleaning a keyboard.
+= Anh ấy chỉnh độ cao ghế.
+~ adjust, monitor
+
+@f7_p1_02 p=1 d=1 t=outdoors u=TEST
+img: Umbrellas and lounge chairs are lined up on a sandy beach. There are no people.
+? _ | listening.photo_state | person_absent
+* Some beach chairs have been set up.
+- People are swimming in the sea.
+- Umbrellas are being folded.
+- A lifeguard is watching the water.
+= Ghế và ô đã được bày, không có người.
+~ lounge chair, umbrella
+
+@f7_p1_03 p=1 d=2 t=retail u=TEST
+img: A store clerk is stacking cans of soup on a supermarket shelf.
+? _ | listening.photo_action |
+* A worker is arranging some products.
+- A worker is opening a can.
+- A customer is pushing a cart.
+- A worker is mopping the floor.
+= Nhân viên xếp lon súp lên kệ.
+~ stack, shelf
+
+@f7_p1_04 p=1 d=2 t=dining u=TEST
+img: A woman is pouring coffee from a pot into a cup at a café counter. Pastries are displayed in a glass case.
+? _ | listening.photo_action | related_object
+* She's filling a cup.
+- She's eating a pastry.
+- She's washing a coffee pot.
+- She's opening a glass case.
+= Cô ấy rót cà phê vào tách.
+~ pour, pastry
+
+@f7_p1_05 p=1 d=3 t=transportation u=TEST
+img: An airplane is parked at a gate. Luggage carts are lined up beside it, and no workers are visible.
+? _ | listening.photo_state | person_absent
+* Some carts have been placed near an aircraft.
+- Bags are being loaded onto a plane.
+- Passengers are boarding an airplane.
+- A plane is taking off.
+= Xe chở hành lý đặt cạnh máy bay, không ai.
+~ aircraft, cart
+
+@f7_p1_06 p=1 d=3 t=office u=TEST
+img: A woman is writing on a whiteboard while several people sit at desks facing her.
+? _ | listening.photo_action | related_object
+* A woman is writing on a board.
+- People are leaving a classroom.
+- A woman is erasing a whiteboard.
+- Some desks are being moved.
+= Cô ấy viết lên bảng.
+~ whiteboard, face
+
+// Part 2 — 25 question-response items
+@f7_p2_01 p=2 d=1 t=office u=TEST
+> W UK: Where's the spare key to the supply closet?
+? _ | listening.wh_question | wrong_wh
+* Ask the receptionist.
+- About twenty boxes.
+- It closes at six.
+= Trả lời gián tiếp nơi có chìa khóa.
+
+@f7_p2_02 p=2 d=1 t=hr u=TEST
+> M CA: Who's leading the orientation for the summer interns?
+? _ | listening.wh_question | wrong_wh
+* Ms. Carter from HR.
+- Next Monday at nine.
+- About six students.
+= Hỏi Who → người.
+
+@f7_p2_03 p=2 d=1 t=travel u=TEST
+> W AU: When does the last ferry leave for the island?
+? _ | listening.wh_question | wrong_wh
+* At nine fifteen tonight.
+- From pier three.
+- It's twelve dollars.
+= Hỏi When → giờ.
+
+@f7_p2_04 p=2 d=1 t=dining u=TEST
+> M UK: Is the salmon dish very spicy?
+? _ | listening.yes_no |
+* No, it's quite mild.
+- Yes, I'd like salmon.
+- It's on the second page.
+= Trả lời Yes/No + giải thích.
+
+@f7_p2_05 p=2 d=2 t=finance u=TEST
+> W CA: Why is the accounting office so busy this week?
+? _ | listening.wh_question | wrong_wh
+* It's the end of the fiscal year.
+- On the fourth floor.
+- About ten accountants.
+= Hỏi Why → lý do.
+
+@f7_p2_06 p=2 d=2 t=office u=TEST
+> M AU: How long will the network be down tonight?
+? _ | listening.wh_question | wrong_wh
+* Only about an hour.
+- After the staff leave.
+- It's a fast network.
+= Hỏi How long → khoảng thời gian.
+
+@f7_p2_07 p=2 d=2 t=retail u=TEST
+> W US: Would you like a paper or plastic bag for your groceries?
+? _ | listening.choice |
+* Paper, please.
+- Yes, I would.
+- At the checkout.
+= Chọn một.
+
+@f7_p2_08 p=2 d=2 t=events u=TEST
+> M CA: The band for the reception just canceled.
+? _ | listening.statement |
+* Let's call the agency for another one.
+- The reception desk is busy.
+- They played very well.
+= Phản hồi bằng giải pháp.
+
+@f7_p2_09 p=2 d=2 t=marketing u=TEST
+> W UK: What did you think of the new billboard design?
+? _ | listening.wh_question | wrong_wh
+* The colors are too dark.
+- On Highway 5.
+- It cost a lot.
+= Hỏi ý kiến → nhận xét.
+
+@f7_p2_10 p=2 d=2 t=technology u=TEST
+> M UK: Can you help me set up the projector in Room 4?
+? _ | listening.request |
+* I'll be there in five minutes.
+- It was projected last year.
+- Room 4 is on the left.
+= Đồng ý giúp.
+
+@f7_p2_11 p=2 d=2 t=hr u=TEST
+> W AU: Which candidate did the panel select?
+? _ | listening.wh_question | wrong_wh
+* The one from Chicago.
+- After a long discussion.
+- In the board room.
+= Hỏi Which → người được chọn.
+
+@f7_p2_12 p=2 d=3 t=office u=TEST
+> M CA: Didn't Rebecca order more printer cartridges last week?
+? _ | listening.negative_question |
+* They haven't arrived yet.
+- Black and white, please.
+- Last week was busy.
+= Trả lời gián tiếp.
+
+@f7_p2_13 p=2 d=3 t=transportation u=TEST
+> W US: How often does the airport shuttle run?
+? _ | listening.wh_question | wrong_wh
+* Every twenty minutes.
+- From terminal B.
+- It's free for guests.
+= Hỏi How often → tần suất.
+
+@f7_p2_14 p=2 d=3 t=office u=TEST
+> M AU: Why don't we move the team meeting to the morning?
+? _ | listening.suggestion |
+* Mornings are better for me too.
+- Because the team is small.
+- The meeting was useful.
+= Đồng ý đề nghị.
+
+@f7_p2_15 p=2 d=3 t=finance u=TEST
+> W CA: Who approved this travel expense?
+? _ | listening.wh_question | wrong_wh
+* The department head did.
+- About three hundred dollars.
+- A trip to Seattle.
+= Hỏi Who → người duyệt.
+
+@f7_p2_16 p=2 d=3 t=retail u=TEST
+> M UK: These shoes come in other colors, don't they?
+? _ | listening.tag_question |
+* Only brown and black.
+- They're very comfortable.
+- Size nine, please.
+= Trả lời về màu sắc.
+
+@f7_p2_17 p=2 d=3 t=travel u=TEST
+> W UK: Do you want a window seat or an aisle seat on the flight?
+? _ | listening.choice |
+* Whichever is available.
+- It's a long flight.
+- Yes, I'd like that.
+= Chọn cái nào cũng được.
+
+@f7_p2_18 p=2 d=3 t=manufacturing u=TEST
+> M CA: What's the delivery date for the steel order?
+? _ | listening.wh_question | wrong_wh
+* It should arrive on the twelfth.
+- It's high-quality steel.
+- To the main factory.
+= Hỏi ngày giao.
+
+@f7_p2_19 p=2 d=3 t=office u=TEST
+> W AU: Would you mind proofreading my sales proposal?
+? _ | listening.request |
+* I'd be happy to.
+- The sale ends today.
+- It was proven wrong.
+= Đồng ý giúp.
+
+@f7_p2_20 p=2 d=4 t=hr u=TEST
+> M UK: Why hasn't the job posting gone online yet?
+? _ | listening.wh_question | indirect
+* The salary hasn't been finalized.
+- On our company website.
+- About twenty applicants.
+= Lý do gián tiếp.
+
+@f7_p2_21 p=2 d=4 t=events u=TEST
+> W US: The convention center is fully booked in March.
+? _ | listening.statement |
+* What about April?
+- It's a large center.
+- I booked a flight.
+= Phản hồi bằng câu hỏi thay thế.
+
+@f7_p2_22 p=2 d=4 t=office u=TEST
+> M AU: Hasn't the new software been installed on every computer?
+? _ | listening.negative_question | indirect
+* IT will finish the second floor tomorrow.
+- It's very useful software.
+- Every Monday morning.
+= Gián tiếp: chưa xong.
+
+@f7_p2_23 p=2 d=4 t=marketing u=TEST
+> W CA: When are the survey results due?
+? _ | listening.wh_question | indirect
+* The deadline was extended.
+- Over five hundred people.
+- They were positive.
+= Gián tiếp: hạn đã được gia hạn.
+
+@f7_p2_24 p=2 d=4 t=retail u=TEST
+> M CA: Are you open on public holidays?
+? _ | listening.yes_no | indirect
+* Our hours are posted on the door.
+- It's a public park.
+- Yes, I opened it.
+= Gián tiếp: xem giờ trên cửa.
+
+@f7_p2_25 p=2 d=4 t=office u=TEST
+> W UK: Let's hire a caterer for the client lunch.
+? _ | listening.suggestion |
+* Is there enough in the budget?
+- I had lunch already.
+- The client is from Tokyo.
+= Hỏi lại ngân sách.
+
+// Part 3 — 13 conversations
+@f7_p3_01 p=3 d=2 t=office u=TEST
+> M UK: Sophie, did you get the agenda for tomorrow's board meeting?
+> W CA: Not yet. Was it sent by e-mail?
+> M UK: Yes, this morning. Maybe it went into your spam folder.
+> W CA: Let me check. Oh, there it is. Thanks. I'll print copies for everyone.
+? What are the speakers discussing? | listening.main_idea |
+* A meeting agenda
+- A project budget
+- A client contract
+- A spam filter
+= Chương trình họp.
+? What does the man suggest? | listening.suggestion |
+* Checking a spam folder
+- Calling the board members
+- Rescheduling the meeting
+- Asking for a new copy
+= Kiểm tra thư rác.
+? What will the woman do? | listening.next_action |
+* Print some copies
+- Send an e-mail
+- Book a room
+- Call a manager
+= In bản sao.
+
+@f7_p3_02 p=3 d=2 t=retail u=TEST
+> W US: Hi, I'm looking for a gift for my coworker. She's retiring next week.
+> M AU: How about this photo album? You can add a message on the cover.
+> W US: That's nice. How long does it take to add the message?
+> M AU: About two days. We'll call you when it's ready.
+? Why is the woman buying a gift? | listening.reason |
+* A coworker is retiring.
+- A friend is getting married.
+- A client signed a contract.
+- Her manager has a birthday.
+= Đồng nghiệp nghỉ hưu.
+? What does the man suggest? | listening.suggestion |
+* A photo album
+- A gift card
+- A watch
+- Flowers
+= Album ảnh.
+? What will the store do? | listening.next_action |
+* Call the woman
+- Deliver the album
+- Wrap the gift
+- Give a discount
+= Gọi khi xong.
+
+@f7_p3_03 p=3 d=2 t=travel u=TEST
+> M CA: Excuse me, I'm supposed to meet a tour group here at nine for the city bus tour.
+> W UK: Oh, I'm sorry. The tour left from the north entrance today because of construction here.
+> M CA: Really? Is it too late to catch it?
+> W UK: It leaves in five minutes. If you hurry, you'll make it. Go straight through the lobby.
+? Why is the man at the location? | listening.purpose |
+* To join a tour
+- To buy a ticket
+- To meet a client
+- To catch a train
+= Gặp đoàn tham quan.
+? Why was the meeting place changed? | listening.reason |
+* There is construction.
+- The weather is bad.
+- The bus is too large.
+- The guide is late.
+= Thi công.
+? What does the woman tell the man to do? | listening.request |
+* Go through the lobby quickly
+- Wait for the next tour
+- Call the tour company
+- Buy a new ticket
+= Đi nhanh qua sảnh.
+
+@f7_p3_04 p=3 d=3 t=hr u=TEST
+> W AU: Hi, Ryan. I'm reviewing the schedule for next month, and I see you've requested a week off in the middle of our busiest period.
+> M US: Yes, my sister's wedding is in Spain. I booked the flights months ago.
+> W AU: I understand. Could you finish the inventory report before you leave?
+> M US: Of course. I'll have it done by the Friday before.
+? What is the woman reviewing? | listening.detail |
+* A work schedule
+- A travel itinerary
+- A wedding invitation
+- A budget report
+= Lịch làm việc.
+? Why did the man request time off? | listening.reason |
+* To attend a family event
+- To take a training course
+- To move to a new home
+- To visit a doctor
+= Đám cưới chị/em gái.
+? What does the woman ask the man to do? | listening.request |
+* Complete a report
+- Change his flight
+- Find a replacement
+- Work on a weekend
+= Hoàn thành báo cáo tồn kho.
+
+@f7_p3_05 p=3 d=3 t=dining u=TEST
+> M UK: Hi, I'm calling from Morgan & Lee Law Firm. We'd like to order lunch for a meeting tomorrow.
+> W CA: Certainly. How many people?
+> M UK: Twelve. Could you include some gluten-free options?
+> W CA: Yes, we have several. I'll send you our menu now, and you can let me know your choices by five o'clock today.
+? Why is the man calling? | listening.purpose |
+* To order food
+- To book a table
+- To cancel a meeting
+- To ask about a job
+= Đặt đồ ăn trưa.
+? What does the man ask about? | listening.request |
+* Special diet options
+- Delivery fees
+- Payment methods
+- Restaurant hours
+= Món không gluten.
+? By when must the man make his choices? | listening.detail |
+* By five o'clock today
+- By tomorrow morning
+- By noon
+- By the end of the week
+= Trước 5 giờ hôm nay.
+
+@f7_p3_06 p=3 d=3 t=technology u=TEST
+> W US: Kevin, customers are saying our mobile app crashes when they try to make a payment.
+> M CA: Yes, I've seen the reports. It seems to happen only on older phones.
+> W US: Can we fix it quickly? We're losing sales.
+> M CA: The developers are working on an update. It should be ready by Thursday.
+? What problem is being discussed? | listening.problem |
+* An app is not working properly.
+- A payment was rejected.
+- A phone was lost.
+- A website is slow.
+= Ứng dụng bị lỗi khi thanh toán.
+? According to the man, when does the problem occur? | listening.detail |
+* On older devices
+- At night
+- With certain credit cards
+- In other countries
+= Trên điện thoại đời cũ.
+? What will happen by Thursday? | listening.detail |
+* An update will be ready.
+- A new phone will be released.
+- Customers will be refunded.
+- The app will be removed.
+= Bản cập nhật sẵn sàng.
+
+@f7_p3_07 p=3 d=3 t=construction u=TEST
+> M AU: Ms. Kim, this is Harold from Summit Roofing. We were planning to replace your roof on Wednesday, but heavy rain is expected.
+> W UK: I see. When can you do it instead?
+> M AU: The forecast is clear for Friday and Saturday. Would either day work?
+> W UK: Saturday is better. I'll be home all day.
+? Why is the man calling? | listening.purpose |
+* To reschedule some work
+- To request a payment
+- To offer a discount
+- To report damage
+= Đổi lịch thay mái.
+? Why will the work not happen on Wednesday? | listening.reason |
+* Bad weather is expected.
+- Materials have not arrived.
+- A worker is sick.
+- The woman is away.
+= Dự báo mưa lớn.
+? When will the work most likely take place? | listening.detail |
+* On Saturday
+- On Wednesday
+- On Thursday
+- On Friday
+= Chọn thứ Bảy.
+
+@f7_p3_08 p=3 d=4 t=office u=TEST
+g: Office Supply Order
+g| Item | Quantity
+g| Printer paper | 20 boxes
+g| Pens | 10 packs
+g| Notebooks | 50
+g| Folders | 30
+> W CA: Daniel, I'm about to submit the office supply order. Can you double-check it?
+> M UK: Sure. Hmm, we ordered fifty notebooks last month, and most of them are still in the cabinet.
+> W CA: Good point. Let's reduce that to ten.
+> M UK: And we're running low on folders, so maybe double that item.
+? What are the speakers doing? | listening.main_idea |
+* Reviewing an order
+- Cleaning a cabinet
+- Preparing a budget
+- Counting inventory
+= Kiểm tra đơn văn phòng phẩm.
+? Look at the graphic. Which quantity will be reduced? | listening.graphic | d=4
+* 50
+- 20 boxes
+- 10 packs
+- 30
+= Sổ tay giảm từ 50 xuống 10.
+? What does the man suggest about folders? | listening.suggestion |
+* Ordering more
+- Buying a different brand
+- Removing them from the order
+- Using old ones
+= Tăng gấp đôi.
+
+@f7_p3_09 p=3 d=4 t=finance u=TEST
+> M US: Hi, Laura. I've reviewed our travel expenses for last quarter. They were twenty percent over budget.
+> W AU: That's mainly because of the trade show in Las Vegas. Hotel prices were very high that week.
+> M US: Next year, let's book hotels earlier to get better rates.
+> W AU: Good idea. I'll set a reminder to book six months in advance.
+? What problem does the man mention? | listening.problem |
+* Costs were too high.
+- A trip was canceled.
+- A hotel was closed.
+- A trade show was poorly attended.
+= Vượt ngân sách 20%.
+? What caused the problem? | listening.reason |
+* Expensive hotel rooms
+- Flight delays
+- Extra staff
+- Currency changes
+= Giá khách sạn cao.
+? What will the woman do? | listening.next_action |
+* Set a reminder
+- Call the hotel
+- Cancel a booking
+- Revise a budget
+= Đặt nhắc nhở.
+
+@f7_p3_10 p=3 d=4 t=events u=TEST
+> W UK: Hi, Mark. Hi, Jenna. Thanks for helping with the charity auction next month. We've got about forty items donated so far.
+> M CA: That's great. Should we display them online before the event?
+> W US: I think so. People could see the items and plan their bids in advance.
+> W UK: Good idea. Jenna, can you take photos of the items this week?
+> W US: Sure. I'll start tomorrow.
+? What event are the speakers discussing? | listening.main_idea |
+* A charity auction
+- A trade fair
+- A sports event
+- A product launch
+= Đấu giá từ thiện.
+? What does the man suggest? | listening.suggestion |
+* Showing items online
+- Asking for more donations
+- Moving the event
+- Selling tickets
+= Trưng bày trực tuyến.
+? What will Jenna do? | listening.next_action |
+* Photograph the items
+- Contact donors
+- Design a website
+- Print a catalog
+= Chụp ảnh các món.
+
+@f7_p3_11 p=3 d=4 t=transportation u=TEST
+g: Train Departures — Platform Information
+g| Destination | Platform
+g| Oxford | 2
+g| Cambridge | 5
+g| Bristol | 7
+g| Brighton | 9
+> M AU: Excuse me, which platform does the train to Cambridge leave from?
+> W CA: Normally it's on the board, but there's been a change. That platform is closed for repairs, so the Cambridge train is leaving from the Bristol platform today.
+> M AU: Oh, thanks. Is the train on time?
+> W CA: Yes, but it's crowded, so I'd go now to find a seat.
+? Where is the conversation most likely taking place? | listening.location |
+* At a train station
+- At an airport
+- At a bus stop
+- At a travel agency
+= Hỏi sân ga.
+? Look at the graphic. Which platform will the man go to? | listening.graphic | d=4
+* 7
+- 2
+- 5
+- 9
+= Tàu Cambridge chạy từ sân ga Bristol (7).
+? What does the woman recommend? | listening.suggestion |
+* Going to the train right away
+- Taking a later train
+- Buying a first-class ticket
+- Checking the schedule online
+= Đi ngay để có chỗ.
+
+@f7_p3_12 p=3 d=3 t=media u=TEST
+> W AU: Hi, Steve. The photos for the magazine cover arrived from the photographer.
+> M UK: Great. Are they good?
+> W AU: Most of them are, but the lighting is too dark in the ones we wanted for the cover.
+> M UK: Let's ask the designer if she can brighten them. If not, we'll use one of the other shots.
+? What are the speakers discussing? | listening.main_idea |
+* Photos for a magazine
+- A new camera
+- An article deadline
+- A photographer's fee
+= Ảnh bìa tạp chí.
+? What problem does the woman mention? | listening.problem |
+* Some photos are too dark.
+- Some photos are missing.
+- The photographer is late.
+- The magazine is too long.
+= Ánh sáng quá tối.
+? What will the man do? | listening.next_action |
+* Ask a designer for help
+- Hire a new photographer
+- Delay the magazine
+- Take new photos
+= Hỏi nhà thiết kế.
+
+@f7_p3_13 p=3 d=4 t=retail u=TEST
+> M CA: Hi, Wendy. The new self-checkout machines are being installed this weekend.
+> W US: That's good. Lines have been really long lately.
+> M CA: Yes. But some older customers might find them confusing.
+> W US: Why don't we have a staff member stand nearby to help for the first few weeks?
+> M CA: Good idea. I'll put it on the schedule.
+? What will happen this weekend? | listening.detail |
+* Machines will be installed.
+- A sale will begin.
+- The store will close.
+- New staff will start.
+= Lắp máy tự thanh toán.
+? What concern does the man mention? | listening.problem |
+* Some customers may have difficulty.
+- The machines are expensive.
+- Installation will take too long.
+- Staff will lose their jobs.
+= Khách lớn tuổi có thể lúng túng.
+? What does the woman suggest? | listening.suggestion |
+* Assigning a helper
+- Delaying the installation
+- Printing instructions
+- Offering a discount
+= Bố trí nhân viên hỗ trợ.
+
+// Part 4 — 10 talks
+@f7_p4_01 p=4 d=2 t=retail u=TEST
+> W CA: Attention, customers. Our pharmacy counter will close in thirty minutes, at eight P.M. If you need to pick up a prescription, please do so now. Also, this week only, all vitamins and supplements are buy one, get one half price. Thank you for shopping at HealthPlus.
+? What will close in thirty minutes? | listening.detail |
+* A pharmacy counter
+- The entire store
+- A parking lot
+- A café
+= Quầy thuốc.
+? What are some listeners encouraged to do? | listening.request |
+* Pick up prescriptions
+- Fill out a survey
+- Join a rewards program
+- Visit a website
+= Lấy thuốc theo đơn.
+? What is on sale this week? | listening.detail |
+* Vitamins
+- Cosmetics
+- Snacks
+- Medical devices
+= Vitamin và thực phẩm bổ sung.
+
+@f7_p4_02 p=4 d=2 t=office u=TEST
+> M US: Hi, Janet, this is Phil from accounting. I'm looking at your expense report for the Boston trip. Everything looks fine, but you forgot to attach the receipt for your hotel. Could you scan it and e-mail it to me by Wednesday? Then I can process your reimbursement this week.
+? What is the message about? | listening.main_idea |
+* An expense report
+- A hotel reservation
+- A business trip schedule
+- A new accounting system
+= Báo cáo chi phí.
+? What is missing? | listening.problem |
+* A receipt
+- A signature
+- A plane ticket
+- A form
+= Biên lai khách sạn.
+? What will the speaker do after receiving the document? | listening.next_action |
+* Process a payment
+- Book a hotel
+- Call the hotel
+- Meet with Janet
+= Xử lý hoàn tiền.
+
+@f7_p4_03 p=4 d=3 t=transportation u=TEST
+> W UK: Good afternoon, passengers. This is your captain. We'll be landing in Dublin in about twenty minutes. The weather there is rainy, with a temperature of nine degrees. Flight attendants will now be collecting any remaining trash. Please make sure your seat belt is fastened and your tray table is in the upright position.
+? Who is the speaker? | listening.speaker |
+* A pilot
+- A flight attendant
+- A tour guide
+- An airport employee
+= Cơ trưởng.
+? What is the weather in Dublin? | listening.detail |
+* Rainy
+- Sunny
+- Snowy
+- Windy
+= Mưa, 9 độ.
+? What will flight attendants do now? | listening.next_action |
+* Collect trash
+- Serve drinks
+- Hand out forms
+- Check tickets
+= Thu gom rác.
+
+@f7_p4_04 p=4 d=3 t=hr u=TEST
+> M AU: Good morning, everyone. As part of our wellness program, we're offering free yoga classes every Wednesday at lunchtime, starting next week. The classes will take place in the large conference room on the third floor. Mats will be provided, but please bring a water bottle. Space is limited to twenty people, so sign up early on the intranet.
+? What is being offered? | listening.main_idea |
+* Exercise classes
+- Healthy lunches
+- Medical checkups
+- Massage sessions
+= Lớp yoga miễn phí.
+? What should participants bring? | listening.request |
+* A water bottle
+- A yoga mat
+- Comfortable shoes
+- A towel
+= Mang bình nước.
+? Why should listeners sign up early? | listening.reason |
+* Space is limited.
+- Classes start tomorrow.
+- A fee will be added later.
+- The room is small.
+= Giới hạn 20 người.
+
+@f7_p4_05 p=4 d=3 t=media u=TEST
+> W US: Welcome back to Tech Talk. Today's guest is Raj Malhotra, founder of SmartHome Solutions. His company makes devices that let people control their lights, heating, and security systems with their phones. Last year, the company's sales grew by forty percent. Raj will tell us about his latest product and give advice for new entrepreneurs.
+? Who is Raj Malhotra? | listening.detail |
+* A company founder
+- A radio host
+- A security guard
+- An electrician
+= Nhà sáng lập công ty.
+? What does Mr. Malhotra's company make? | listening.detail |
+* Home control devices
+- Mobile phones
+- Lighting fixtures
+- Heating systems
+= Thiết bị điều khiển nhà thông minh.
+? What happened last year? | listening.detail |
+* Sales increased.
+- A new office opened.
+- A product was recalled.
+- The company was sold.
+= Doanh số tăng 40%.
+
+@f7_p4_06 p=4 d=3 t=finance u=TEST
+> M CA: Hello, Ms. Davis. This is Andrew from First City Bank. I'm calling about your mortgage application. We've reviewed your documents, and I'm happy to tell you it's been approved. We'd like to schedule a meeting to sign the final paperwork. Please call me back at 555-0198 to choose a time that works for you.
+? Why is the speaker calling? | listening.purpose |
+* To share good news about an application
+- To request more documents
+- To report a payment problem
+- To offer a credit card
+= Hồ sơ vay được duyệt.
+? What does the speaker want to schedule? | listening.detail |
+* A meeting to sign documents
+- A home inspection
+- A phone interview
+- A bank tour
+= Ký giấy tờ.
+? What should Ms. Davis do? | listening.request |
+* Return the call
+- Visit a website
+- Send an e-mail
+- Mail a form
+= Gọi lại.
+
+@f7_p4_07 p=4 d=4 t=events u=TEST
+g: Conference Schedule — Day 2
+g| Time | Session
+g| 9:00 | Keynote: The Future of Retail
+g| 10:30 | Workshop: Online Sales
+g| 1:00 | Panel: Customer Loyalty
+g| 3:00 | Networking Reception
+> W AU: Good morning, everyone, and welcome to day two of the Retail Leaders Conference. One change to today's schedule: the workshop on online sales will now take place in the afternoon, in place of the panel discussion. The panel will move to the morning. Also, please remember to fill out the feedback form in your folder before you leave today.
+? Look at the graphic. What time will the panel discussion begin? | listening.graphic | d=4
+* 10:30
+- 9:00
+- 1:00
+- 3:00
+= Panel và workshop đổi chỗ → panel 10:30.
+? What does the speaker remind listeners to do? | listening.request |
+* Complete a form
+- Wear a name tag
+- Visit an exhibit
+- Register for tomorrow
+= Điền phiếu phản hồi.
+? Who most likely are the listeners? | listening.audience |
+* Retail professionals
+- Restaurant owners
+- University students
+- Software engineers
+= Hội nghị lãnh đạo bán lẻ.
+
+@f7_p4_08 p=4 d=4 t=manufacturing u=TEST
+> M UK: Good afternoon, team. I have an update on the new production line. The installation is almost complete, and testing will begin on Monday. During testing, the line will run at half speed. We'll need volunteers to work overtime on Saturday to help with the final setup. If you're interested, please let your supervisor know by Thursday.
+? What is the speaker mainly discussing? | listening.main_idea |
+* A new production line
+- A factory closing
+- A safety inspection
+- A new product
+= Dây chuyền sản xuất mới.
+? What will happen on Monday? | listening.detail |
+* Testing will start.
+- A new shift will begin.
+- Workers will be trained.
+- A client will visit.
+= Bắt đầu chạy thử.
+? What does the speaker ask for? | listening.request |
+* Volunteers for extra work
+- Ideas for improvement
+- A list of supplies
+- Feedback on a schedule
+= Tình nguyện làm thêm giờ.
+
+@f7_p4_09 p=4 d=4 t=travel u=TEST
+> W CA: Thank you for calling Horizon Travel. Our offices are currently closed. Our business hours are Monday through Friday, nine A.M. to six P.M. If you're calling about a booking for travel within the next forty-eight hours, please press 1 to reach our emergency line. For all other questions, please visit our website or leave a message after the tone.
+? What kind of business is Horizon Travel? | listening.detail |
+* A travel agency
+- An airline
+- A hotel
+- A car rental company
+= Công ty du lịch.
+? Why would a caller press 1? | listening.detail |
+* For help with travel very soon
+- To make a new booking
+- To speak with a manager
+- To request a refund
+= Chuyến đi trong 48 giờ.
+? What can callers do on the website? | listening.detail |
+* Get answers to other questions
+- Book a hotel only
+- Check flight prices only
+- Speak with an agent
+= Câu hỏi khác thì xem website.
+
+@f7_p4_10 p=4 d=4 t=dining u=TEST
+g: Today's Specials
+g| Dish | Price
+g| Mushroom Soup | $8
+g| Grilled Chicken | $18
+g| Seafood Pasta | $22
+g| Vegetable Curry | $15
+> M US: Good evening, and welcome to Riverside Bistro. I'm Alex, and I'll be your server tonight. Before you order, I should mention that we've run out of seafood for the pasta, so that special isn't available tonight. However, the chef recommends the dish that's priced just below it. It's very popular. I'll give you a few minutes to look at the menu.
+? Who is the speaker? | listening.speaker |
+* A server
+- A chef
+- A restaurant owner
+- A food critic
+= Người phục vụ.
+? Look at the graphic. Which dish does the chef recommend? | listening.graphic | d=4
+* Grilled Chicken
+- Mushroom Soup
+- Seafood Pasta
+- Vegetable Curry
+= Món giá ngay dưới $22 → $18.
+? What will the speaker do next? | listening.next_action |
+* Give the listeners time to decide
+- Bring some bread
+- Take their order
+- Speak to the chef
+= Cho vài phút xem thực đơn.
