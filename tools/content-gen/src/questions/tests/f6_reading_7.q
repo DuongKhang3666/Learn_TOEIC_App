@@ -19,24 +19,24 @@ A black leather wallet was found in the second-floor break room on Monday aftern
 - Pay a small fee
 = Mô tả đồ bên trong.
 
-@f6_p7_02 p=7 d=2 t=events u=TEST
+@f6_p7_02 p=7 d=3 t=events u=TEST
 # text_message | Text message chain
 Tina Moss [1:15 P.M.]: Hi Leo, are the chairs set up in the auditorium for tonight's talk?
 Leo Grant [1:18 P.M.]: About half of them. We're short on chairs.
 Tina Moss [1:19 P.M.]: There are extra ones in the basement storage room.
 Leo Grant [1:20 P.M.]: Great, I'll get some help bringing them up.
-? What problem does Mr. Grant mention? | reading.problem |
-* There are not enough chairs.
-- The auditorium is locked.
-- The speaker is late.
-- The storage room is full.
-= Thiếu ghế.
+? What problem does Mr. Grant mention? | reading.problem | word_repeat
+* Some seats are still missing.
+- The storage room is locked.
+- The talk has been moved to the basement.
+- Nobody has signed up for the talk.
+= "About half of them. We're short on chairs." C lặp "basement".
 ? What will Mr. Grant most likely do next? | reading.next_action |
-* Get chairs from the basement
-- Cancel the talk
-- Buy new chairs
-- Move the event outdoors
-= Lấy ghế từ tầng hầm.
+* Bring additional chairs from downstairs
+- Order chairs from a supplier
+- Ask Ms. Moss to move the talk
+- Clean the auditorium
+= Ghế dư trong kho tầng hầm; anh sẽ nhờ người mang lên.
 
 @f6_p7_03 p=7 d=2 t=retail u=TEST
 # advertisement | Advertisement
@@ -89,7 +89,7 @@ Community Relations
 - Formal shoes
 = Quần áo thoải mái, giày kín mũi.
 
-@f6_p7_05 p=7 d=3 t=finance u=TEST
+@f6_p7_05 p=7 d=4 t=finance u=TEST
 # form | Invoice
 Clearview Window Cleaning
 Invoice #2045 — Date: October 3
@@ -99,24 +99,24 @@ Interior window cleaning — $160
 Discount (returning customer, 10%) — −$40
 Total due: $360
 Payment due within 30 days.
-? What service was provided? | reading.detail |
-* Window cleaning
-- Carpet cleaning
-- Dental equipment repair
-- Painting
-= Lau cửa sổ.
-? Why did the customer receive a discount? | reading.reason |
-* It has used the company before.
-- It paid in advance.
-- The work was late.
-- It referred a new customer.
-= Khách quay lại.
-? By when must the invoice be paid? | reading.inference |
-* By early November
-- By October 3
-- By the end of October
-- By December
-= Trong vòng 30 ngày từ 3/10.
+? What type of business is Jansen? | reading.inference | word_repeat
+* A medical office
+- A window cleaning company
+- A painting company
+- A furniture store
+= "Jansen Dental Clinic". B là Clearview.
+? What is indicated about Jansen Dental Clinic? | reading.inference | inference
+* It has hired Clearview before.
+- It paid the invoice on October 3.
+- Its building has three floors.
+- It received a 20 percent discount.
+= Giảm 10% cho khách quay lại. C sai: 2 tầng.
+? By when should the payment be made? | reading.inference | inference
+* Early November
+- October 3
+- Mid-October
+- The end of the year
+= 30 ngày từ 3/10.
 
 @f6_p7_06 p=7 d=3 t=travel u=TEST
 # article | Travel News
@@ -169,7 +169,7 @@ I've been using the FlexDesk for three months in my home office, and I love it. 
 - Lower electricity bills
 = Đau lưng giảm.
 
-@f6_p7_08 p=7 d=4 t=manufacturing u=TEST
+@f6_p7_08 p=7 d=5 t=manufacturing u=TEST
 # email | To: Production Staff | From: Alan Brooks | Date: September 2 | Subject: New equipment training
 Dear team,
 
@@ -183,30 +183,30 @@ If you have any questions, please speak with your supervisor. — [4] —
 
 Alan Brooks
 Plant Manager
-? What is the main purpose of the e-mail? | reading.purpose |
-* To announce required training
-- To introduce a new manager
-- To report a safety incident
-- To request new equipment
-= Thông báo đào tạo bắt buộc.
-? How can staff register for a session? | reading.detail |
-* By writing their name on a sheet
-- By sending an e-mail
-- By calling their supervisor
-- Through the company website
-= Ký tên vào tờ đăng ký.
-? What is expected to happen with the new machines? | reading.detail |
-* Production will increase.
-- Fewer workers will be needed.
-- Costs will rise.
-- Shifts will be shortened.
-= Sản lượng tăng 25%.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Each session is limited to ten people." | reading.sentence_insertion |
+? What is the main purpose of the e-mail? | reading.purpose | word_repeat
+* To tell employees about a mandatory session
+- To ask staff to install new machines
+- To announce a change in working hours
+- To introduce a new supervisor
+= Đào tạo bắt buộc trước khi dùng máy mới.
+? How can staff register for training? | reading.detail |
+* By signing a list near Mr. Brooks's office
+- By e-mailing Mr. Brooks
+- By asking a supervisor
+- By going to the training room
+= "sign up ... using the sheet outside my office". D là nơi học.
+? What is NOT stated about the new machines? | reading.not_true | not_mentioned
+* They will reduce costs.
+- They are safer.
+- They work faster.
+- They will raise output.
+= Có: faster, safer, tăng sản lượng 25%. Không nói về chi phí.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Each session is limited to ten people." | reading.insertion | sentence_insert
 * [2]
 - [1]
 - [3]
 - [4]
-= Nói về các buổi học → sau thông tin lịch học.
+= "Each session" nối với câu liệt kê các buổi học ngay trước [2].
 
 @f6_p7_09 p=7 d=4 t=office u=TEST
 # notice | Policy Update
@@ -317,7 +317,7 @@ Lucy Hart
 - The length of the talks
 = Hỏi về việc chuyển vào trong nhà.
 
-@f6_p7_12 p=7 d=4 t=hr u=TEST
+@f6_p7_12 p=7 d=5 t=hr u=TEST
 # notice | Job Posting
 Northview Library — Part-Time Library Assistant
 Hours: 20 hours per week, including some evenings and Saturdays
@@ -334,35 +334,35 @@ My classes are on weekday mornings, so I am free in the afternoons, evenings, an
 
 Sincerely,
 Jacob Moore
-? What is one duty of the position? | reading.detail |
-* Arranging books on shelves
-- Teaching history classes
-- Ordering new books
-- Managing the library budget
-= Sắp xếp kệ sách.
-? What is indicated about the position? | reading.inference |
-* It includes weekend work.
-- It is a full-time job.
+? What is one responsibility of the position? | reading.detail | word_repeat
+* Keeping materials in order
+- Teaching history to students
+- Installing catalog software
+- Planning library events
+= "organizing shelves". B lặp "history" (ngành học của Mr. Moore).
+? What is indicated about the position? | reading.inference | inference
+* It requires some work outside regular weekday hours.
 - It requires a university degree.
-- It pays a monthly salary.
-= Có buổi tối và thứ Bảy.
-? What qualification does Mr. Moore have that is described as helpful? | reading.cross_reference |
-* Experience with library software
-- A history degree
-- A teaching license
-- Management experience
-= Đã dùng phần mềm thư mục.
-? When is Mr. Moore unavailable? | reading.detail |
-* On weekday mornings
-- On weekends
-- In the evenings
-- On weekday afternoons
-= Học buổi sáng ngày thường.
-? What is true about Mr. Moore's application? | reading.cross_reference |
-* It was sent before the deadline.
+- It is for twenty hours a day.
+- It is open only to library students.
+= "some evenings and Saturdays".
+? What qualification does Mr. Moore have that the library considers helpful? | reading.cross_reference | cross_reference
+* Familiarity with the library's software
+- A degree in history
+- Good communication skills
+- A high school diploma
+= Đã dùng "the same catalog software". C, D là yêu cầu bắt buộc, không phải "helpful".
+? Why does Mr. Moore mention his classes? | reading.purpose | inference
+* To show he can work the required hours
+- To explain why he is applying late
+- To request a weekday morning schedule
+- To ask for help with his studies
+= Rảnh chiều, tối và cuối tuần → hợp lịch làm.
+? What is true about Mr. Moore's application? | reading.cross_reference | cross_reference
+* It arrived three days before the deadline.
+- It arrived on the deadline.
 - It was sent by mail.
-- It did not include a résumé.
-- It was sent to the wrong address.
+- It was missing a résumé.
 = Gửi 12/3, hạn 15/3.
 
 @f6_p7_13 p=7 d=5 t=travel u=TEST
