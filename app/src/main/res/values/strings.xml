@@ -832,4 +832,9 @@
     <string name="coach_report_auto">Nhận xét tự động của app:</string>
     <string name="coach_report_self">Tự chấm: %1$s/%2$d</string>
     <string name="coach_report_teacher">Nhận xét của giáo viên:</string>
+    <!-- Question statistics export (weakness #3) -->
+    <string name="settings_stats_export">Thống kê từng câu</string>
+    <string name="settings_stats_export_desc">Xuất file CSV tỉ lệ đúng, thời gian và đáp án đã chọn của từng câu đã làm, để chỉnh lại độ khó (d=) của nội dung bằng tools/content-gen/recalibrate.py.</string>
+    <string name="settings_stats_export_button">Xuất CSV</string>
+    <string name="settings_stats_saved_body">Đã lưu thống kê của %1$d câu.</string>
 </resources>

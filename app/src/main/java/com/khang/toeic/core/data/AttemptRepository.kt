@@ -6,6 +6,7 @@ import com.khang.toeic.core.database.entity.AttemptAnswerEntity
 import com.khang.toeic.core.database.entity.AttemptEntity
 import com.khang.toeic.core.database.entity.DailyStatEntity
 import com.khang.toeic.core.database.entity.MistakeEntity
+import com.khang.toeic.core.database.dao.QuestionStatRow
 import com.khang.toeic.core.model.AttemptKind
 import com.khang.toeic.core.model.AttemptStatus
 import com.khang.toeic.core.model.MistakeStatus
@@ -92,6 +93,9 @@ interface AttemptRepository {
     suspend fun finish(attemptId: Long, elapsedMs: Long, score: TestScore?, scaled: Boolean = true): Attempt
 
     suspend fun discard(attemptId: Long)
+
+    /** CSV of per-question accuracy and answer choices (weakness #3: recalibrating `d=`). */
+    suspend fun questionStatsCsv(): String
 }
 
 class DefaultAttemptRepository @Inject constructor(
@@ -243,6 +247,8 @@ class DefaultAttemptRepository @Inject constructor(
 
     override suspend fun discard(attemptId: Long) = attemptDao.delete(attemptId)
 
+    override suspend fun questionStatsCsv(): String = QuestionStatsCsv.build(attemptDao.questionStats())
+
     private fun today(millis: Long): LocalDate = Instant.ofEpochMilli(millis).atZone(clock.zone).toLocalDate()
 
     private companion object {
@@ -270,3 +276,22 @@ fun leastRecentlyTaken(testIds: List<String>, finishedNewestFirst: List<Attempt>
     testIds.maxByOrNull { id ->
         finishedNewestFirst.indexOfFirst { it.testId == id }.let { if (it < 0) Int.MAX_VALUE else it }
     }
+
+/** Builds the per-question statistics file read by tools/content-gen/recalibrate.py. */
+object QuestionStatsCsv {
+    const val HEADER = "question_id,group_id,part,difficulty,trap,answer,answered,correct,accuracy,first_correct,avg_time_s,pick_a,pick_b,pick_c,pick_d"
+
+    fun build(rows: List<QuestionStatRow>): String = buildString {
+        appendLine(HEADER)
+        rows.forEach { r ->
+            val accuracy = if (r.answered == 0) 0.0 else r.correct.toDouble() / r.answered
+            appendLine(
+                listOf(
+                    r.questionId, r.groupId, r.part, r.difficulty, r.trapTag.orEmpty(), "ABCD"[r.answer.coerceIn(0, 3)],
+                    r.answered, r.correct, "%.2f".format(java.util.Locale.ROOT, accuracy), if (r.firstCorrect) 1 else 0,
+                    "%.1f".format(java.util.Locale.ROOT, r.avgTimeMs / 1000.0), r.pickA, r.pickB, r.pickC, r.pickD,
+                ).joinToString(","),
+            )
+        }
+    }
+}

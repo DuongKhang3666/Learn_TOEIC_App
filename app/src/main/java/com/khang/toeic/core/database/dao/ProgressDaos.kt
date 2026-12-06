@@ -33,6 +33,24 @@ data class SkillAccuracy(val skillTag: String, val answered: Int, val correct: I
 data class UnitAttemptRow(val testId: String, val questionIds: List<String>, val correct: Int)
 
 /** Answers per Part (and the kind of attempt they were given in). */
+/** Per-question answer statistics, for recalibrating difficulty (weakness #3). */
+data class QuestionStatRow(
+    val questionId: String,
+    val groupId: String,
+    val part: Int,
+    val difficulty: Int,
+    val trapTag: String?,
+    val answer: Int,
+    val answered: Int,
+    val correct: Int,
+    val firstCorrect: Boolean,
+    val avgTimeMs: Long,
+    val pickA: Int,
+    val pickB: Int,
+    val pickC: Int,
+    val pickD: Int,
+)
+
 data class PartKindCount(val part: Int, val kind: AttemptKind, val answered: Int, val correct: Int)
 
 @Dao
@@ -107,6 +125,19 @@ interface AttemptDao {
             "WHERE a.selectedIndex IS NOT NULL AND a.answeredAt >= :since GROUP BY q.part, t.kind",
     )
     fun observeAnswersSince(since: Long): Flow<List<PartKindCount>>
+
+    @Query(
+        "SELECT q.id AS questionId, q.groupId AS groupId, q.part AS part, q.difficulty AS difficulty, q.trapTag AS trapTag, " +
+            "q.answer AS answer, COUNT(*) AS answered, SUM(a.isCorrect) AS correct, " +
+            "(SELECT a2.isCorrect FROM attempt_answer a2 WHERE a2.questionId = q.id AND a2.selectedIndex IS NOT NULL " +
+            "ORDER BY a2.answeredAt LIMIT 1) AS firstCorrect, " +
+            "CAST(AVG(a.timeMs) AS INTEGER) AS avgTimeMs, " +
+            "SUM(a.selectedIndex = 0) AS pickA, SUM(a.selectedIndex = 1) AS pickB, " +
+            "SUM(a.selectedIndex = 2) AS pickC, SUM(a.selectedIndex = 3) AS pickD " +
+            "FROM attempt_answer a JOIN question q ON q.id = a.questionId " +
+            "WHERE a.selectedIndex IS NOT NULL GROUP BY q.id ORDER BY q.part, q.id",
+    )
+    suspend fun questionStats(): List<QuestionStatRow>
 
     @Query("SELECT * FROM attempt WHERE status = 'DONE' AND finishedAt >= :since")
     fun observeFinishedSince(since: Long): Flow<List<AttemptEntity>>

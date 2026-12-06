@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.khang.toeic.core.audio.SpeechClips
+import com.khang.toeic.core.data.AttemptRepository
 import com.khang.toeic.core.audio.TtsEngine
 import com.khang.toeic.core.audio.TtsState
 import com.khang.toeic.core.audio.VoiceGender
@@ -36,6 +37,7 @@ import javax.inject.Inject
 /** One-off result shown in a dialog after a long action. */
 sealed interface SettingsMessage {
     data class BackupSaved(val bytes: Int) : SettingsMessage
+    data class StatsSaved(val questions: Int) : SettingsMessage
     data class Restored(val rows: Int, val createdAt: Long) : SettingsMessage
     data class Imported(val result: ImportResult.Success) : SettingsMessage
     data class ImportFailed(val errors: List<String>) : SettingsMessage
@@ -63,6 +65,7 @@ class SettingsViewModel @Inject constructor(
     private val backups: BackupManager,
     private val importer: ContentImporter,
     private val speechClips: SpeechClips,
+    private val attempts: AttemptRepository,
 ) : ViewModel() {
 
     private val local = MutableStateFlow(LocalState())
@@ -131,6 +134,15 @@ class SettingsViewModel @Inject constructor(
             out.bufferedWriter().use { it.write(text) }
         }
         SettingsMessage.BackupSaved(text.length)
+    }
+
+    fun exportStatsTo(uri: Uri) = runBusy {
+        val csv = attempts.questionStatsCsv()
+        withContext(Dispatchers.IO) {
+            val out = context.contentResolver.openOutputStream(uri, "wt") ?: throw FileNotFoundException(uri.toString())
+            out.bufferedWriter().use { it.write(csv) }
+        }
+        SettingsMessage.StatsSaved(csv.lines().count { it.isNotBlank() } - 1)
     }
 
     fun restoreFrom(uri: Uri) = runBusy {

@@ -80,6 +80,9 @@ fun SettingsScreen(onBack: () -> Unit, onOpenCalibration: () -> Unit = {}, viewM
             confirm = Confirm.RESTORE_FILE
         }
     }
+    val statsLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+        uri?.let(viewModel::exportStatsTo)
+    }
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let(viewModel::importPack)
     }
@@ -176,6 +179,13 @@ fun SettingsScreen(onBack: () -> Unit, onOpenCalibration: () -> Unit = {}, viewM
                     TextButton(onClick = { confirm = Confirm.RESTORE_AUTO }, enabled = !state.busy && state.lastAutoBackup != null) {
                         Text(stringResource(R.string.settings_auto_backup_restore))
                     }
+                }
+            }
+
+            Section(stringResource(R.string.settings_stats_export)) {
+                Hint(stringResource(R.string.settings_stats_export_desc))
+                OutlinedButton(onClick = { statsLauncher.launch("toeic-question-stats-${LocalDate.now().format(FILE_DATE)}.csv") }, enabled = !state.busy) {
+                    Text(stringResource(R.string.settings_stats_export_button))
                 }
             }
 
@@ -355,6 +365,7 @@ private fun ConfirmDialog(which: Confirm, onDismiss: () -> Unit, onConfirm: () -
 private fun MessageDialog(message: SettingsMessage, onDismiss: () -> Unit) {
     val (title, body) = when (message) {
         is SettingsMessage.BackupSaved -> stringResource(R.string.settings_msg_saved) to stringResource(R.string.settings_msg_saved_body, message.bytes / 1024 + 1)
+        is SettingsMessage.StatsSaved -> stringResource(R.string.settings_msg_saved) to stringResource(R.string.settings_stats_saved_body, message.questions)
         is SettingsMessage.Restored -> stringResource(R.string.settings_msg_restored) to
             stringResource(R.string.settings_msg_restored_body, message.rows, formatTime(message.createdAt))
         is SettingsMessage.Imported -> stringResource(R.string.settings_msg_imported) to with(message.result) {
