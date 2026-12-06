@@ -1,213 +1,213 @@
 // Part 1 batch 2 — photographs described in text (img:). Options are read aloud.
-@p1_ph_021 p=1 d=1 t=office
-img: A woman is watering a potted plant on a windowsill in an office. A desk with a computer is behind her.
-? _ | listening.photo_action |
-* She's watering a plant.
-- She's opening a window.
-- She's typing on a keyboard.
-- She's moving a desk.
-= Cô ấy đang tưới cây trên bậu cửa sổ.
-~ windowsill, potted plant
-
-@p1_ph_102 p=1 d=1 t=dining
-img: A chef in a white hat is chopping vegetables on a cutting board in a restaurant kitchen.
-? _ | listening.photo_action |
-* A chef is cutting some vegetables.
-- A chef is washing some dishes.
-- A chef is serving customers.
-- A chef is taking off his hat.
-= Đầu bếp đang thái rau.
-~ chop, cutting board
-
-@p1_ph_104 p=1 d=1 t=transportation
-img: A man is getting out of a taxi in front of a hotel entrance, holding a briefcase.
-? _ | listening.photo_action |
-* A man is stepping out of a car.
-- A man is driving a bus.
-- A man is opening a suitcase.
-- A man is parking a taxi.
-= Người đàn ông đang bước ra khỏi xe taxi.
-~ briefcase, entrance
-
-@p1_ph_024 p=1 d=1 t=retail
-img: A cashier is handing a shopping bag to a customer across a counter.
-? _ | listening.photo_action |
-* A bag is being handed to a customer.
-- A customer is trying on a jacket.
-- A cashier is counting some coins.
-- Some shelves are being stocked.
-= Túi hàng đang được đưa cho khách (bị động tiếp diễn).
-~ cashier, counter
-
-@p1_ph_025 p=1 d=1 t=office
-img: Several people are seated around a conference table, looking at a presentation on a large screen.
-? _ | listening.photo_action |
-* Some people are looking at a screen.
-- Some people are leaving a room.
-- Some people are setting up a screen.
-- Some people are standing in a line.
-= Mọi người đang ngồi xem màn hình.
-~ conference table, presentation
-
-@p1_ph_110 p=1 d=2 t=facilities
-img: A cleaner is mopping the floor of a hallway. A yellow warning sign stands on the wet floor.
-? _ | listening.photo_action | related_object
-* A floor is being mopped.
-- A sign is being painted.
-- A hallway is being carpeted.
-- A bucket is being carried upstairs.
-= Sàn đang được lau. Biển cảnh báo chỉ đứng đó, không ai sơn.
-~ mop, warning sign
-
-@p1_ph_027 p=1 d=2 t=travel
-img: Suitcases of different colors are moving along a baggage carousel at an airport. No people are visible.
+@p1_ph_021 p=1 d=1 t=office img=p1_ph_021.jpg
+img: A small plant in a dark round pot sits on a wooden table near a window.
 ? _ | listening.photo_state | person_absent
-* Some luggage is on a conveyor belt.
+* A plant is on a table.
+- A woman is watering a plant.
+- A table is being polished.
+- Some pots are being stacked.
+= Không có người. Chậu cây đặt trên bàn.
+~ pot, plant
+
+@p1_ph_102 p=1 d=1 t=dining img=p1_ph_102.jpg
+img: A frying pan with food in it is on a stove. A large black pot is on the back burner.
+? _ | listening.photo_state | person_absent
+* Some food is in a pan.
+- A chef is chopping vegetables.
+- A pot is being washed.
+- A stove is being installed.
+= Không có người. Thức ăn trong chảo trên bếp.
+~ frying pan, stove
+
+@p1_ph_104 p=1 d=1 t=transportation img=p1_ph_104.jpg
+img: A hotel entrance has a large canopy over the door. A car is parked at the curb in front of it.
+? _ | listening.photo_state | person_absent
+* A car is parked in front of a building.
+- A man is getting out of a taxi.
+- A canopy is being repaired.
+- Some guests are carrying luggage.
+= Không có người. Xe đậu trước tòa nhà khách sạn.
+~ canopy, entrance
+
+@p1_ph_024 p=1 d=1 t=retail img=p1_ph_024.jpg
+img: Cakes and pastries are displayed on stands on a café counter. A worker is standing behind the counter.
+? _ | listening.photo_state |
+* Some pastries are on display.
+- A customer is paying with a card.
+- A worker is baking bread.
+- Some cakes are being wrapped.
+= Bánh được trưng bày trên quầy.
+~ pastry, counter
+
+@p1_ph_025 p=1 d=1 t=office img=p1_ph_025.jpg
+img: Snacks, bowls, and packages of food have been spread out on a long table. No one is at the table.
+? _ | listening.photo_state | person_absent
+* Some food has been set out on a table.
+- People are eating lunch.
+- A table is being cleared.
+- Some boxes are being delivered.
+= Không có người. Đồ ăn đã được bày trên bàn.
+~ snack, set out
+
+@p1_ph_110 p=1 d=2 t=facilities img=p1_ph_110.jpg
+img: A small green robot is moving down a supermarket aisle. Shelves full of products are on both sides.
+? _ | listening.photo_state | person_absent
+* A machine is in an aisle.
+- A cleaner is mopping the floor.
+- A shopper is reaching for a box.
+- Some shelves are being emptied.
+= Không có người. Có một máy (robot) giữa lối đi.
+~ aisle, machine
+
+@p1_ph_027 p=1 d=2 t=travel img=p1_ph_027.jpg
+img: A baggage claim area at an airport is empty. A long carousel runs across a shiny floor under bright lights.
+? _ | listening.photo_state | person_absent
+* A baggage claim area is empty.
 - Travelers are picking up their bags.
-- A suitcase is being opened.
-- Some bags are being weighed.
-= Không có người → loại hành động; hành lý đang ở trên băng chuyền.
-~ baggage carousel, conveyor belt
+- Some suitcases are moving on a belt.
+- A floor is being mopped.
+= Không có người và không có hành lý → khu nhận hành lý trống.
+~ baggage claim, carousel
 
-@p1_ph_028 p=1 d=2 t=housing
-img: A row of houses with red roofs lines a quiet street. Each house has a small front garden with a fence.
+@p1_ph_028 p=1 d=2 t=housing img=p1_ph_028.jpg
+img: A row of brick houses with dark shutters lines a street. Several cars are parked along the curb.
 ? _ | listening.photo_state | person_absent
-* Some houses have fences in front of them.
-- Some roofs are being repaired.
-- Some people are walking along the street.
-- A fence is being built around a garden.
-= Trạng thái: các ngôi nhà có hàng rào phía trước.
-~ fence, line (v)
+* Some houses are next to each other.
+- Some residents are walking a dog.
+- A house is being painted.
+- Some cars are being washed.
+= Không có người. Các ngôi nhà nằm sát nhau thành dãy.
+~ shutter, row
 
-@p1_ph_029 p=1 d=2 t=office
-img: A man is plugging a cable into the back of a monitor on his desk. A laptop is open next to the monitor.
+@p1_ph_029 p=1 d=2 t=office img=p1_ph_029.jpg
+img: A computer monitor and a keyboard are on a wooden desk. A notebook and a pen are beside the keyboard.
+? _ | listening.photo_state | person_absent
+* A keyboard has been placed in front of a monitor.
+- A man is plugging in a cable.
+- A desk is being assembled.
+- Someone is writing in a notebook.
+= Không có người. Bàn phím đặt trước màn hình.
+~ monitor, keyboard
+
+@p1_ph_030 p=1 d=2 t=dining img=p1_ph_030.jpg
+img: A table on a restaurant terrace has been set with glasses, napkins, and a bottle. The sea and a town can be seen in the distance.
+? _ | listening.photo_state | person_absent
+* A table has been set outdoors.
+- Diners are drinking wine.
+- A waiter is folding napkins.
+- Some glasses are being washed.
+= Không có người. Bàn ngoài trời đã được bày sẵn.
+~ terrace, set (a table)
+
+@p1_ph_031 p=1 d=2 t=manufacturing img=p1_ph_031.jpg
+img: A large warehouse building stands beside a parking area. A few vehicles are parked in front of it.
+? _ | listening.photo_state | person_absent
+* Some vehicles are parked near a building.
+- Workers are unloading a truck.
+- A building is under construction.
+- A parking area is being repaved.
+= Không có người. Xe đậu gần tòa nhà kho.
+~ warehouse, vehicle
+
+@p1_ph_116 p=1 d=2 t=events img=p1_ph_116.jpg
+img: A man in a patterned shirt is playing an acoustic guitar. A microphone is in front of him.
 ? _ | listening.photo_action | related_object
-* He's connecting a cable.
-- He's closing a laptop.
-- He's carrying a monitor.
-- He's unplugging a lamp.
-= Anh ấy đang cắm dây vào màn hình.
-~ plug in, monitor
+* A man is playing an instrument.
+- A man is adjusting a microphone.
+- A man is putting a guitar in a case.
+- A man is clapping his hands.
+= Người đàn ông đang chơi đàn. Micro có trong ảnh nhưng anh ấy không chỉnh nó.
+~ instrument, microphone
 
-@p1_ph_030 p=1 d=2 t=dining
-img: Plates of food and glasses have been placed on a long table on an outdoor terrace. The chairs are empty.
+@p1_ph_127 p=1 d=2 t=health img=p1_ph_127.jpg
+img: A small one-story pharmacy with a green sign stands near a street. Bushes are planted in front of it. No one is outside.
 ? _ | listening.photo_state | person_absent
-* A table has been set for a meal.
-- Diners are eating on a terrace.
-- A waiter is clearing some plates.
-- Some chairs are being stacked.
-= Bàn đã được bày sẵn; ghế trống → không có hành động.
-~ terrace, set the table
+* Some bushes are in front of a building.
+- A pharmacist is talking to a customer.
+- A sign is being painted.
+- Some people are entering a shop.
+= Không có người. Bụi cây trồng trước tòa nhà.
+~ pharmacy, bush
 
-@p1_ph_031 p=1 d=2 t=manufacturing
-img: Two workers in safety vests are inspecting boxes stacked on wooden pallets in a warehouse.
-? _ | listening.photo_action |
-* The workers are examining some boxes.
-- The workers are loading a truck.
-- The workers are building some pallets.
-- The workers are taking off their vests.
-= Hai công nhân đang kiểm tra các thùng hàng.
-~ inspect, pallet
-
-@p1_ph_116 p=1 d=2 t=events
-img: A man on a stage is playing a guitar. Lights are shining down on him and a microphone stand is in front of him.
-? _ | listening.photo_action |
-* A man is performing on a stage.
-- A man is adjusting some lights.
-- A man is putting away a guitar.
-- A man is buying a ticket.
-= Người đàn ông đang biểu diễn trên sân khấu.
-~ perform, microphone stand
-
-@p1_ph_127 p=1 d=2 t=health
-img: A pharmacist is placing medicine boxes on shelves behind a pharmacy counter.
-? _ | listening.photo_action |
-* A pharmacist is arranging some products.
-- A pharmacist is talking to a patient.
-- A pharmacist is writing a prescription.
-- A pharmacist is locking a cabinet.
-= Dược sĩ đang xếp hộp thuốc lên kệ.
-~ pharmacist, shelf
-
-@p1_ph_034 p=1 d=3 t=transportation
-img: A train is stopped at a platform with its doors open. The platform is empty except for a bench.
+@p1_ph_034 p=1 d=3 t=transportation img=p1_ph_034.jpg
+img: A train platform has a row of safety doors along its edge. Yellow lines are painted on the floor. No passengers are waiting.
 ? _ | listening.photo_state | person_absent
-* A train is at a station platform.
+* A platform is unoccupied.
 - Passengers are boarding a train.
-- A bench is being moved.
-- The doors of a train are being repaired.
-= Không có người → tàu đang đỗ ở sân ga (trạng thái).
-~ platform, board
+- Some doors are being installed.
+- A worker is painting some lines.
+= Sân ga không có người → loại câu có hành động.
+~ platform, unoccupied
 
-@p1_ph_130 p=1 d=3 t=office
-img: Files and folders are stacked on a desk next to a closed laptop. A chair has been pushed under the desk.
+@p1_ph_130 p=1 d=3 t=office img=p1_ph_130.jpg
+img: An open laptop showing a chart is on a white desk. A mug and some small objects are beside it. No one is at the desk.
 ? _ | listening.photo_state | person_absent
-* Some documents have been piled on a desk.
-- A woman is organizing some files.
-- A laptop is being turned on.
-- A chair is being pushed under a desk.
-= "have been piled" là trạng thái; không có người nên loại câu bị động tiếp diễn.
-~ pile, folder
+* A laptop has been left open.
+- A woman is giving a presentation.
+- Someone is drinking from a mug.
+- A laptop is being packed.
+= Không có người. Laptop đang để mở trên bàn.
+~ chart, mug
 
-@p1_ph_036 p=1 d=3 t=retail
-img: A woman is examining the label on a jar while holding a shopping basket in a grocery store.
-? _ | listening.photo_action | related_object
-* A shopper is reading a label.
-- A shopper is filling a basket with fruit.
-- A shopper is paying at a register.
-- A shopper is opening a jar.
-= Cô ấy đang đọc nhãn trên lọ, chưa mở lọ.
-~ label, jar
+@p1_ph_036 p=1 d=3 t=retail img=p1_ph_036.jpg
+img: Shopping carts have been pushed together in rows near the entrance of a store. A colorful mural is on the wall.
+? _ | listening.photo_state | person_absent
+* Some carts have been lined up.
+- A shopper is filling a cart.
+- Some carts are being repaired.
+- A mural is being painted.
+= Không có người. Xe đẩy đã được xếp thành hàng.
+~ shopping cart, mural
 
-@p1_ph_037 p=1 d=3 t=facilities
-img: Workers on scaffolding are painting the outside wall of a tall building.
+@p1_ph_037 p=1 d=3 t=facilities img=p1_ph_037.jpg
+img: A large building is completely covered with scaffolding. A road leads past it, and trees are on the right.
+? _ | listening.photo_state | person_absent
+* A building is surrounded by scaffolding.
+- Workers are painting a wall.
+- Some scaffolding is being taken down.
+- Cars are driving along a road.
+= Không thấy người hay xe chạy. Tòa nhà được bao quanh bởi giàn giáo.
+~ scaffolding, surround
+
+@p1_ph_038 p=1 d=3 t=travel img=p1_ph_038.jpg
+img: A group of tourists is standing in a circle in a public square, listening to a guide. Some are wearing hats and backpacks.
 ? _ | listening.photo_action |
-* A building is being painted.
-- Scaffolding is being taken down.
-- Some windows are being washed.
-- Some workers are climbing a ladder.
-= Tòa nhà đang được sơn.
-~ scaffolding
-
-@p1_ph_038 p=1 d=3 t=travel
-img: A tour guide is pointing at a map on a sign while a group of tourists stands around her.
-? _ | listening.photo_action |
-* A woman is gesturing at a map.
-- A woman is folding a map.
-- Some tourists are taking photographs.
+* Some people have gathered in a group.
 - Some tourists are boarding a bus.
-= Hướng dẫn viên đang chỉ vào bản đồ.
-~ gesture, tourist
+- A guide is handing out tickets.
+- Some people are sitting at tables.
+= Một nhóm người tụ tập đứng nghe hướng dẫn viên.
+~ gather, guide
 
-@p1_ph_039 p=1 d=3 t=dining
-img: Cups and saucers have been arranged on a tray beside a coffee pot on a counter. Nobody is in the picture.
+@p1_ph_039 p=1 d=3 t=dining img=p1_ph_039.jpg
+img: Two cups and saucers and a small plate of cookies have been placed on a light green tray.
 ? _ | listening.photo_state | person_absent
-* Some cups have been placed on a tray.
-- Coffee is being poured into cups.
-- A tray is being carried to a table.
-- A counter is being wiped.
-= Trạng thái: tách đã được đặt lên khay.
+* Some cups have been arranged on a tray.
+- Someone is pouring tea.
+- Some cookies are being baked.
+- A tray is being carried.
+= Không có người. Tách đã được đặt trên khay.
 ~ saucer, tray
 
-@p1_ph_040 p=1 d=3 t=office
-img: A man is holding a phone to his ear while looking at a calendar on the wall.
-? _ | listening.photo_action | related_object
-* He's looking at a calendar.
-- He's hanging a calendar on a wall.
-- He's dialing a number.
-- He's writing on a calendar.
-= Anh ấy nghe điện thoại và nhìn lịch; không treo hay viết lên lịch.
-~ calendar
+@p1_ph_040 p=1 d=3 t=office img=p1_ph_040.jpg
+img: A man is standing at a row of public telephones, holding a receiver to his ear. Large windows are behind him.
+? _ | listening.photo_action |
+* A man is making a phone call.
+- A man is cleaning a window.
+- A man is sitting at a desk.
+- A man is hanging up a sign.
+= Người đàn ông đang gọi điện thoại.
+~ receiver, public telephone
 
-@p1_ph_041 p=1 d=4 t=manufacturing
-img: Machines in a factory are lined up in a row. A conveyor belt carries bottles past them. No workers are visible.
+@p1_ph_041 p=1 d=4 t=manufacturing img=p1_ph_041.jpg
+img: Machines and conveyor belts are set up on a blue floor in a factory. No workers are present.
 ? _ | listening.photo_state | person_absent
-* Some bottles are moving along a conveyor belt.
-- Workers are filling some bottles.
-- A machine is being repaired.
-- Some bottles are being packed into boxes.
-= Không có người; chai đang di chuyển trên băng chuyền.
-~ line up, conveyor belt
+* Some equipment has been installed in a factory.
+- Workers are operating some machines.
+- A floor is being painted.
+- Boxes are being loaded onto a truck.
+= Không có công nhân → loại câu hành động. Thiết bị đã được lắp đặt.
+~ conveyor belt, equipment
 
 @p1_ph_042 p=1 d=4 t=housing
 img: A woman is kneeling in a garden and planting flowers along a path. A watering can is next to her.
@@ -219,82 +219,82 @@ img: A woman is kneeling in a garden and planting flowers along a path. A wateri
 = Cô ấy đang trồng hoa; bình tưới chỉ nằm bên cạnh.
 ~ kneel, watering can
 
-@p1_ph_043 p=1 d=4 t=events
-img: Rows of folding chairs have been set up facing a stage in a large tent. The chairs are empty.
+@p1_ph_043 p=1 d=4 t=events img=p1_ph_043.jpg
+img: A folding table and some folding chairs are displayed behind a glass case in a large room.
 ? _ | listening.photo_state | person_absent
-* Seats have been arranged in rows.
-- An audience is watching a performance.
-- Chairs are being folded up.
-- A tent is being put up.
-= Ghế đã được xếp thành hàng; không có người.
-~ folding chair, tent
+* Some furniture is on display.
+- Some chairs are being folded.
+- People are sitting at a table.
+- A glass case is being cleaned.
+= Không có người. Bàn ghế được trưng bày.
+~ folding chair, display
 
-@p1_ph_044 p=1 d=4 t=office
-img: Two colleagues are shaking hands across a desk. Papers are spread out on the desk between them.
-? _ | listening.photo_action | related_object
-* They're shaking hands.
-- They're signing some papers.
-- They're spreading out a map.
-- They're cleaning a desk.
-= Hai người đang bắt tay; giấy tờ chỉ nằm trên bàn.
-~ shake hands, spread out
-
-@p1_ph_045 p=1 d=4 t=transportation
-img: A mechanic is lying under a car that has been raised on a lift in a garage. Tools are on a cart nearby.
-? _ | listening.photo_action | related_object
-* A vehicle has been raised off the ground.
-- A mechanic is pushing a cart.
-- A car is being washed.
-- Tools are being put in a drawer.
-= Xe đã được nâng lên (trạng thái); thợ không đẩy xe đẩy.
-~ mechanic, lift
-
-@p1_ph_046 p=1 d=4 t=retail
-img: Shoes are displayed on glass shelves along a wall in a shop. A mirror stands on the floor nearby. No one is in the shop.
+@p1_ph_044 p=1 d=4 t=office img=p1_ph_044.jpg
+img: A wooden table with eight chairs stands in a meeting room. A large poster covers the wall behind it. The room is empty.
 ? _ | listening.photo_state | person_absent
-* Some footwear is being displayed.
-- A customer is trying on shoes.
+* Some chairs have been pushed in around a table.
+- Two people are shaking hands.
+- A poster is being put up.
+- Some chairs are being stacked.
+= Không có người. Ghế đã được kéo sát vào bàn.
+~ push in, poster
+
+@p1_ph_045 p=1 d=4 t=transportation img=p1_ph_045.jpg
+img: A white garage building with a red sign stands beside a road. Its large doors are closed. No one is outside.
+? _ | listening.photo_state | person_absent
+* A sign has been mounted on a building.
+- A mechanic is repairing a car.
+- Some doors are being opened.
+- A road is being repaired.
+= Không có người. Biển hiệu đã được gắn trên tòa nhà.
+~ garage, mount
+
+@p1_ph_046 p=1 d=4 t=retail img=p1_ph_046.jpg
+img: Rows of sneakers are displayed on shelves along a store wall. No customers are visible.
+? _ | listening.photo_state | person_absent
+* Some footwear has been arranged on shelves.
+- A customer is trying on some shoes.
+- A clerk is opening some boxes.
 - Some shelves are being installed.
-- A mirror is being cleaned.
-= "is being displayed" diễn tả trạng thái trưng bày (ngoại lệ thường gặp trong Part 1).
-~ footwear, display
+= Không có người. Giày đã được xếp trên kệ (trạng thái).
+~ footwear, sneaker
 
-@p1_ph_047 p=1 d=5 t=facilities
-img: A row of potted trees has been placed along the edge of a rooftop terrace. Umbrellas are closed and tables are empty.
+@p1_ph_047 p=1 d=5 t=facilities img=p1_ph_047.jpg
+img: A view from a terrace looks down on a courtyard and buildings with red tile roofs. Mountains can be seen in the distance.
 ? _ | listening.photo_state | person_absent
-* Some plants have been positioned along the edge of a roof.
-- Some umbrellas are being opened.
-- Some trees are being planted.
-- Diners are seated on a terrace.
-= Trạng thái: chậu cây đã được đặt dọc mép sân thượng; ô đang đóng.
-~ position (v), rooftop
+* Some buildings have tiled roofs.
+- Workers are repairing a roof.
+- People are dining on a terrace.
+- A courtyard is being swept.
+= Không có người. Các tòa nhà có mái ngói.
+~ tile roof, courtyard
 
-@p1_ph_048 p=1 d=5 t=office
-img: A woman is reaching for a binder on a high shelf while standing on a step stool.
-? _ | listening.photo_action | related_object
-* She's reaching for an item on a shelf.
-- She's assembling a step stool.
-- She's putting books in a box.
-- She's climbing down a ladder.
-= Cô ấy đang với lấy bìa hồ sơ trên kệ cao.
-~ reach for, binder, step stool
-
-@p1_ph_049 p=1 d=5 t=travel
-img: Boats of various sizes are docked side by side in a harbor. The water reflects the buildings on the shore.
+@p1_ph_048 p=1 d=5 t=office img=p1_ph_048.jpg
+img: Tall bookcases filled with books stand in rows in a library. A sign is attached to the end of each bookcase. No one is there.
 ? _ | listening.photo_state | person_absent
-* Some boats are tied up in a harbor.
+* Some bookcases are arranged in rows.
+- A woman is reaching for a book.
+- Some books are being put in boxes.
+- A sign is being taken down.
+= Không có người. Giá sách xếp thành hàng.
+~ bookcase, row
+
+@p1_ph_049 p=1 d=5 t=travel img=p1_ph_049.jpg
+img: White boats are docked side by side in a harbor. Green hills rise behind the water. No people are visible.
+? _ | listening.photo_state | person_absent
+* Some boats are docked in a harbor.
 - Some boats are sailing out to sea.
-- Some fishermen are unloading a boat.
-- A dock is being constructed.
-= Trạng thái: thuyền neo đậu sát nhau.
-~ dock (v), harbor
+- People are swimming near a dock.
+- A boat is being painted.
+= Không có người. Thuyền neo đậu ở cảng.
+~ dock, harbor
 
-@p1_ph_050 p=1 d=5 t=dining
-img: A man is wiping down a counter in a café while a coffee machine stands behind him. Chairs have been stacked in the corner.
-? _ | listening.photo_action | related_object
-* He's cleaning a surface.
-- He's stacking some chairs.
-- He's making a cup of coffee.
-- He's repairing a machine.
-= Anh ấy đang lau quầy ("cleaning a surface"). Ghế đã xếp sẵn, máy pha cà phê chỉ ở phía sau.
-~ wipe down, surface
+@p1_ph_050 p=1 d=5 t=dining img=p1_ph_050.jpg
+img: A large espresso machine stands on a café counter. Clean cups are stacked on top of it. No one is behind the counter.
+? _ | listening.photo_state | person_absent
+* Some cups have been stacked on a machine.
+- A barista is making coffee.
+- A counter is being wiped.
+- A machine is being repaired.
+= Không có người. Tách đã được xếp trên máy pha cà phê.
+~ espresso machine, stack
