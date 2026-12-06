@@ -224,7 +224,7 @@
 = Bị động "must be V3".
 
 @f6_p5_29 p=5 d=4 t=finance u=TEST
-? The new tax law will have a ___ impact on small businesses. | vocab.adjective |
+? The revised import regulations will have a ___ impact on local furniture makers. | vocab.adjective |
 * significant
 - signify
 - significance

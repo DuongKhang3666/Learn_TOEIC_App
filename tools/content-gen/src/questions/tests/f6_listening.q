@@ -86,7 +86,7 @@ img: Two colleagues are shaking hands across a desk. A laptop and some documents
 = Hỏi What time → giờ.
 
 @f6_p2_04 p=2 d=1 t=retail u=TEST
-> W US: Do you deliver to the suburbs?
+> W US: Does your bakery deliver to offices in the suburbs?
 ? _ | listening.yes_no |
 * Yes, for a small fee.
 - It's a big suburb.
@@ -134,7 +134,7 @@ img: Two colleagues are shaking hands across a desk. A laptop and some documents
 = Hỏi When → hạn chót.
 
 @f6_p2_10 p=2 d=2 t=office u=TEST
-> W UK: Can I borrow your stapler for a minute?
+> W UK: Can I borrow your heavy-duty stapler for a minute?
 ? _ | listening.request |
 * Sure, here you go.
 - It's a staple food.
@@ -206,7 +206,7 @@ img: Two colleagues are shaking hands across a desk. A laptop and some documents
 = Hỏi How long → khoảng thời gian.
 
 @f6_p2_19 p=2 d=3 t=office u=TEST
-> M AU: Could you remind me about the meeting later?
+> M AU: Could you remind me about the budget meeting later today?
 ? _ | listening.request |
 * I'll send you a message at two.
 - I remember the meeting.
