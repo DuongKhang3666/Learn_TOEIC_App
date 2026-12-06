@@ -463,7 +463,7 @@ DataStore: display_name, target_score, exam_date, daily_minutes, onboarding_done
 
 ### 8.2 Mục tiêu số lượng
 
-> Hiện có (2026-12-06, sau đợt bổ sung 1): P1 60 ảnh, P2 250, P3 40, P4 30, P5 510, P6 30, P7 60 + 15, placement 100, full test 2, mini 2, Listening/Reading 2 + 2, đề cuối unit 20, từ vựng 800, S/W 5 + 5 bộ. Bổ sung theo đợt, ưu tiên kho cạn sớm nhất trong kế hoạch hằng ngày.
+> Hiện có (2026-12-06, đạt mức "Đầy đủ"): P1 120 ảnh, P2 500, P3 200 hội thoại, P4 150 bài nói, P5 1.000, P6 100 đoạn, P7 200 + 60, placement 300 (6 đề × 50), full test 10 (kèm Listening/Reading test 10 + 10), mini 2, đề cuối unit 20, từ vựng 2.003, ngữ pháp 30 chủ đề, S/W 20 + 20 bộ. Validator 0 lỗi, 0 cảnh báo.
 
 | Loại           | MVP (Giai đoạn 1–3)                   | Đầy đủ        |
 | -------------- | ------------------------------------- | ------------- |
@@ -474,7 +474,7 @@ DataStore: display_name, target_score, exam_date, daily_minutes, onboarding_done
 | Part 5         | 300 câu                               | 1.000         |
 | Part 6         | 30 đoạn (120 câu)                     | 100 đoạn      |
 | Part 7         | 60 đoạn đơn + 15 bộ đoạn kép/ba       | 200 + 60      |
-| Placement pool | 120 câu (dư để random) — hiện 100 (2 đề × 50) | 300           |
+| Placement pool | 120 câu (dư để random) — hiện 300 (6 đề × 50) | 300           |
 | Full test      | 2 đề (200 câu, không trùng luyện tập) | 10 đề         |
 | Từ vựng        | 600                                   | 2.000+        |
 | Ngữ pháp       | 30 chủ đề × 10 câu                    | 30 × 20       |
@@ -808,6 +808,9 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | 2026-12-06 | Giữ Kotlin 2.4.21: đã thử 2.5.0 nhưng Hilt 2.61 báo "Metadata version 2.5.0, maximum supported 2.4.0" | Chờ Hilt bản hỗ trợ Kotlin 2.5 |
 | 2026-12-06 | Bản release ký bằng khoá debug của máy (`signingConfigs.debug`), bỏ cấu hình keystore riêng | Chủ dự án chỉ dùng cá nhân, không phát hành; không phải giữ keystore/mật khẩu. Đổi lại: sang máy tính khác phải sao lưu → gỡ → cài → khôi phục (hoặc chép `~/.android/debug.keystore`) |
 | 2026-12-06 | Bổ sung nội dung theo đợt hướng tới mức "Đầy đủ" của 8.2, ưu tiên kho cạn sớm nhất theo kế hoạch hằng ngày (P1/P2/P5 12 câu/ngày, 15 từ mới/ngày). Đợt 1: P5 +210 (7 câu × 30 chủ đề, mỗi chủ đề ≥ 15 câu), P2 +100, P1 +30, từ vựng +198. Vị trí đáp án vẫn băm theo id; khi một Part lệch chữ cái thì đổi id vài câu mới thay vì đổi SLOT_SALT (đổi salt sẽ xáo đáp án của mọi câu cũ) | Kho P1/P2 cạn sau 3 ngày/2 tuần, P5 sau ~1 tháng; viết tay nên phải chia đợt |
+| 2026-12-06 | Full test 3–10 viết mới hoàn toàn (không ghép từ kho luyện): mỗi đề 3 file `fN_listening.q`, `fN_reading_56.q`, `fN_reading_7.q`, usage TEST, đúng 6/25/39/30/30/16/54; mỗi đề đăng ký kèm `listening_test_N` và `reading_test_N` qua `itemsPrefix` + `parts`. Mini test vẫn chỉ có 1–2 | Không lộ câu đề thi khi luyện; Listening/Reading test có ngay mà không viết thêm |
+| 2026-12-06 | Placement mở rộng lên 6 đề × 50 câu (`pl1_`…`pl6_`, đề A–F) cùng bố cục với đề A/B; "Làm lại" vẫn chọn đề lâu chưa làm nhất | Đạt pool 300 câu của 8.2 mà không đổi thang quy đổi; 6 lần làm lại không trùng câu |
+| 2026-12-06 | Câu đề thi/placement trùng hoặc gần trùng câu luyện tập (validator "same text as…") được viết lại cho cụ thể hơn trước khi commit, không chấp nhận cảnh báo | Tránh người học gặp lại câu đã luyện trong đề đo trình độ |
 
 ### 14.3 Tiến độ
 
@@ -824,3 +827,4 @@ Mỗi giai đoạn kết thúc phải: **build được**, **test pass**, **cài
 | GĐ8 Cài đặt + Backup + Polish | ✅ Xong (2026-12-05) | 108 unit + 39 instrumented test pass (sao lưu → xoá → khôi phục giống hệt, file hỏng không đụng dữ liệu, giữ 4 bản tự động, import gói + media + trùng id + gói hỏng). Đã thử trên emulator: sao lưu ra Downloads → gỡ app → cài lại → khôi phục → tiến độ + theme tối + cỡ chữ còn nguyên; nhập gói .zip; tạo bản tự động; xoá tiến độ 2 bước; xoay màn hình; cỡ chữ lớn nhất. Mất audio focus do cuộc gọi thật cần thử trên điện thoại |
 | GĐ9 Nội dung | ✅ Xong MVP (2026-12-06) | Nội dung viết tay, không AI. Kho luyện: P1 30 nhóm, P2 150, P3 40 (120 câu), P4 30 (90), P5 300, P6 30 (120), P7 60 đoạn đơn + 15 đoạn kép/ba; 2 full test × 200 câu (TEST-only, đúng 6/25/39/30/30/16/54); 602 từ / 15 chủ đề; 30 chủ đề ngữ pháp; 5 bộ Speaking + 5 bộ Writing; lộ trình 22 unit phủ đủ 30 chủ đề. Validator: 0 lỗi, 0 cảnh báo. 109 unit + 39 instrumented test pass (BundledContentTest kiểm tra assets bằng ContentValidator của app). Emulator: app seed content v14 (861 nhóm) không lỗi. Placement giữ nguyên bản mẫu (19 nhóm); mức "Đầy đủ" của 8.2 làm dần sau |
 | GĐ10 Kiểm thử & Release | 🟡 Đang làm (2026-12-06) | Xong: 109 unit + 42 instrumented test pass (thêm `MainFlowsTest`: onboarding → placement → kết quả, luyện Part 5, học thẻ từ mới; chạy qua Test Orchestrator xoá dữ liệu trước mỗi test), lint 0 lỗi, `assembleRelease` có R8 (APK ≈ 4 MB). Đã chạy bản release (ký tạm bằng khoá debug) trên emulator: sửa crash khởi động do R8 đổi tên enum tham số route; các màn chính, full test, sao lưu/khôi phục đều chạy. README.md xong. Còn: cài bản release lên điện thoại và dùng thật 7 ngày không crash. Sau rà soát: placement 2 đề × 50 câu, mini/Listening/Reading test 100 câu, gỡ AI (DB v5) — 114 unit + 40 instrumented test pass, đã thử placement A → làm lại ra đề B và danh sách đề trên emulator. Tiếp: 20 đề cuối unit viết riêng, sửa Back ở màn Kết quả sau onboarding, lint 0 lỗi / 5 cảnh báo, version 1.0.0; 114 unit + 40 instrumented test pass; bản release (R8, ký tạm khoá debug) mở được và làm được đề cuối unit trên emulator |
+| Nội dung mức "Đầy đủ" (8.2) | ✅ Xong (2026-12-06) | Đợt bổ sung viết tay, không AI: kho luyện P1 120 / P2 500 / P3 200 / P4 150 / P5 1.000 / P6 100 / P7 200 + 60; từ vựng 2.003; S/W 20 + 20 bộ; full test 10 (+ Listening/Reading test 10 + 10); placement 6 đề × 50. Validator 0 lỗi / 0 cảnh báo, manifest v121, unit test pass sau mỗi đợt. Còn: mini test 3–10 (chưa có), kiểm tra trên emulator/điện thoại với gói nội dung mới |
