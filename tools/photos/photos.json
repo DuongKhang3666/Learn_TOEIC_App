@@ -1,4 +1,89 @@
 {
   "_comment": "Real Part 1 photos (weakness #2). One entry per group: the original file in originals/ (not committed), where it came from and its license. Only Pexels, Unsplash or CC0 photos. After adding an entry, add img=<group>.jpg to the group header in the .q file and rewrite the four statements to match the photo.",
-  "photos": []
+  "photos": [
+    {
+      "group": "f1_p1_01",
+      "file": "f1_p1_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Apple-blogging-coder-36990.jpg",
+      "author": "Negative Space",
+      "license": "cc0"
+    },
+    {
+      "group": "f1_p1_02",
+      "file": "f1_p1_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Improved_stands_bicycle_parking.jpg",
+      "author": "boototter.eu",
+      "license": "cc0"
+    },
+    {
+      "group": "f1_p1_03",
+      "file": "f1_p1_03.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Champagnole_Avenue_de_la_Republique._Sidewalk_cafe._Spielvogel_2013.JPG",
+      "author": "Spielvogel, via Wikimedia Commons",
+      "license": "cc0"
+    },
+    {
+      "group": "f1_p1_04",
+      "file": "f1_p1_04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Project_366_-45_140224_The_Brush_Off_(53528834911).jpg",
+      "author": "Pete from Liverpool, UK",
+      "license": "cc0"
+    },
+    {
+      "group": "f1_p1_05",
+      "file": "f1_p1_05.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Paveletskaya_Plaza_Nov.2023_-_bread_prices_01.jpg",
+      "author": "Retired electrician",
+      "license": "cc0"
+    },
+    {
+      "group": "f1_p1_06",
+      "file": "f1_p1_06.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:WCI_2026_-_Presentation_by_Santhosh.jpg",
+      "author": "Santhosh Notagar99",
+      "license": "cc0"
+    },
+    {
+      "group": "f2_p1_01",
+      "file": "f2_p1_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Eating_Together_(Unsplash).jpg",
+      "author": "Chris Lawton chrislawton",
+      "license": "cc0"
+    },
+    {
+      "group": "f2_p1_02",
+      "file": "f2_p1_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:20240919_Cee_Hub_Meeting_1.jpg",
+      "author": "Basak",
+      "license": "cc0"
+    },
+    {
+      "group": "f2_p1_03",
+      "file": "f2_p1_03.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Zwei_am_Stra%C3%9Fenrand_wartende_Taxis_in_Wertheim,_Bahnhofstra%C3%9Fe_11.jpg",
+      "author": "Karsten Ratzke",
+      "license": "cc0"
+    },
+    {
+      "group": "f2_p1_04",
+      "file": "f2_p1_04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Electrician_installing_outdoor_connections_on_multifamily_house.JPG",
+      "author": "Tomwsulcer",
+      "license": "cc0"
+    },
+    {
+      "group": "f2_p1_05",
+      "file": "f2_p1_05.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Vendors_among_crates_of_leafy_greens_at_a_Sunday_feira_livre,_S%C3%A3o_Paulo.jpg",
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "cc0"
+    },
+    {
+      "group": "f2_p1_06",
+      "file": "f2_p1_06.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:HK_SKD_LOHAS_Park_mall_event_talk_setting_up_with_row_chairs_n_stage_July_2025_R12S_03.jpg",
+      "author": "Minhfonn Yodmmo",
+      "license": "cc0"
+    }
+  ]
 }

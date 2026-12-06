@@ -1,64 +1,64 @@
 // Full test 1 — Listening (Parts 1-4). TEST usage: never shown in practice.
 // Part 1 — 6 photographs
-@f1_p1_01 p=1 d=1 t=office u=TEST
-img: A woman is sitting at a desk, typing on a keyboard. A cup of coffee and a small plant are next to her monitor.
+@f1_p1_01 p=1 d=1 t=office u=TEST img=f1_p1_01.jpg
+img: A woman wearing glasses is typing on a keyboard in front of a large computer monitor. A window is behind the desk.
 ? _ | listening.photo_action |
-* She's working at a computer.
-- She's watering a plant.
-- She's pouring some coffee.
-- She's hanging up a picture.
-= Người phụ nữ đang gõ bàn phím → "working at a computer". Cây và cà phê có trong ảnh nhưng cô ấy không tưới cây hay rót cà phê.
+* She's using a computer.
+- She's cleaning a window.
+- She's putting on her glasses.
+- She's carrying a monitor.
+= Cô ấy đang gõ bàn phím trước màn hình → "using a computer". Cô ấy đã đeo kính sẵn, không phải đang đeo vào (putting on).
 ~ keyboard, monitor
 
-@f1_p1_02 p=1 d=1 t=transportation u=TEST
-img: Several bicycles are parked in a metal rack on a sidewalk. No people are in the picture.
+@f1_p1_02 p=1 d=1 t=transportation u=TEST img=f1_p1_02.jpg
+img: Several bicycles are parked in metal racks on a paved area in a park. No people are in the picture.
 ? _ | listening.photo_state | person_absent
 * Some bicycles have been left in a rack.
 - Some people are riding bicycles.
 - A bicycle is being repaired.
 - A rack is being painted.
 = Không có người → loại các câu có hành động. "have been left in a rack" mô tả trạng thái.
-~ rack, sidewalk
+~ rack, pavement
 
-@f1_p1_03 p=1 d=2 t=dining u=TEST
-img: Two men are sitting across from each other at a café table, looking at a menu together.
-? _ | listening.photo_action |
-* They're looking at a menu.
-- They're cleaning a table.
-- They're carrying some trays.
-- They're standing in line.
-= Hai người đang cùng xem thực đơn.
-~ menu, across from
+@f1_p1_03 p=1 d=2 t=dining u=TEST img=f1_p1_03.jpg
+img: Two cups of coffee are on a round table at a sidewalk café. Cars are parked along the street in front of some buildings.
+? _ | listening.photo_state | related_object
+* Some cups have been placed on a table.
+- A waiter is pouring some coffee.
+- Some cars are being washed.
+- Tables are being carried inside.
+= Hai tách cà phê đã được đặt trên bàn (trạng thái). Có cà phê và xe hơi trong ảnh nhưng không ai rót cà phê hay rửa xe.
+~ sidewalk café, park (a car)
 
-@f1_p1_04 p=1 d=2 t=facilities u=TEST
-img: A worker wearing gloves is sweeping leaves from a path in front of a building. A wheelbarrow stands nearby.
+@f1_p1_04 p=1 d=2 t=facilities u=TEST img=f1_p1_04.jpg
+img: A vehicle with a large rotating brush is clearing snow from a road. Snow-covered trees line the road.
 ? _ | listening.photo_action | related_object
-* A man is sweeping a walkway.
-- A man is pushing a wheelbarrow.
-- A man is planting some trees.
-- A man is removing his gloves.
-= Anh ấy đang quét lối đi. Xe cút kít chỉ đứng gần đó, không ai đẩy.
-~ sweep, wheelbarrow
+* A vehicle is clearing a road.
+- Some trees are being cut down.
+- A driver is getting out of a truck.
+- A road is being paved.
+= Xe có chổi quét đang dọn tuyết trên đường. Cây chỉ phủ tuyết, không bị chặt; tài xế vẫn ở trong xe.
+~ clear, snow-covered
 
-@f1_p1_05 p=1 d=3 t=retail u=TEST
-img: Rows of shoes are displayed on shelves along the wall of an empty store.
+@f1_p1_05 p=1 d=3 t=retail u=TEST img=f1_p1_05.jpg
+img: Loaves of bread in plastic bags are displayed on a store shelf. Price labels are attached to the edge of the shelf. No one is in the picture.
 ? _ | listening.photo_state | person_absent
-* Some footwear has been arranged on shelves.
-- A customer is trying on shoes.
-- Some boxes are being unloaded.
-- A clerk is stocking some shelves.
-= Cửa hàng trống → không có người. "footwear has been arranged" mô tả trạng thái giày trên kệ.
-~ footwear, display
+* Some bread has been arranged on a shelf.
+- A baker is slicing some bread.
+- Some bags are being filled.
+- A clerk is putting up price labels.
+= Không có người → loại các câu hành động. "has been arranged on a shelf" mô tả trạng thái. Nhãn giá đã gắn sẵn, không ai đang gắn.
+~ loaf (loaves), price label
 
-@f1_p1_06 p=1 d=3 t=events u=TEST
-img: A speaker is standing at a podium addressing an audience. Some audience members are taking notes.
-? _ | listening.photo_action |
-* Some people are listening to a presentation.
-- A man is setting up a microphone.
-- The audience is leaving the room.
+@f1_p1_06 p=1 d=3 t=events u=TEST img=f1_p1_06.jpg
+img: A man is speaking into a microphone at a podium. A slide is projected onto a screen beside him, and a projector sits on a table.
+? _ | listening.photo_action | related_object
+* A man is giving a presentation.
+- A man is adjusting a projector.
+- A screen is being taken down.
 - Some chairs are being stacked.
-= Diễn giả đang nói, khán giả đang ghi chép → đang nghe bài thuyết trình.
-~ podium, audience
+= Người đàn ông cầm micro nói trước màn chiếu → đang thuyết trình. Máy chiếu có trong ảnh nhưng anh ấy không chỉnh nó.
+~ podium, projector
 
 // Part 2 — 25 questions
 @f1_p2_01 p=2 d=1 t=office u=TEST

@@ -1,27 +1,27 @@
 // Full test 2 — Listening (Parts 1-4). TEST usage: never shown in practice.
 // Part 1 — 6 photographs
-@f2_p1_01 p=1 d=1 t=dining u=TEST
-img: A woman is slicing bread on a wooden cutting board in a kitchen.
-? _ | listening.photo_action |
-* She's cutting some bread.
-- She's washing a board.
-- She's opening an oven.
-- She's setting a table.
-= Cô ấy đang cắt bánh mì.
-~ slice, cutting board
+@f2_p1_01 p=1 d=1 t=dining u=TEST img=f2_p1_01.jpg
+img: Plates of sliced bread and bowls of salad have been set out on a table. A cup is near the edge of the table.
+? _ | listening.photo_state | person_absent
+* Some food has been served on plates.
+- Some bread is being sliced.
+- A woman is pouring some tea.
+- Some dishes are being washed.
+= Bánh mì đã được cắt sẵn và bày trên đĩa (trạng thái). Không có ai đang cắt, rót hay rửa.
+~ slice, bowl
 
-@f2_p1_02 p=1 d=1 t=office u=TEST
-img: Two people are shaking hands across a table in a meeting room. Folders lie on the table.
+@f2_p1_02 p=1 d=1 t=office u=TEST img=f2_p1_02.jpg
+img: Several people are sitting around a table in a meeting room. Most of them are working on laptops.
 ? _ | listening.photo_action |
-* They're greeting each other.
-- They're filing some folders.
-- They're moving a table.
-- They're leaving the room.
-= Bắt tay → chào nhau.
-~ shake hands, folder
+* They're seated around a table.
+- They're shaking hands.
+- A woman is writing on a board.
+- Some laptops are being packed into bags.
+= Mọi người đang ngồi quanh bàn, dùng laptop. Không ai bắt tay, viết bảng hay cất laptop.
+~ meeting room, laptop
 
-@f2_p1_03 p=1 d=2 t=transportation u=TEST
-img: A row of taxis is lined up along a curb outside a train station. No passengers are visible.
+@f2_p1_03 p=1 d=2 t=transportation u=TEST img=f2_p1_03.jpg
+img: Two taxi vans and a car are parked in a line along a curb in front of a building. No passengers are visible.
 ? _ | listening.photo_state | person_absent
 * Some vehicles are parked in a line.
 - Passengers are getting into taxis.
@@ -30,35 +30,35 @@ img: A row of taxis is lined up along a curb outside a train station. No passeng
 = Không có người; xe xếp hàng dọc lề đường.
 ~ curb, line up
 
-@f2_p1_04 p=1 d=2 t=facilities u=TEST
-img: A man on a ladder is replacing a light fixture in a hallway ceiling.
-? _ | listening.photo_action |
-* He's working on a light.
-- He's painting a ceiling.
-- He's carrying a ladder.
-- He's mopping a floor.
-= Anh ấy đang thay đèn trên trần.
-~ fixture, ceiling
+@f2_p1_04 p=1 d=2 t=facilities u=TEST img=f2_p1_04.jpg
+img: A man is working on an electrical box mounted on a brick wall. Several meters are attached to the wall next to it.
+? _ | listening.photo_action | related_object
+* He's working on some electrical equipment.
+- He's climbing a ladder.
+- He's painting a brick wall.
+- He's reading a meter aloud.
+= Anh ấy đang sửa hộp điện trên tường gạch. Tường gạch và đồng hồ điện có trong ảnh nhưng anh ấy không sơn tường hay đọc số.
+~ electrical box, mount
 
-@f2_p1_05 p=1 d=3 t=retail u=TEST
-img: Fresh vegetables are stacked in wooden crates at an outdoor market. A price sign is attached to each crate.
-? _ | listening.photo_state | person_absent
-* Produce has been arranged in crates.
-- A vendor is weighing some vegetables.
-- Shoppers are filling their bags.
+@f2_p1_05 p=1 d=3 t=retail u=TEST img=f2_p1_05.jpg
+img: Vegetables are piled in plastic crates at a crowded outdoor market. Shoppers are walking between the stalls.
+? _ | listening.photo_state |
+* Produce is being sold at an outdoor market.
+- The market stalls are empty.
 - Crates are being loaded onto a truck.
-= Không có người; rau củ đã được xếp trong thùng.
+- Shoppers are waiting at a bus stop.
+= Chợ ngoài trời đông người, rau củ trong thùng nhựa → đang được bán. Chợ không vắng, không ai chất thùng lên xe.
 ~ produce, crate
 
-@f2_p1_06 p=1 d=3 t=events u=TEST
-img: Workers are setting up rows of folding chairs on a lawn in front of a stage.
-? _ | listening.photo_action |
-* Seating is being arranged outdoors.
+@f2_p1_06 p=1 d=3 t=events u=TEST img=f2_p1_06.jpg
+img: Rows of white folding chairs have been set up in a large hall. Some chairs have labels on them. No one is seated.
+? _ | listening.photo_state | person_absent
+* Some seating has been arranged in rows.
 - An audience is watching a show.
-- A stage is being taken down.
 - Some chairs are being folded up.
-= Công nhân đang xếp ghế → bị động tiếp diễn "is being arranged".
-~ folding chair, lawn
+- Workers are setting up a stage.
+= Không có người → loại các câu hành động. Ghế đã được xếp thành hàng (trạng thái "has been arranged").
+~ folding chair, row
 
 // Part 2 — 25 questions
 @f2_p2_01 p=2 d=1 t=office u=TEST
