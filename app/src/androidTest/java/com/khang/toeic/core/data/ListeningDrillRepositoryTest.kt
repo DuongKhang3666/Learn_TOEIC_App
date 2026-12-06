@@ -58,7 +58,7 @@ class ListeningDrillRepositoryTest {
         drills = DefaultListeningDrillRepository(db, questions, prefs, clock)
         val attempts = DefaultAttemptRepository(db, clock)
         val roadmap = DefaultRoadmapRepository(db.roadmapDao())
-        val progress = DefaultLearningProgressRepository(db, attempts, roadmap, clock)
+        val progress = DefaultLearningProgressRepository(db, attempts, roadmap, prefs, clock)
         plan = DefaultStudyPlanRepository(
             db, prefs, progress, roadmap, DefaultTestRepository(db.testDao()), attempts,
             DefaultMistakeRepository(db, questions), DefaultVocabStudyRepository(db, clock), clock,

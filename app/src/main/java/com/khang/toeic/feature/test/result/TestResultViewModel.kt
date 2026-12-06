@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.khang.toeic.core.data.AttemptRepository
+import com.khang.toeic.core.data.LearningProgressRepository
+import com.khang.toeic.core.scoring.ScoreEstimate
 import com.khang.toeic.navigation.TestResultRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,6 +23,8 @@ data class TestResultUiState(
     /** Total of the previous finished attempt of the same kind, for comparison. */
     val previousTotal: Int? = null,
     val fromOnboarding: Boolean = false,
+    /** Total corrected with the learner's real scores, when a calibration exists. */
+    val calibrated: ScoreEstimate? = null,
 )
 
 @HiltViewModel
@@ -28,6 +32,7 @@ class TestResultViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val loader: AttemptDetailsLoader,
     private val attempts: AttemptRepository,
+    private val progress: LearningProgressRepository,
 ) : ViewModel() {
 
     private val route = savedStateHandle.toRoute<TestResultRoute>()
@@ -42,7 +47,11 @@ class TestResultViewModel @Inject constructor(
                     .filter { it.id != d.attempt.id && (it.finishedAt ?: 0) < (d.attempt.finishedAt ?: Long.MAX_VALUE) }
                     .firstNotNullOfOrNull { it.total?.score }
             }
-            _state.update { it.copy(loading = false, details = details, previousTotal = previous) }
+            val calibration = progress.observeCalibration().first()
+            val calibrated = details?.attempt?.let { a ->
+                a.total?.takeIf { calibration.active }?.let { calibration.total(a.listeningScaled, a.readingScaled, it) }
+            }
+            _state.update { it.copy(loading = false, details = details, previousTotal = previous, calibrated = calibrated) }
         }
     }
 }

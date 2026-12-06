@@ -65,7 +65,7 @@ import kotlin.math.roundToInt
 private enum class Confirm { RESTORE_FILE, RESTORE_AUTO, RESET_1, RESET_2 }
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
+fun SettingsScreen(onBack: () -> Unit, onOpenCalibration: () -> Unit = {}, viewModel: SettingsViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var confirm by rememberSaveable { mutableStateOf<Confirm?>(null) }
@@ -129,6 +129,11 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewMo
                         Text(stringResource(R.string.settings_tts_system))
                     }
                 }
+            }
+
+            Section(stringResource(R.string.calib_title)) {
+                Hint(stringResource(R.string.calib_settings_desc))
+                OutlinedButton(onClick = onOpenCalibration) { Text(stringResource(R.string.calib_open)) }
             }
 
             Section(stringResource(R.string.settings_cards)) {

@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.khang.toeic.core.model.Accent
+import com.khang.toeic.core.scoring.RealScore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
@@ -62,6 +63,21 @@ class UserPreferencesRepository @Inject constructor(
         it[Keys.AI_DAILY_LIMIT] = dailyLimit.coerceIn(1, 500)
     }
 
+    suspend fun addRealScore(score: RealScore) = edit {
+        it[Keys.REAL_SCORES] = encodeScores((decodeScores(it[Keys.REAL_SCORES]) + score).sortedBy { s -> s.date })
+    }
+
+    suspend fun removeRealScore(score: RealScore) = edit {
+        val list = decodeScores(it[Keys.REAL_SCORES]).toMutableList()
+        list.remove(score)
+        if (list.isEmpty()) it.remove(Keys.REAL_SCORES) else it[Keys.REAL_SCORES] = encodeScores(list)
+    }
+
+    private fun decodeScores(raw: String?): List<RealScore> =
+        raw.orEmpty().lines().filter { it.isNotBlank() }.mapNotNull(RealScore::decode)
+
+    private fun encodeScores(list: List<RealScore>) = list.joinToString(SEPARATOR) { it.encode() }
+
     private suspend fun edit(block: (MutablePreferences) -> Unit) {
         dataStore.edit { block(it) }
     }
@@ -83,10 +99,15 @@ class UserPreferencesRepository @Inject constructor(
         aiEnabled = this[Keys.AI_ENABLED] ?: false,
         aiModel = this[Keys.AI_MODEL] ?: UserPreferences.DEFAULT_AI_MODEL,
         aiDailyLimit = this[Keys.AI_DAILY_LIMIT] ?: UserPreferences.DEFAULT_AI_DAILY_LIMIT,
+        realScores = decodeScores(this[Keys.REAL_SCORES]),
     )
 
     private inline fun <reified E : Enum<E>> enumOrDefault(name: String?, default: E): E =
         name?.let { n -> enumValues<E>().firstOrNull { it.name == n } } ?: default
+
+    private companion object {
+        const val SEPARATOR = "\n"
+    }
 
     private object Keys {
         val DISPLAY_NAME = stringPreferencesKey("display_name")
@@ -105,5 +126,6 @@ class UserPreferencesRepository @Inject constructor(
         val AI_ENABLED = booleanPreferencesKey("ai_enabled")
         val AI_MODEL = stringPreferencesKey("ai_model")
         val AI_DAILY_LIMIT = intPreferencesKey("ai_daily_limit")
+        val REAL_SCORES = stringPreferencesKey("real_scores")
     }
 }

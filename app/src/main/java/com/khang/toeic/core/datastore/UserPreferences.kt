@@ -1,6 +1,7 @@
 package com.khang.toeic.core.datastore
 
 import com.khang.toeic.core.model.Accent
+import com.khang.toeic.core.scoring.RealScore
 import java.time.LocalDate
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
@@ -25,6 +26,8 @@ data class UserPreferences(
     val aiEnabled: Boolean = false,
     val aiModel: String = DEFAULT_AI_MODEL,
     val aiDailyLimit: Int = DEFAULT_AI_DAILY_LIMIT,
+    /** Real scores entered for calibration (weakness #4), oldest first. */
+    val realScores: List<RealScore> = emptyList(),
 ) {
     companion object {
         const val DEFAULT_DAILY_MINUTES = 30

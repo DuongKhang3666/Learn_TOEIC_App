@@ -1,6 +1,8 @@
 package com.khang.toeic.core.datastore
 
 import com.khang.toeic.core.model.Accent
+import com.khang.toeic.core.scoring.RealScore
+import com.khang.toeic.core.scoring.RealScoreSource
 import com.khang.toeic.testing.InMemoryPreferencesDataStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -53,5 +55,18 @@ class UserPreferencesRepositoryTest {
         assertEquals(true, p.reminderEnabled)
         assertEquals(21 * 60 + 30, p.reminderMinuteOfDay)
         assertEquals(Accent.UK, p.preferredAccent)
+    }
+
+    @Test
+    fun realScores_addSortedAndRemove() = runTest {
+        val late = RealScore(LocalDate.of(2026, 9, 1), 400, 350, RealScoreSource.OFFICIAL_EXAM)
+        val early = RealScore(LocalDate.of(2026, 3, 1), 300, 250, RealScoreSource.ETS_BOOK)
+        repository.addRealScore(late)
+        repository.addRealScore(early)
+        assertEquals(listOf(early, late), prefs().realScores)
+        repository.removeRealScore(late)
+        assertEquals(listOf(early), prefs().realScores)
+        repository.removeRealScore(early)
+        assertEquals(emptyList<RealScore>(), prefs().realScores)
     }
 }

@@ -5,6 +5,10 @@ import com.khang.toeic.core.database.dao.PartKindCount
 import com.khang.toeic.core.database.entity.UnitProgressEntity
 import com.khang.toeic.core.model.AttemptKind
 import com.khang.toeic.core.model.UnitStatus
+import com.khang.toeic.core.datastore.UserPreferencesRepository
+import com.khang.toeic.core.scoring.AppSectionScores
+import com.khang.toeic.core.scoring.Calibration
+import com.khang.toeic.core.scoring.ScoreCalibrator
 import com.khang.toeic.core.scoring.ScoreEstimate
 import com.khang.toeic.core.scoring.ScoreLevel
 import com.khang.toeic.feature.roadmap.domain.CurrentScore
@@ -35,7 +39,10 @@ data class DayStat(
 
 /** Scores, accuracy, streak and roadmap progress derived from what the learner did. */
 interface LearningProgressRepository {
-    /** Finished placement / full / mini tests with a total, oldest first. */
+    /** Correction fitted from the real scores the learner entered (weakness #4). */
+    fun observeCalibration(): Flow<Calibration>
+
+    /** Finished placement / full / mini tests with a total (calibrated), oldest first. */
     fun observeScoredResults(): Flow<List<ScoredResult>>
 
     /** Accuracy per Part over the last [days] days (null = all time). */
@@ -54,6 +61,7 @@ class DefaultLearningProgressRepository @Inject constructor(
     db: AppDatabase,
     private val attempts: AttemptRepository,
     private val roadmap: RoadmapRepository,
+    private val prefs: UserPreferencesRepository,
     private val clock: Clock,
 ) : LearningProgressRepository {
 
@@ -65,12 +73,20 @@ class DefaultLearningProgressRepository @Inject constructor(
     private fun today() = LocalDate.now(clock)
     private fun startOf(date: LocalDate) = date.atStartOfDay(clock.zone).toInstant().toEpochMilli()
 
+    private fun dateOf(a: Attempt) = Instant.ofEpochMilli(a.finishedAt ?: a.startedAt).atZone(clock.zone).toLocalDate()
+
+    override fun observeCalibration(): Flow<Calibration> =
+        combine(attempts.observeFinishedByKinds(SCORED_KINDS), prefs.userPreferences) { list, p ->
+            if (p.realScores.isEmpty()) return@combine Calibration.NONE
+            val app = list.filter { it.total != null }.map { AppSectionScores(dateOf(it), it.listeningScaled, it.readingScaled) }
+            ScoreCalibrator.calibrate(p.realScores, app)
+        }
+
     override fun observeScoredResults(): Flow<List<ScoredResult>> =
-        attempts.observeFinishedByKinds(SCORED_KINDS).map { list ->
+        combine(attempts.observeFinishedByKinds(SCORED_KINDS), observeCalibration()) { list, cal ->
             list.mapNotNull { a ->
                 val total = a.total ?: return@mapNotNull null
-                val at = a.finishedAt ?: a.startedAt
-                ScoredResult(a.kind, Instant.ofEpochMilli(at).atZone(clock.zone).toLocalDate(), total)
+                ScoredResult(a.kind, dateOf(a), cal.total(a.listeningScaled, a.readingScaled, total))
             }.sortedBy { it.date }
         }
 

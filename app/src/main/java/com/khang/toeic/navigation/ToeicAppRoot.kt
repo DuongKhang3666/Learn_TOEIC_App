@@ -48,6 +48,7 @@ import com.khang.toeic.feature.practice.PracticeScreen
 import com.khang.toeic.feature.practice.PracticeSetupScreen
 import com.khang.toeic.feature.question.QuestionDetailScreen
 import com.khang.toeic.feature.settings.ProfileScreen
+import com.khang.toeic.feature.settings.CalibrationScreen
 import com.khang.toeic.feature.settings.SettingsScreen
 import com.khang.toeic.feature.test.ExamHubScreen
 import com.khang.toeic.feature.test.result.TestResultScreen
@@ -81,6 +82,7 @@ private val FULL_SCREEN_ROUTES = listOf(
     UnitRoute::class,
     StatsRoute::class,
     SettingsRoute::class,
+    CalibrationRoute::class,
     DrillListRoute::class,
     DictationRoute::class,
     ShadowingRoute::class,
@@ -189,7 +191,10 @@ fun ToeicAppRoot(startDestination: Any) {
                 )
             }
             composable<StatsRoute> { StatsScreen(onBack = { navController.popIfResumed() }) }
-            composable<SettingsRoute> { SettingsScreen(onBack = { navController.popIfResumed() }) }
+            composable<SettingsRoute> {
+                SettingsScreen(onBack = { navController.popIfResumed() }, onOpenCalibration = { navController.navigate(CalibrationRoute) })
+            }
+            composable<CalibrationRoute> { CalibrationScreen(onBack = { navController.popIfResumed() }) }
             composable<PracticeRoute> {
                 PracticeScreen(
                     onOpenPart = { navController.navigate(PracticeSetupRoute(it)) },

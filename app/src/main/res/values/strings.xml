@@ -127,6 +127,7 @@
     <string name="result_estimated">Điểm ước tính</string>
     <string name="result_total">≈ %1$d</string>
     <string name="result_range">Khoảng %1$d–%2$d</string>
+    <string name="result_calibrated">Theo điểm thật của bạn: %1$d (%2$d–%3$d)</string>
     <string name="result_listening">Listening</string>
     <string name="result_reading">Reading</string>
     <string name="result_raw">%1$d/%2$d câu đúng</string>
@@ -768,4 +769,27 @@
     <string name="session_audio_paused_title">Âm thanh bị gián đoạn</string>
     <string name="session_audio_paused_body">Có cuộc gọi hoặc ứng dụng khác đang dùng loa nên bài thi đã tạm dừng (đồng hồ cũng dừng). Khi tiếp tục, đoạn nghe hiện tại sẽ phát lại từ đầu.</string>
     <string name="session_audio_paused_resume">Tiếp tục</string>
+    <!-- Score calibration (weakness #4) -->
+    <string name="calib_title">Hiệu chỉnh điểm</string>
+    <string name="calib_settings_desc">Nhập điểm thi thật (hoặc đề ETS chính thức) để app sửa lệch điểm ước tính.</string>
+    <string name="calib_open">Nhập điểm thật</string>
+    <string name="calib_intro">Điểm của app chỉ là ước tính. Mỗi lần có điểm thật, hãy nhập vào đây: app ghép nó với bài test gần nhất (trong ±30 ngày) và tính độ lệch cho từng phần.</string>
+    <string name="calib_status">Hiệu chỉnh hiện tại</string>
+    <string name="calib_none">Chưa có điểm thật nào. Điểm vẫn là ước tính thô.</string>
+    <string name="calib_no_pair">Chưa ghép được: hãy làm một đề Full/Mini/Placement trong vòng 30 ngày quanh ngày thi.</string>
+    <string name="calib_line">%1$s: điểm thật %2$s so với app · sai số ±%3$d (%4$d cặp)</string>
+    <string name="calib_applied">Đã áp dụng cho kết quả bài test, điểm hiện tại, thống kê và kế hoạch. Càng nhiều cặp, sai số càng nhỏ.</string>
+    <string name="calib_add">Thêm điểm thật</string>
+    <string name="calib_date">Ngày thi (yyyy-mm-dd)</string>
+    <string name="calib_source">Nguồn</string>
+    <string name="calib_source_exam">Thi thật</string>
+    <string name="calib_source_ets">Sách ETS</string>
+    <string name="calib_source_other">Khác</string>
+    <string name="calib_save">Lưu</string>
+    <string name="calib_hint">Mỗi phần từ 5 đến 495, bội số của 5.</string>
+    <string name="calib_entered">Điểm đã nhập</string>
+    <string name="calib_row">%1$d điểm (L %2$d · R %3$d)</string>
+    <string name="calib_row_app">App ước tính lúc đó: %1$d</string>
+    <string name="calib_row_unpaired">Chưa có bài test của app trong ±30 ngày</string>
+    <string name="calib_delete">Xóa</string>
 </resources>

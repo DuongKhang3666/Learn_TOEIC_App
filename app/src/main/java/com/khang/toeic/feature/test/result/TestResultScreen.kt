@@ -108,6 +108,13 @@ fun TestResultScreen(
                         fontWeight = FontWeight.Bold,
                     )
                     Text(stringResource(R.string.result_range, total.low, total.high), style = MaterialTheme.typography.bodyLarge)
+                    state.calibrated?.let { cal ->
+                        Text(
+                            stringResource(R.string.result_calibrated, cal.score, cal.low, cal.high),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
                     state.previousTotal?.let { prev ->
                         val diff = total.score - prev
                         Text(
