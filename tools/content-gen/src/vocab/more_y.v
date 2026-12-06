@@ -25,8 +25,8 @@ make up for | phr v | /meɪk ʌp fɔːr/ | bù đắp | to compensate | We'll st
 narrow down | phr v | /ˈnæroʊ daʊn/ | thu hẹp | to reduce the number of choices | We narrowed down the list to three. | Chúng tôi thu hẹp danh sách còn ba. | | | reduce
 opt for | phr v | /ɑːpt fɔːr/ | chọn | to choose | Many customers opt for express delivery. | Nhiều khách chọn giao hàng nhanh. | | option | choose
 refrain from | phr v | /rɪˈfreɪn frʌm/ | kiềm chế, không làm | to avoid doing | Please refrain from smoking. | Vui lòng không hút thuốc. | | | avoid
-run into | phr v | /rʌn ˈɪntuː/ | gặp phải | to experience a problem | We ran into some technical problems. | Chúng tôi gặp vài sự cố kỹ thuật. | | | encounter
-stand out | phr v | /stænd aʊt/ | nổi bật | to be easy to notice | Her application stood out. | Hồ sơ của cô ấy nổi bật. | | outstanding |
+run into | phr v | /rʌn ˈɪntuː/ | gặp phải | to experience a problem | We may run into some technical problems. | Chúng tôi có thể gặp vài sự cố kỹ thuật. | | | encounter
+stand out | phr v | /stænd aʊt/ | nổi bật | to be easy to notice | Bright colors help the ad stand out. | Màu sắc tươi giúp quảng cáo nổi bật. | | outstanding |
 take advantage of | phr | /teɪk ədˈvæntɪdʒ əv/ | tận dụng | to use an opportunity | Take advantage of our holiday sale. | Hãy tận dụng đợt giảm giá dịp lễ. | | | make use of
 take into account | phr | /teɪk ˈɪntuː əˈkaʊnt/ | tính đến | to consider | Take traffic into account when planning. | Hãy tính đến giao thông khi lên kế hoạch. | | | consider
 ## t=general l=3
@@ -51,3 +51,9 @@ proactive | adj | /ˌproʊˈæktɪv/ | chủ động | acting before problems ha
 pivotal | adj | /ˈpɪvətl/ | then chốt | very important | She played a pivotal role in the deal. | Cô đóng vai trò then chốt trong thương vụ. | | pivot | crucial
 unanimous | adj | /juˈnænɪməs/ | nhất trí | agreed by everyone | The vote was unanimous. | Cuộc bỏ phiếu nhất trí. | | unanimously |
 versatile | adj | /ˈvɜːrsətl/ | đa năng | able to do many things | This tool is very versatile. | Công cụ này rất đa năng. | | versatility | flexible
+## t=general l=3
+by appointment only | phr | /baɪ əˈpɔɪntmənt ˈoʊnli/ | chỉ khi có hẹn | only if you book in advance | Visits are by appointment only. | Chỉ tiếp khách khi có hẹn trước. | | | 
+free of charge | phr | /friː əv tʃɑːrdʒ/ | miễn phí | without cost | Delivery is free of charge. | Giao hàng miễn phí. | | | complimentary
+in person | phr | /ɪn ˈpɜːrsn/ | trực tiếp | physically present | Please apply in person. | Vui lòng nộp đơn trực tiếp. | | | face to face
+out of town | phr | /aʊt əv taʊn/ | đi vắng (khỏi thành phố) | away from your city | The manager is out of town this week. | Quản lý đi vắng tuần này. | | | away
+under construction | phr | /ˈʌndər kənˈstrʌkʃn/ | đang xây dựng | being built | The new wing is under construction. | Khu mới đang xây dựng. | | | being built
