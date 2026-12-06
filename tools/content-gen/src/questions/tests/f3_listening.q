@@ -262,29 +262,29 @@ img: A man on a ladder is replacing a light bulb in a ceiling lamp in a hallway.
 = Phản hồi bằng câu hỏi lại để quyết định.
 
 // Part 3 — 13 conversations
-@f3_p3_01 p=3 d=2 t=office u=TEST
+@f3_p3_01 p=3 d=3 t=office u=TEST
 > M US: Hi, Karen. The printer on our floor is showing an error message again. Do you know who I should call?
 > W UK: The technician from Delta Office Services usually handles it. Her number is on the sign next to the machine.
 > M US: Thanks. I need to print the slides for my two o'clock meeting.
 > W UK: If it's urgent, you can use the printer on the third floor. It's working fine.
-? What problem does the man mention? | listening.problem |
-* A printer is not working.
-- A meeting was canceled.
-- Some slides are missing.
-- A technician is late.
-= Máy in báo lỗi.
-? Where can the man find a phone number? | listening.detail |
-* On a sign
-- In an e-mail
-- On a website
-- In a directory
-= "Her number is on the sign next to the machine."
-? What does the woman suggest? | listening.suggestion |
-* Using a different printer
-- Rescheduling a meeting
-- Ordering a new machine
-- Sending the slides by e-mail
-= Dùng máy in tầng ba.
+? What problem does the man mention? | listening.problem | word_repeat
+* Some equipment is malfunctioning.
+- A meeting has been moved to two o'clock.
+- Some slides contain an error.
+- A technician did not call him back.
+= Máy in "showing an error message" → thiết bị trục trặc (diễn đạt lại). B, C, D lặp từ "two o'clock", "slides", "technician" nhưng sai nội dung.
+? According to the woman, where is the contact information posted? | listening.detail | word_repeat
+* Beside the machine
+- On the third floor
+- In the technician's e-mail
+- On the meeting slides
+= "on the sign next to the machine". B lặp "third floor" — đó là chỗ có máy in khác.
+? What does the woman suggest the man do if he is in a hurry? | listening.suggestion | word_repeat
+* Go to another floor
+- Call Delta Office Services
+- Postpone his presentation
+- Print fewer slides
+= "If it's urgent, you can use the printer on the third floor." B là việc gọi kỹ thuật viên, không phải gợi ý khi gấp.
 
 @f3_p3_02 p=3 d=2 t=dining u=TEST
 > W US: Good evening, Bella Cucina. How can I help you?
@@ -335,30 +335,30 @@ img: A man on a ladder is replacing a light bulb in a ceiling lamp in a hallway.
 - Meet with a client
 = Liên hệ ứng viên để hẹn giờ.
 
-@f3_p3_04 p=3 d=3 t=retail u=TEST
+@f3_p3_04 p=3 d=4 t=retail u=TEST
 > W CA: Hi, I ordered a dining table from your Web site two weeks ago, and it still hasn't arrived.
 > M AU: I'm sorry about that. Could you give me your order number?
 > W CA: Sure, it's 4-7-2-9. I was told it would be delivered last Friday.
 > M AU: I see the problem. The table was sent to your old address. I can arrange a new delivery for tomorrow at no charge, or give you a full refund.
 > W CA: Tomorrow is fine. I really need it for a dinner this weekend.
-? What is the woman's problem? | listening.problem |
-* An order has not arrived.
-- A table is the wrong size.
-- A Web site is not working.
-- She was charged twice.
-= Bàn đặt hai tuần vẫn chưa tới.
-? What does the man ask for? | listening.request |
-* An order number
-- A delivery address
-- A credit card
-- A receipt
-= "Could you give me your order number?"
-? What does the woman decide to do? | listening.next_action |
-* Accept a new delivery
-- Get her money back
-- Pick up the table herself
-- Choose a different table
-= "Tomorrow is fine."
+? What is the woman's problem? | listening.problem | word_repeat
+* A purchase was not delivered.
+- She entered the wrong order number.
+- A dinner reservation was canceled.
+- She paid a delivery charge by mistake.
+= Bàn đặt hai tuần chưa tới. B, C, D lặp "order number", "dinner", "charge".
+? What caused the problem? | listening.reason | word_repeat
+* An item was shipped to an outdated address.
+- The woman's order number was incorrect.
+- A delivery truck broke down last Friday.
+- The Web site listed the wrong date.
+= "The table was sent to your old address." C lặp "last Friday" — chỉ là ngày dự kiến giao.
+? What does the woman decide to do? | listening.next_action | rejected_option
+* Have the item brought tomorrow
+- Get a full refund
+- Change her delivery address online
+- Hold a dinner on a different weekend
+= "Tomorrow is fine." B là lựa chọn người đàn ông đưa ra nhưng cô không chọn.
 
 @f3_p3_05 p=3 d=3 t=travel u=TEST
 > M CA: Hi, I'm checking in. My name is Adam Novak. I have a reservation for three nights.
@@ -409,30 +409,30 @@ img: A man on a ladder is replacing a light bulb in a ceiling lamp in a hallway.
 - Order a new machine
 = Hỏi trưởng ca đêm.
 
-@f3_p3_07 p=3 d=3 t=finance u=TEST
+@f3_p3_07 p=3 d=4 t=finance u=TEST
 > M AU: Hello, this is Peter from Greenway Bank. I'm calling about the business loan application you submitted.
 > W CA: Oh, yes. Is there a problem?
 > M AU: Not a problem, but we need a copy of your company's tax return from last year before we can approve it.
 > W CA: I see. My accountant has it. I'll ask her to e-mail it to you today.
 > M AU: Great. Once we receive it, the approval usually takes two business days.
-? Why is the man calling? | listening.purpose |
-* To request a document
-- To offer a new credit card
-- To report a late payment
-- To schedule an interview
-= Cần bản khai thuế năm trước.
-? Who has the document? | listening.detail |
-* An accountant
-- A lawyer
-- A bank manager
-- A business partner
-= "My accountant has it."
-? According to the man, what will happen in two business days? | listening.detail |
-* An application may be approved.
-- A payment will be due.
-- A new account will open.
-- A meeting will take place.
-= Xét duyệt mất hai ngày làm việc.
+? Why is the man calling? | listening.purpose | word_repeat
+* To ask for additional paperwork
+- To explain why a loan was rejected
+- To offer a lower interest rate
+- To report a problem with a tax payment
+= Cần bản khai thuế năm trước. Ông nói rõ "Not a problem" → B, D sai; D lặp "tax".
+? What will the woman most likely do next? | listening.next_action | wrong_speaker
+* Contact a financial professional
+- Visit the bank in person
+- E-mail the man a loan application
+- Wait two business days
+= "I'll ask her (accountant) to e-mail it." C lặp "e-mail" nhưng người gửi là kế toán và gửi bản khai thuế.
+? According to the man, what happens after the bank receives the document? | listening.detail | time_shift
+* A decision will be made within a few days.
+- The woman's accountant will be contacted.
+- A new application must be submitted.
+- The loan amount will be increased.
+= "approval usually takes two business days".
 
 @f3_p3_08 p=3 d=4 t=events u=TEST
 g: Room Booking — Friday
@@ -495,23 +495,23 @@ g| Pine Hall | 150
 > W CA: Sure. Should I send everyone a packing checklist?
 > W US: That would be helpful. Please send it by Friday.
 ? What are the speakers mainly discussing? | listening.main_idea |
-* An office move
-- A new hiring policy
-- A team project
-- A furniture order
-= Chuyển văn phòng tới Elm Avenue.
-? What is Grace asked to do? | listening.request |
-* Work with a moving company
-- Choose desks for her team
-- Find a new office
-- Lead a training session
-= "coordinate with the movers".
-? What will Grace send by Friday? | listening.detail |
-* A checklist
-- A floor plan
-- A budget report
-- A contract
-= Danh sách đóng gói.
+* Preparations for a relocation
+- The layout of a new team area
+- Hiring a moving company
+- A deadline for a project report
+= Chuyển văn phòng tới Elm Avenue tháng sau. B, C chỉ là chi tiết.
+? What does the man want to know? | listening.detail | wrong_speaker
+* Whether staff can pick their own workspaces
+- When the movers will arrive
+- Where Elm Avenue is located
+- Who will coordinate the move
+= "Will we be able to choose our desks?" D là việc giao cho Grace.
+? What does Grace offer to do? | listening.offer | wrong_speaker
+* Distribute a list to her colleagues
+- Choose desks for each team
+- Find a new office location
+- Sign a contract with the movers
+= "Should I send everyone a packing checklist?" — gửi trước thứ Sáu.
 
 @f3_p3_11 p=3 d=4 t=marketing u=TEST
 g: Customer Survey — Top Complaints
@@ -614,26 +614,26 @@ g| Parking | 12%
 - For a staff meeting
 = "for inventory" → kiểm kê hàng.
 
-@f3_p4_02 p=4 d=2 t=office u=TEST
+@f3_p4_02 p=4 d=3 t=office u=TEST
 > M UK: Hi, Melissa, it's Ken from the IT department. I'm calling about the new laptop you requested. It arrived this morning, and I've installed all the software you need. I can bring it to your desk at around three, but I'll need about twenty minutes to transfer your files from the old computer. If three o'clock isn't convenient, please call me back at extension 245.
-? Why is the speaker calling? | listening.purpose |
-* To say a computer is ready
-- To report a software error
-- To ask about a missing file
-- To schedule a training
-= Laptop mới đã sẵn sàng.
-? What will the speaker need to do? | listening.detail |
-* Move some files
-- Buy more software
-- Fix a printer
-- Change a password
-= Chuyển tệp từ máy cũ.
-? What should the listener do if the time is inconvenient? | listening.request |
-* Call the speaker
-- Send an e-mail
-- Visit the IT office
-- Fill out a form
-= Gọi lại số máy lẻ 245.
+? Why is the speaker calling? | listening.purpose | word_repeat
+* To arrange the handover of some equipment
+- To report a problem with some software
+- To ask the listener to return an old computer
+- To request a new extension number
+= Laptop mới đã sẵn sàng, sẽ mang tới lúc ba giờ. B lặp "software", D lặp "extension".
+? Why will the speaker need twenty minutes? | listening.reason | word_repeat
+* To copy data from another device
+- To install some programs
+- To set up a new desk
+- To test a printer
+= "transfer your files from the old computer". B: phần mềm đã cài xong ("I've installed").
+? What should the listener do if three o'clock is not convenient? | listening.request |
+* Telephone the speaker
+- Come to the IT department
+- Pick up the laptop herself
+- Reply by e-mail
+= "please call me back at extension 245".
 
 @f3_p4_03 p=4 d=3 t=transportation u=TEST
 > W AU: Good morning, passengers. This is your captain speaking. We're currently flying at thirty-five thousand feet, and we expect to land in Toronto about ten minutes ahead of schedule. The weather there is cloudy with a temperature of twelve degrees. In a few minutes, our cabin crew will come through the cabin with a selection of drinks and snacks. Please keep your seat belt fastened while you're seated.
@@ -677,26 +677,26 @@ g| Parking | 12%
 - Choose a team
 = Tự giới thiệu.
 
-@f3_p4_05 p=4 d=3 t=media u=TEST
+@f3_p4_05 p=4 d=4 t=media u=TEST
 > W UK: You're listening to Business Today on Radio 88. Our guest this afternoon is Dr. Henry Cole, an economist who has just published a book on small businesses in rural areas. In it, he explains how online tools have helped village shops reach customers around the world. After the interview, Dr. Cole will take questions from listeners, so call us at 555-0188.
-? Who is Henry Cole? | listening.detail |
-* An economist
-- A shop owner
-- A radio host
-- A software designer
-= "an economist".
-? What is Dr. Cole's book about? | listening.detail |
-* Small businesses in the countryside
-- Large international companies
-- The history of radio
-- Online banking
-= Doanh nghiệp nhỏ ở vùng nông thôn.
-? Why are listeners invited to call? | listening.purpose |
-* To ask the guest questions
-- To win a copy of the book
-- To share their own stories
-- To request a song
-= Khách mời trả lời câu hỏi thính giả.
+? Who is Henry Cole? | listening.detail | word_repeat
+* A researcher who studies the economy
+- The owner of a village shop
+- The host of Business Today
+- A developer of online tools
+= "an economist". B, C, D lặp "village shops", "Business Today", "online tools".
+? According to the speaker, what does the book describe? | listening.detail | word_repeat
+* How technology has expanded the market for small rural stores
+- How large companies compete with village shops
+- How radio stations attract new listeners
+- How to start a business in a big city
+= Công cụ trực tuyến giúp cửa hàng làng tiếp cận khách toàn cầu.
+? What will happen after the interview? | listening.next_action | time_shift
+* The audience can talk to the guest.
+- Dr. Cole will sign copies of his book.
+- A new program will begin.
+- The book will be published.
+= Dr. Cole nhận câu hỏi của thính giả. D: sách "has just published" — đã xuất bản.
 
 @f3_p4_06 p=4 d=3 t=facilities u=TEST
 > M AU: Good afternoon, everyone. This is a reminder from building management. On Saturday, the elevators in the east wing will be shut down from eight A.M. to four P.M. for routine maintenance. During that time, please use the elevators in the west wing. If you are expecting a delivery that day, let the front desk know so we can direct the courier. Thank you for your patience.
@@ -748,24 +748,24 @@ g| Stage D | Main Square
 
 @f3_p4_08 p=4 d=4 t=manufacturing u=TEST
 > M US: Okay, team, before the shift begins, I want to share some good news. Last month, our factory went thirty days without a single safety incident. That's a new record for us. To celebrate, the company will provide lunch for everyone on Friday. I also want to remind you that the new safety glasses have arrived. Please pick up a pair from the supply room before you start work today.
-? What is the speaker mainly announcing? | listening.main_idea |
-* A safety achievement
-- A new production target
-- A change in shifts
-- A factory expansion
-= Ba mươi ngày không có sự cố an toàn.
-? What will happen on Friday? | listening.detail |
-* A free meal will be provided.
-- An inspector will visit.
-- New machines will be installed.
-- The factory will close early.
-= Công ty đãi bữa trưa.
-? What are listeners asked to do today? | listening.request |
-* Collect some protective eyewear
-- Complete a survey
-- Attend a training session
-- Clean their work areas
-= Lấy kính bảo hộ ở phòng vật tư.
+? What is the speaker mainly announcing? | listening.main_idea | word_repeat
+* A milestone in workplace safety
+- The arrival of new machines
+- A change to the shift schedule
+- The opening of a supply room
+= 30 ngày không sự cố — kỷ lục. B, C, D lặp "arrived", "shift", "supply room".
+? How will the company celebrate? | listening.detail |
+* By providing a meal for employees
+- By giving employees a day off
+- By awarding a cash bonus
+- By holding a party next month
+= "the company will provide lunch for everyone on Friday".
+? What are listeners asked to do before starting work? | listening.request | word_repeat
+* Collect some protective gear
+- Report any safety incidents
+- Clean the supply room
+- Sign up for Friday's lunch
+= Lấy kính bảo hộ ở phòng vật tư. C, D lặp "supply room", "Friday".
 
 @f3_p4_09 p=4 d=4 t=finance u=TEST
 > W US: Thanks for joining this quarterly meeting. I'm happy to report that our sales rose eight percent compared to last quarter, mainly because of strong demand for our home fitness equipment. However, shipping costs have also increased. So, starting next month, we'll be working with a new delivery company that offers better rates. I'll pass out a handout with the details now.

@@ -20,24 +20,24 @@ Water service to the Harmon Building will be turned off on Wednesday, October 8,
 = "Bottled water will be provided in the lobby."
 ~ shut-off, bottled
 
-@f3_p7_02 p=7 d=2 t=office u=TEST
+@f3_p7_02 p=7 d=3 t=office u=TEST
 # text_message | Text message chain
 Owen Price [9:42 A.M.]: Hi Mia, I'm stuck in traffic on Route 5. There's an accident ahead.
 Mia Torres [9:43 A.M.]: Oh no. The client presentation starts at 10:30.
 Owen Price [9:44 A.M.]: I know. Could you set up the projector and hand out the brochures if I'm not there?
 Mia Torres [9:45 A.M.]: No problem. I've got it.
-? Why is Mr. Price writing? | reading.purpose |
-* He may be late.
-- He lost some brochures.
-- He needs directions.
-- He wants to cancel a meeting.
-= Kẹt xe vì tai nạn.
-? At 9:45 A.M., what does Ms. Torres mean when she writes, "I've got it"? | reading.implied_meaning |
-* She will prepare for the presentation.
-- She has received a brochure.
-- She understands the directions.
-- She has found the projector.
-= Đồng ý chuẩn bị máy chiếu và tài liệu.
+? Why is Mr. Price writing? | reading.purpose | word_repeat
+* To warn that he might not arrive on time
+- To report that he was in an accident
+- To ask Ms. Torres to reschedule a presentation
+- To request a different route to the client's office
+= Kẹt xe vì tai nạn phía trước → có thể trễ. B lặp "accident" nhưng ông không gặp tai nạn.
+? At 9:45 A.M., what does Ms. Torres mean when she writes, "I've got it"? | reading.implied_meaning | implied_meaning
+* She will handle some tasks for Mr. Price.
+- She has received the brochures from the client.
+- She knows how to avoid the traffic.
+- She already bought a new projector.
+= Trả lời lời nhờ chuẩn bị máy chiếu và phát tài liệu.
 
 @f3_p7_03 p=7 d=2 t=retail u=TEST
 # advertisement | Advertisement
@@ -91,7 +91,7 @@ Human Resources Manager
 - Call Ms. Kim
 = "reply by Friday to confirm your attendance".
 
-@f3_p7_05 p=7 d=3 t=travel u=TEST
+@f3_p7_05 p=7 d=4 t=travel u=TEST
 # form | Hotel Feedback Form
 Seaview Inn — Guest Comments
 Name: Alicia Grant
@@ -99,24 +99,24 @@ Dates of stay: July 2–5
 Room: 308
 
 Overall, I enjoyed my stay. The room was clean and the view of the ocean was beautiful. However, the air conditioner was very noisy at night, and I had trouble sleeping. When I mentioned it at the front desk, the staff moved me to another room right away, which I appreciated. The breakfast buffet had plenty of choices. I would stay here again.
-? How long did Ms. Grant stay at the hotel? | reading.detail |
-* Three nights
-- Two nights
-- Four nights
-- One week
-= Ngày 2 đến 5 tháng 7 → ba đêm.
-? What problem did Ms. Grant have? | reading.problem |
-* A piece of equipment was loud.
-- Her room was not clean.
-- The breakfast was cold.
-- The view was blocked.
-= Máy lạnh ồn.
-? What is suggested about the hotel staff? | reading.inference |
-* They responded quickly.
-- They were often unavailable.
-- They charged an extra fee.
-- They spoke several languages.
-= "moved me to another room right away".
+? How many nights did Ms. Grant spend at the inn? | reading.detail | word_repeat
+* Three
+- Two
+- Four
+- Five
+= 2–5 tháng 7 = ba đêm. D lặp số "5" trong ngày trả phòng.
+? What problem did Ms. Grant report? | reading.problem | word_repeat
+* A device in her room disturbed her sleep.
+- Her room did not have an ocean view.
+- The front desk was closed at night.
+- The breakfast buffet had few choices.
+= Máy lạnh ồn ban đêm. B, C, D lặp "ocean view", "front desk", "breakfast buffet" nhưng ngược nội dung.
+? What is suggested about the staff at Seaview Inn? | reading.inference | inference
+* They solved Ms. Grant's problem without delay.
+- They fixed the air conditioner the next morning.
+- They gave Ms. Grant a discount on her stay.
+- They recommended a room on another floor.
+= "moved me to another room right away". B sai: họ đổi phòng chứ không sửa máy.
 
 @f3_p7_06 p=7 d=3 t=technology u=TEST
 # article | Tech Brief
@@ -167,7 +167,7 @@ I visited Olive & Thyme last Friday with two colleagues. The restaurant, which o
 - It opened several years ago.
 = Đông khách, phải chờ dù đã đặt bàn.
 
-@f3_p7_08 p=7 d=4 t=manufacturing u=TEST
+@f3_p7_08 p=7 d=5 t=manufacturing u=TEST
 # article | Business News
 Harlow Textiles to Open Second Factory
 
@@ -176,30 +176,30 @@ Harlow Textiles, a maker of cotton fabrics based in Greenville, announced plans 
 Company president Ian Harlow said demand for the firm's organic cotton products has doubled over the past three years. — [2] — "Our Greenville factory is running at full capacity, and we simply cannot keep up," he said.
 
 The Marston site was chosen because of its access to the railway and lower land costs. — [3] — Hiring will begin in the spring, and the company plans to hold a job fair at the Marston Community Center in March. — [4] —
-? What is the article mainly about? | reading.main_idea |
-* A company expansion
-- A factory closing
-- A new railway line
-- A change in company ownership
-= Mở nhà máy thứ hai.
-? Why is the company opening a new factory? | reading.reason |
-* Its products are in higher demand.
-- Its current factory is too old.
-- Land in Greenville is expensive.
-- It plans to make new products.
-= Nhu cầu tăng gấp đôi, nhà máy hiện tại hết công suất.
-? What is mentioned as a reason for choosing Marston? | reading.detail |
-* Transportation access
-- A skilled workforce
-- Government support
-- Its large population
-= Gần đường sắt và đất rẻ.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Applicants with experience operating textile machinery are especially encouraged to attend." | reading.sentence_insertion |
+? What is the article mainly about? | reading.main_idea | word_repeat
+* A manufacturer's plan to increase production capacity
+- A new railway connecting Greenville and Marston
+- The opening of a community center in Marston
+- The sale of a textile company
+= Mở nhà máy thứ hai. B, C lặp "railway", "Community Center".
+? According to Mr. Harlow, why is a second factory needed? | reading.reason | word_repeat
+* The current facility cannot meet demand.
+- The Greenville factory is being closed.
+- Land costs in Greenville have doubled.
+- The company plans to stop making organic products.
+= "running at full capacity, and we simply cannot keep up". C lặp "doubled" — đó là nhu cầu.
+? What is NOT mentioned as an advantage of the Marston site? | reading.not_true | not_mentioned
+* A supply of experienced workers
+- Being close to a rail line
+- Cheaper land
+- Its location near Greenville
+= Bài nêu "access to the railway", "lower land costs", "nearby Marston"; không nói về lao động có kinh nghiệm.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Applicants with experience operating textile machinery are especially encouraged to attend." | reading.insertion | sentence_insert
 * [4]
 - [1]
 - [2]
 - [3]
-= Câu nói về ứng viên → sau thông tin hội chợ việc làm.
+= "attend" chỉ hội chợ việc làm ở câu ngay trước [4].
 
 @f3_p7_09 p=7 d=4 t=office u=TEST
 # email | To: All Staff | From: Paul Jensen | Date: September 9 | Subject: Recycling program
@@ -316,7 +316,7 @@ Ethan Ross
 - A membership card
 = "I still have my receipt."
 
-@f3_p7_12 p=7 d=4 t=hr u=TEST
+@f3_p7_12 p=7 d=5 t=hr u=TEST
 # notice | Job Posting
 Westbrook Medical Center — Administrative Assistant
 Full-time, Monday to Friday
@@ -334,36 +334,36 @@ I am available to start in June.
 
 Sincerely,
 Sofia Bennett
-? What is one duty of the position? | reading.detail |
-* Keeping records up to date
-- Treating patients
-- Training new staff
-- Ordering medical supplies
-= "updating patient records".
-? What is indicated about the position? | reading.inference |
-* Medical experience is not necessary.
-- It is a part-time job.
-- It includes weekend work.
-- Applicants must apply in person.
-= "preferred but not required".
-? Where does Ms. Bennett currently work? | reading.detail |
-* At a law firm
-- At a hospital
-- At a software company
-- At a medical clinic
-= Lễ tân tại công ty luật.
-? Which requirement does Ms. Bennett meet? | reading.cross_reference |
-* Office experience
-- Medical experience
-- A nursing license
-- Weekend availability
-= Ba năm làm lễ tân ≥ hai năm kinh nghiệm văn phòng.
-? When can Ms. Bennett start the job? | reading.detail |
-* In June
-- In April
-- In May
-- In July
-= "I am available to start in June."
+? What is one responsibility of the advertised job? | reading.detail | word_repeat
+* Maintaining patient information
+- Greeting clients at a law firm
+- Managing attorneys' calendars
+- Teaching staff to use software
+= "updating patient records". B, C là việc hiện tại của Ms. Bennett.
+? What is indicated about the position? | reading.inference | inference
+* Candidates without hospital experience may apply.
+- It requires work on some weekends.
+- Applications must be delivered by hand.
+- It begins in June.
+= "preferred but not required". D lặp "June" — đó là ngày Ms. Bennett có thể bắt đầu.
+? What is suggested about Ms. Bennett? | reading.inference | word_repeat
+* She is used to supporting several people at once.
+- She has worked in a clinic before.
+- She has applied for jobs at Westbrook before.
+- She is currently studying medicine.
+= Quản lý lịch cho năm luật sư. B sai: "I have not worked in a hospital or clinic".
+? Which requirement of the position does Ms. Bennett clearly meet? | reading.cross_reference | cross_reference
+* The minimum amount of office experience
+- The preferred medical background
+- The full-time weekend schedule
+- The April 30 start date
+= Ba năm lễ tân ≥ "at least two years of office experience" (phải đọc cả hai văn bản).
+? When did Ms. Bennett send her application? | reading.detail | word_repeat
+* Before the deadline
+- On the deadline
+- After the deadline
+- In June
+= Gửi ngày 22/4, hạn 30/4. D lặp "June".
 
 @f3_p7_13 p=7 d=5 t=events u=TEST
 # notice | Program
