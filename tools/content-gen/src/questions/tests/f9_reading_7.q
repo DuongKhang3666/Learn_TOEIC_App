@@ -19,24 +19,24 @@ The employee cafeteria kitchen will be closed on Friday, April 18, for a deep cl
 - Desserts only
 = Bánh mì và salad.
 
-@f9_p7_02 p=7 d=2 t=office u=TEST
+@f9_p7_02 p=7 d=3 t=office u=TEST
 # text_message | Text message chain
 Lily Chen [8:45 A.M.]: Hi Mark, I forgot my access card at home. Can you let me into the building?
 Mark Davis [8:47 A.M.]: Sure. I'm at my desk. Give me two minutes.
 Lily Chen [8:48 A.M.]: Thanks! I'm at the side entrance.
 Mark Davis [8:49 A.M.]: On my way.
-? What problem does Ms. Chen have? | reading.problem |
-* She cannot enter the building.
-- She is late for a meeting.
+? What problem does Ms. Chen have? | reading.problem | word_repeat
+* She left an item she needs at home.
 - She lost her phone.
-- She missed the bus.
-= Quên thẻ ra vào.
-? What will Mr. Davis most likely do next? | reading.next_action |
-* Go to the side entrance
-- Call security
-- Lend her his card
-- Send her a code
-= Ra cửa bên.
+- The side entrance is locked for repairs.
+- Mr. Davis has her access card.
+= Quên thẻ ra vào ở nhà.
+? At 8:49 A.M., what does Mr. Davis mean when he writes, "On my way"? | reading.implied_meaning | implied_meaning
+* He is going to let Ms. Chen in.
+- He is driving to the office.
+- He will bring her card from home.
+- He is heading to a meeting.
+= Anh đang ra cửa bên để mở cửa cho cô.
 
 @f9_p7_03 p=7 d=2 t=events u=TEST
 # advertisement | Advertisement
@@ -90,7 +90,7 @@ Sales Director
 - Office moves
 = Đặt mục tiêu năm tới.
 
-@f9_p7_05 p=7 d=3 t=retail u=TEST
+@f9_p7_05 p=7 d=4 t=retail u=TEST
 # form | Warranty Card
 Brightway Electronics — Product Warranty
 Product: Coffee maker (Model CM-200)
@@ -99,24 +99,24 @@ Warranty period: 2 years from purchase date
 Covered: defects in materials and workmanship
 Not covered: damage from misuse, accidents, or unauthorized repairs
 To make a claim, call 1-800-555-0102 and have your receipt ready.
-? Until when is the product covered? | reading.inference |
-* Until March of two years later
-- Until the end of the year
-- For six months
-- For one year
-= Hai năm từ 15/3.
-? What is NOT covered by the warranty? | reading.not_true |
-* Accidental damage
-- Faulty materials
-- Poor workmanship
-- Manufacturing defects
-= Không bảo hành tai nạn.
-? What should customers have when making a claim? | reading.detail |
-* A receipt
-- The original box
-- A photo
-- A credit card
-= Biên lai.
+? Until when does the warranty last? | reading.inference | inference
+* March 15, two years after the purchase
+- March 15 of the following year
+- The end of the purchase year
+- Six months after purchase
+= "2 years from purchase date".
+? Which situation would most likely be covered? | reading.inference | not_mentioned
+* The coffee maker stops working because of a faulty part.
+- The coffee maker is dropped on the floor.
+- A friend tries to repair the coffee maker.
+- The coffee maker is used incorrectly.
+= Bảo hành lỗi vật liệu, tay nghề; không bảo hành tai nạn, dùng sai, sửa không ủy quyền.
+? What should customers do to make a claim? | reading.detail |
+* Telephone the company with proof of purchase
+- Return the product to the store
+- Send a photo by e-mail
+- Fill out an online form
+= Gọi 1-800 và chuẩn bị biên lai.
 
 @f9_p7_06 p=7 d=3 t=transportation u=TEST
 # article | City News
@@ -169,7 +169,7 @@ I use these headphones every day on my train commute. The noise cancellation is 
 - They are uncomfortable.
 = Hộp đựng kém chất lượng.
 
-@f9_p7_08 p=7 d=4 t=finance u=TEST
+@f9_p7_08 p=7 d=5 t=finance u=TEST
 # article | Business Brief
 Local Credit Union Expands
 
@@ -179,29 +179,29 @@ The new branches will be located in Westfield, Lakeview, and Northgate. — [2] 
 
 "We want to make banking more convenient for our members," said CEO Tom Barnes. — [3] — The credit union expects to hire about 45 new employees. — [4] —
 ? What is the article mainly about? | reading.main_idea |
-* A financial institution's expansion
-- A bank merger
-- A new CEO
-- A loan program
-= Mở thêm chi nhánh.
-? Why is the credit union expanding? | reading.reason |
-* Its membership has increased.
-- Its competitors have closed.
-- Interest rates have fallen.
-- A new law was passed.
-= Thành viên tăng 25%.
-? What will be offered at the new branches? | reading.detail |
-* Loans
-- Insurance only
-- Currency exchange only
-- Free laptops
-= Đầy đủ dịch vụ, kể cả cho vay.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Job openings will be posted on its website in the coming months." | reading.sentence_insertion |
+* A financial organization's growth plans
+- The merger of two banks
+- The appointment of a new CEO
+- A new loan program for members
+= Mở ba chi nhánh mới.
+? According to the article, why is the credit union expanding? | reading.reason | word_repeat
+* More people have joined it.
+- Interest rates fell by 25 percent.
+- Its competitors closed branches.
+- Its CEO plans to retire.
+= Thành viên tăng 25%. B lặp con số 25.
+? What is indicated about the new branches? | reading.detail |
+* They will provide a full range of services.
+- They will open on Tuesday.
+- They will offer only loans.
+- They will replace the main office.
+= "full banking services, including loans and financial planning".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Job openings will be posted on its website in the coming months." | reading.insertion | sentence_insert
 * [4]
 - [1]
 - [2]
 - [3]
-= Sau câu về tuyển 45 nhân viên.
+= Ngay sau câu về tuyển khoảng 45 nhân viên mới.
 
 @f9_p7_09 p=7 d=4 t=office u=TEST
 # email | To: All Staff | From: Laura White | Date: October 6 | Subject: Office supplies
@@ -314,7 +314,7 @@ Brian Hall
 - It was lost.
 = Tình trạng tốt.
 
-@f9_p7_12 p=7 d=4 t=hr u=TEST
+@f9_p7_12 p=7 d=5 t=hr u=TEST
 # notice | Job Posting
 Sunrise Elementary School — After-School Program Assistant
 Hours: Monday–Friday, 3–6 P.M.
@@ -330,36 +330,36 @@ I would like to apply for the after-school program assistant position. I have wo
 I do not currently have a first aid certificate, but I have registered for a course that begins next week. My résumé is attached.
 
 Hannah Scott
-? What is one duty of the position? | reading.detail |
-* Helping with homework
-- Teaching classes
-- Driving a school bus
-- Preparing meals
-= Giúp làm bài tập.
-? What qualification does Ms. Scott have? | reading.cross_reference |
-* Experience with children
-- A teaching license
+? What is one duty of the position? | reading.detail | word_repeat
+* Assisting students with assignments
+- Organizing summer camps
+- Teaching a first aid course
+- Planning school lunches
+= "helping with homework". B, C lặp từ trong e-mail.
+? What qualification does Ms. Scott have? | reading.cross_reference | cross_reference
+* Experience caring for young people
 - A first aid certificate
-- A university degree
-= Ba năm làm trại hè.
-? What is indicated about the first aid requirement? | reading.cross_reference |
-* Ms. Scott will likely meet it in time.
-- Ms. Scott cannot meet it.
-- It is not required.
-- It must be completed before applying.
-= Được 30 ngày; khóa học bắt đầu tuần sau.
-? How many hours per week does the job require? | reading.inference |
+- A teaching degree
+- Experience as a school administrator
+= Ba năm làm trại hè cho trẻ 6–12 tuổi.
+? What is suggested about the first aid requirement? | reading.cross_reference | cross_reference
+* Ms. Scott can satisfy it within the allowed time.
+- Ms. Scott will be rejected for not meeting it.
+- It applies only to full-time staff.
+- It must be met before the interview.
+= Có 30 ngày để lấy chứng chỉ; khoá học bắt đầu tuần sau.
+? How many hours per week does the job involve? | reading.inference | inference
 * 15
-- 10
-- 20
+- 3
+- 18
 - 30
-= 3 giờ × 5 ngày.
-? When did Ms. Scott apply? | reading.detail |
-* Before the deadline
-- On the deadline
-- After the deadline
-- Before the job was posted
-= 10/8 trước 15/8.
+= 3 giờ/ngày × 5 ngày. C lặp mức lương $18, D lặp "30 days".
+? What is true about Ms. Scott's application? | reading.detail |
+* It was sent five days before the deadline.
+- It was sent on the deadline.
+- It did not include a résumé.
+- It was sent by mail.
+= 10/8, hạn 15/8.
 
 @f9_p7_13 p=7 d=5 t=travel u=TEST
 # email | To: Grand Lake Resort | From: Michael Young | Date: February 2 | Subject: Group reservation

@@ -262,30 +262,30 @@ img: A woman is kneeling to plug in a power cord under a desk. Cables run along 
 = Hỏi lại về chỗ trống.
 
 // Part 3 — 13 conversations
-@f9_p3_01 p=3 d=2 t=office u=TEST
+@f9_p3_01 p=3 d=3 t=office u=TEST
 > M US: Hi, Emma. Did you hear that the company is changing its dress code?
 > W AU: No, what's changing?
 > M US: Starting next month, we can wear casual clothes on Fridays.
 > W AU: That's great news. Is there an e-mail about it?
 > M US: HR is sending one this afternoon.
-? What are the speakers discussing? | listening.main_idea |
-* A dress code change
-- A new HR manager
-- A company event
-- A holiday schedule
-= Thay đổi quy định trang phục.
-? What will employees be able to do? | listening.detail |
-* Wear casual clothes on Fridays
-- Work from home on Fridays
-- Leave early on Fridays
-- Take Fridays off
-= Mặc thường phục thứ Sáu.
-? What will HR do this afternoon? | listening.next_action |
-* Send an e-mail
-- Hold a meeting
-- Post a notice
-- Hire new staff
-= Gửi e-mail.
+? What are the speakers mainly discussing? | listening.main_idea | word_repeat
+* A change to a workplace policy
+- An e-mail from a new HR manager
+- Plans for a Friday party
+- A schedule for working from home
+= Quy định trang phục: thứ Sáu được mặc thường phục.
+? What will change next month? | listening.detail | word_repeat
+* Employees may dress informally one day a week.
+- Employees may work from home on Fridays.
+- The office will close early on Fridays.
+- HR will send e-mails every Friday.
+= "we can wear casual clothes on Fridays". B, C đổi nội dung với cùng từ "Fridays".
+? What does the woman ask about? | listening.detail |
+* Whether there is a written announcement
+- Who decided on the change
+- When the change will begin
+- What clothes are allowed
+= "Is there an e-mail about it?"
 
 @f9_p3_02 p=3 d=2 t=retail u=TEST
 > W UK: Hi, I'd like to return this blender. It's too loud.
@@ -335,30 +335,30 @@ img: A woman is kneeling to plug in a power cord under a desk. Cables run along 
 - A late checkout fee
 = Giá đêm thứ Sáu cao hơn.
 
-@f9_p3_04 p=3 d=3 t=hr u=TEST
+@f9_p3_04 p=3 d=4 t=hr u=TEST
 > W US: Michael, I'm organizing the onboarding for the three new engineers. Could you be a mentor for one of them?
 > M UK: I'd be happy to. When do they start?
 > W US: On the fifteenth. Mentors meet with them once a week for the first three months.
 > M UK: Sounds good. Should I prepare anything?
 > W US: Just a short introduction to your team's current projects.
 ? What does the woman ask the man to do? | listening.request |
-* Be a mentor
-- Interview candidates
-- Lead a training
-- Hire engineers
-= Làm người kèm cặp.
-? How often will mentors meet the new employees? | listening.detail |
-* Weekly
-- Daily
-- Monthly
-- Twice a month
-= Mỗi tuần một lần.
+* Support a new colleague
+- Interview some engineers
+- Organize an orientation day
+- Lead his team's projects
+= Làm mentor cho một kỹ sư mới.
+? What is said about the mentoring arrangement? | listening.detail | word_repeat
+* It involves weekly meetings for three months.
+- It starts on the third of the month.
+- It lasts for fifteen weeks.
+- It requires three mentors per engineer.
+= Mỗi tuần một lần trong ba tháng đầu. B, C, D lặp số "fifteenth", "three".
 ? What should the man prepare? | listening.request |
-* A project introduction
+* An overview of current work
 - A training manual
-- A welcome gift
-- A schedule
-= Giới thiệu dự án hiện tại.
+- A list of team members
+- A welcome lunch
+= "a short introduction to your team's current projects".
 
 @f9_p3_05 p=3 d=3 t=dining u=TEST
 > M CA: Hi, I'm calling to see if you have any tables available tonight for four people.
@@ -409,30 +409,30 @@ img: A woman is kneeling to plug in a power cord under a desk. Cables run along 
 - Call IT support
 = Lưu trữ tệp cũ lên đám mây.
 
-@f9_p3_07 p=3 d=3 t=construction u=TEST
+@f9_p3_07 p=3 d=4 t=construction u=TEST
 > M UK: Ms. Lee, I'm calling from Ridge Landscaping about the patio you asked us to build.
 > W CA: Oh, yes. When can you start?
 > M UK: Next Tuesday. But the stone you chose is no longer available. We have a similar gray stone that costs about the same.
 > W CA: Could you bring a sample when you come to measure?
 > M UK: Of course. I'll bring it on Friday.
 ? Why is the man calling? | listening.purpose |
-* To discuss a project
-- To request a payment
-- To advertise a service
-- To cancel an order
-= Bàn về dự án sân lát đá.
-? What problem does the man mention? | listening.problem |
-* A material is unavailable.
-- The price has increased.
-- The weather is bad.
-- A worker is sick.
-= Loại đá đã hết.
-? What will the man bring on Friday? | listening.next_action |
-* A sample
-- A contract
-- An invoice
-- A catalog
-= Mẫu đá.
+* To update a customer about a building project
+- To offer a discount on gray stone
+- To ask for a payment before Tuesday
+- To cancel a landscaping order
+= Gọi về sân lát đá cô đặt.
+? What problem does the man mention? | listening.problem | word_repeat
+* The material the woman picked cannot be supplied.
+- The gray stone costs much more.
+- The work cannot start until Friday.
+- The patio is smaller than expected.
+= Đá cô chọn không còn. B ngược: giá "about the same".
+? What will the man do on Friday? | listening.next_action | time_shift
+* Bring an example of a material
+- Start building the patio
+- Order the original stone
+- Send a revised price
+= Mang mẫu đá khi đến đo. Việc thi công bắt đầu thứ Ba.
 
 @f9_p3_08 p=3 d=4 t=office u=TEST
 g: Meeting Room Availability — Thursday
@@ -495,24 +495,24 @@ g| Room D | 3:00–5:00
 > W AU: I've heard she's excellent, but she may be busy this time of year.
 > W US: Yuki, could you contact her today to check?
 > W AU: Sure, I'll e-mail her right after this meeting.
-? What problem are the speakers discussing? | listening.problem |
-* A speaker canceled.
-- A venue is unavailable.
-- Tickets are not selling.
-- A conference was postponed.
-= Diễn giả hủy.
-? What concern does Yuki mention? | listening.problem |
-* Dr. Allen may not be available.
-- Dr. Allen is too expensive.
-- Dr. Allen lives far away.
-- Dr. Allen is not well known.
-= Có thể bận.
-? What will Yuki do after the meeting? | listening.next_action |
-* Send an e-mail
-- Visit the university
-- Book a venue
+? What problem are the speakers discussing? | listening.problem | word_repeat
+* They need someone new to give a talk.
+- Dr. Allen canceled her presentation.
+- The conference must be moved to Friday.
+- The university cannot host the event.
+= Diễn giả hủy, cần người thay trước thứ Sáu. B sai: người huỷ không phải Dr. Allen.
+? Why does Yuki say, "she may be busy this time of year"? | listening.implied_meaning | implied_meaning
+* To express doubt that a suggestion will work
+- To explain why Dr. Allen canceled
+- To recommend a different date
+- To complain about Dr. Allen's fees
+= Ý: lo bà Allen không nhận lời được.
+? What will Yuki do after the meeting? | listening.next_action | wrong_speaker
+* Write to a possible speaker
 - Call the original speaker
-= E-mail cho bà Allen.
+- Visit the university
+- Look for a new venue
+= "I'll e-mail her right after this meeting."
 
 @f9_p3_11 p=3 d=4 t=retail u=TEST
 g: Weekly Sales — Coffee Beans
@@ -614,26 +614,26 @@ g| Decaf | 140
 - Electronics
 = Đồ gia dụng nhà bếp.
 
-@f9_p4_02 p=4 d=2 t=office u=TEST
+@f9_p4_02 p=4 d=3 t=office u=TEST
 > M CA: Hi, Susan, it's Greg. I'm calling to let you know I'm running late this morning. There's an accident on the highway and traffic isn't moving. I should be there around ten. Could you please start the team meeting without me? The agenda is in the shared folder. Thanks.
 ? Why is the speaker calling? | listening.purpose |
-* He will be late.
-- He is sick.
-- He lost the agenda.
-- He wants to cancel a meeting.
-= Đến muộn.
-? What caused the problem? | listening.reason |
-* An accident
-- A train delay
-- Bad weather
-- A car problem
-= Tai nạn trên cao tốc.
-? What does the speaker ask Susan to do? | listening.request |
-* Begin a meeting
-- Call the team
-- Print the agenda
-- Reschedule the meeting
-= Bắt đầu cuộc họp.
+* To say he will arrive later than planned
+- To report an accident he was involved in
+- To cancel the team meeting
+- To ask for directions
+= Kẹt xe vì tai nạn → đến khoảng 10 giờ.
+? What does the speaker ask Susan to do? | listening.request | word_repeat
+* Lead a meeting until he arrives
+- Move the meeting to ten
+- Upload an agenda to a folder
+- Call the other team members
+= "start the team meeting without me". C: agenda đã có trong thư mục chung.
+? What does the speaker say about the agenda? | listening.detail |
+* It can be found in a shared location.
+- It needs to be printed.
+- It was sent by e-mail.
+- It has not been written yet.
+= "The agenda is in the shared folder."
 
 @f9_p4_03 p=4 d=3 t=travel u=TEST
 > W UK: Welcome aboard the Harbor Island ferry. Our crossing today will take about forty minutes. Snacks and drinks are available on the upper deck. For your safety, please stay seated while the ferry is docking. When we arrive, buses to the town center will be waiting at the pier exit.
@@ -677,26 +677,26 @@ g| Decaf | 140
 - Next year
 = Ngày đầu tháng sau.
 
-@f9_p4_05 p=4 d=3 t=media u=TEST
+@f9_p4_05 p=4 d=4 t=media u=TEST
 > W CA: You're listening to Weekend Gardening on Radio 5. Today we're talking about growing vegetables on balconies. Even with limited space, you can grow tomatoes, herbs, and lettuce in containers. Our expert, Paul Green, will share his top tips. And later, we'll be giving away a gardening kit to one lucky caller.
-? What is the topic of the program? | listening.main_idea |
-* Growing vegetables in small spaces
-- Designing large gardens
-- Cooking with herbs
-- Buying houseplants
-= Trồng rau trên ban công.
-? Who is Paul Green? | listening.detail |
-* A gardening expert
-- A radio host
-- A chef
-- A farmer
-= Chuyên gia.
+? What is the program mainly about? | listening.main_idea | word_repeat
+* Growing food where space is limited
+- Choosing containers for houseplants
+- Cooking with fresh herbs
+- Designing a balcony
+= Trồng rau trong chậu trên ban công.
+? Who is Paul Green? | listening.detail | word_repeat
+* A person with expert knowledge of gardening
+- The host of Weekend Gardening
+- A caller who won a prize
+- The owner of a garden shop
+= "Our expert, Paul Green".
 ? What will happen later in the program? | listening.next_action |
-* A prize will be given away.
-- A song will be played.
-- A news report will air.
-- A guest will cook.
-= Tặng bộ dụng cụ làm vườn.
+* A listener will win a prize.
+- Paul Green will answer questions.
+- A recipe will be shared.
+- A garden will be visited.
+= Tặng bộ dụng cụ cho một người gọi điện.
 
 @f9_p4_06 p=4 d=3 t=finance u=TEST
 > M AU: Hi, Ms. Patel. This is Ryan from Summit Insurance. I'm calling because your car insurance policy will expire at the end of this month. We'd like to offer you a renewal at the same rate as last year. To accept, simply reply to the e-mail we sent you this morning. If you have any questions, call me at 555-0170.
@@ -749,23 +749,23 @@ g| 3:00 | Cheese Workshop
 @f9_p4_08 p=4 d=4 t=office u=TEST
 > W US: Hi, everyone. I want to talk about our new hybrid work schedule. Starting next month, each team will work in the office on Tuesdays, Wednesdays, and Thursdays. Mondays and Fridays will be optional remote days. To make this work, we'll be introducing a desk booking system. You'll need to reserve a desk at least one day in advance using the new app.
 ? What is the speaker mainly discussing? | listening.main_idea |
-* A new work schedule
-- A change in salary
-- A new office location
-- A training program
-= Lịch làm việc kết hợp.
-? Which days will be optional? | listening.detail |
-* Mondays and Fridays
-- Tuesdays and Thursdays
-- Wednesdays only
-- Weekends
-= Thứ Hai và thứ Sáu.
-? What must employees do in advance? | listening.request |
-* Reserve a desk
-- Submit a report
-- Get approval
-- Attend a meeting
-= Đặt bàn trước một ngày.
+* A new arrangement for office attendance
+- A move to a new building
+- Changes to the company's app
+- A reduction in working hours
+= Lịch làm việc kết hợp từ tháng sau.
+? On which days must employees be in the office? | listening.detail | word_repeat
+* From Tuesday to Thursday
+- On Mondays and Fridays
+- On Wednesdays only
+- On any three days they choose
+= Thứ Ba, Tư, Năm. B là ngày tuỳ chọn.
+? What will employees need to do? | listening.request | time_shift
+* Book a workspace by the previous day
+- Download the app next month
+- Get approval for remote days
+- Reserve a desk on the same day
+= Đặt bàn "at least one day in advance". D ngược thời gian.
 
 @f9_p4_09 p=4 d=4 t=technology u=TEST
 > M CA: Thank you for attending this product demonstration. Today, I'm going to show you the SmartScan 3000, our newest document scanner. It can scan up to sixty pages per minute and automatically sends files to your cloud storage. Many of our customers say it has saved them hours every week. After the demonstration, you'll have a chance to try it yourselves.
