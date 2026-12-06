@@ -262,29 +262,29 @@ img: A mechanic is lying under a car, working on it. Tools are scattered on the 
 = Hỏi lại chi tiết.
 
 // Part 3 — 13 conversations
-@f8_p3_01 p=3 d=2 t=office u=TEST
+@f8_p3_01 p=3 d=3 t=office u=TEST
 > W UK: Hi, Brian. Do you know why the elevator isn't working?
 > M CA: The building manager said it's being inspected this morning. It should be running again by eleven.
 > W UK: Oh, I have a heavy box of files to take to the fifth floor.
 > M CA: I can help you carry it up the stairs if you'd like.
-? What problem does the woman mention? | listening.problem |
-* An elevator is out of service.
-- A box is missing.
-- Some files are damaged.
-- The stairs are closed.
-= Thang máy không hoạt động.
-? According to the man, what will happen by eleven? | listening.detail |
-* The elevator will be working.
-- The files will be delivered.
-- The building manager will arrive.
-- A meeting will start.
-= Thang máy chạy lại.
-? What does the man offer to do? | listening.offer |
-* Help carry a box
+? What problem does the woman mention? | listening.problem | word_repeat
+* She cannot use the elevator to move something heavy.
+- The building manager has not arrived.
+- Some files are missing from a box.
+- The stairs to the fifth floor are closed.
+= Thang máy đang kiểm tra, cô phải mang thùng hồ sơ lên tầng 5. B, C, D lặp từ trong hội thoại.
+? According to the man, why is the elevator not working? | listening.reason |
+* It is undergoing an inspection.
+- It was damaged by a heavy box.
+- The power is out until eleven.
+- It is being replaced.
+= "it's being inspected this morning".
+? What does the man offer to do? | listening.offer | word_repeat
+* Assist the woman with a load
 - Call the building manager
-- Take the files later
-- Find a cart
-= Giúp khiêng hộp.
+- Bring the files up at eleven
+- Look for a cart
+= "I can help you carry it up the stairs".
 
 @f8_p3_02 p=3 d=2 t=retail u=TEST
 > M US: Excuse me, I'm looking for a phone charger for this model.
@@ -334,30 +334,30 @@ img: A mechanic is lying under a car, working on it. Tools are scattered on the 
 - Paying by credit card
 = Chuyển đồ sang hành lý xách tay.
 
-@f8_p3_04 p=3 d=3 t=hr u=TEST
+@f8_p3_04 p=3 d=4 t=hr u=TEST
 > M AU: Hi, Diana. I'm putting together the list of employees for the safety training next week. Are you able to attend?
 > W US: Which day is it?
 > M AU: Thursday from nine to noon.
 > W US: I have a client call at ten. Could I join the afternoon session instead?
 > M AU: Sure. There's one from one to four. I'll add you to that one.
-? What is the man preparing? | listening.main_idea |
-* A list for a training session
-- A client presentation
-- A safety report
-- A work schedule
-= Danh sách tham dự đào tạo.
-? Why can't the woman attend the morning session? | listening.reason |
-* She has a phone call.
-- She is traveling.
-- She has a doctor's appointment.
-- She has another training.
-= Gọi cho khách hàng lúc 10 giờ.
-? What will the man do? | listening.next_action |
-* Register the woman for a later session
-- Cancel the training
-- Call the client
-- Change the room
-= Thêm vào buổi chiều.
+? What is the man doing? | listening.main_idea |
+* Organizing attendance for an event
+- Preparing for a client call
+- Writing a safety report
+- Booking a meeting room
+= Lập danh sách nhân viên dự đào tạo an toàn.
+? What does the woman imply when she says, "I have a client call at ten"? | listening.implied_meaning | implied_meaning
+* The morning session conflicts with her schedule.
+- She wants the training to start at ten.
+- She will invite a client to the training.
+- She cannot attend any training this week.
+= Buổi sáng 9–12 trùng giờ gọi khách.
+? What will the man do? | listening.next_action | rejected_option
+* Sign the woman up for the afternoon
+- Move the training to Friday
+- Cancel the woman's client call
+- Shorten the morning session
+= "There's one from one to four. I'll add you to that one."
 
 @f8_p3_05 p=3 d=3 t=dining u=TEST
 > W AU: Thanks for calling Tony's Pizza. What can I get for you?
@@ -408,30 +408,30 @@ img: A mechanic is lying under a car, working on it. Tools are scattered on the 
 - Moving to another room
 = Dùng máy chiếu di động.
 
-@f8_p3_07 p=3 d=3 t=finance u=TEST
+@f8_p3_07 p=3 d=4 t=finance u=TEST
 > W US: Mr. Grant, I'm calling from Westside Bank. We noticed an unusual purchase on your credit card this morning — about eight hundred dollars at an electronics store in Miami.
 > M AU: That wasn't me. I'm in Chicago.
 > W US: I thought so. I'll block the card right away and send you a new one.
 > M AU: Thank you. How long will that take?
 > W US: About five business days.
-? Why is the woman calling? | listening.purpose |
-* To report a suspicious charge
-- To offer a new credit card
-- To confirm a payment
-- To request a document
-= Giao dịch bất thường.
-? Where is the man? | listening.detail |
-* In Chicago
-- In Miami
-- At an electronics store
-- At a bank
-= "I'm in Chicago."
-? What will the woman do? | listening.next_action |
-* Block a card
-- Refund a payment
-- Call the store
-- Close an account
-= Khóa thẻ.
+? Why is the woman calling? | listening.purpose | word_repeat
+* To check on a transaction that may be fraudulent
+- To offer a card with a higher limit
+- To confirm a purchase at an electronics store
+- To ask the man to visit a branch in Miami
+= Giao dịch bất thường 800 đô ở Miami.
+? What can be inferred about the man? | listening.detail | inference
+* He did not make the purchase.
+- He recently traveled to Miami.
+- He lost his credit card in Chicago.
+- He works at an electronics store.
+= "That wasn't me. I'm in Chicago."
+? What does the woman say will take about five business days? | listening.detail | time_shift
+* Receiving a replacement card
+- Blocking the old card
+- Refunding the payment
+- Investigating the store
+= Khoá thẻ "right away"; thẻ mới mất khoảng năm ngày.
 
 @f8_p3_08 p=3 d=4 t=events u=TEST
 g: Venue Options
@@ -494,24 +494,24 @@ g| Grand Ballroom | 300 | $3,500
 > W CA: They'd like a brighter color and a simpler font.
 > M AU: I can work on the font today. Tom, could you try some new colors?
 > M UK: Sure. I'll send you a few options this afternoon.
-? What are the speakers discussing? | listening.main_idea |
-* Changes to a logo
-- A new client contract
-- A website launch
-- An office move
-= Sửa logo.
-? What does the client want? | listening.request |
-* A simpler font
-- A larger logo
-- A lower price
-- A new slogan
-= Màu sáng hơn, phông chữ đơn giản.
-? What will Tom do this afternoon? | listening.next_action |
-* Send some color options
-- Meet the client
-- Change the font
-- Print the logo
-= Gửi các lựa chọn màu.
+? What has the client requested? | listening.request | word_repeat
+* Revisions to a design by midweek
+- A meeting with Tom and Eric on Wednesday
+- A new logo for its Web site
+- Some samples printed this afternoon
+= Sửa logo trước thứ Tư.
+? What is NOT one of the client's requests? | listening.detail | not_mentioned
+* A larger size
+- A brighter color
+- A simpler font
+- A finished design by Wednesday
+= Khách muốn màu sáng hơn, phông đơn giản, trước thứ Tư.
+? What will Tom do this afternoon? | listening.next_action | wrong_speaker
+* Share some color choices
+- Work on the font
+- Call the client
+- Print the new logo
+= Eric (M AU) làm phông; Tom (M UK) gửi các lựa chọn màu.
 
 @f8_p3_11 p=3 d=4 t=transportation u=TEST
 g: Bus Route 15 — Weekday Schedule
@@ -613,25 +613,25 @@ g| University | 8:20
 - A meal voucher
 = Cà phê và trà miễn phí.
 
-@f8_p4_02 p=4 d=2 t=retail u=TEST
+@f8_p4_02 p=4 d=3 t=retail u=TEST
 > W US: Hello, this message is for Ms. Clark. This is Ben from Sunrise Optical. Your new glasses are ready to be picked up. Our store is open from ten to seven on weekdays and until five on Saturdays. Please bring your receipt when you come. If you have any questions, call us at 555-0156.
 ? Why is the speaker calling? | listening.purpose |
-* To say an order is ready
-- To schedule an eye exam
-- To report a delay
-- To offer a discount
-= Kính mới đã xong.
-? What does the speaker say about Saturdays? | listening.detail |
-* The store closes earlier.
-- The store is closed.
-- The store opens later.
-- There is a special sale.
-= Đóng cửa lúc năm giờ.
+* To let a customer know an item can be collected
+- To remind a customer about an eye exam
+- To report that an order was delayed
+- To ask a customer to call back about a payment
+= Kính mới sẵn sàng để lấy.
+? What does the speaker say about the store's Saturday hours? | listening.detail | word_repeat
+* It closes at five.
+- It opens at ten.
+- It is closed all day.
+- It closes at seven.
+= "until five on Saturdays". D lặp giờ đóng cửa ngày thường.
 ? What should Ms. Clark bring? | listening.request |
-* A receipt
+* Proof of purchase
 - Her old glasses
-- An ID card
-- A prescription
+- A form of identification
+- Her eye prescription
 = Biên lai.
 
 @f8_p4_03 p=4 d=3 t=events u=TEST
@@ -676,26 +676,26 @@ g| University | 8:20
 - Print documents
 = Không truy cập e-mail từ xa.
 
-@f8_p4_05 p=4 d=3 t=media u=TEST
+@f8_p4_05 p=4 d=4 t=media u=TEST
 > M US: This is Morning Business Report. Today's top story: Greenfield Motors has announced plans to build its first electric vehicle factory in our state. The factory will create about two thousand jobs over the next three years. Construction will begin in the spring. Later in the program, we'll speak with the governor about what this means for the local economy.
-? What is the news story about? | listening.main_idea |
-* A new factory
-- A car show
-- An election
-- A road project
-= Nhà máy xe điện mới.
-? How many jobs will be created? | listening.detail |
-* About two thousand
-- About two hundred
-- About three thousand
-- About twenty thousand
-= Khoảng 2.000 việc làm.
+? What is the news story mainly about? | listening.main_idea |
+* A company's plan to manufacture in the state
+- The governor's plan for new roads
+- The opening of an electric car dealership
+- A decline in the local economy
+= Greenfield Motors xây nhà máy xe điện đầu tiên ở bang.
+? According to the speaker, what will happen over the next three years? | listening.detail | time_shift
+* Thousands of people will be hired.
+- Construction will be completed.
+- The governor will visit the factory.
+- New car models will be sold.
+= Khoảng 2.000 việc làm trong ba năm. B: xây dựng mới bắt đầu mùa xuân.
 ? What will happen later in the program? | listening.next_action |
-* An interview with a government official
-- A weather report
-- A traffic update
-- A car review
-= Phỏng vấn thống đốc.
+* A state leader will discuss the news.
+- A traffic report will be given.
+- A car will be reviewed.
+- Listeners will share their opinions.
+= Nói chuyện với thống đốc.
 
 @f8_p4_06 p=4 d=3 t=hr u=TEST
 > W CA: Hi, Mr. Lopez. This is Sandra from Bright Staffing Agency. I'm calling about the temporary receptionist position you asked us to fill. I've found two excellent candidates who can start next week. I'd like to send you their résumés today. Could you let me know which e-mail address I should use?
@@ -747,23 +747,23 @@ g| Checkout speed | 5.8
 
 @f8_p4_08 p=4 d=4 t=construction u=TEST
 > W UK: Good morning, residents of Oak Street. This is a message from the city's public works department. Starting Monday, we will be replacing the water pipes under your street. The work is expected to take three weeks. During this time, street parking will not be allowed between eight A.M. and five P.M. Water service may be interrupted for short periods, and we will notify you at least one day in advance.
-? What is the purpose of the message? | listening.purpose |
-* To announce construction work
-- To report a water shortage
-- To introduce a new parking rule
-- To invite residents to a meeting
-= Thay ống nước.
-? How long will the project take? | listening.detail |
-* Three weeks
-- Three days
-- One week
-- One month
-= Ba tuần.
+? Who most likely is the speaker? | listening.speaker_identity |
+* A city employee
+- A plumber hired by residents
+- A parking officer
+- A local business owner
+= "a message from the city's public works department".
+? What will residents be unable to do during the day? | listening.detail | word_repeat
+* Park on the street
+- Use water at all
+- Leave their homes
+- Drive on Oak Street
+= Không được đỗ xe trên phố 8 giờ–5 giờ. B quá mức: nước chỉ bị ngắt ngắn.
 ? What does the speaker promise to do? | listening.detail |
-* Give advance notice of water interruptions
-- Provide free parking
-- Pay for hotel rooms
-- Finish the work early
+* Warn residents before the water is shut off
+- Provide parking in another area
+- Finish the work in two weeks
+- Pay for bottled water
 = Báo trước ít nhất một ngày.
 
 @f8_p4_09 p=4 d=4 t=finance u=TEST

@@ -19,25 +19,25 @@ Please remember to separate paper and plastic in the recycling bins located on e
 - To the parking lot
 = Hộp thu gom ở phòng thư.
 
-@f8_p7_02 p=7 d=2 t=travel u=TEST
+@f8_p7_02 p=7 d=3 t=travel u=TEST
 # text_message | Text message chain
 Paula Diaz [7:05 A.M.]: Hi Jim, my flight to Denver was canceled because of snow.
 Jim Carter [7:07 A.M.]: Oh no. Will you miss the client meeting this afternoon?
 Paula Diaz [7:08 A.M.]: Probably. The next flight isn't until 6 P.M.
 Jim Carter [7:10 A.M.]: Let's ask the client if we can do it by video call instead.
 Paula Diaz [7:11 A.M.]: Good idea. I'll e-mail them now.
-? Why was Ms. Diaz's flight canceled? | reading.reason |
-* Because of the weather
-- Because of a mechanical problem
-- Because of a strike
-- Because the airport closed for repairs
-= Do tuyết.
-? What will Ms. Diaz most likely do next? | reading.next_action |
-* Contact the client
-- Book a hotel
-- Drive to Denver
-- Cancel the meeting
-= E-mail khách hàng.
+? What problem does Ms. Diaz report? | reading.problem |
+* Her travel plans were disrupted by weather.
+- She missed a client meeting yesterday.
+- Her flight was moved to the morning.
+- She lost her ticket.
+= Chuyến bay bị huỷ vì tuyết.
+? What does Mr. Carter suggest? | reading.detail |
+* Holding a meeting remotely
+- Taking the 6 P.M. flight
+- Driving to Denver
+- Postponing the meeting until tomorrow
+= "do it by video call instead".
 
 @f8_p7_03 p=7 d=2 t=retail u=TEST
 # advertisement | Advertisement
@@ -90,7 +90,7 @@ Riverview Apartments
 - Contact his bank
 = Ký hợp đồng mới trước 15/10.
 
-@f8_p7_05 p=7 d=3 t=events u=TEST
+@f8_p7_05 p=7 d=4 t=events u=TEST
 # form | Event Registration
 Spring Gardening Workshop — Registration Form
 Name: Helen Brooks
@@ -99,24 +99,24 @@ Number of participants: 2
 Fee: $25 per person
 Payment method: Credit card
 Special requests: One participant uses a wheelchair. Please ensure easy access.
-? When is the workshop? | reading.detail |
-* On a Saturday morning
-- On a Sunday afternoon
-- On a weekday evening
-- On a Saturday evening
-= Thứ Bảy 10–12 giờ.
-? How much did Ms. Brooks pay? | reading.detail |
+? When will the workshop take place? | reading.detail |
+* In the morning
+- In the afternoon
+- In the evening
+- All day
+= 10 giờ–12 giờ trưa thứ Bảy.
+? What was the total fee? | reading.detail | word_repeat
 * $50
 - $25
-- $75
-- $100
-= 2 × $25.
-? What does Ms. Brooks request? | reading.request |
-* Accessible facilities
-- A vegetarian meal
-- Extra materials
-- A parking pass
-= Lối đi cho xe lăn.
+- $12
+- $10
+= 2 người × $25. C, D lặp số "12", "10" trong giờ học.
+? What is suggested about one of the participants? | reading.inference | inference
+* He or she has limited mobility.
+- He or she is a professional gardener.
+- He or she will pay in cash.
+- He or she will arrive late.
+= Một người dùng xe lăn.
 
 @f8_p7_06 p=7 d=3 t=technology u=TEST
 # article | Tech News
@@ -169,7 +169,7 @@ Sakura Garden is the best Japanese restaurant I've visited in years. The sushi w
 - Prices are lower for reservations.
 = Chỉ có mười bàn.
 
-@f8_p7_08 p=7 d=4 t=hr u=TEST
+@f8_p7_08 p=7 d=5 t=hr u=TEST
 # email | To: All Staff | From: Patricia Hill | Date: January 10 | Subject: Mentoring program
 Dear colleagues,
 
@@ -184,29 +184,29 @@ If you would like to participate as a mentor or mentee, please complete the onli
 Patricia Hill
 Human Resources Director
 ? What is the purpose of the e-mail? | reading.purpose |
-* To introduce a new program
-- To announce a promotion
-- To request training ideas
-- To schedule a meeting
+* To invite staff to join a new initiative
+- To announce employee promotions
+- To introduce a new HR director
+- To schedule a training workshop
 = Chương trình cố vấn mới.
-? How often will participants meet? | reading.detail |
-* Monthly
-- Weekly
-- Every two weeks
-- Once a year
-= Mỗi tháng một lần.
-? When will pairs be announced? | reading.detail |
-* In February
-- In January
-- In March
-- At the end of the year
-= Giữa tháng Hai.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Participation is voluntary." | reading.sentence_insertion |
+? What is NOT stated about the program? | reading.not_true | not_mentioned
+* Participants will receive a bonus.
+- It lasts one year.
+- Meetings can take place online.
+- Pairs meet once a month.
+= Có: 1 năm, mỗi tháng, trực tiếp hoặc trực tuyến. Không nói tiền thưởng.
+? What must interested employees do by January 31? | reading.detail | time_shift
+* Fill out a form
+- Meet their mentor
+- Attend an information session
+- Choose a mentee
+= Hạn điền đơn 31/1; ghép cặp giữa tháng Hai.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Participation is voluntary." | reading.insertion | sentence_insert
 * [4]
 - [1]
 - [2]
 - [3]
-= Trước câu "We hope many of you will take advantage".
+= Câu ngay sau là "We hope many of you will take advantage" — hợp với ý tự nguyện.
 
 @f8_p7_09 p=7 d=4 t=transportation u=TEST
 # notice | Service Announcement
@@ -318,7 +318,7 @@ Jason Lee
 - It was made before the sale.
 = Giá sau giảm $700 dưới mức $800.
 
-@f8_p7_12 p=7 d=4 t=hr u=TEST
+@f8_p7_12 p=7 d=5 t=hr u=TEST
 # notice | Job Posting
 Clearwater Hotel — Night Auditor
 Schedule: 11 P.M.–7 A.M., five nights per week
@@ -334,36 +334,36 @@ I am interested in the night auditor position. I have worked as a bookkeeper for
 Night shifts suit me well because I take college courses during the day.
 
 Maria Gomez
-? What is one duty of the position? | reading.detail |
-* Preparing financial reports
-- Cleaning guest rooms
-- Cooking meals
-- Managing staff
-= Lập báo cáo tài chính.
-? What benefit is mentioned? | reading.detail |
-* Free food
-- Free hotel stays
-- Health insurance
-- Paid vacation
-= Bữa ăn miễn phí.
-? Which requirement does Ms. Gomez meet? | reading.cross_reference |
-* Accounting experience
-- Hotel experience
-- A college degree
-- Language skills
-= Kế toán 4 năm.
-? Why does the schedule suit Ms. Gomez? | reading.reason |
-* She studies during the day.
-- She lives near the hotel.
-- She has another night job.
-- She prefers weekends off.
-= Học đại học ban ngày.
-? What is true about Ms. Gomez? | reading.inference |
-* She has not worked in a hotel.
-- She is applying for a manager role.
-- She will start immediately.
-- She works for the hotel now.
-= "I've never worked at a hotel".
+? What is one responsibility of the position? | reading.detail | word_repeat
+* Producing reports on finances
+- Teaching accounting courses
+- Serving meals to guests
+- Training front desk staff
+= "preparing financial reports". C lặp "meals" (phúc lợi).
+? What is mentioned as a benefit? | reading.detail |
+* Extra pay for working at night
+- A free room at the hotel
+- Paid college courses
+- Weekends off
+= Thưởng ca đêm $3/giờ và bữa ăn miễn phí.
+? Which requirement does Ms. Gomez meet? | reading.cross_reference | cross_reference
+* Experience in a financial role
+- Experience at a hotel front desk
+- A degree in accounting
+- Availability on weekends
+= Bốn năm làm kế toán sổ sách; yêu cầu là kế toán HOẶC lễ tân.
+? Why does Ms. Gomez mention her college courses? | reading.reason | inference
+* To explain why the hours are convenient for her
+- To show that she has studied hotel management
+- To ask for help paying for classes
+- To request a day shift
+= "Night shifts suit me well because I take college courses during the day."
+? What is true about Ms. Gomez? | reading.inference | word_repeat
+* She would be new to the hotel industry.
+- She manages a small company.
+- She works night shifts now.
+- She prepares monthly reports at a hotel.
+= "I've never worked at a hotel". D lặp "monthly reports" nhưng ở công ty nhỏ.
 
 @f8_p7_13 p=7 d=5 t=events u=TEST
 # notice | Festival Program
