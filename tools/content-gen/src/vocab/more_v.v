@@ -50,4 +50,4 @@ amortize | v | /ˈæmərtaɪz/ | khấu hao dần | to pay off gradually | The l
 arrears | n | /əˈrɪrz/ | khoản nợ quá hạn | money that is owed and late | The tenant is two months in arrears. | Người thuê nợ quá hạn hai tháng. | in arrears | | debt
 collateral damage | n | /kəˈlætərəl ˈdæmɪdʒ/ | thiệt hại liên đới | unintended harm | The price war caused collateral damage to small shops. | Cuộc chiến giá gây thiệt hại cho cửa hàng nhỏ. | | |
 solvency | n | /ˈsɑːlvənsi/ | khả năng thanh toán | ability to pay debts | Investors questioned the firm's solvency. | Nhà đầu tư nghi ngờ khả năng thanh toán của công ty. | | solvent |
-write off | phr v | /raɪt ɔːf/ | xóa sổ (nợ) | to cancel a debt as unpaid | The bank wrote off the bad loans. | Ngân hàng xóa nợ xấu. | | write-off | cancel
+write off | phr v | /raɪt ɔːf/ | xóa sổ (nợ) | to cancel a debt as unpaid | The bank decided to write off the bad loans. | Ngân hàng quyết định xóa nợ xấu. | | write-off | cancel
