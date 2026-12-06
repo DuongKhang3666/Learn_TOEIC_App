@@ -85,7 +85,7 @@ img: A computer monitor and a keyboard are on a wooden desk. A notebook and a pe
 * A keyboard has been placed in front of a monitor.
 - A man is plugging in a cable.
 - A desk is being assembled.
-- Someone is writing in a notebook.
+- Someone is writing in a notebook beside the monitor.
 = Không có người. Bàn phím đặt trước màn hình.
 ~ monitor, keyboard
 
@@ -203,21 +203,21 @@ img: A man is standing at a row of public telephones, holding a receiver to his 
 img: Machines and conveyor belts are set up on a blue floor in a factory. No workers are present.
 ? _ | listening.photo_state | person_absent
 * Some equipment has been installed in a factory.
-- Workers are operating some machines.
+- Workers are operating some machines on the floor.
 - A floor is being painted.
 - Boxes are being loaded onto a truck.
 = Không có công nhân → loại câu hành động. Thiết bị đã được lắp đặt.
 ~ conveyor belt, equipment
 
-@p1_ph_042 p=1 d=4 t=housing
-img: A woman is kneeling in a garden and planting flowers along a path. A watering can is next to her.
-? _ | listening.photo_action | related_object
-* She's putting some flowers in the ground.
-- She's watering some flowers.
-- She's sweeping a path.
-- She's picking up a watering can.
-= Cô ấy đang trồng hoa; bình tưới chỉ nằm bên cạnh.
-~ kneel, watering can
+@p1_ph_042 p=1 d=4 t=housing img=p1_ph_042.jpg
+img: A garden is full of trimmed bushes and tall trees. A narrow path leads between the plants. No one is in the garden.
+? _ | listening.photo_state | person_absent
+* Some bushes have been trimmed.
+- A gardener is planting flowers.
+- Some trees are being cut down.
+- A path is being paved.
+= Không có người → loại câu hành động. Bụi cây đã được cắt tỉa (trạng thái).
+~ trim, bush
 
 @p1_ph_043 p=1 d=4 t=events img=p1_ph_043.jpg
 img: A folding table and some folding chairs are displayed behind a glass case in a large room.
@@ -235,7 +235,7 @@ img: A wooden table with eight chairs stands in a meeting room. A large poster c
 * Some chairs have been pushed in around a table.
 - Two people are shaking hands.
 - A poster is being put up.
-- Some chairs are being stacked.
+- Some chairs are being stacked in the corner of the room.
 = Không có người. Ghế đã được kéo sát vào bàn.
 ~ push in, poster
 
@@ -255,7 +255,7 @@ img: Rows of sneakers are displayed on shelves along a store wall. No customers 
 * Some footwear has been arranged on shelves.
 - A customer is trying on some shoes.
 - A clerk is opening some boxes.
-- Some shelves are being installed.
+- Some shelves are being installed on the wall.
 = Không có người. Giày đã được xếp trên kệ (trạng thái).
 ~ footwear, sneaker
 
@@ -293,7 +293,7 @@ img: White boats are docked side by side in a harbor. Green hills rise behind th
 img: A large espresso machine stands on a café counter. Clean cups are stacked on top of it. No one is behind the counter.
 ? _ | listening.photo_state | person_absent
 * Some cups have been stacked on a machine.
-- A barista is making coffee.
+- A barista is making coffee for a customer.
 - A counter is being wiped.
 - A machine is being repaired.
 = Không có người. Tách đã được xếp trên máy pha cà phê.

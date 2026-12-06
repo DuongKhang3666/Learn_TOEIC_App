@@ -1,13 +1,13 @@
 // Part 1 — photographs described in text (img:). Options are read aloud.
-@p1_ph_001 p=1 d=1 t=office
-img: A man is standing at a photocopier, lifting the lid to place a document on the glass. A stack of paper sits on a table beside him.
-? _ | listening.photo_action | related_object
-* He's using a copy machine.
-- He's stacking chairs.
-- He's closing a window.
-- He's reading a newspaper.
-= Người đàn ông đang đặt tài liệu vào máy photo → "using a copy machine". Chồng giấy có trong ảnh nhưng anh ấy không xếp ghế.
-~ photocopier, stack
+@p1_ph_001 p=1 d=1 t=office img=p1_ph_001.jpg
+img: A white printer with a small touch screen sits on a wooden table. No one is using it.
+? _ | listening.photo_state | person_absent
+* A printer is on a table.
+- A man is making some copies.
+- A printer is being repaired.
+- Some paper is being loaded.
+= Không có người → loại câu hành động. Máy in đặt trên bàn.
+~ printer, touch screen
 
 @p1_ph_002 p=1 d=1 t=dining img=p1_ph_002.jpg
 img: A server is walking between tables in a busy restaurant. Customers are sitting at tables covered with white cloths.
@@ -35,7 +35,7 @@ img: Long shelves full of jars and bottles line both sides of a supermarket aisl
 * Some shelves are stocked with products.
 - A woman is pushing a shopping cart.
 - Some boxes are being unpacked.
-- A clerk is putting up a sign.
+- A clerk is putting up a sign above the shelves.
 = Không có người. Kệ đầy hàng hóa (trạng thái "are stocked").
 ~ aisle, stock
 
@@ -53,7 +53,7 @@ img: A large blue screen at an airport lists the names of cities and departure t
 img: A glass shelter for bicycles stands beside a street. A few bicycles are parked under it. No one is around.
 ? _ | listening.photo_state | person_absent
 * Some bicycles have been parked under a shelter.
-- A man is riding a bicycle.
+- A man is riding a bicycle down the street.
 - A shelter is being built.
 - Some bicycles are being repaired.
 = Không có người. Xe đạp đã được đỗ dưới mái che.
@@ -79,15 +79,15 @@ img: A worker in a yellow shirt is driving a forklift inside a truck that is fil
 = Người công nhân đang lái xe nâng.
 ~ forklift, operate
 
-@p1_ph_009 p=1 d=1 t=outdoor
-img: A man is sitting on a park bench, reading a book. A fountain is in the background.
-? _ | listening.photo_action | wrong_action
-* He's reading on a bench.
-- He's drinking from a fountain.
-- He's walking his dog.
-- He's painting a bench.
-= Người đàn ông ngồi đọc sách trên ghế dài. Đài phun nước chỉ ở hậu cảnh.
-~ bench, fountain
+@p1_ph_009 p=1 d=1 t=outdoor img=p1_ph_009.jpg
+img: A round fountain stands in the middle of a paved area in a park. Trees and lampposts are in the background. No one is nearby.
+? _ | listening.photo_state | person_absent
+* A fountain is in the middle of a park.
+- Some children are playing in a fountain.
+- A man is reading on a bench.
+- A fountain is being cleaned.
+= Không có người. Đài phun nước ở giữa công viên.
+~ fountain, paved
 
 @p1_ph_010 p=1 d=3 t=dining img=p1_ph_010.jpg
 img: Chairs and tables are set out on an outdoor terrace. The large umbrellas are closed. No customers are there.
@@ -104,7 +104,7 @@ img: A speaker is standing on a dark stage below a large screen showing a world 
 ? _ | listening.photo_action | related_object
 * An audience is watching a presentation.
 - A man is hanging a map on a wall.
-- People are leaving a theater.
+- People are leaving a theater through the exits.
 - A screen is being taken down.
 = Khán giả đang xem bài thuyết trình. Bản đồ trên màn chiếu, không ai treo bản đồ.
 ~ audience, screen
@@ -175,7 +175,7 @@ img: Folded shirts in different colors are stacked neatly on a store table. A pr
 * Some clothes have been folded and stacked.
 - A clerk is folding some shirts.
 - A customer is paying for a shirt.
-- Some shirts are hanging on racks.
+- Some shirts are hanging on racks near the window.
 = Không có người. Áo đã được gấp và xếp chồng (trạng thái); áo không treo trên giá.
 ~ fold, stack
 
@@ -194,7 +194,7 @@ img: An intersection is empty. Traffic lights hang over the road, and a green si
 ? _ | listening.photo_state | person_absent
 * Some traffic lights are hanging above a road.
 - Cars are stopped at a light.
-- Pedestrians are crossing a street.
+- Pedestrians are crossing a street at the corner.
 - A sign is being installed.
 = Không có xe và người → loại câu có xe/người. Đèn giao thông treo trên đường.
 ~ intersection, traffic light
