@@ -119,4 +119,14 @@ class ContentImporterTest {
         }
         assertTrue(!root.exists() || root.walk().none { it.isFile })
     }
+
+    @Test
+    fun mediaOnlyVoicePackIsImported() = runTest {
+        val empty = """{"version": 1, "questionFiles": [], "vocabFiles": [], "grammarFiles": [], "swTaskFiles": [], "testFiles": [], "roadmapFiles": []}"""
+        val pack = zip(mapOf("manifest.json" to empty, "tts/0123456789abcdef0123.mp3" to "fake-mp3"))
+        val result = importer.import(pack.inputStream())
+        assertTrue(result.toString(), result is ImportResult.Success)
+        assertEquals(1, (result as ImportResult.Success).mediaFiles)
+        assertTrue(File(root, "tts/0123456789abcdef0123.mp3").isFile)
+    }
 }

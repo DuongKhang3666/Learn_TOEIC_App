@@ -72,7 +72,7 @@ class ContentImporter(
         }
 
         val media = files.filterKeys { name ->
-            name.startsWith(prefix) && name.removePrefix(prefix).let { it.startsWith("images/") || it.startsWith("audio/") }
+            name.startsWith(prefix) && name.removePrefix(prefix).let { it.startsWith("images/") || it.startsWith("audio/") || it.startsWith("tts/") }
         }
         val warnings = report.warnings + missingMedia(rows, media.keys.map { it.removePrefix(prefix) }.toSet())
         withContext(Dispatchers.IO) {

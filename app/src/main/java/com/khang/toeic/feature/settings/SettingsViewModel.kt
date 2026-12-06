@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.khang.toeic.core.audio.SpeechClips
 import com.khang.toeic.core.audio.TtsEngine
 import com.khang.toeic.core.audio.TtsState
 import com.khang.toeic.core.audio.VoiceGender
@@ -50,6 +51,8 @@ data class SettingsUiState(
     val lastAutoBackup: Long? = null,
     val busy: Boolean = false,
     val message: SettingsMessage? = null,
+    /** Neural recordings installed from a voice pack (weakness #1). */
+    val voiceClips: Int = 0,
 )
 
 @HiltViewModel
@@ -59,14 +62,15 @@ class SettingsViewModel @Inject constructor(
     private val tts: TtsEngine,
     private val backups: BackupManager,
     private val importer: ContentImporter,
+    private val speechClips: SpeechClips,
 ) : ViewModel() {
 
     private val local = MutableStateFlow(LocalState())
 
-    private data class LocalState(val lastAutoBackup: Long? = null, val busy: Boolean = false, val message: SettingsMessage? = null)
+    private data class LocalState(val lastAutoBackup: Long? = null, val busy: Boolean = false, val message: SettingsMessage? = null, val voiceClips: Int = 0)
 
     val uiState: StateFlow<SettingsUiState> = combine(preferences.userPreferences, tts.state, local) { prefs, ttsState, l ->
-        SettingsUiState(false, prefs, ttsState, l.lastAutoBackup, l.busy, l.message)
+        SettingsUiState(false, prefs, ttsState, l.lastAutoBackup, l.busy, l.message, l.voiceClips)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState())
 
     private var speakJob: Job? = null
@@ -74,6 +78,17 @@ class SettingsViewModel @Inject constructor(
     init {
         tts.ensureStarted()
         refreshAutoBackups()
+        refreshVoiceClips()
+    }
+
+    private fun refreshVoiceClips() = launch {
+        val n = withContext(Dispatchers.IO) { speechClips.count() }
+        local.update { it.copy(voiceClips = n) }
+    }
+
+    fun deleteVoicePack() = launch {
+        withContext(Dispatchers.IO) { speechClips.deleteAll() }
+        refreshVoiceClips()
     }
 
     // ------------------------------------------------------------------ Display
@@ -141,6 +156,7 @@ class SettingsViewModel @Inject constructor(
         val result = withContext(Dispatchers.IO) {
             context.contentResolver.openInputStream(uri)?.use { importer.import(it) }
         } ?: throw FileNotFoundException(uri.toString())
+        refreshVoiceClips()
         when (result) {
             is ImportResult.Success -> SettingsMessage.Imported(result)
             is ImportResult.Failure -> SettingsMessage.ImportFailed(result.errors)

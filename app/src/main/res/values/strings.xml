@@ -792,4 +792,8 @@
     <string name="calib_row_app">App ước tính lúc đó: %1$d</string>
     <string name="calib_row_unpaired">Chưa có bài test của app trong ±30 ngày</string>
     <string name="calib_delete">Xóa</string>
+    <string name="settings_voice_pack">Gói giọng đọc chất lượng cao</string>
+    <string name="settings_voice_pack_installed">Đã cài %1$d câu thu sẵn bằng giọng neural. Câu nào thiếu sẽ đọc bằng TTS của máy.</string>
+    <string name="settings_voice_pack_none">Chưa cài. Nhập file toeic-voice-*.zip ở mục Nhập gói nội dung để nghe giọng tự nhiên hơn (không cần mạng).</string>
+    <string name="settings_voice_pack_delete">Xóa gói giọng đọc</string>
 </resources>

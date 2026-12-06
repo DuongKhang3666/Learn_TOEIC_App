@@ -121,6 +121,16 @@ fun SettingsScreen(onBack: () -> Unit, onOpenCalibration: () -> Unit = {}, viewM
                 Text(stringResource(R.string.settings_accent), style = MaterialTheme.typography.titleSmall)
                 Chips(Accent.entries, prefs.preferredAccent, { accentLabel(it, state.tts) }, viewModel::setAccent)
                 RateSlider(prefs.ttsRate, viewModel::setTtsRate)
+                HorizontalDivider()
+                Text(stringResource(R.string.settings_voice_pack), style = MaterialTheme.typography.titleSmall)
+                if (state.voiceClips > 0) {
+                    Hint(stringResource(R.string.settings_voice_pack_installed, state.voiceClips))
+                    TextButton(onClick = viewModel::deleteVoicePack, enabled = !state.busy) {
+                        Text(stringResource(R.string.settings_voice_pack_delete))
+                    }
+                } else {
+                    Hint(stringResource(R.string.settings_voice_pack_none))
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = viewModel::testVoice, enabled = state.tts is TtsState.Ready) {
                         Text(stringResource(R.string.settings_voice_test))

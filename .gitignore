@@ -30,3 +30,6 @@ __pycache__/
 
 # Logs
 *.log
+
+tools/tts-gen/voices/
+tools/tts-gen/.venv/

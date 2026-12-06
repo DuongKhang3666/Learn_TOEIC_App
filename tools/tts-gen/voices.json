@@ -1,0 +1,26 @@
+{
+  "_comment": "Voice label (accent|gender|variant) -> Piper voice. Piper has no Australian or Canadian English voices: AU uses distinct British voices, CA uses US voices not used for US. Edit freely; then delete build/tts to regenerate.",
+  "base_url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en",
+  "voices": {
+    "US|NEUTRAL|0": "en_US-lessac-medium",
+    "US|FEMALE|0": "en_US-amy-medium",
+    "US|FEMALE|1": "en_US-hfc_female-medium",
+    "US|MALE|0": "en_US-ryan-medium",
+    "US|MALE|1": "en_US-hfc_male-medium",
+    "UK|NEUTRAL|0": "en_GB-alba-medium",
+    "UK|FEMALE|0": "en_GB-jenny_dioco-medium",
+    "UK|FEMALE|1": "en_GB-cori-medium",
+    "UK|MALE|0": "en_GB-alan-medium",
+    "UK|MALE|1": "en_GB-northern_english_male-medium",
+    "AU|NEUTRAL|0": "en_GB-southern_english_female-low",
+    "AU|FEMALE|0": "en_GB-southern_english_female-low",
+    "AU|FEMALE|1": "en_GB-alba-medium",
+    "AU|MALE|0": "en_GB-northern_english_male-medium",
+    "AU|MALE|1": "en_GB-alan-medium",
+    "CA|NEUTRAL|0": "en_US-kristin-medium",
+    "CA|FEMALE|0": "en_US-kristin-medium",
+    "CA|FEMALE|1": "en_US-lessac-medium",
+    "CA|MALE|0": "en_US-joe-medium",
+    "CA|MALE|1": "en_US-john-medium"
+  }
+}

@@ -11,6 +11,7 @@ class ListeningPlayer @Inject constructor(
     private val tts: TtsEngine,
     private val clips: AudioClipPlayer,
     private val focus: AudioFocus,
+    private val recordings: SpeechClips,
 ) {
     /**
      * @param speed playback speed (0.75–1.5). TTS uses it as speech rate × the user's base rate.
@@ -45,7 +46,12 @@ class ListeningPlayer @Inject constructor(
                 val segment = script.segments[i]
                 onSegment(i, segment)
                 when (segment) {
-                    is AudioSegment.Speech -> ok = tts.speak(segment.text, segment.voice, baseRate * speed) && ok
+                    is AudioSegment.Speech -> {
+                        // A neural recording from the voice pack if there is one, else device TTS.
+                        val file = recordings.find(segment.text, segment.voice)
+                        val played = file != null && clips.playFile(file, baseRate * speed)
+                        ok = (played || tts.speak(segment.text, segment.voice, baseRate * speed)) && ok
+                    }
                     is AudioSegment.Pause -> delay(segment.ms)
                     is AudioSegment.Clip -> ok = clips.play(segment.assetPath, speed) && ok
                 }
