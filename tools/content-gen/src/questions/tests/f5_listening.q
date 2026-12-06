@@ -262,29 +262,29 @@ img: A worker is kneeling on the floor, laying tiles in a bathroom. A bucket of 
 = Hỏi lại về ngân sách.
 
 // Part 3 — 13 conversations
-@f5_p3_01 p=3 d=2 t=office u=TEST
+@f5_p3_01 p=3 d=3 t=office u=TEST
 > M CA: Hi, Olivia. Do you know if the supply order came in? I need more toner for the printer.
 > W UK: It came this morning, but the toner wasn't included. The supplier said it's out of stock.
 > M CA: That's a problem. I have to print the training manuals today.
 > W UK: The marketing department might have an extra cartridge. Why don't you ask them?
-? What does the man need? | listening.detail |
-* Printer toner
-- Paper
-- A new printer
-- Training manuals
-= Cần mực in.
-? What problem does the woman mention? | listening.problem |
-* An item is out of stock.
-- An order was lost.
-- A printer is broken.
-- A delivery was late.
-= Nhà cung cấp hết hàng.
-? What does the woman suggest? | listening.suggestion |
-* Asking another department
-- Ordering from a new supplier
-- Printing the manuals tomorrow
-- Using a copy shop
-= Hỏi phòng marketing.
+? What does the man need? | listening.detail | word_repeat
+* Ink for a printing device
+- Copies of some training manuals
+- A list of office suppliers
+- Help from the marketing department
+= Cần mực in (toner). B lặp "training manuals" — thứ anh cần in, không phải thứ anh cần có.
+? What problem does the woman mention? | listening.problem | word_repeat
+* A product is currently unavailable.
+- A supply order did not arrive.
+- The printer stopped working this morning.
+- The training was postponed.
+= Toner "out of stock". B sai: đơn hàng đã tới sáng nay.
+? What does the woman suggest the man do? | listening.suggestion |
+* Check with colleagues in another team
+- Contact a different supplier
+- Print the manuals another day
+- Send the manuals by e-mail
+= "The marketing department might have an extra cartridge."
 
 @f5_p3_02 p=3 d=2 t=travel u=TEST
 > W AU: Good afternoon, Skyway Airlines. How can I help you?
@@ -334,29 +334,29 @@ img: A worker is kneeling on the floor, laying tiles in a bathroom. A bucket of 
 - A free drink
 = Món tráng miệng miễn phí.
 
-@f5_p3_04 p=3 d=3 t=hr u=TEST
+@f5_p3_04 p=3 d=4 t=hr u=TEST
 > W US: Steve, the new hires are starting on Monday. Is their equipment ready?
 > M AU: The laptops are set up, but their ID badges haven't been printed yet.
 > W US: They'll need badges to enter the building. Can you take care of it?
 > M AU: Sure. The security office needs photos first. I'll ask the new employees to e-mail them today.
-? What are the speakers preparing for? | listening.main_idea |
-* The arrival of new employees
-- A security inspection
-- A client visit
-- A computer upgrade
-= Nhân viên mới bắt đầu thứ Hai.
-? What has not been done yet? | listening.problem |
-* Badges have not been printed.
-- Laptops have not been set up.
-- Desks have not been assigned.
-- Contracts have not been signed.
-= Thẻ chưa in.
-? What will the man ask the new employees to send? | listening.next_action |
-* Photographs
-- Contracts
-- Bank details
-- Résumés
-= E-mail ảnh.
+? What are the speakers preparing for? | listening.main_idea | word_repeat
+* Staff who will soon join the company
+- A visit from the security office
+- A photo session for the company Web site
+- The delivery of new laptops
+= Nhân viên mới bắt đầu thứ Hai. B, C, D lặp "security office", "photos", "laptops".
+? What does the woman say the new employees need? | listening.detail |
+* Identification to access the building
+- Training on their laptops
+- Contracts signed by a manager
+- Passwords for the computer system
+= "They'll need badges to enter the building."
+? What will the man do today? | listening.next_action | wrong_speaker
+* Ask the new staff to send pictures
+- Print the ID badges
+- Take photos of the new employees
+- Visit the security office
+= "I'll ask the new employees to e-mail them (photos) today." B chưa làm được vì cần ảnh trước.
 
 @f5_p3_05 p=3 d=3 t=retail u=TEST
 > M CA: Hi, I bought a printer here last week, and it keeps saying the paper is jammed, even when it isn't.
@@ -408,29 +408,29 @@ img: A worker is kneeling on the floor, laying tiles in a bathroom. A bucket of 
 - Record an advertisement
 = Mang sách để tặng.
 
-@f5_p3_07 p=3 d=3 t=construction u=TEST
+@f5_p3_07 p=3 d=4 t=construction u=TEST
 > M US: Linda, the city inspector visited the building site this morning.
 > W CA: How did it go?
 > M US: Mostly fine, but he said the safety fence along the street isn't high enough. We have to fix it before work continues.
 > W CA: Okay. I'll order taller fence panels today. Hopefully we only lose one day.
-? Who visited the site? | listening.detail |
-* An inspector
-- A client
-- An architect
-- A reporter
-= Thanh tra thành phố.
-? What problem was found? | listening.problem |
-* A fence is too low.
-- A permit has expired.
-- A wall is cracked.
-- Workers lack helmets.
-= Hàng rào không đủ cao.
-? What will the woman do today? | listening.next_action |
-* Order some materials
-- Call the city office
-- Stop all work
-- Hire more workers
-= Đặt tấm hàng rào cao hơn.
+? What happened this morning? | listening.detail |
+* A site was checked by a city official.
+- Some fence panels were delivered.
+- Construction work was completed.
+- A street was closed to traffic.
+= "the city inspector visited the building site this morning".
+? What must be done before work can continue? | listening.problem | word_repeat
+* A barrier must be raised.
+- A new permit must be obtained.
+- The street must be cleaned.
+- The inspector must return.
+= Hàng rào chưa đủ cao → phải sửa. D lặp "inspector".
+? What does the woman mean when she says, "Hopefully we only lose one day"? | listening.implied_meaning | implied_meaning
+* She expects a short delay.
+- She is worried about a lost delivery.
+- She wants to take a day off.
+- She thinks the inspector made a mistake.
+= Hy vọng chỉ chậm một ngày.
 
 @f5_p3_08 p=3 d=4 t=office u=TEST
 g: Printing Price List
@@ -492,24 +492,24 @@ g| 500+ | $0.10
 > W AU: I like that idea. But it's farther from the office. Some people don't have cars.
 > W CA: We could rent a bus. Monica, can you get a price quote?
 > W AU: Sure, I'll call a bus company this afternoon.
-? What event are the speakers planning? | listening.main_idea |
-* A company picnic
-- A sports tournament
-- A conference
-- A product launch
-= Dã ngoại công ty.
-? What concern does Monica mention? | listening.problem |
-* A location is far away.
-- The budget is limited.
-- The weather may be bad.
-- The date is inconvenient.
-= Xa văn phòng, nhiều người không có xe.
-? What will Monica do this afternoon? | listening.next_action |
-* Contact a transportation company
-- Visit a park
-- Send invitations
-- Order food
-= Gọi công ty xe buýt.
+? What problem does the first woman mention? | listening.problem | word_repeat
+* A preferred venue is not available.
+- The bus company is too expensive.
+- Riverside Gardens has no covered area.
+- The picnic date has to be changed.
+= "The park we wanted is booked that weekend." C ngược: Riverside có khu có mái.
+? Why does the man recommend Riverside Gardens? | listening.reason | wrong_speaker
+* It offers shelter from bad weather.
+- It is close to the office.
+- It has a large parking area.
+- It is less expensive.
+= "a big covered area in case it rains". B là điều Monica lo (xa văn phòng).
+? What will Monica do this afternoon? | listening.next_action | word_repeat
+* Find out the cost of a vehicle rental
+- Book Riverside Gardens
+- Drive some coworkers to the park
+- Send a price list to Derek
+= Gọi công ty xe buýt để hỏi giá.
 
 @f5_p3_11 p=3 d=4 t=transportation u=TEST
 g: Parking Rates — City Garage
@@ -611,26 +611,26 @@ g| All day | $22
 - The mall will stay open late.
 = Mở sớm một giờ.
 
-@f5_p4_02 p=4 d=2 t=office u=TEST
+@f5_p4_02 p=4 d=3 t=office u=TEST
 > W CA: Hi, Anthony, this is Grace from the front desk. A package arrived for you about an hour ago. It's quite large, so I've left it in the mail room rather than bringing it up to your office. The mail room closes at five today, so please pick it up before then. If you need help carrying it, the maintenance staff can bring a cart.
-? Why is the speaker calling? | listening.purpose |
-* To report a delivery
-- To schedule a meeting
-- To ask for help
-- To report a lost item
-= Báo có bưu kiện.
-? Where is the package? | listening.detail |
-* In the mail room
-- At the front desk
-- In Anthony's office
-- At the loading dock
-= Để ở phòng thư.
+? Why is the speaker calling? | listening.purpose | word_repeat
+* To say that a shipment has arrived for the listener
+- To ask the listener to work at the front desk
+- To report that the mail room is closed
+- To request help from maintenance staff
+= Báo có bưu kiện. C, D lặp "mail room", "maintenance staff".
+? Why did the speaker leave the package in the mail room? | listening.reason |
+* Because of its size
+- Because the listener was out
+- Because it needs a signature
+- Because it arrived late
+= "It's quite large".
 ? What does the speaker say the maintenance staff can do? | listening.offer |
-* Provide a cart
-- Open the mail room
+* Supply a cart for moving the item
+- Keep the mail room open late
 - Deliver the package tomorrow
-- Return the package
-= Mang xe đẩy đến.
+- Take the package to Anthony's office
+= "the maintenance staff can bring a cart".
 
 @f5_p4_03 p=4 d=3 t=travel u=TEST
 > M UK: Welcome aboard the Coastal Express. This train will make stops at Brighton, Hove, and Worthing before arriving in Portsmouth at 11:20. The café car is located in the middle of the train and offers hot drinks and sandwiches. Please note that the quiet car is coach C. Phone calls are not permitted in that coach.
@@ -674,26 +674,26 @@ g| All day | $22
 - Agents will introduce themselves.
 = Mời Tyler phát biểu.
 
-@f5_p4_05 p=4 d=3 t=media u=TEST
+@f5_p4_05 p=4 d=4 t=media u=TEST
 > M CA: And now for local news. The Pinewood Public Library will reopen next Monday after a six-month renovation. The building now includes a larger children's section, a computer lab, and a rooftop reading garden. To celebrate, the library will host free events all week, including author talks and craft workshops. A full schedule is available on the library's website.
-? What is the news report about? | listening.main_idea |
-* A library reopening
-- A new bookstore
-- A school event
-- A city election
-= Thư viện mở cửa lại.
-? What is a new feature of the building? | listening.detail |
-* A rooftop garden
-- A café
-- A parking garage
-- A movie theater
-= Vườn đọc sách trên sân thượng.
-? How can listeners get more information? | listening.detail |
-* By visiting a website
-- By calling the library
-- By reading a newspaper
-- By visiting city hall
-= Lịch đầy đủ trên website.
+? What is the news report mainly about? | listening.main_idea | word_repeat
+* A public facility that has been updated
+- A new bookstore for children
+- A workshop for local authors
+- A city plan to build a garden
+= Thư viện mở lại sau cải tạo. B, C, D lặp "children's", "author", "garden".
+? What is NOT mentioned as a new feature? | listening.detail | not_mentioned
+* A café
+- A computer room
+- An expanded area for children
+- An outdoor space on the roof
+= Có: khu trẻ em lớn hơn, phòng máy tính, vườn đọc sách trên mái. Không nói quán cà phê.
+? What will the library do to celebrate? | listening.detail |
+* Offer free activities for a week
+- Give away books to visitors
+- Extend its opening hours
+- Hold a single event on Monday
+= "host free events all week".
 
 @f5_p4_06 p=4 d=3 t=finance u=TEST
 > W UK: Hello, Mr. Ward, this is Kate from Maple Accounting. I'm preparing your tax return, and I noticed that I don't have the statement from your second bank account. Without it, I can't complete the return. The deadline is April fifteenth, so could you please send it to me by the end of this week? You can upload it securely through our client portal.
@@ -745,24 +745,24 @@ g| Team of the Year | David Moore
 
 @f5_p4_08 p=4 d=4 t=manufacturing u=TEST
 > W AU: Attention, all warehouse staff. The forklift in loading area B is out of service until further notice. A technician has been called and will arrive this afternoon. In the meantime, please use the forklift in area C for all heavy loads. Do not attempt to move large pallets by hand. Your safety is our top priority.
-? What is the announcement about? | listening.main_idea |
-* A broken piece of equipment
-- A new delivery schedule
-- A staff meeting
-- A safety award
-= Xe nâng hỏng.
-? What will happen this afternoon? | listening.detail |
-* A technician will arrive.
-- A delivery will be made.
-- A new forklift will be bought.
-- A training will take place.
-= Thợ kỹ thuật đến chiều nay.
-? What are the listeners told NOT to do? | listening.detail |
-* Move heavy items by hand
-- Enter area C
-- Use any forklift
-- Leave the warehouse
-= Không bê pallet bằng tay.
+? What is the announcement mainly about? | listening.main_idea | word_repeat
+* A machine that cannot currently be used
+- The arrival of a new technician
+- A change of loading areas for deliveries
+- An award for workplace safety
+= Xe nâng ở khu B ngừng hoạt động.
+? What are the listeners asked to do in the meantime? | listening.request | word_repeat
+* Use equipment in a different area
+- Wait for the technician in area B
+- Move pallets by hand
+- Leave heavy loads until tomorrow
+= Dùng xe nâng ở khu C. C ngược hẳn lời dặn.
+? Why does the speaker say, "Your safety is our top priority"? | listening.implied_meaning | implied_meaning
+* To stress the reason for an instruction
+- To announce a new safety program
+- To thank staff for their hard work
+- To introduce the technician
+= Nhấn mạnh lý do không được bê pallet bằng tay.
 
 @f5_p4_09 p=4 d=4 t=marketing u=TEST
 > M UK: Thanks for joining today's webinar on social media marketing for small businesses. Many owners think they need to be on every platform, but that's not necessary. It's better to choose one or two that your customers actually use and post regularly. Later, I'll share a short checklist you can download. But first, let's look at some examples from businesses like yours.

@@ -19,25 +19,25 @@ The east elevator will be out of service on Tuesday, March 4, from 9 A.M. to 1 P
 - One week
 = 9 giờ sáng đến 1 giờ chiều.
 
-@f5_p7_02 p=7 d=2 t=retail u=TEST
+@f5_p7_02 p=7 d=3 t=retail u=TEST
 # text_message | Text message chain
 Erin Walsh [4:30 P.M.]: Hi Mark, the customer who ordered the oak bookshelf called. She wants to change the delivery to next Tuesday.
 Mark Fong [4:32 P.M.]: Tuesday is full. How about Wednesday morning?
 Erin Walsh [4:33 P.M.]: I'll ask her.
 Erin Walsh [4:41 P.M.]: She says Wednesday is fine.
 Mark Fong [4:42 P.M.]: Great, I'll update the schedule.
-? What does the customer want to do? | reading.request |
-* Change a delivery date
-- Cancel an order
-- Choose a different bookshelf
-- Pick up an item herself
-= Đổi ngày giao.
-? At 4:33 P.M., what does Ms. Walsh mean when she writes, "I'll ask her"? | reading.implied_meaning |
-* She will check if a new day is acceptable.
-- She will request a payment.
-- She will ask about the bookshelf size.
-- She will ask the customer to call Mr. Fong.
-= Hỏi khách có đồng ý thứ Tư không.
+? Why does Mr. Fong suggest Wednesday? | reading.reason |
+* No deliveries can be added on Tuesday.
+- The customer is not home on Tuesday.
+- The bookshelf will not arrive until Wednesday.
+- He works only on Wednesday mornings.
+= "Tuesday is full."
+? At 4:33 P.M., what does Ms. Walsh mean when she writes, "I'll ask her"? | reading.implied_meaning | implied_meaning
+* She will confirm an alternative with the customer.
+- She will ask the customer to pay a fee.
+- She will find out the size of the bookshelf.
+- She will ask Mr. Fong's manager for help.
+= Hỏi khách xem thứ Tư có được không — 4:41 khách đồng ý.
 
 @f5_p7_03 p=7 d=2 t=events u=TEST
 # advertisement | Advertisement
@@ -91,7 +91,7 @@ Finance Director
 - A product sample
 = Giải thích lý do cần.
 
-@f5_p7_05 p=7 d=3 t=travel u=TEST
+@f5_p7_05 p=7 d=4 t=travel u=TEST
 # form | Car Rental Agreement
 QuickWheels Car Rental
 Customer: Daniel Kim
@@ -101,24 +101,24 @@ Return: June 9, 10:00 A.M., Downtown location
 Daily rate: $45
 One-way return fee: $30
 Fuel policy: Return with a full tank
-? How many days will Mr. Kim rent the car? | reading.detail |
-* Four
-- Three
-- Five
-- Nine
-= 5–9 tháng 6 → bốn ngày.
-? Why is Mr. Kim charged an extra fee? | reading.inference |
-* He is returning the car to a different location.
-- He is renting a large vehicle.
-- He is returning the car late.
-- He requested a driver.
-= Phí trả xe một chiều.
-? What must Mr. Kim do before returning the car? | reading.request |
-* Fill the fuel tank
-- Wash the car
-- Pay in cash
-- Call the office
-= Trả xe đầy bình.
+? For how many days will Mr. Kim be charged the daily rate? | reading.detail | word_repeat
+* 4
+- 5
+- 9
+- 30
+= 5/6 10:00 → 9/6 10:00 = bốn ngày. B, C lặp số ngày tháng, D là phí một chiều.
+? Why will Mr. Kim pay an additional $30? | reading.inference | inference
+* He will drop the car off somewhere other than where he picked it up.
+- He chose a vehicle larger than a compact.
+- He will return the car with less fuel.
+- He is picking the car up at the airport.
+= Nhận ở sân bay, trả ở trung tâm → phí trả một chiều.
+? What is Mr. Kim expected to do? | reading.request |
+* Refuel the car before returning it
+- Return the car to the airport
+- Pick up the car in the afternoon
+- Pay a deposit in cash
+= "Return with a full tank".
 
 @f5_p7_06 p=7 d=3 t=hr u=TEST
 # article | Company News
@@ -171,7 +171,7 @@ I had dinner here last Saturday with my family. The view of the harbor is amazin
 - She ate alone.
 = Có thể quay lại ăn trưa.
 
-@f5_p7_08 p=7 d=4 t=technology u=TEST
+@f5_p7_08 p=7 d=5 t=technology u=TEST
 # article | Business News
 Brightline Opens Repair Center
 
@@ -180,30 +180,30 @@ Brightline Electronics opened a new repair center in Dayton last week. — [1] �
 Previously, customers had to mail their devices to the company's main facility in Columbus, which often took up to three weeks. — [2] — Now, most repairs will be completed within five business days.
 
 The center employs twenty technicians, many of whom were hired from a local technical college. — [3] — Brightline plans to open two more centers next year. — [4] —
-? What is the article mainly about? | reading.main_idea |
-* A new service location
-- A product recall
-- A company relocation
-- A new laptop model
-= Mở trung tâm sửa chữa.
-? What was a problem before the center opened? | reading.problem |
-* Repairs took a long time.
-- Repairs were expensive.
-- Technicians were poorly trained.
-- Devices were often lost.
-= Mất đến ba tuần.
-? Where did many of the technicians come from? | reading.detail |
-* A local college
-- The Columbus facility
-- Another company
-- Overseas
-= Trường kỹ thuật địa phương.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Customers can also drop off devices in person." | reading.sentence_insertion |
+? What is the article mainly about? | reading.main_idea | word_repeat
+* A company's effort to speed up its service
+- The closure of a facility in Columbus
+- A technical college's new program
+- A new line of tablets and phones
+= Trung tâm mới rút thời gian sửa từ ba tuần xuống năm ngày. B, C lặp "Columbus", "technical college".
+? What is suggested about Brightline's repair service before last week? | reading.inference | inference
+* Customers had to wait several weeks for some repairs.
+- It accepted only devices bought from Brightline.
+- It was located in Dayton.
+- It had no trained technicians.
+= "mail their devices ... up to three weeks". B sai: bài không nói vậy, và trung tâm mới nhận máy "bought anywhere".
+? What is indicated about the technicians at the new center? | reading.detail | word_repeat
+* Many of them studied in the area.
+- Most of them moved from Columbus.
+- They will open two more centers.
+- They work only on laptops.
+= "hired from a local technical college". C lặp "two more centers" — kế hoạch của công ty.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Customers can also drop off devices in person." | reading.insertion | sentence_insert
 * [1]
 - [2]
 - [3]
 - [4]
-= Sau câu mô tả dịch vụ của trung tâm.
+= "also" nối với việc trung tâm "opened ... in Dayton" — bỏ máy tại chỗ, trái với việc gửi bưu điện trước đây.
 
 @f5_p7_09 p=7 d=4 t=office u=TEST
 # email | To: All Staff | From: Henry Park | Date: May 12 | Subject: Office move
@@ -318,7 +318,7 @@ Natalie Brooks
 - Payment options
 = Có cần mang dao và tạp dề không.
 
-@f5_p7_12 p=7 d=4 t=finance u=TEST
+@f5_p7_12 p=7 d=5 t=finance u=TEST
 # notice | Account Update
 Union Valley Credit Union — Important Changes
 Starting August 1:
@@ -334,36 +334,36 @@ I noticed a $2 charge on my account this month, as well as two charges of $3 eac
 Also, how can I stop receiving statements by mail?
 
 Marcus Lee
-? What change is beneficial to customers? | reading.inference |
-* A lower minimum balance requirement
-- A new ATM fee
-- A paper statement fee
-- Shorter branch hours
-= Mức số dư tối thiểu giảm.
-? Why was Mr. Lee charged $2? | reading.cross_reference |
-* He receives paper statements.
-- He used another bank's ATM.
-- His balance was too low.
-- He opened a new account.
-= Phí sao kê giấy.
-? What can be inferred about Mr. Lee? | reading.cross_reference |
-* He used ATMs from other banks twice.
-- He has a savings account.
-- He recently changed his address.
-- He visited a branch.
-= Hai khoản $3 = rút tiền ở ATM khác hai lần.
-? What is true about Mr. Lee's account? | reading.cross_reference |
-* It meets the new minimum balance.
-- It is a business account.
-- It was closed in August.
-- It has no checking feature.
-= Trên $400 > $300.
-? What does Mr. Lee want to do? | reading.request |
-* Switch to electronic statements
-- Close his account
-- Get a new ATM card
-- Speak to a manager
-= Ngừng nhận sao kê qua bưu điện.
+? Which change will most likely benefit some customers? | reading.inference | inference
+* The reduced balance needed for free checking
+- The charge for using other banks' ATMs
+- The fee for statements on paper
+- The new phone number for questions
+= Số dư tối thiểu giảm từ $500 xuống $300.
+? Why was Mr. Lee charged $2? | reading.cross_reference | cross_reference
+* He still gets his statements by mail.
+- He withdrew money at another bank's machine.
+- His balance fell below $300.
+- He visited a branch in August.
+= Phí sao kê giấy $2; anh hỏi cách ngừng nhận sao kê qua bưu điện.
+? What can be inferred about Mr. Lee? | reading.cross_reference | cross_reference
+* He made two withdrawals outside the Union Valley network.
+- He has $3 left in his account.
+- He used a Union Valley ATM twice.
+- He opened his account on August 1.
+= Hai khoản $3 = phí rút ở máy không thuộc Union Valley.
+? Why does Mr. Lee mention that he keeps more than $400? | reading.cross_reference | word_repeat
+* To show he believes he should not pay a balance fee
+- To ask for a higher interest rate
+- To request a loan of $400
+- To complain that the minimum is $500
+= Ông hiểu nhầm là bị phí số dư; thực tế $400 > $300 nên không bị. D: $500 là mức cũ.
+? What does Mr. Lee ask about? | reading.request |
+* How to receive statements electronically
+- How to close his checking account
+- Where the nearest branch is
+- When the changes will begin
+= "how can I stop receiving statements by mail?"
 
 @f5_p7_13 p=7 d=5 t=hr u=TEST
 # notice | Job Posting
