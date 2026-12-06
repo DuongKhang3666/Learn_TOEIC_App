@@ -1,64 +1,64 @@
 // Full test 7 — Listening (Parts 1-4). TEST usage: never shown in practice.
 // Part 1 — 6 photographs
-@f7_p1_01 p=1 d=1 t=office u=TEST
-img: A man is adjusting the height of an office chair at his desk. A computer monitor is turned on.
-? _ | listening.photo_action |
-* He's adjusting a chair.
-- He's turning off a monitor.
-- He's carrying a desk.
-- He's cleaning a keyboard.
-= Anh ấy chỉnh độ cao ghế.
-~ adjust, monitor
-
-@f7_p1_02 p=1 d=1 t=outdoors u=TEST
-img: Umbrellas and lounge chairs are lined up on a sandy beach. There are no people.
+@f7_p1_01 p=1 d=1 t=office u=TEST img=f7_p1_01.jpg
+img: A laptop, a desk lamp, and some stacks of books and papers are on a wooden desk in a bright room. No one is at the desk.
 ? _ | listening.photo_state | person_absent
-* Some beach chairs have been set up.
-- People are swimming in the sea.
-- Umbrellas are being folded.
-- A lifeguard is watching the water.
-= Ghế và ô đã được bày, không có người.
-~ lounge chair, umbrella
+* A laptop has been placed on a desk.
+- A woman is turning on a lamp.
+- Some books are being put on a shelf.
+- A desk is being assembled.
+= Không có người → loại câu hành động. Laptop đặt trên bàn (trạng thái).
+~ desk lamp, stack
 
-@f7_p1_03 p=1 d=2 t=retail u=TEST
-img: A store clerk is stacking cans of soup on a supermarket shelf.
-? _ | listening.photo_action |
-* A worker is arranging some products.
-- A worker is opening a can.
-- A customer is pushing a cart.
-- A worker is mopping the floor.
-= Nhân viên xếp lon súp lên kệ.
-~ stack, shelf
-
-@f7_p1_04 p=1 d=2 t=dining u=TEST
-img: A woman is pouring coffee from a pot into a cup at a café counter. Pastries are displayed in a glass case.
-? _ | listening.photo_action | related_object
-* She's filling a cup.
-- She's eating a pastry.
-- She's washing a coffee pot.
-- She's opening a glass case.
-= Cô ấy rót cà phê vào tách.
-~ pour, pastry
-
-@f7_p1_05 p=1 d=3 t=transportation u=TEST
-img: An airplane is parked at a gate. Luggage carts are lined up beside it, and no workers are visible.
+@f7_p1_02 p=1 d=1 t=outdoors u=TEST img=f7_p1_02.jpg
+img: Rows of straw umbrellas stand on a sandy beach near the water. Some lounge chairs are stacked together. There are no people.
 ? _ | listening.photo_state | person_absent
-* Some carts have been placed near an aircraft.
-- Bags are being loaded onto a plane.
-- Passengers are boarding an airplane.
-- A plane is taking off.
-= Xe chở hành lý đặt cạnh máy bay, không ai.
-~ aircraft, cart
+* Some umbrellas have been set up on a beach.
+- Some people are lying in the sun.
+- Some chairs are being unfolded.
+- A boat is being pulled onto the sand.
+= Không có người. Dù đã được dựng thành hàng; ghế đang chồng lên nhau, không ai mở ra.
+~ umbrella, lounge chair
 
-@f7_p1_06 p=1 d=3 t=office u=TEST
-img: A woman is writing on a whiteboard while several people sit at desks facing her.
-? _ | listening.photo_action | related_object
-* A woman is writing on a board.
-- People are leaving a classroom.
-- A woman is erasing a whiteboard.
-- Some desks are being moved.
-= Cô ấy viết lên bảng.
-~ whiteboard, face
+@f7_p1_03 p=1 d=2 t=retail u=TEST img=f7_p1_03.jpg
+img: Green plastic crates fill the shelves of a supermarket's produce section. Some crates hold vegetables, but many are empty. No one is in the picture.
+? _ | listening.photo_state | person_absent
+* Some crates are on the shelves.
+- A clerk is stacking some vegetables.
+- A shopper is pushing a cart.
+- Some shelves are being cleaned.
+= Không có người → loại câu có nhân viên/khách. Thùng nhựa nằm trên kệ.
+~ produce section, crate
+
+@f7_p1_04 p=1 d=2 t=dining u=TEST img=f7_p1_04.jpg
+img: Pastries are displayed in a glass case on a café counter. Paper cups and bags are lined up on the counter behind it. No staff are visible.
+? _ | listening.photo_state | person_absent
+* Some baked goods are in a display case.
+- A woman is pouring some coffee.
+- Some pastries are being wrapped.
+- A customer is paying at a counter.
+= Không có người → loại câu hành động. Bánh ngọt được bày trong tủ kính.
+~ pastry, display case
+
+@f7_p1_05 p=1 d=3 t=transportation u=TEST img=f7_p1_05.jpg
+img: An airplane is parked on the ground at an airport. Several luggage carts are lined up on the pavement nearby, and a few service vehicles are next to them.
+? _ | listening.photo_state | related_object
+* Some carts have been lined up near an aircraft.
+- Passengers are walking up some stairs.
+- An airplane is taking off.
+- Some luggage is being loaded onto a truck.
+= Xe chở hành lý xếp hàng gần máy bay (trạng thái). Máy bay đang đậu, không cất cánh; không thấy hành khách.
+~ aircraft, luggage cart
+
+@f7_p1_06 p=1 d=3 t=office u=TEST img=f7_p1_06.jpg
+img: A whiteboard is mounted on a wall. Diagrams with circles and arrows have been drawn on it in green marker. No one is in the room.
+? _ | listening.photo_state | person_absent
+* Some diagrams have been drawn on a board.
+- A man is erasing a whiteboard.
+- A board is being hung on a wall.
+- Some people are taking notes.
+= Không có người. Sơ đồ đã được vẽ sẵn trên bảng (trạng thái "have been drawn").
+~ diagram, marker
 
 // Part 2 — 25 question-response items
 @f7_p2_01 p=2 d=1 t=office u=TEST

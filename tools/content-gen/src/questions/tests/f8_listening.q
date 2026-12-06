@@ -1,64 +1,64 @@
 // Full test 8 — Listening (Parts 1-4). TEST usage: never shown in practice.
 // Part 1 — 6 photographs
-@f8_p1_01 p=1 d=1 t=office u=TEST
-img: A woman is plugging a cable into the back of a laptop on a desk.
-? _ | listening.photo_action |
-* She's connecting a cable.
-- She's closing a laptop.
-- She's cleaning a desk.
-- She's packing a bag.
-= Cô ấy cắm dây cáp vào laptop.
-~ cable, plug in
-
-@f8_p1_02 p=1 d=1 t=outdoors u=TEST
-img: A wooden bridge crosses over a small stream in a forest. No people are on the bridge.
+@f8_p1_01 p=1 d=1 t=office u=TEST img=f8_p1_01.jpg
+img: An open laptop and a desktop computer are on a white desk beside a window. A small plant is on the windowsill.
 ? _ | listening.photo_state | person_absent
-* A bridge extends over a stream.
-- People are fishing in a stream.
+* A laptop is open on a desk.
+- A woman is plugging in a laptop.
+- A window is being opened.
+- Some plants are being watered.
+= Không có người → loại câu hành động. Laptop đang mở trên bàn.
+~ windowsill, desktop computer
+
+@f8_p1_02 p=1 d=1 t=outdoors u=TEST img=f8_p1_02.jpg
+img: A wooden bridge with railings crosses over a small stream in a forest. No people are on the bridge.
+? _ | listening.photo_state | person_absent
+* A bridge crosses over a stream.
+- Some people are fishing in a stream.
 - A bridge is being built.
-- Some trees are being planted.
-= Cây cầu bắc qua suối.
-~ stream, extend
+- Some hikers are crossing a bridge.
+= Không có người. Cây cầu bắc qua dòng suối.
+~ stream, railing
 
-@f8_p1_03 p=1 d=2 t=dining u=TEST
-img: A waiter is carrying a tray with three glasses of juice toward a table of customers.
-? _ | listening.photo_action |
-* A server is holding a tray.
+@f8_p1_03 p=1 d=2 t=dining u=TEST img=f8_p1_03.jpg
+img: A server in a white uniform is pouring a drink into a glass at a table by a large window. A plate of food is on the table.
+? _ | listening.photo_action | related_object
+* A server is pouring a beverage.
+- A server is clearing some plates.
+- A server is opening a window.
 - A server is wiping a table.
-- Customers are paying a bill.
-- Customers are pouring drinks.
-= Người phục vụ cầm khay.
-~ tray, server
+= Người phục vụ đang rót đồ uống. Đĩa thức ăn và cửa sổ có trong ảnh nhưng cô ấy không dọn đĩa hay mở cửa sổ.
+~ server, beverage
 
-@f8_p1_04 p=1 d=2 t=construction u=TEST
-img: A man in a safety vest is measuring a wall with a tape measure. A ladder leans against the wall.
-? _ | listening.photo_action | related_object
-* He's measuring a wall.
-- He's climbing a ladder.
-- He's painting a wall.
-- He's removing his vest.
-= Anh ấy đo tường. Thang chỉ dựa vào tường.
-~ tape measure, lean
-
-@f8_p1_05 p=1 d=3 t=retail u=TEST
-img: Clothing racks filled with jackets stand in the middle of a store. Price tags hang from the sleeves. No shoppers are visible.
+@f8_p1_04 p=1 d=2 t=construction u=TEST img=f8_p1_04.jpg
+img: A tall red ladder is leaning against a white wall in an empty room. Sunlight comes through an arched window. Some tools are on the floor.
 ? _ | listening.photo_state | person_absent
-* Some garments are hanging on racks.
-- Shoppers are trying on jackets.
-- A clerk is folding shirts.
-- Racks are being moved outside.
-= Áo treo trên giá.
-~ garment, rack
+* A ladder is leaning against a wall.
+- A man is climbing a ladder.
+- A window is being installed.
+- A wall is being painted.
+= Không có người → loại câu hành động. Thang dựa vào tường (trạng thái).
+~ lean against, arched window
 
-@f8_p1_06 p=1 d=3 t=transportation u=TEST
-img: A mechanic is lying under a car, working on it. Tools are scattered on the garage floor.
-? _ | listening.photo_action | related_object
-* A mechanic is repairing a vehicle.
-- A mechanic is washing a car.
-- A mechanic is picking up some tools.
-- A car is being driven out of a garage.
-= Thợ đang sửa xe.
-~ mechanic, garage
+@f8_p1_05 p=1 d=3 t=retail u=TEST img=f8_p1_05.jpg
+img: Pairs of jeans are hanging on a long rack in a store. Price tags hang from some of them. No shoppers are visible.
+? _ | listening.photo_state | person_absent
+* Some clothing is hanging on a rack.
+- A shopper is trying on some jeans.
+- Some jeans are being folded.
+- A rack is being moved outside.
+= Không có người → loại câu hành động. Quần jeans đang treo trên giá.
+~ rack, price tag
+
+@f8_p1_06 p=1 d=3 t=transportation u=TEST img=f8_p1_06.jpg
+img: A mechanic is reaching into the open hood of a car, working on the engine. Another person's hand is also on the engine.
+? _ | listening.photo_action |
+* The hood of a vehicle has been opened.
+- A car is being washed.
+- A mechanic is changing a tire.
+- A car is being driven onto a lift.
+= Nắp ca-pô đang mở, thợ sửa động cơ. Không rửa xe hay thay lốp.
+~ hood, engine
 
 // Part 2 — 25 question-response items
 @f8_p2_01 p=2 d=1 t=office u=TEST
