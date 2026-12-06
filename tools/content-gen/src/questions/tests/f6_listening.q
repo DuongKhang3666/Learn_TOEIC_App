@@ -1,64 +1,64 @@
 // Full test 6 — Listening (Parts 1-4). TEST usage: never shown in practice.
 // Part 1 — 6 photographs
-@f6_p1_01 p=1 d=1 t=office u=TEST
-img: A woman is pinning a notice onto a cork bulletin board in a hallway.
-? _ | listening.photo_action |
-* She's posting a notice.
-- She's reading a book.
-- She's painting a wall.
-- She's opening a door.
-= Cô ấy đang ghim thông báo lên bảng.
-~ bulletin board, pin
+@f6_p1_01 p=1 d=1 t=office u=TEST img=f6_p1_01.jpg
+img: Four notice boards stand in a row beside a paved path. Papers and posters are posted on them. No one is nearby.
+? _ | listening.photo_state | person_absent
+* Some notices have been posted on boards.
+- A woman is pinning a notice to a board.
+- Some boards are being carried away.
+- People are reading some posters.
+= Không có người → loại các câu hành động. Thông báo đã được dán lên bảng (trạng thái).
+~ notice board, post
 
-@f6_p1_02 p=1 d=1 t=dining u=TEST
-img: Plates, glasses, and folded napkins have been arranged on a long table in a banquet hall. No guests have arrived.
+@f6_p1_02 p=1 d=1 t=dining u=TEST img=f6_p1_02.jpg
+img: A large round table in a banquet room has been set with plates, glasses, and folded pink napkins. Chairs surround the table. No guests have arrived yet.
 ? _ | listening.photo_state | person_absent
 * A table has been set for a meal.
 - Guests are eating dinner.
-- A waiter is pouring water.
-- Some plates are being washed.
-= Bàn đã bày sẵn, chưa có khách.
-~ napkin, banquet
+- A waiter is folding some napkins.
+- Chairs are being moved into a room.
+= Chưa có khách → không có hành động. Bàn đã được bày sẵn cho bữa ăn.
+~ banquet, napkin
 
-@f6_p1_03 p=1 d=2 t=outdoors u=TEST
-img: A man is watering flowers in a garden with a hose. A wooden fence is behind him.
-? _ | listening.photo_action |
-* He's watering some plants.
-- He's repairing a fence.
-- He's cutting the grass.
-- He's rolling up a hose.
-= Anh ấy tưới hoa bằng vòi.
-~ hose, fence
-
-@f6_p1_04 p=1 d=2 t=transportation u=TEST
-img: Passengers are standing on a train platform, waiting. A train is approaching in the distance.
-? _ | listening.photo_action | related_object
-* People are waiting on a platform.
-- People are getting off a train.
-- A train is stopped at the station.
-- Some tracks are being repaired.
-= Mọi người đang chờ, tàu còn ở xa.
-~ platform, approach
-
-@f6_p1_05 p=1 d=3 t=retail u=TEST
-img: Shoes of different colors are displayed on shelves along a store wall. No customers are present.
+@f6_p1_03 p=1 d=2 t=outdoors u=TEST img=f6_p1_03.jpg
+img: A sandy path leads through a formal garden. Clay flowerpots are lined up in front of tall hedges, and stone pillars stand on each side.
 ? _ | listening.photo_state | person_absent
-* Footwear is arranged on shelves.
-- A clerk is stocking the shelves.
-- A customer is trying on shoes.
-- Some boxes are being opened.
-= Giày được bày trên kệ.
-~ footwear, display
+* Some flowerpots have been lined up in a garden.
+- A gardener is watering some plants.
+- Some hedges are being trimmed.
+- A path is being dug up.
+= Không có người. Chậu hoa đã được xếp thành hàng (trạng thái).
+~ flowerpot, hedge
 
-@f6_p1_06 p=1 d=3 t=office u=TEST
-img: Two colleagues are shaking hands across a desk. A laptop and some documents are on the desk.
+@f6_p1_04 p=1 d=2 t=transportation u=TEST img=f6_p1_04.jpg
+img: Many passengers with backpacks are standing on a subway platform next to a train with its doors open.
+? _ | listening.photo_action |
+* Some passengers are gathered on a platform.
+- A train is crossing a bridge.
+- Some passengers are buying tickets.
+- A platform is being cleaned.
+= Hành khách đang tập trung trên sân ga cạnh tàu. Không có cầu, quầy vé hay người lau dọn.
+~ platform, passenger
+
+@f6_p1_05 p=1 d=3 t=retail u=TEST img=f6_p1_05.jpg
+img: T-shirts of different colors are hanging on racks along a store wall. Folded shirts are stacked on shelves below. No customers are present.
+? _ | listening.photo_state | person_absent
+* Some clothing is hanging on display.
+- A customer is trying on a shirt.
+- Some shirts are being folded.
+- A clerk is unpacking some boxes.
+= Không có khách → loại câu hành động. Áo được treo trưng bày; áo gấp đã nằm sẵn trên kệ, không ai đang gấp.
+~ rack, fold
+
+@f6_p1_06 p=1 d=3 t=office u=TEST img=f6_p1_06.jpg
+img: Several people are standing in a room. A man is holding some papers, and a woman is holding a folder. Chairs are lined up against the wall.
 ? _ | listening.photo_action | related_object
-* They're shaking hands.
-- They're signing some documents.
-- They're typing on a laptop.
-- They're moving a desk.
-= Hai người bắt tay.
-~ colleague, shake hands
+* Some people are holding documents.
+- Some people are sitting in a row of chairs.
+- A man is hanging up a picture.
+- A woman is typing on a computer.
+= Mọi người đang đứng cầm giấy tờ. Hàng ghế có trong ảnh nhưng không ai ngồi.
+~ document, folder
 
 // Part 2 — 25 question-response items
 @f6_p2_01 p=2 d=1 t=office u=TEST

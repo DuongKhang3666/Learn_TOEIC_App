@@ -1,64 +1,64 @@
 // Full test 5 — Listening (Parts 1-4). TEST usage: never shown in practice.
 // Part 1 — 6 photographs
-@f5_p1_01 p=1 d=1 t=office u=TEST
-img: A man is putting files into a drawer of a metal filing cabinet. The top drawer is open.
-? _ | listening.photo_action |
-* He's filing some documents.
-- He's locking a door.
-- He's carrying a cabinet.
-- He's printing some files.
-= Anh ấy đang cất hồ sơ vào ngăn tủ.
-~ filing cabinet, drawer
-
-@f5_p1_02 p=1 d=1 t=transportation u=TEST
-img: Cars are parked in a row along a quiet street lined with trees. Nobody is visible.
+@f5_p1_01 p=1 d=1 t=office u=TEST img=f5_p1_01.jpg
+img: A white cabinet has many wide, flat drawers. The two bottom drawers have been pulled open, and papers are inside. No one is in the picture.
 ? _ | listening.photo_state | person_absent
-* Some vehicles are parked along a street.
-- Some cars are being washed.
-- A driver is getting out of a car.
-- Traffic is moving quickly.
-= Không người → ô tô đỗ dọc phố.
-~ vehicle, row
+* Some drawers have been left open.
+- A man is closing a drawer.
+- A cabinet is being painted.
+- Some papers are being thrown away.
+= Không có người → loại câu hành động. Hai ngăn kéo dưới đang mở (trạng thái "have been left open").
+~ drawer, cabinet
 
-@f5_p1_03 p=1 d=2 t=retail u=TEST
-img: A woman is trying on a pair of sunglasses in front of a small mirror on a store counter.
+@f5_p1_02 p=1 d=1 t=transportation u=TEST img=f5_p1_02.jpg
+img: Cars are parked in a row along a quiet street lined with trees and tall brick houses. A motorcycle and a bicycle are near the steps. Nobody is visible.
+? _ | listening.photo_state | person_absent
+* Some cars are parked along a street.
+- Some cars are stopped at a traffic light.
+- A man is riding a motorcycle.
+- Some trees are being planted.
+= Không có người. Xe hơi đậu dọc con phố (trạng thái).
+~ park, line (a street)
+
+@f5_p1_03 p=1 d=2 t=retail u=TEST img=f5_p1_03.jpg
+img: Rows of sunglasses with price tags are displayed on a stand in a shop. No customers are visible.
+? _ | listening.photo_state | person_absent
+* Some sunglasses are on display.
+- A woman is trying on some sunglasses.
+- Some price tags are being removed.
+- A stand is being assembled.
+= Không có người → loại "trying on". Kính râm được trưng bày thành hàng.
+~ on display, price tag
+
+@f5_p1_04 p=1 d=2 t=outdoors u=TEST img=f5_p1_04.jpg
+img: A person is walking along the edge of the water on a sandy beach. Several dogs are running in the shallow waves.
 ? _ | listening.photo_action |
-* She's trying on some glasses.
-- She's cleaning a mirror.
-- She's paying at a counter.
-- She's putting on a hat.
-= Cô ấy đang thử kính râm.
-~ mirror, try on
-
-@f5_p1_04 p=1 d=2 t=outdoors u=TEST
-img: Two people are walking a dog along a beach. Waves are rolling onto the sand.
-? _ | listening.photo_action | related_object
-* They're walking along the shore.
-- They're swimming in the ocean.
-- They're building a sand castle.
-- They're feeding a dog.
-= Họ đi dạo dọc bờ biển.
+* Some dogs are playing near the water.
+- Some people are swimming far out at sea.
+- A woman is building a sandcastle.
+- Some boats are approaching the shore.
+= Mấy chú chó đang chạy nhảy ở mép nước. Không có ai bơi xa, xây lâu đài cát hay thuyền nào.
 ~ shore, wave
 
-@f5_p1_05 p=1 d=3 t=office u=TEST
-img: A conference room with a long table. Notepads and pens have been placed in front of each chair. The room is empty.
+@f5_p1_05 p=1 d=3 t=office u=TEST img=f5_p1_05.jpg
+img: A conference room with a long table and gray chairs on both sides. A glass board hangs on the wall at the far end. The room is empty.
 ? _ | listening.photo_state | person_absent
-* Writing materials have been set out on a table.
-- People are taking notes at a meeting.
-- Some chairs are being arranged.
-- A table is being wiped.
-= Giấy bút đã được đặt sẵn, không người.
-~ notepad, set out
+* Chairs have been placed along both sides of a table.
+- A meeting is taking place.
+- Some chairs are being stacked.
+- Someone is writing on a board.
+= Phòng trống → loại câu có người. Ghế đã được xếp hai bên bàn dài.
+~ conference room, along both sides
 
-@f5_p1_06 p=1 d=3 t=construction u=TEST
-img: A worker is kneeling on the floor, laying tiles in a bathroom. A bucket of cement is beside him.
-? _ | listening.photo_action | related_object
-* He's installing some floor tiles.
-- He's mixing some cement.
-- He's carrying a bucket.
-- He's painting a wall.
-= Anh ấy quỳ lát gạch. Xô xi măng chỉ để cạnh.
-~ kneel, tile
+@f5_p1_06 p=1 d=3 t=construction u=TEST img=f5_p1_06.jpg
+img: Stacks of wooden flooring boards are strapped together on a sidewalk. A red safety helmet and a water bottle have been left on top.
+? _ | listening.photo_state | related_object
+* Some building materials have been stacked up.
+- A worker is putting on a helmet.
+- Some boards are being cut.
+- A sidewalk is being swept.
+= Không có người. Vật liệu (ván sàn) đã được chồng lên nhau; mũ bảo hộ chỉ được để trên đó, không ai đang đội.
+~ building materials, stack up
 
 // Part 2 — 25 question-response items
 @f5_p2_01 p=2 d=1 t=office u=TEST
