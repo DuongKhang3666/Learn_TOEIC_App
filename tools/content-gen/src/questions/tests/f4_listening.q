@@ -1,64 +1,64 @@
 // Full test 4 — Listening (Parts 1-4). TEST usage: never shown in practice.
 // Part 1 — 6 photographs
-@f4_p1_01 p=1 d=1 t=office u=TEST
-img: A woman is talking on the phone while writing in a notebook at her desk. A calendar hangs on the wall behind her.
-? _ | listening.photo_action |
-* She's taking notes.
-- She's hanging a calendar.
-- She's closing a notebook.
-- She's plugging in a phone.
-= Cô ấy vừa nghe điện thoại vừa ghi chép.
-~ notebook, calendar
-
-@f4_p1_02 p=1 d=1 t=outdoors u=TEST
-img: A row of empty benches lines a path in a park. Trees on both sides cast shadows on the ground.
+@f4_p1_01 p=1 d=1 t=office u=TEST img=f4_p1_01.jpg
+img: An old computer, a telephone and a book are on a wooden desk. No one is sitting at the desk.
 ? _ | listening.photo_state | person_absent
-* Some benches are lined up along a path.
-- People are resting on the benches.
-- Some trees are being cut down.
-- A path is being swept.
-= Không có người → mô tả trạng thái: ghế xếp dọc lối đi.
-~ bench, path
+* A telephone is on a desk.
+- A man is talking on the phone.
+- A computer is being repaired.
+- A desk is being moved.
+= Không có người → loại câu hành động. Điện thoại đặt trên bàn.
+~ telephone, desk
 
-@f4_p1_03 p=1 d=2 t=dining u=TEST
-img: A chef in a white uniform is slicing vegetables on a cutting board in a restaurant kitchen.
-? _ | listening.photo_action |
-* He's chopping some vegetables.
-- He's washing some dishes.
-- He's serving a customer.
-- He's tying an apron.
-= Đầu bếp đang thái rau.
-~ cutting board, slice
-
-@f4_p1_04 p=1 d=2 t=retail u=TEST
-img: A customer is handing a credit card to a cashier across a counter. A bag of groceries sits on the counter.
-? _ | listening.photo_action | related_object
-* A customer is making a payment.
-- A cashier is packing a bag.
-- A customer is pushing a cart.
-- A cashier is counting coins.
-= Khách đưa thẻ tín dụng → đang thanh toán. Túi hàng đã có sẵn.
-~ cashier, counter
-
-@f4_p1_05 p=1 d=3 t=transportation u=TEST
-img: Several boats are tied to a wooden dock. The water is calm and there are no people.
+@f4_p1_02 p=1 d=1 t=outdoors u=TEST img=f4_p1_02.jpg
+img: An empty bench sits beside a path in a park. Trees with autumn leaves line the path.
 ? _ | listening.photo_state | person_absent
-* Some boats are docked at a pier.
-- Some passengers are boarding a boat.
-- A dock is being built.
-- Boats are sailing across the water.
-= Thuyền đang neo ở bến, không ai.
-~ dock, tied
+* A bench is next to a walkway.
+- Some people are sitting on a bench.
+- Some leaves are being raked.
+- A path is being paved.
+= Ghế trống, không có người. Ghế nằm cạnh lối đi.
+~ bench, walkway
 
-@f4_p1_06 p=1 d=3 t=office u=TEST
-img: A group of people are seated around a conference table. One woman is standing and pointing at a chart on a screen.
+@f4_p1_03 p=1 d=2 t=dining u=TEST img=f4_p1_03.jpg
+img: A chef in a white jacket is cooking at a large steel stove in a restaurant kitchen. Ladles hang on a rack above the stove.
 ? _ | listening.photo_action | related_object
-* A woman is gesturing toward a screen.
-- People are leaving a meeting room.
-- A man is setting up a projector.
-- Some chairs are being stacked.
-= Một phụ nữ đứng chỉ vào biểu đồ.
-~ gesture, chart
+* A chef is working in a kitchen.
+- A chef is hanging up some ladles.
+- A chef is washing some dishes.
+- A chef is serving customers.
+= Đầu bếp đang nấu ăn ở bếp. Muôi treo sẵn trên giá, không phải anh ấy đang treo.
+~ stove, ladle
+
+@f4_p1_04 p=1 d=2 t=retail u=TEST img=f4_p1_04.jpg
+img: A checkout counter in a store has two computer screens and a card reader on it. No cashier is at the counter.
+? _ | listening.photo_state | person_absent
+* Some screens have been set up on a counter.
+- A cashier is counting some money.
+- A customer is paying for groceries.
+- Some bags are being filled.
+= Không có người ở quầy → loại các câu hành động. Màn hình đã được đặt trên quầy.
+~ checkout counter, card reader
+
+@f4_p1_05 p=1 d=3 t=transportation u=TEST img=f4_p1_05.jpg
+img: Several small rowboats are tied along a wooden dock on a calm lake. Trees cover the hills in the background. There are no people.
+? _ | listening.photo_state | person_absent
+* Some boats are lined up along a dock.
+- Some people are rowing across a lake.
+- A dock is being repaired.
+- Some boats are being pulled out of the water.
+= Không có người. Thuyền xếp hàng dọc theo bến (trạng thái).
+~ dock, rowboat
+
+@f4_p1_06 p=1 d=3 t=office u=TEST img=f4_p1_06.jpg
+img: Young people are sitting side by side at a long table, each working on a laptop. Leather sofas are behind them.
+? _ | listening.photo_action | related_object
+* They're using laptops at a table.
+- They're relaxing on some sofas.
+- They're closing their laptops.
+- They're facing a presenter.
+= Mọi người ngồi cạnh nhau dùng laptop. Ghế sofa có trong ảnh nhưng họ không nằm nghỉ trên đó.
+~ side by side, laptop
 
 // Part 2 — 25 question-response items
 @f4_p2_01 p=2 d=1 t=office u=TEST

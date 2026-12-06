@@ -1,64 +1,64 @@
 // Full test 3 — Listening (Parts 1-4). TEST usage: never shown in practice.
 // Part 1 — 6 photographs
-@f3_p1_01 p=1 d=1 t=office u=TEST
-img: A man is standing at a photocopier, placing a sheet of paper on the glass. A stack of folders is on a table beside him.
+@f3_p1_01 p=1 d=1 t=office u=TEST img=f3_p1_01.jpg
+img: Several people are working on laptops at long desks in a large office. Ceiling fans and lights hang above them.
 ? _ | listening.photo_action |
-* He's using a copy machine.
-- He's opening a folder.
-- He's moving a table.
-- He's reading a newspaper.
-= Anh ấy đang đặt giấy lên máy photo → "using a copy machine". Các tập hồ sơ chỉ nằm trên bàn.
-~ photocopier, stack
+* Some people are working at desks.
+- Some people are installing a ceiling fan.
+- Some people are closing the curtains.
+- Some people are moving desks out of a room.
+= Mọi người đang làm việc với laptop tại bàn. Quạt trần và rèm có trong ảnh nhưng không ai lắp quạt hay kéo rèm.
+~ ceiling fan, desk
 
-@f3_p1_02 p=1 d=1 t=dining u=TEST
-img: Chairs have been placed upside down on top of the tables in an empty restaurant. The floor is shiny.
+@f3_p1_02 p=1 d=1 t=dining u=TEST img=f3_p1_02.jpg
+img: Tables and chairs are arranged in an empty dining room. Lamps hang from the ceiling, and large windows line the walls.
 ? _ | listening.photo_state | person_absent
-* Some chairs have been stacked on tables.
+* Some lamps are hanging above the tables.
 - Some diners are ordering food.
-- A floor is being mopped.
-- A waiter is setting the tables.
-= Không có người → loại hành động. Ghế đã được úp lên bàn (trạng thái).
-~ upside down, empty
+- A server is clearing a table.
+- Some windows are being washed.
+= Phòng ăn không có người → loại câu có hành động. Đèn treo phía trên bàn (trạng thái).
+~ dining room, hang
 
-@f3_p1_03 p=1 d=2 t=transportation u=TEST
-img: A woman is pulling a suitcase on wheels through an airport terminal. Large windows show airplanes outside.
-? _ | listening.photo_action |
-* She's pulling a piece of luggage.
-- She's boarding an airplane.
-- She's cleaning some windows.
-- She's lifting a suitcase onto a shelf.
-= Cô ấy đang kéo vali có bánh xe. Máy bay chỉ ở ngoài cửa sổ.
-~ suitcase, terminal
+@f3_p1_03 p=1 d=2 t=transportation u=TEST img=f3_p1_03.jpg
+img: Travelers with suitcases are walking through a bright airport terminal. Self-service check-in machines stand in a row.
+? _ | listening.photo_state |
+* Some machines have been placed in a row.
+- Some travelers are boarding an airplane.
+- Some suitcases are being weighed.
+- A terminal is being cleaned.
+= Các máy check-in tự động đã được đặt thành hàng. Người đi đường có vali nhưng không lên máy bay hay cân hành lý.
+~ terminal, check-in
 
-@f3_p1_04 p=1 d=2 t=construction u=TEST
-img: Two workers in helmets are carrying a long wooden board together at a building site.
+@f3_p1_04 p=1 d=2 t=construction u=TEST img=f3_p1_04.jpg
+img: Workers in hard hats and safety vests are looking at plans spread out on a table at a building site. Wooden frames stand behind them.
 ? _ | listening.photo_action | related_object
-* They're carrying a board.
-- They're putting on helmets.
-- They're cutting some wood.
-- They're climbing a ladder.
-= Hai công nhân đang cùng khiêng tấm ván. Họ đã đội mũ sẵn, không phải đang đội.
-~ helmet, board
+* Some workers are reviewing some plans.
+- Some workers are carrying wooden boards.
+- Some workers are taking off their helmets.
+- Some workers are painting a wall.
+= Công nhân đang xem bản vẽ trên bàn. Khung gỗ có trong ảnh nhưng không ai mang ván; họ vẫn đội mũ bảo hộ.
+~ hard hat, plan
 
-@f3_p1_05 p=1 d=3 t=retail u=TEST
-img: Rows of fruit are arranged in baskets at an outdoor market stall. A sign with prices hangs above them. No one is at the stall.
+@f3_p1_05 p=1 d=3 t=retail u=TEST img=f3_p1_05.jpg
+img: A woman in a hat is holding some bananas at a market stall. Large piles of bananas are in front of her, and a boy is standing beside her.
+? _ | listening.photo_action | related_object
+* Some fruit is piled up at a stall.
+- A woman is peeling a banana.
+- A boy is paying a cashier.
+- Some fruit is being loaded into a truck.
+= Chuối chất đống ở quầy hàng (trạng thái). Cô ấy cầm chuối nhưng không bóc vỏ; không có thu ngân hay xe tải.
+~ stall, pile up
+
+@f3_p1_06 p=1 d=3 t=facilities u=TEST img=f3_p1_06.jpg
+img: A long hallway with a shiny floor. Some chairs have been placed against the wall, and pictures hang along the hallway. No one is there.
 ? _ | listening.photo_state | person_absent
-* Some produce is on display.
-- A vendor is weighing some fruit.
-- Customers are paying for groceries.
-- Some baskets are being unloaded.
-= Không có ai ở quầy → trái cây đang được bày (trạng thái).
-~ stall, produce
-
-@f3_p1_06 p=1 d=3 t=facilities u=TEST
-img: A man on a ladder is replacing a light bulb in a ceiling lamp in a hallway. A toolbox sits on the floor.
-? _ | listening.photo_action | related_object
-* A man is reaching toward a light fixture.
-- A man is opening a toolbox.
-- A man is painting a ceiling.
-- A man is folding up a ladder.
-= Anh ấy đứng trên thang, với tay thay bóng đèn. Hộp dụng cụ chỉ nằm dưới sàn.
-~ light fixture, ladder
+* Some chairs have been placed against a wall.
+- A floor is being polished.
+- Some pictures are being hung.
+- People are waiting in a hallway.
+= Không có người → loại các câu bị động tiếp diễn (đang được lau/treo). Ghế đã được đặt sát tường (trạng thái).
+~ hallway, against the wall
 
 // Part 2 — 25 question-response items
 @f3_p2_01 p=2 d=1 t=office u=TEST
