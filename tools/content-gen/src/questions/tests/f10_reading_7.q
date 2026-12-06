@@ -19,24 +19,24 @@ Electricity in the building will be shut off on Sunday, June 8, from 6 A.M. to 1
 - Leave early on Friday
 = Tắt và rút điện máy tính.
 
-@f10_p7_02 p=7 d=2 t=retail u=TEST
+@f10_p7_02 p=7 d=3 t=retail u=TEST
 # text_message | Text message chain
 Kate Lewis [5:10 P.M.]: Hi Tom, a customer wants to know if the blue lamp in the window comes in white.
 Tom Becker [5:12 P.M.]: Yes, we have two white ones in the stockroom.
 Kate Lewis [5:13 P.M.]: Great. Can you bring one out?
 Tom Becker [5:14 P.M.]: Be right there.
-? What does the customer want? | reading.request |
-* A product in a different color
-- A discount
-- A delivery
-- A refund
-= Đèn màu trắng.
-? At 5:14 P.M., what does Mr. Becker mean when he writes, "Be right there"? | reading.implied_meaning |
-* He will bring a lamp soon.
-- He is already at the window.
-- He will call the customer.
-- He is leaving work.
-= Sẽ mang đèn ra ngay.
+? What does the customer want to know? | reading.request | word_repeat
+* Whether an item is available in another color
+- Whether the lamp in the window is for sale
+- Whether the store has blue lamps in stock
+- Whether the lamp can be delivered
+= Đèn xanh trưng bày có màu trắng không.
+? At 5:14 P.M., what does Mr. Becker mean when he writes, "Be right there"? | reading.implied_meaning | implied_meaning
+* He will bring an item from the stockroom shortly.
+- He is already standing by the window.
+- He will help the customer find a blue lamp.
+- He is going home for the day.
+= Đồng ý mang một chiếc đèn trắng ra.
 
 @f10_p7_03 p=7 d=2 t=events u=TEST
 # advertisement | Advertisement
@@ -90,7 +90,7 @@ Operations Director
 - From their managers
 = Phòng kho.
 
-@f10_p7_05 p=7 d=3 t=finance u=TEST
+@f10_p7_05 p=7 d=4 t=finance u=TEST
 # form | Expense Report
 Employee: Sarah Lin
 Department: Sales
@@ -101,24 +101,24 @@ Meals: $95
 Taxi: $45
 Total: $820
 Manager approval: Pending
-? Why did Ms. Lin travel? | reading.purpose |
-* To visit a client
-- To attend a conference
-- To interview candidates
-- To open an office
-= Thăm khách hàng.
-? What was the largest expense? | reading.detail |
-* The hotel
-- Airfare
-- Meals
-- Taxi
-= $360.
-? What is indicated about the report? | reading.inference |
-* It has not been approved yet.
-- It was rejected.
-- It was paid in full.
-- It is missing receipts.
-= "Pending".
+? Why did Ms. Lin travel to Boston? | reading.purpose |
+* To meet with a customer
+- To attend a sales conference
+- To interview job candidates
+- To visit a branch office
+= "Client visit".
+? What was the largest expense? | reading.detail | word_repeat
+* Accommodation
+- Air travel
+- Food
+- Ground transportation
+= Khách sạn $360 > vé máy bay $320.
+? What is indicated about the expense report? | reading.inference | inference
+* It is waiting for a manager's decision.
+- Ms. Lin has already been paid.
+- It was rejected because of the taxi fare.
+- It covers a three-night hotel stay.
+= "Manager approval: Pending". D sai: 2 đêm.
 
 @f10_p7_06 p=7 d=3 t=technology u=TEST
 # article | Tech Update
@@ -171,7 +171,7 @@ I've eaten at Bella Vista three times now, and the pizza is consistently excelle
 - Making a reservation
 = Ăn ngoài sân mùa hè.
 
-@f10_p7_08 p=7 d=4 t=manufacturing u=TEST
+@f10_p7_08 p=7 d=5 t=manufacturing u=TEST
 # email | To: All Production Staff | From: Henry Ward | Date: August 4 | Subject: Factory tour
 Dear team,
 
@@ -185,30 +185,30 @@ Thank you for helping us make a good impression. — [4] —
 
 Henry Ward
 Plant Manager
-? Why was the e-mail sent? | reading.purpose |
-* To prepare staff for a visit
-- To announce a new product
-- To report a safety issue
-- To introduce new investors
-= Chuẩn bị cho chuyến tham quan.
-? What are staff asked to do? | reading.request |
-* Keep their work areas tidy
-- Give a presentation
-- Work overtime
-- Leave the building
-= Giữ khu vực sạch sẽ.
-? Which areas will the group visit? | reading.detail |
-* The assembly line
-- The warehouse
-- The cafeteria
-- The offices
-= Dây chuyền lắp ráp và phòng QC.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Please answer them clearly and politely." | reading.sentence_insertion |
+? Why was the e-mail sent? | reading.purpose | word_repeat
+* To get employees ready for some visitors
+- To introduce new investors to the staff
+- To announce changes to the assembly line
+- To report problems in the quality control lab
+= Nhà đầu tư tham quan nhà máy.
+? What is NOT a request in the e-mail? | reading.not_true | not_mentioned
+* Preparing a short presentation
+- Cleaning work areas
+- Wearing a full uniform
+- Using safety equipment
+= Có: dọn khu làm việc, mặc đồng phục và đồ bảo hộ. Không yêu cầu thuyết trình.
+? Who may be asked questions during the tour? | reading.detail |
+* Workers on the assembly line
+- Staff in the cafeteria
+- Office employees
+- Warehouse workers
+= Nhân viên dây chuyền lắp ráp và phòng QC.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Please answer them clearly and politely." | reading.insertion | sentence_insert
 * [2]
 - [1]
 - [3]
 - [4]
-= Sau câu về việc nhân viên có thể được hỏi.
+= "them" chỉ "a few questions" ở câu ngay trước [2].
 
 @f10_p7_09 p=7 d=4 t=travel u=TEST
 # notice | Hotel Notice
@@ -317,7 +317,7 @@ Anna White
 - 8
 = Tối đa 50 chỗ.
 
-@f10_p7_12 p=7 d=4 t=retail u=TEST
+@f10_p7_12 p=7 d=5 t=retail u=TEST
 # advertisement | Advertisement
 Comfort Living Furniture — Spring Sale
 Sofas: 20% off
@@ -333,35 +333,35 @@ I'd like to buy the Oakwood bed, which is regularly priced at $900. I live 15 mi
 Also, can I pay in monthly installments?
 
 Robert Hayes
-? Which item has the largest discount? | reading.detail |
+? Which items are discounted the most? | reading.detail | word_repeat
 * Beds
 - Sofas
 - Dining sets
-- Chairs
-= 30%.
-? How much will the Oakwood bed cost during the sale? | reading.cross_reference |
+- All items equally
+= Giường giảm 30%.
+? How much will the Oakwood bed cost during the sale? | reading.cross_reference | cross_reference
 * $630
 - $900
 - $720
-- $675
-= 900 × 0.7.
-? Will Mr. Hayes qualify for free delivery? | reading.cross_reference |
-* Yes, because of his location and order amount
-- No, because he lives too far away
-- No, because his order is too small
-- Yes, but only on weekdays
+- $500
+= $900 × 70%. C là giảm 20%, D là mức miễn phí giao hàng.
+? Will Mr. Hayes qualify for free delivery? | reading.cross_reference | cross_reference
+* Yes, because of both his distance and his order total
+- No, because he lives more than 20 miles away
+- No, because the sale price is under $500
+- Yes, but only after the sale ends
 = 15 dặm < 20 và $630 > $500.
-? When does the sale end? | reading.detail |
-* April 30
-- April 25
-- May 1
-- March 31
-= 30/4.
+? What is suggested about Mr. Hayes's order? | reading.inference | inference
+* It could be placed before the sale ends.
+- It was placed after the sale ended.
+- It includes a dining set.
+- It has already been delivered.
+= E-mail ngày 25/4, sale kết thúc 30/4.
 ? What else does Mr. Hayes ask about? | reading.request |
-* Payment options
-- Product colors
-- Store hours
-- Assembly service
+* Paying over a period of time
+- The color of the bed
+- The store's opening hours
+- Setting up the bed
 = Trả góp hằng tháng.
 
 @f10_p7_13 p=7 d=5 t=hr u=TEST

@@ -262,29 +262,29 @@ img: A worker wearing goggles is operating a drill press in a workshop. Metal pa
 = Đồng ý.
 
 // Part 3 — 13 conversations
-@f10_p3_01 p=3 d=2 t=office u=TEST
+@f10_p3_01 p=3 d=3 t=office u=TEST
 > W CA: Hi, Alan. Do you know where I can find extra staples? The supply cabinet is empty.
 > M UK: The new supply order arrives tomorrow. But I have a box in my desk you can use.
 > W CA: Thanks. I need to staple about fifty reports before the meeting.
 > M UK: No problem. I'll bring it to you right now.
-? What does the woman need? | listening.detail |
-* Staples
-- Paper
-- Pens
-- Folders
-= Ghim bấm.
-? According to the man, what will happen tomorrow? | listening.detail |
-* A supply order will arrive.
-- A meeting will be held.
-- The cabinet will be repaired.
-- Reports will be printed.
-= Đơn hàng tới.
-? What will the man do next? | listening.next_action |
-* Bring the woman a box
-- Order more supplies
-- Staple the reports
-- Call the supplier
-= Mang hộp ghim.
+? What problem does the woman mention? | listening.problem | word_repeat
+* Some office supplies have run out.
+- A supply order arrived late.
+- Fifty reports are missing.
+- The meeting room is locked.
+= Tủ đồ dùng hết ghim. B sai: đơn hàng mai mới tới, không phải trễ.
+? Why does the man mention tomorrow? | listening.reason | time_shift
+* More supplies will be delivered then.
+- The meeting has been moved to tomorrow.
+- He will be out of the office.
+- The reports are due then.
+= "The new supply order arrives tomorrow."
+? What will the man do next? | listening.next_action | wrong_speaker
+* Give the woman something from his desk
+- Staple the reports for the woman
+- Place a new supply order
+- Go to the meeting early
+= "I have a box in my desk ... I'll bring it to you right now." B là việc của cô.
 
 @f10_p3_02 p=3 d=2 t=dining u=TEST
 > M AU: Hi, I'd like to order a large coffee and a blueberry muffin, please.
@@ -334,29 +334,29 @@ img: A worker wearing goggles is operating a drill press in a workshop. Metal pa
 - About one hour
 = Khoảng 5 phút.
 
-@f10_p3_04 p=3 d=3 t=hr u=TEST
+@f10_p3_04 p=3 d=4 t=hr u=TEST
 > M UK: Hi, Stephanie. I'm putting together the schedule for next month's job fair. Can you staff our booth on Saturday morning?
 > W AU: I'm sorry, I'll be at a conference in Boston that weekend.
 > M UK: No problem. Do you know anyone in your department who might be available?
 > W AU: Try asking Raymond. He mentioned he'd like to help with recruiting.
-? What is the man organizing? | listening.main_idea |
-* A schedule for a job fair
-- A business trip
-- A training session
-- A department meeting
-= Lịch hội chợ việc làm.
-? Why can't the woman help? | listening.reason |
-* She will be at a conference.
-- She is going on vacation.
-- She is sick.
-- She has a deadline.
-= Dự hội nghị ở Boston.
-? What does the woman suggest? | listening.suggestion |
-* Asking a coworker
-- Hiring a temporary worker
-- Changing the date
-- Canceling the booth
-= Hỏi Raymond.
+? What is the man doing? | listening.main_idea |
+* Finding people to work at an event
+- Registering for a conference in Boston
+- Interviewing job applicants
+- Planning a department meeting
+= Lập lịch người trực gian hàng hội chợ việc làm.
+? Why does the woman say, "I'll be at a conference in Boston that weekend"? | listening.implied_meaning | implied_meaning
+* To decline a request
+- To invite the man to Boston
+- To ask for travel funding
+- To suggest moving the job fair
+= Từ chối trực gian hàng sáng thứ Bảy.
+? What does the woman say about Raymond? | listening.detail | wrong_speaker
+* He has shown interest in hiring activities.
+- He organized last year's job fair.
+- He will attend the Boston conference.
+- He is the head of her department.
+= "He mentioned he'd like to help with recruiting."
 
 @f10_p3_05 p=3 d=3 t=retail u=TEST
 > W US: Hi, I ordered a dining table from your store, and it arrived with a scratch on the top.
@@ -407,29 +407,29 @@ img: A worker wearing goggles is operating a drill press in a workshop. Metal pa
 - Replace the printer
 = Khởi động lại máy chủ in.
 
-@f10_p3_07 p=3 d=3 t=finance u=TEST
+@f10_p3_07 p=3 d=4 t=finance u=TEST
 > W UK: Hello, I'm calling about my credit card statement. There's a charge of three hundred dollars from a hotel I've never stayed at.
 > M US: I'm sorry to hear that. Can you tell me the date of the charge?
 > W UK: It was March fifteenth.
 > M US: Thank you. I'll open an investigation and cancel your card. You'll receive a new card within a week.
-? Why is the woman calling? | listening.purpose |
-* To report an unknown charge
-- To book a hotel
-- To request a higher credit limit
-- To pay a bill
-= Khoản phí lạ.
-? What does the man ask for? | listening.request |
-* The date of a charge
-- The woman's address
-- A receipt
-- A hotel name
-= Ngày giao dịch.
-? What will the woman receive within a week? | listening.detail |
-* A new card
-- A refund check
-- A hotel voucher
-- A statement
-= Thẻ mới.
+? Why is the woman calling? | listening.purpose | word_repeat
+* To dispute a charge she does not recognize
+- To complain about a hotel stay
+- To pay her credit card bill
+- To change the date of a reservation
+= Phí 300 đô từ khách sạn cô chưa từng ở. B lặp "hotel" nhưng cô không ở đó.
+? What information does the man request? | listening.request |
+* When a transaction took place
+- Where the woman is staying
+- How much the woman paid
+- The name of the hotel
+= "Can you tell me the date of the charge?"
+? What will the man do? | listening.next_action |
+* Look into the problem and replace the card
+- Refund three hundred dollars immediately
+- Contact the hotel directly
+- Send the woman a new statement
+= Mở điều tra và huỷ thẻ, thẻ mới trong một tuần.
 
 @f10_p3_08 p=3 d=4 t=events u=TEST
 g: Conference Registration Fees
@@ -491,24 +491,24 @@ g| One-day pass | $120
 > M AU: Yes, fifteen thousand dollars. And it'll be in October.
 > M US: I can start looking for venues this week.
 > W CA: And I'll put together a guest list.
-? What are the speakers planning? | listening.main_idea |
-* An anniversary celebration
-- A product launch
-- A conference
-- A retirement party
-= Kỷ niệm 20 năm.
-? What does the man say about the event? | listening.detail |
-* It will take place in October.
-- It will be held outdoors.
-- It will be held at the office.
-- It will last two days.
-= Vào tháng Mười.
-? What will Sam do this week? | listening.next_action |
-* Look for venues
-- Prepare a guest list
-- Order food
+? What are the speakers planning? | listening.main_idea | word_repeat
+* A celebration of a company milestone
+- A twentieth birthday party
+- A conference in October
+- A fund-raising event
+= Kỷ niệm 20 năm thành lập công ty. B lặp "twentieth" sai nghĩa.
+? What does the woman ask about? | listening.detail |
+* The amount of money available
+- The date of the event
+- The number of guests
+- The location of the event
+= "Do we have a budget yet?"
+? What will Sam do this week? | listening.next_action | wrong_speaker
+* Search for a place to hold the event
+- Prepare a list of guests
+- Set the budget
 - Send invitations
-= Tìm địa điểm.
+= Sam (M US) tìm địa điểm; Rachel (W CA) làm danh sách khách.
 
 @f10_p3_11 p=3 d=4 t=travel u=TEST
 g: Car Rental Options
@@ -610,26 +610,26 @@ g| SUV | $85
 - Carry it on board
 = Gửi hành lý trước 15 phút.
 
-@f10_p4_02 p=4 d=2 t=office u=TEST
+@f10_p4_02 p=4 d=3 t=office u=TEST
 > M UK: Hi, Andrea, this is Victor from the marketing team. I'm calling about the client presentation on Thursday. The client asked if we could include some sales figures from last year. Could you send me those numbers by Wednesday afternoon? That way I'll have time to add them to the slides. Thanks.
 ? Why is the speaker calling? | listening.purpose |
-* To request information
-- To cancel a presentation
-- To schedule a meeting
-- To introduce a client
-= Xin số liệu doanh số.
-? When is the client presentation? | listening.detail |
-* On Thursday
-- On Wednesday
-- On Friday
-- On Monday
-= Thứ Năm.
-? What does the speaker plan to do with the information? | listening.next_action |
-* Add it to slides
-- Send it to the client
-- Print a report
-- Discuss it at a meeting
-= Thêm vào slide.
+* To ask a colleague for some data
+- To cancel a client presentation
+- To invite a colleague to a meeting
+- To report last year's sales
+= Xin số liệu doanh số năm ngoái.
+? Why does the speaker need the information by Wednesday? | listening.reason | time_shift
+* So he can update a presentation in time
+- Because the client will visit on Wednesday
+- Because the sales report is due then
+- So he can send it to the client before Thursday
+= "That way I'll have time to add them to the slides." Thuyết trình thứ Năm.
+? Who asked for the additional information? | listening.detail | wrong_speaker
+* A client
+- The speaker's manager
+- The marketing team
+- Andrea
+= "The client asked if we could include some sales figures".
 
 @f10_p4_03 p=4 d=3 t=events u=TEST
 > W CA: Good evening, and welcome to the Hillside Theater's production of "The Summer Garden." Tonight's performance will last about two hours, with a fifteen-minute intermission. Refreshments will be available in the lobby during the break. Please remember that photography and video recording are not allowed during the show.
@@ -673,26 +673,26 @@ g| SUV | $85
 - New software will be installed.
 = Bài kiểm tra ngắn.
 
-@f10_p4_05 p=4 d=3 t=media u=TEST
+@f10_p4_05 p=4 d=4 t=media u=TEST
 > W UK: Good morning, and welcome to Travel Tips on Radio 9. Today we're talking about how to save money on summer vacations. My guest is Mark Chen, a travel blogger who has visited over fifty countries. Mark says the best way to save is to book flights at least two months in advance and to travel on weekdays. We'll take your calls after the break.
-? Who is Mark Chen? | listening.detail |
-* A travel blogger
-- A pilot
-- A hotel manager
-- A radio host
-= Blogger du lịch.
-? What does Mr. Chen recommend? | listening.suggestion |
-* Booking flights early
-- Traveling on weekends
-- Staying in hostels
-- Using travel agents
-= Đặt vé sớm hai tháng.
+? Who is Mark Chen? | listening.detail | word_repeat
+* Someone who writes about travel online
+- The host of Travel Tips
+- A travel agent
+- An airline pilot
+= Blogger du lịch đã tới hơn 50 nước.
+? According to Mr. Chen, how can people save money? | listening.suggestion | word_repeat
+* By avoiding weekend travel
+- By traveling during the summer
+- By booking flights two weeks ahead
+- By visiting fewer countries
+= Đặt vé trước ít nhất hai tháng và đi ngày thường. C sai thời gian.
 ? What will happen after the break? | listening.next_action |
-* Listeners will call in.
-- A song will be played.
-- The news will be read.
-- A new guest will join.
-= Nhận cuộc gọi thính giả.
+* The audience will be able to phone in.
+- Mr. Chen will describe a recent trip.
+- A travel news report will be read.
+- Another guest will be introduced.
+= "We'll take your calls after the break."
 
 @f10_p4_06 p=4 d=3 t=finance u=TEST
 > M CA: Hello, Mr. Fisher. This is Jennifer from Valley Accounting. I wanted to remind you that the deadline for submitting your quarterly tax payment is next Friday. I've prepared the forms, and they're ready for your signature. Could you stop by our office this week to sign them? We're open until six every day.
@@ -744,24 +744,24 @@ g| Eastgate | 47 River Drive
 
 @f10_p4_08 p=4 d=4 t=construction u=TEST
 > M US: Good morning, team. Before we begin, I want to update you on the progress of the hospital construction project. We're about two weeks ahead of schedule, thanks to the good weather. However, the delivery of steel beams has been delayed until Thursday. Until then, we'll focus on interior work on the first floor. Please check with your supervisor for your assignments.
-? What is the speaker mainly discussing? | listening.main_idea |
-* A construction project update
-- A hospital opening
-- A safety inspection
-- A new supplier
-= Tiến độ công trình bệnh viện.
-? Why is the project ahead of schedule? | listening.reason |
-* The weather has been good.
-- More workers were hired.
-- New equipment was used.
-- The design was simplified.
-= Thời tiết tốt.
-? What will the workers focus on until Thursday? | listening.detail |
-* Interior work
-- Roof installation
-- Steel delivery
-- Parking lot paving
-= Công việc nội thất tầng 1.
+? Who most likely are the listeners? | listening.listener |
+* Construction workers
+- Hospital staff
+- Steel suppliers
+- Weather forecasters
+= Đội thi công bệnh viện.
+? What problem does the speaker mention? | listening.problem | word_repeat
+* Some materials will arrive later than expected.
+- The project is two weeks behind schedule.
+- Bad weather has stopped work.
+- The first floor needs to be rebuilt.
+= Dầm thép giao trễ đến thứ Năm. B ngược: dự án đang vượt tiến độ.
+? What are the listeners asked to do? | listening.request |
+* Get their tasks from their supervisors
+- Work on the roof until Thursday
+- Unload the steel beams
+- Take Thursday off
+= "Please check with your supervisor for your assignments."
 
 @f10_p4_09 p=4 d=4 t=technology u=TEST
 > W CA: Thank you for attending this webinar on cybersecurity for small businesses. One of the most common risks is weak passwords. I recommend using passwords that are at least twelve characters long and changing them every three months. In a few minutes, I'll show you a free tool that can help you manage your passwords safely.
