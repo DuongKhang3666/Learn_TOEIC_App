@@ -62,7 +62,7 @@ img: A worker is kneeling on the floor, laying tiles in a bathroom. A bucket of 
 
 // Part 2 — 25 question-response items
 @f5_p2_01 p=2 d=1 t=office u=TEST
-> W CA: Where are the extra chairs for the seminar?
+> W CA: Where did the caterers leave the extra folding chairs?
 ? _ | listening.wh_question | wrong_wh
 * In the storage room downstairs.
 - About forty people.
@@ -86,7 +86,7 @@ img: A worker is kneeling on the floor, laying tiles in a bathroom. A bucket of 
 = Hỏi When → thời gian.
 
 @f5_p2_04 p=2 d=1 t=technology u=TEST
-> M CA: How do I connect to the guest Wi-Fi?
+> M CA: How do visitors log on to the lobby Wi-Fi network?
 ? _ | listening.wh_question | wrong_wh
 * The password is on the wall.
 - It's very fast.
