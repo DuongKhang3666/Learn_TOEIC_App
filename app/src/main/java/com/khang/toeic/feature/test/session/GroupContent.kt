@@ -30,6 +30,7 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -94,9 +95,12 @@ fun GroupMaterial(
 
 @Composable
 private fun PhotoCard(imageRef: String?, description: String?) {
-    if (imageRef != null) {
+    val context = LocalContext.current
+    // Real photos come from an imported photo pack; without it the written description is shown.
+    val available = imageRef != null && remember(imageRef) { ContentFiles.imageAvailable(context, imageRef) }
+    if (imageRef != null && (available || description == null)) {
         AsyncImage(
-            model = ContentFiles.imageModel(LocalContext.current, imageRef),
+            model = ContentFiles.imageModel(context, imageRef),
             contentDescription = description,
             contentScale = ContentScale.Fit,
             modifier = Modifier

@@ -33,3 +33,6 @@ __pycache__/
 
 tools/tts-gen/voices/
 tools/tts-gen/.venv/
+
+tools/photos/originals/
+tools/photos/build/

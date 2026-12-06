@@ -1,0 +1,4 @@
+{
+  "_comment": "Real Part 1 photos (weakness #2). One entry per group: the original file in originals/ (not committed), where it came from and its license. Only Pexels, Unsplash or CC0 photos. After adding an entry, add img=<group>.jpg to the group header in the .q file and rewrite the four statements to match the photo.",
+  "photos": []
+}

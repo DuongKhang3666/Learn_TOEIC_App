@@ -15,6 +15,11 @@ object ContentFiles {
     fun imageModel(context: Context, imageRef: String): Any =
         File(root(context), "images/$imageRef").takeIf { it.isFile } ?: "file:///android_asset/images/$imageRef"
 
+    /** Whether a Part 1 picture exists (imported pack or bundled asset); else the UI shows its description. */
+    fun imageAvailable(context: Context, imageRef: String): Boolean =
+        File(root(context), "images/$imageRef").isFile ||
+            runCatching { context.assets.open("images/$imageRef").close() }.isSuccess
+
     /** Media3 URI for a group's audioRef (relative to the pack root or to audio/). */
     fun audioUri(context: Context, ref: String): String =
         listOf(File(root(context), ref), File(root(context), "audio/$ref"))
