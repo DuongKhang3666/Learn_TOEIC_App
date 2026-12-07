@@ -218,6 +218,7 @@ fun TranscriptCard(
     activeLine: Int?,
     modifier: Modifier = Modifier,
     onLookup: ((String) -> Unit)? = null,
+    onPlayLine: ((Int) -> Unit)? = null,
 ) {
     if (lines.isEmpty() && translationVi == null) return
     Card(
@@ -229,6 +230,7 @@ fun TranscriptCard(
                 Text(stringResource(R.string.session_transcript), style = MaterialTheme.typography.labelLarge)
                 lines.forEachIndexed { i, line ->
                     val active = i == activeLine
+                    Row(verticalAlignment = Alignment.CenterVertically) {
                     LookupText(
                         buildAnnotatedString {
                             withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)) {
@@ -239,13 +241,19 @@ fun TranscriptCard(
                         style = PassageTextStyle,
                         onLookup = onLookup,
                         modifier = Modifier
-                            .fillMaxWidth()
                             .background(
                                 if (active) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
                                 RoundedCornerShape(6.dp),
                             )
-                            .padding(horizontal = 4.dp, vertical = 2.dp),
+                            .padding(horizontal = 4.dp, vertical = 2.dp)
+                            .weight(1f),
                     )
+                    if (onPlayLine != null) {
+                        IconButton(onClick = { onPlayLine(i) }, modifier = Modifier.size(36.dp)) {
+                            Icon(painterResource(R.drawable.ic_play), contentDescription = stringResource(R.string.session_play_line), modifier = Modifier.size(18.dp))
+                        }
+                    }
+                    }
                 }
             }
             translationVi?.let {

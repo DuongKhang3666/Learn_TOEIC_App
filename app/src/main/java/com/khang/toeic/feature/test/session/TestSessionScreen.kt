@@ -98,6 +98,7 @@ fun TestSessionScreen(
         onPrevious = viewModel::previous,
         onTogglePlay = viewModel::togglePlay,
         onReplay = viewModel::replay,
+        onPlayLine = viewModel::playLine,
         onSpeed = viewModel::setSpeed,
         onToggleTranscript = viewModel::toggleTranscript,
         onRequestSubmit = viewModel::requestSubmit,
@@ -140,6 +141,7 @@ fun TestSessionContent(
     onPrevious: () -> Unit,
     onTogglePlay: () -> Unit,
     onReplay: () -> Unit,
+    onPlayLine: (Int) -> Unit,
     onSpeed: (Float) -> Unit,
     onToggleTranscript: (String) -> Unit,
     onRequestSubmit: () -> Unit,
@@ -243,7 +245,9 @@ fun TestSessionContent(
             val transcriptVisible = !state.isExam && page.group.id in state.transcriptShown
             if (transcriptVisible) {
                 item(key = "transcript") {
-                    TranscriptCard(page.group.transcript, page.group.translationVi, state.audio.activeLine, onLookup = onLookup)
+                    TranscriptCard(page.group.transcript, page.group.translationVi, state.audio.activeLine, onLookup = onLookup,
+                        onPlayLine = onPlayLine.takeIf { page.group.audioRef == null && page.group.part in 3..4 },
+                    )
                 }
             }
             page.group.questions.forEachIndexed { i, question ->

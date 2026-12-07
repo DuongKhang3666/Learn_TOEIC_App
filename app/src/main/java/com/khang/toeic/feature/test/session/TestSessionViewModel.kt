@@ -369,6 +369,21 @@ class TestSessionViewModel @Inject constructor(
         play(0)
     }
 
+    /** Practice: hear one transcript line again (TTS audio only). */
+    fun playLine(lineIndex: Int) {
+        if (_state.value.isExam) return
+        val line = AudioScript(
+            scriptFor(_state.value.currentPage).segments.filter { it is AudioSegment.Speech && it.lineIndex == lineIndex },
+        )
+        if (line.isEmpty) return
+        audioJob?.cancel()
+        _state.update { it.copy(audio = it.audio.copy(playing = true, activeLine = lineIndex)) }
+        audioJob = viewModelScope.launch {
+            player.play(line, 0, _state.value.audio.speed, baseRate, onSegment = { _, _ -> }, onFocusLost = {})
+            _state.update { it.copy(audio = it.audio.copy(playing = false, activeLine = null)) }
+        }
+    }
+
     fun setSpeed(speed: Float) {
         if (_state.value.isExam) return
         _state.update { it.copy(audio = it.audio.copy(speed = speed)) }
