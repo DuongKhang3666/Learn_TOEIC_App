@@ -108,6 +108,13 @@ fun TestResultScreen(
                         fontWeight = FontWeight.Bold,
                     )
                     Text(stringResource(R.string.result_range, total.low, total.high), style = MaterialTheme.typography.bodyLarge)
+                    if (state.isRetake) {
+                        Text(
+                            stringResource(R.string.result_retake_note),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
                     state.calibrated?.let { cal ->
                         Text(
                             stringResource(R.string.result_calibrated, cal.score, cal.low, cal.high),

@@ -1,5 +1,7 @@
 package com.khang.toeic.feature.test
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -60,7 +62,7 @@ fun ExamHubScreen(
         }
 
         item { Text(stringResource(R.string.exam_tests), style = MaterialTheme.typography.titleMedium) }
-        items(state.tests, key = { it.id }) { test -> TestCard(test, onStartTest, onStartSwTest) }
+        items(state.tests, key = { it.id }) { test -> TestCard(test, test.id in state.doneTestIds, onStartTest, onStartSwTest) }
 
         item {
             Text(
@@ -103,8 +105,24 @@ fun ResumeCard(attempt: Attempt, title: String?, onResume: (Long) -> Unit, modif
 }
 
 @Composable
-private fun TestCard(test: TestDefinition, onStart: (String, Boolean) -> Unit, onStartSw: (String) -> Unit) {
+private fun TestCard(test: TestDefinition, done: Boolean, onStart: (String, Boolean) -> Unit, onStartSw: (String) -> Unit) {
     val lr = test.type != TestType.SPEAKING && test.type != TestType.WRITING
+    var confirmRetake by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    if (confirmRetake) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirmRetake = false },
+            title = { Text(stringResource(R.string.exam_retake_title)) },
+            text = { Text(stringResource(R.string.exam_retake_body)) },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { confirmRetake = false; onStart(test.id, false) }) {
+                    Text(stringResource(R.string.exam_retake_confirm))
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { confirmRetake = false }) { Text(stringResource(android.R.string.cancel)) }
+            },
+        )
+    }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -112,9 +130,12 @@ private fun TestCard(test: TestDefinition, onStart: (String, Boolean) -> Unit, o
                 Text(stringResource(R.string.exam_duration, test.durationSec / 60), style = MaterialTheme.typography.bodySmall)
             }
             Text(test.title, style = MaterialTheme.typography.titleMedium)
+            if (lr && done) {
+                Text(stringResource(R.string.exam_done_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             if (lr) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Button(onClick = { onStart(test.id, false) }) { Text(stringResource(R.string.exam_take)) }
+                    Button(onClick = { if (done) confirmRetake = true else onStart(test.id, false) }) { Text(stringResource(R.string.exam_take)) }
                     OutlinedButton(onClick = { onStart(test.id, true) }) { Text(stringResource(R.string.exam_practice)) }
                 }
             } else {

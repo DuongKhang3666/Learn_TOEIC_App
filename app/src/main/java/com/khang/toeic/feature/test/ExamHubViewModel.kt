@@ -20,6 +20,8 @@ data class ExamHubUiState(
     val history: List<Attempt> = emptyList(),
     /** testId → title, for naming attempts. */
     val titles: Map<String, String> = emptyMap(),
+    /** Tests already taken in exam mode: a retake does not count for the score estimate. */
+    val doneTestIds: Set<String> = emptySet(),
 )
 
 @HiltViewModel
@@ -32,12 +34,14 @@ class ExamHubViewModel @Inject constructor(
         tests.observeAllTests(),
         attempts.observeInProgress(),
         attempts.observeFinished(limit = 30),
-    ) { all, inProgress, history ->
+        attempts.observeFinishedByKinds(com.khang.toeic.core.data.DefaultLearningProgressRepository.SCORED_KINDS),
+    ) { all, inProgress, history, scored ->
         ExamHubUiState(
             loading = false,
             tests = all.filter { it.type != com.khang.toeic.core.model.TestType.UNIT }.sortedBy { it.type.ordinal },
             inProgress = inProgress,
             history = history,
+            doneTestIds = scored.mapNotNull { it.testId }.toSet(),
             titles = all.associate { it.id to it.title },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ExamHubUiState())

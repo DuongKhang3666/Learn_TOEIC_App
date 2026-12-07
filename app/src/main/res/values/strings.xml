@@ -280,6 +280,11 @@
     <string name="home_mistakes_body">%1$d câu sai đến hạn ôn hôm nay (lịch ôn 1 → 3 → 7 ngày).</string>
     <string name="mistakes_next_review">Ôn lại: %1$s</string>
     <string name="mistakes_due_now">Đến hạn ôn</string>
+    <string name="exam_done_note">Đã làm đề này: làm lại chỉ để ôn, không tính vào điểm ước tính.</string>
+    <string name="exam_retake_title">Làm lại đề đã thi?</string>
+    <string name="exam_retake_body">Bạn đã làm đề này. Điểm lần làm lại thường cao hơn vì nhớ đáp án, nên không được tính vào điểm ước tính, dự báo và hiệu chỉnh. Muốn đo trình độ, hãy chọn đề chưa làm.</string>
+    <string name="exam_retake_confirm">Vẫn làm lại</string>
+    <string name="result_retake_note">Lần làm lại: điểm này không tính vào điểm ước tính.</string>
     <string name="practice_setup_timed">Bấm giờ theo chuẩn thi</string>
     <string name="practice_setup_timed_hint">%1$d giây mỗi câu, hết giờ tự nộp bài.</string>
     <string name="stats_weak_title">Điểm yếu cần luyện</string>

@@ -42,7 +42,7 @@ interface LearningProgressRepository {
     /** Correction fitted from the real scores the learner entered (weakness #4). */
     fun observeCalibration(): Flow<Calibration>
 
-    /** Finished placement / full / mini tests with a total (calibrated), oldest first. */
+    /** Finished placement / full / mini tests with a total (calibrated), oldest first; retakes excluded. */
     fun observeScoredResults(): Flow<List<ScoredResult>>
 
     /** Accuracy per Part over the last [days] days (null = all time). */
@@ -78,13 +78,13 @@ class DefaultLearningProgressRepository @Inject constructor(
     override fun observeCalibration(): Flow<Calibration> =
         combine(attempts.observeFinishedByKinds(SCORED_KINDS), prefs.userPreferences) { list, p ->
             if (p.realScores.isEmpty()) return@combine Calibration.NONE
-            val app = list.filter { it.total != null }.map { AppSectionScores(dateOf(it), it.listeningScaled, it.readingScaled) }
+            val app = Retakes.firstAttempts(list).filter { it.total != null }.map { AppSectionScores(dateOf(it), it.listeningScaled, it.readingScaled) }
             ScoreCalibrator.calibrate(p.realScores, app)
         }
 
     override fun observeScoredResults(): Flow<List<ScoredResult>> =
         combine(attempts.observeFinishedByKinds(SCORED_KINDS), observeCalibration()) { list, cal ->
-            list.mapNotNull { a ->
+            Retakes.firstAttempts(list).mapNotNull { a ->
                 val total = a.total ?: return@mapNotNull null
                 ScoredResult(a.kind, dateOf(a), cal.total(a.listeningScaled, a.readingScaled, total))
             }.sortedBy { it.date }

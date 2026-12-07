@@ -25,6 +25,7 @@ data class TestResultUiState(
     val fromOnboarding: Boolean = false,
     /** Total corrected with the learner's real scores, when a calibration exists. */
     val calibrated: ScoreEstimate? = null,
+    val isRetake: Boolean = false,
 )
 
 @HiltViewModel
@@ -42,8 +43,10 @@ class TestResultViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             val details = loader.load(route.attemptId)
+            val sameKind = details?.let { attempts.observeFinishedByKinds(listOf(it.attempt.kind)).first() }.orEmpty()
+            val isRetake = details?.attempt?.let { com.khang.toeic.core.data.Retakes.isRetake(it, sameKind) } ?: false
             val previous = details?.let { d ->
-                attempts.observeFinishedByKinds(listOf(d.attempt.kind)).first()
+                sameKind
                     .filter { it.id != d.attempt.id && (it.finishedAt ?: 0) < (d.attempt.finishedAt ?: Long.MAX_VALUE) }
                     .firstNotNullOfOrNull { it.total?.score }
             }
@@ -51,7 +54,7 @@ class TestResultViewModel @Inject constructor(
             val calibrated = details?.attempt?.let { a ->
                 a.total?.takeIf { calibration.active }?.let { calibration.total(a.listeningScaled, a.readingScaled, it) }
             }
-            _state.update { it.copy(loading = false, details = details, previousTotal = previous, calibrated = calibrated) }
+            _state.update { it.copy(loading = false, details = details, previousTotal = previous, calibrated = calibrated, isRetake = isRetake) }
         }
     }
 }
