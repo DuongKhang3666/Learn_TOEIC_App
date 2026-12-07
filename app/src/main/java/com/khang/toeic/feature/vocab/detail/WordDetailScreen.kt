@@ -37,6 +37,7 @@ import com.khang.toeic.core.data.StudyWord
 import com.khang.toeic.core.model.CardState
 import com.khang.toeic.feature.vocab.StatusBadge
 import com.khang.toeic.feature.vocab.WordBody
+import com.khang.toeic.feature.vocab.SpeakButton
 import com.khang.toeic.feature.vocab.WordHeader
 import com.khang.toeic.feature.vocab.topicName
 import java.time.Instant
@@ -80,6 +81,17 @@ fun WordDetailScreen(
                 Text(topicName(item.topic), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             WordBody(item, onSpeakExample = viewModel::speak)
+            if (state.appExamples.isNotEmpty()) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stringResource(R.string.vocab_app_examples), style = MaterialTheme.typography.titleSmall)
+                    state.appExamples.forEach { ex ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("• $ex", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                            SpeakButton { viewModel.speak(ex) }
+                        }
+                    }
+                }
+            }
             CardInfo(word)
             if (word.card == null) {
                 Button(onClick = viewModel::add, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.vocab_add_word)) }

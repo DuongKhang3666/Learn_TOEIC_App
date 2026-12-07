@@ -25,6 +25,9 @@ import javax.inject.Inject
 // ------------------------------------------------------------------ Questions
 
 interface QuestionRepository {
+    /** Up to [max] complete sentences from in-app questions that use [word]. */
+    suspend fun examplesFor(word: String, max: Int = 3): List<String>
+
     fun observeGroupsByPart(part: Int): Flow<List<QuestionGroup>>
     fun observeQuestionCountByPart(): Flow<List<PartCount>>
     suspend fun getPracticeGroups(part: Int): List<QuestionGroup>
@@ -43,6 +46,9 @@ interface QuestionRepository {
 class DefaultQuestionRepository @Inject constructor(
     private val dao: QuestionDao,
 ) : QuestionRepository {
+    override suspend fun examplesFor(word: String, max: Int): List<String> =
+        InAppExamples.pick(word, dao.findStemsMentioning(word.trim()), max)
+
     override fun observeGroupsByPart(part: Int) =
         dao.observeGroupsByPart(part).map { list -> list.map { it.toModel() } }
 

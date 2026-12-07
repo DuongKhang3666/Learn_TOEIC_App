@@ -120,6 +120,9 @@ abstract class ContentDao {
 
 @Dao
 interface QuestionDao {
+    @Query("SELECT stem, options, answer FROM question WHERE stem LIKE '%' || :word || '%' OR options LIKE '%' || :word || '%' LIMIT 80")
+    suspend fun findStemsMentioning(word: String): List<StemRow>
+
 
     @Transaction
     @Query("SELECT * FROM question_group WHERE part = :part ORDER BY id")
@@ -270,3 +273,5 @@ interface RoadmapDao {
     @Query("SELECT * FROM roadmap_unit WHERE id = :id")
     suspend fun getById(id: String): RoadmapUnitEntity?
 }
+
+data class StemRow(val stem: String?, val options: List<String>, val answer: Int)
