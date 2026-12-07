@@ -46,7 +46,7 @@
 | ----------------------------------------- | --------------------------------------------------------------------------------------- |
 | Thư mục dự án `D:\Work_space\Learn_TOEIC` | Trống (chỉ có file này), chưa là git repo                                               |
 | JDK                                       | Temurin **JDK 25** ở `C:\Program Files\Eclipse Adoptium\jdk-25...`                      |
-| Android SDK                               | Có, `ANDROID_HOME=C:\Users\NDKhang\AppData\Local\Android\Sdk`                           |
+| Android SDK                               | Có, `ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk`                           |
 | adb                                       | Có (platform-tools)                                                                     |
 | Android Studio                            | Không thấy ở `C:\Program Files\Android\Android Studio` (có thể cài nơi khác / chưa cài) |
 
