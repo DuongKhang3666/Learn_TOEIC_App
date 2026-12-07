@@ -27,6 +27,8 @@ data class PracticeSetupUiState(
     val matchingQuestions: Int = 0,
     val openMistakesInPart: Int = 0,
     val starting: Boolean = false,
+    /** Countdown at exam pace (Reading Parts only). */
+    val timed: Boolean = false,
     val startedAttemptId: Long? = null,
 )
 
@@ -59,6 +61,7 @@ class PracticeSetupViewModel @Inject constructor(
     fun setCount(count: Int?) = updateFilter { it.copy(questionCount = count) }
     fun setDifficulty(difficulty: DifficultyFilter) = updateFilter { it.copy(difficulty = difficulty) }
     fun setSource(source: PracticeSource) = updateFilter { it.copy(source = source) }
+    fun setTimed(timed: Boolean) = _state.update { it.copy(timed = timed) }
     fun setTopic(topic: String?) = updateFilter { it.copy(topic = topic) }
 
     private fun updateFilter(change: (PracticeFilter) -> PracticeFilter) {
@@ -76,7 +79,7 @@ class PracticeSetupViewModel @Inject constructor(
         if (s.starting || s.matchingQuestions == 0) return
         _state.update { it.copy(starting = true) }
         viewModelScope.launch {
-            val id = launcher.startPart(part, s.filter)
+            val id = launcher.startPart(part, s.filter, timed = s.timed)
             _state.update { it.copy(starting = false, startedAttemptId = id) }
         }
     }

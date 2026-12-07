@@ -25,6 +25,8 @@ import com.khang.toeic.core.model.BookmarkType
 import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 
+data class PaceRow(val part: Int, val week: Long, val avgMs: Double, val answered: Int)
+
 data class SkillAccuracy(val skillTag: String, val answered: Int, val correct: Int) {
     val percent: Int get() = if (answered == 0) 0 else Math.round(correct * 100f / answered)
 }
@@ -109,6 +111,23 @@ interface AttemptDao {
             "WHERE a.selectedIndex IS NOT NULL AND q.skillTag IS NOT NULL GROUP BY q.skillTag",
     )
     fun observeAccuracyBySkill(): Flow<List<SkillAccuracy>>
+
+    /** Average seconds per answered question for each Part and week (answers 1 s – 10 min only). */
+    @Query(
+        "SELECT q.part AS part, a.answeredAt / 604800000 AS week, AVG(a.timeMs) AS avgMs, COUNT(*) AS answered " +
+            "FROM attempt_answer a JOIN question q ON q.id = a.questionId " +
+            "WHERE a.selectedIndex IS NOT NULL AND a.timeMs BETWEEN 1000 AND 600000 AND a.answeredAt >= :since " +
+            "GROUP BY q.part, week ORDER BY q.part, week",
+    )
+    fun observePaceByPartWeek(since: Long): Flow<List<PaceRow>>
+
+    /** Every answer ever given, per trap tag (column named skillTag to reuse [SkillAccuracy]). */
+    @Query(
+        "SELECT q.trapTag AS skillTag, COUNT(*) AS answered, SUM(CASE WHEN a.isCorrect THEN 1 ELSE 0 END) AS correct " +
+            "FROM attempt_answer a JOIN question q ON q.id = a.questionId " +
+            "WHERE a.selectedIndex IS NOT NULL AND q.trapTag IS NOT NULL AND q.trapTag != '' GROUP BY q.trapTag",
+    )
+    fun observeAccuracyByTrap(): Flow<List<SkillAccuracy>>
 
     @Query(
         "SELECT a.testId AS testId, a.questionIds AS questionIds, " +

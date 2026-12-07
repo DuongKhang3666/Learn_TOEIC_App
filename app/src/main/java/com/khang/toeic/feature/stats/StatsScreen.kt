@@ -58,8 +58,14 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.TemporalAdjusters
 
 @Composable
-fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel()) {
+fun StatsScreen(onBack: () -> Unit, onStarted: (Long) -> Unit = {}, viewModel: StatsViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(state.startedAttemptId) {
+        state.startedAttemptId?.let {
+            viewModel.onNavigated()
+            onStarted(it)
+        }
+    }
     Scaffold(topBar = { BackTopBar(stringResource(R.string.stats_title), onBack) }) { padding ->
         if (state.loading) return@Scaffold
         ProvideVicoTheme(rememberM3VicoTheme()) {
@@ -74,7 +80,9 @@ fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel())
                 ScoreCard(state)
                 Counters(state)
                 Section(stringResource(R.string.stats_score_chart)) { ScoreChart(state.scores) }
+                Section(stringResource(R.string.stats_weak_title)) { WeakSpotList(state, viewModel::practice) }
                 Section(stringResource(R.string.stats_accuracy_chart)) { AccuracyChart(state.partAccuracy) }
+                Section(stringResource(R.string.stats_pace_title)) { PaceList(state.pace) }
                 Section(stringResource(R.string.stats_heatmap)) { Heatmap(state.days, state.today) }
             }
         }
@@ -256,3 +264,63 @@ private fun heatColor(minutes: Int, base: Color, empty: Color): Color = when {
 }
 
 private const val HEATMAP_WEEKS = 18
+
+@Composable
+private fun WeakSpotList(state: StatsUiState, onPractice: (com.khang.toeic.core.data.WeakSpot) -> Unit) {
+    if (state.weakSpots.isEmpty()) {
+        Empty(stringResource(R.string.stats_weak_empty))
+        return
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        state.weakSpots.forEach { spot ->
+            Card(Modifier.fillMaxWidth()) {
+                androidx.compose.foundation.layout.Row(
+                    Modifier.padding(12.dp),
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        val isSkill = spot.kind == com.khang.toeic.core.data.WeakSpot.Kind.SKILL
+                        val nameRes = if (isSkill) com.khang.toeic.core.designsystem.component.skillTagRes(spot.tag)
+                        else com.khang.toeic.core.designsystem.component.trapTagRes(spot.tag)
+                        Text(
+                            stringResource(if (isSkill) R.string.stats_weak_skill else R.string.stats_weak_trap),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(nameRes?.let { stringResource(it) } ?: spot.tag.replace('_', ' '), style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            stringResource(R.string.stats_weak_row, spot.percent, spot.answered),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
+                    androidx.compose.material3.OutlinedButton(
+                        onClick = { onPractice(spot) },
+                        enabled = state.startingSpot == null,
+                    ) { Text(stringResource(R.string.stats_weak_practice)) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PaceList(pace: List<com.khang.toeic.core.data.ReadingPace.PartPace>) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        pace.forEach { p ->
+            val current = p.currentSec?.let { "$it giây" } ?: stringResource(R.string.stats_pace_none)
+            val color = when {
+                p.currentSec == null -> MaterialTheme.colorScheme.onSurfaceVariant
+                p.onPace -> com.khang.toeic.feature.test.session.correctColor()
+                else -> MaterialTheme.colorScheme.error
+            }
+            Column {
+                Text(stringResource(R.string.stats_pace_row, p.part, current, p.targetSec), style = MaterialTheme.typography.bodyMedium, color = color)
+                p.previousSec?.let {
+                    Text(stringResource(R.string.stats_pace_trend, it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+        Text(stringResource(R.string.stats_pace_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}

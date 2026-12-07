@@ -186,7 +186,7 @@ class TestSessionViewModel @Inject constructor(
             val test = attempt.testId?.let { tests.getTest(it) }
             title = test?.title.orEmpty()
             partFilter = attempt.partFilter
-            timeLimitMs = test?.durationSec?.takeIf { mode == SessionMode.EXAM }?.times(1000L)
+            timeLimitMs = test?.durationSec?.takeIf { mode == SessionMode.EXAM }?.times(1000L) ?: attempt.timeLimitMs
             currentIndex = attempt.currentIndex.coerceIn(0, (groups.size - 1).coerceAtLeast(0))
             elapsedBase = attempt.elapsedMs
             interrupted = attempt.interrupted

@@ -44,6 +44,7 @@ data class Attempt(
     val readingScaled: Int?,
     val estLow: Int?,
     val estHigh: Int?,
+    val timeLimitMs: Long? = null,
 ) {
     /** Estimated total L&R score, if the attempt was scored. */
     val total: ScoreEstimate?
@@ -75,6 +76,7 @@ interface AttemptRepository {
         mode: SessionMode,
         groups: List<QuestionGroup>,
         partFilter: Int? = null,
+        timeLimitMs: Long? = null,
     ): Long
 
     suspend fun getAttempt(id: Long): Attempt?
@@ -113,6 +115,7 @@ class DefaultAttemptRepository @Inject constructor(
         mode: SessionMode,
         groups: List<QuestionGroup>,
         partFilter: Int?,
+        timeLimitMs: Long?,
     ): Long {
         require(groups.isNotEmpty()) { "an attempt needs at least one group" }
         return db.withTransaction {
@@ -125,6 +128,7 @@ class DefaultAttemptRepository @Inject constructor(
                     partFilter = partFilter,
                     questionIds = groups.flatMap { g -> g.questions.map { it.id } },
                     startedAt = clock.millis(),
+                    timeLimitMs = timeLimitMs,
                 ),
             )
         }
@@ -270,7 +274,7 @@ private fun AttemptEntity.toModel() = Attempt(
     elapsedMs = elapsedMs, currentIndex = currentIndex, interrupted = interrupted,
     listeningRaw = listeningRaw, listeningTotal = listeningTotal, readingRaw = readingRaw,
     readingTotal = readingTotal, listeningScaled = listeningScaled, readingScaled = readingScaled,
-    estLow = estLow, estHigh = estHigh,
+    estLow = estLow, estHigh = estHigh, timeLimitMs = timeLimitMs,
 )
 
 /**

@@ -190,7 +190,12 @@ fun ToeicAppRoot(startDestination: Any) {
                     onOpenTest = { navController.navigate(TestSessionRoute(testId = it)) },
                 )
             }
-            composable<StatsRoute> { StatsScreen(onBack = { navController.popIfResumed() }) }
+            composable<StatsRoute> {
+                StatsScreen(
+                    onBack = { navController.popIfResumed() },
+                    onStarted = { navController.navigate(TestSessionRoute(attemptId = it)) },
+                )
+            }
             composable<SettingsRoute> {
                 SettingsScreen(onBack = { navController.popIfResumed() }, onOpenCalibration = { navController.navigate(CalibrationRoute) })
             }

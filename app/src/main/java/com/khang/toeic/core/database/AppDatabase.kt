@@ -62,7 +62,7 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
         AutoMigration(from = 3, to = 4),
         // v5: drop ai_usage (no AI features, spec 9)
         AutoMigration(from = 4, to = 5, spec = AppDatabase.DropAiUsage::class),
-        // v6: mistake.nextReviewAt (spaced review of mistakes)
+        // v6: mistake.nextReviewAt (spaced review of mistakes), attempt.timeLimitMs (timed practice)
         AutoMigration(from = 5, to = 6),
     ],
     entities = [

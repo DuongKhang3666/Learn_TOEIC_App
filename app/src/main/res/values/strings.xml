@@ -280,6 +280,19 @@
     <string name="home_mistakes_body">%1$d câu sai đến hạn ôn hôm nay (lịch ôn 1 → 3 → 7 ngày).</string>
     <string name="mistakes_next_review">Ôn lại: %1$s</string>
     <string name="mistakes_due_now">Đến hạn ôn</string>
+    <string name="practice_setup_timed">Bấm giờ theo chuẩn thi</string>
+    <string name="practice_setup_timed_hint">%1$d giây mỗi câu, hết giờ tự nộp bài.</string>
+    <string name="stats_weak_title">Điểm yếu cần luyện</string>
+    <string name="stats_weak_empty">Chưa đủ dữ liệu: cần làm ít nhất 6 câu của một kỹ năng hoặc loại bẫy (tỉ lệ đúng dưới 80 % mới hiện ở đây).</string>
+    <string name="stats_weak_row">%1$d %% đúng · %2$d câu</string>
+    <string name="stats_weak_skill">Kỹ năng</string>
+    <string name="stats_weak_trap">Bẫy</string>
+    <string name="stats_weak_practice">Luyện</string>
+    <string name="stats_pace_title">Tốc độ đọc (giây/câu)</string>
+    <string name="stats_pace_row">Part %1$d: %2$s · chuẩn %3$d giây</string>
+    <string name="stats_pace_none">chưa có dữ liệu</string>
+    <string name="stats_pace_trend">tuần trước %1$d giây</string>
+    <string name="stats_pace_hint">Tính theo tuần gần nhất có ít nhất 5 câu. Bật "Bấm giờ theo chuẩn thi" khi luyện Part 5–7 để tập tốc độ.</string>
 
     <!-- Skill tags -->
     <string name="skill_grammar_connector">Ngữ pháp: từ nối</string>

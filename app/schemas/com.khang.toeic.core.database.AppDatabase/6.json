@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 6,
-    "identityHash": "fff712cf06cbeea57f477b76e0c3b7f6",
+    "identityHash": "dc17acb1b1065cf9ecc7f390f9f8b7c5",
     "entities": [
       {
         "tableName": "question_group",
@@ -820,7 +820,7 @@
       },
       {
         "tableName": "attempt",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `testId` TEXT, `kind` TEXT NOT NULL, `partFilter` INTEGER, `questionIds` TEXT NOT NULL, `startedAt` INTEGER NOT NULL, `finishedAt` INTEGER, `status` TEXT NOT NULL, `elapsedMs` INTEGER NOT NULL, `currentIndex` INTEGER NOT NULL, `listeningRaw` INTEGER, `listeningTotal` INTEGER, `readingRaw` INTEGER, `readingTotal` INTEGER, `listeningScaled` INTEGER, `readingScaled` INTEGER, `estLow` INTEGER, `estHigh` INTEGER, `mode` TEXT NOT NULL DEFAULT 'EXAM', `interrupted` INTEGER NOT NULL DEFAULT 0)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `testId` TEXT, `kind` TEXT NOT NULL, `partFilter` INTEGER, `questionIds` TEXT NOT NULL, `startedAt` INTEGER NOT NULL, `finishedAt` INTEGER, `status` TEXT NOT NULL, `elapsedMs` INTEGER NOT NULL, `currentIndex` INTEGER NOT NULL, `listeningRaw` INTEGER, `listeningTotal` INTEGER, `readingRaw` INTEGER, `readingTotal` INTEGER, `listeningScaled` INTEGER, `readingScaled` INTEGER, `estLow` INTEGER, `estHigh` INTEGER, `mode` TEXT NOT NULL DEFAULT 'EXAM', `interrupted` INTEGER NOT NULL DEFAULT 0, `timeLimitMs` INTEGER)",
         "fields": [
           {
             "fieldPath": "id",
@@ -932,6 +932,11 @@
             "affinity": "INTEGER",
             "notNull": true,
             "defaultValue": "0"
+          },
+          {
+            "fieldPath": "timeLimitMs",
+            "columnName": "timeLimitMs",
+            "affinity": "INTEGER"
           }
         ],
         "primaryKey": {
@@ -1818,7 +1823,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fff712cf06cbeea57f477b76e0c3b7f6')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'dc17acb1b1065cf9ecc7f390f9f8b7c5')"
     ]
   }
 }

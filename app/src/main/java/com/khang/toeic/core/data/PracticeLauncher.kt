@@ -34,12 +34,13 @@ class PracticeLauncher @Inject constructor(
     )
 
     /** @return the new attempt id, or null when nothing matches. */
-    suspend fun startPart(part: Int, filter: PracticeFilter, random: Random = Random.Default): Long? {
+    suspend fun startPart(part: Int, filter: PracticeFilter, random: Random = Random.Default, timed: Boolean = false): Long? {
         val p = pool(part)
         val groups = PracticeSelector.select(p.groups, filter, p.answeredIds, p.openMistakeIds, random)
         if (groups.isEmpty()) return null
         val kind = if (filter.source == PracticeSource.MISTAKES) AttemptKind.REVIEW_MISTAKES else AttemptKind.PRACTICE
-        return attempts.start(null, kind, SessionMode.PRACTICE, groups, partFilter = part)
+        val limit = if (timed) ReadingPace.timeLimitMs(part, groups.sumOf { it.questions.size }) else null
+        return attempts.start(null, kind, SessionMode.PRACTICE, groups, partFilter = part, timeLimitMs = limit)
     }
 
     /**
@@ -55,6 +56,24 @@ class PracticeLauncher @Inject constructor(
             .takeQuestions(MAX_REDO)
         if (groups.isEmpty()) return null
         return attempts.start(null, AttemptKind.REVIEW_MISTAKES, SessionMode.PRACTICE, groups, partFilter = part)
+    }
+
+    /**
+     * Targeted practice for a weak spot: practice questions with that skill or trap tag across all
+     * Parts, unseen first, at most [WEAK_SPOT_COUNT] questions (multi-question groups keep only the
+     * matching questions).
+     */
+    suspend fun startWeakSpot(spot: WeakSpot, random: Random = Random.Default): Long? {
+        val answered = stats.getAnsweredQuestionIds()
+        val groups = (1..7).flatMap { questions.getPracticeGroups(it) }
+            .map { g -> g.copy(questions = g.questions.filter { spot.matches(it.skillTag, it.trapTag) }) }
+            .filter { it.questions.isNotEmpty() }
+            .shuffled(random)
+            .sortedBy { g -> g.questions.count { it.id in answered } } // unseen first
+            .takeQuestions(WEAK_SPOT_COUNT)
+            .sortedBy { it.part }
+        if (groups.isEmpty()) return null
+        return attempts.start(null, AttemptKind.PRACTICE, SessionMode.PRACTICE, groups)
     }
 
     suspend fun startBookmarks(): Long? {
@@ -127,6 +146,7 @@ class PracticeLauncher @Inject constructor(
     private companion object {
         const val MAX_REDO = 30
         const val GRAMMAR_COUNT = 10
+        const val WEAK_SPOT_COUNT = 12
         val SINGLE_QUESTION_PARTS = setOf(1, 2, 5)
     }
 }

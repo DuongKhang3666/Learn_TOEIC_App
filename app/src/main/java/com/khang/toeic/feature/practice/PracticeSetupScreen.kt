@@ -108,6 +108,20 @@ fun PracticeSetupScreen(
                 }
             }
 
+            com.khang.toeic.core.data.ReadingPace.TARGET_SEC[state.part]?.let { sec ->
+                androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.practice_setup_timed), style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            stringResource(R.string.practice_setup_timed_hint, sec),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    androidx.compose.material3.Switch(checked = state.timed, onCheckedChange = viewModel::setTimed)
+                }
+            }
+
             Label(stringResource(R.string.practice_setup_source))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PracticeSource.entries.forEach { source ->

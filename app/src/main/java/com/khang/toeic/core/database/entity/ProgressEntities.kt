@@ -46,6 +46,8 @@ data class AttemptEntity(
     @ColumnInfo(defaultValue = "EXAM") val mode: SessionMode = SessionMode.EXAM,
     /** True when the app was left mid-exam (audio stopped); shown on resume. Added in DB v2. */
     @ColumnInfo(defaultValue = "0") val interrupted: Boolean = false,
+    /** Countdown for timed practice (exam pace); null = no limit. Added in DB v6. */
+    val timeLimitMs: Long? = null,
 )
 
 @Entity(
