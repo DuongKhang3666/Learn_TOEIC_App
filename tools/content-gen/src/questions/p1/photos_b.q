@@ -190,14 +190,14 @@ img: Two cups and saucers and a small plate of cookies have been placed on a lig
 ~ saucer, tray
 
 @p1_ph_040 p=1 d=3 t=office img=p1_ph_040.jpg
-img: A man is standing at a row of public telephones, holding a receiver to his ear. Large windows are behind him.
+img: A man wearing sunglasses is talking on a mobile phone outdoors. Trees are behind him.
 ? _ | listening.photo_action |
 * A man is making a phone call.
 - A man is cleaning a window.
 - A man is sitting at a desk.
 - A man is hanging up a sign.
-= Người đàn ông đang gọi điện thoại.
-~ receiver, public telephone
+= Người đàn ông đang gọi điện thoại di động ngoài trời.
+~ mobile phone, sunglasses
 
 @p1_ph_041 p=1 d=4 t=manufacturing img=p1_ph_041.jpg
 img: Machines and conveyor belts are set up on a blue floor in a factory. No workers are present.

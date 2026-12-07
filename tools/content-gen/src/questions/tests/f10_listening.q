@@ -51,14 +51,14 @@ img: A wooden picnic table with benches stands on the grass near a road. Trees w
 ~ picnic table, bench
 
 @f10_p1_06 p=1 d=3 t=manufacturing u=TEST img=f10_p1_06.jpg
-img: In a large workshop, a worker in overalls is standing beside a tall saw machine, cutting a long wooden beam. Lumber is stacked on the floor.
+img: A close-up of a worker's hands operating a weaving loom. Colourful threads are stretched across the machine.
 ? _ | listening.photo_action | related_object
 * A worker is operating a machine.
 - A worker is stacking some lumber.
 - A worker is sweeping the floor.
 - A machine is being delivered.
-= Công nhân đang vận hành máy cưa. Gỗ chất sẵn trên sàn, không ai đang xếp.
-~ operate, lumber
+= Công nhân đang dùng tay vận hành máy dệt. Không có gỗ, không ai quét sàn hay giao máy.
+~ operate, loom
 
 // Part 2 — 25 question-response items
 @f10_p2_01 p=2 d=1 t=office u=TEST

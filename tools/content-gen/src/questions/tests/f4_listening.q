@@ -21,14 +21,14 @@ img: An empty bench sits beside a path in a park. Trees with autumn leaves line 
 ~ bench, walkway
 
 @f4_p1_03 p=1 d=2 t=dining u=TEST img=f4_p1_03.jpg
-img: A chef in a white jacket is cooking at a large steel stove in a restaurant kitchen. Ladles hang on a rack above the stove.
+img: A chef in a striped apron is cutting food on a green board in a restaurant kitchen. Steel stoves are behind him.
 ? _ | listening.photo_action | related_object
 * A chef is working in a kitchen.
 - A chef is hanging up some ladles.
 - A chef is washing some dishes.
 - A chef is serving customers.
-= Đầu bếp đang nấu ăn ở bếp. Muôi treo sẵn trên giá, không phải anh ấy đang treo.
-~ stove, ladle
+= Đầu bếp đang thái đồ ăn trong bếp nhà hàng; không treo muôi, không rửa bát, không phục vụ khách.
+~ apron, cutting board
 
 @f4_p1_04 p=1 d=2 t=retail u=TEST img=f4_p1_04.jpg
 img: A checkout counter in a store has two computer screens and a card reader on it. No cashier is at the counter.
