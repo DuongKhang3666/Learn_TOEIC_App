@@ -85,7 +85,13 @@ fun SwHubScreen(
             }
             if (state.results.isNotEmpty()) {
                 item { SectionTitle(stringResource(R.string.sw_results)) }
-                items(state.results, key = { "r_" + it.id }) { r -> ResultRow(r) { onOpenResult(r.id) } }
+                // Newest first: compare each scored sitting with the previous scored one.
+                val scored = state.results.filter { it.scaledScore != null }
+                items(state.results, key = { "r_" + it.id }) { r ->
+                    val previous = scored.getOrNull(scored.indexOf(r) + 1)?.scaledScore
+                    val delta = if (r.scaledScore != null && previous != null) r.scaledScore - previous else null
+                    ResultRow(r, delta) { onOpenResult(r.id) }
+                }
             }
             item { SectionTitle(stringResource(R.string.sw_by_type)) }
             if (!state.loading && state.tasks.isEmpty()) {
@@ -130,11 +136,19 @@ private fun TestRow(test: TestDefinition, skill: SwSkill, onStart: () -> Unit) {
 }
 
 @Composable
-private fun ResultRow(result: SwTestResult, onClick: () -> Unit) {
+private fun ResultRow(result: SwTestResult, delta: Int?, onClick: () -> Unit) {
     val format = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
     Card(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(format.format(Date(result.startedAt)), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+            if (delta != null) {
+                Text(
+                    stringResource(R.string.sw_delta, if (delta > 0) "+$delta" else delta.toString()),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (delta >= 0) com.khang.toeic.feature.test.session.correctColor() else MaterialTheme.colorScheme.error,
+                )
+                Spacer(Modifier.width(8.dp))
+            }
             Text(
                 result.scaledScore?.let { stringResource(R.string.sw_scaled_short, it) } ?: stringResource(R.string.sw_needs_scoring),
                 style = MaterialTheme.typography.titleSmall,

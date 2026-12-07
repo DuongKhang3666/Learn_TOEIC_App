@@ -859,4 +859,5 @@
     <string name="settings_stats_saved_body">Đã lưu thống kê của %1$d câu.</string>
     <string name="vocab_app_examples">Gặp trong câu hỏi của app</string>
     <string name="session_play_line">Nghe lại câu này</string>
+    <string name="sw_delta">%1$s so với lần trước</string>
 </resources>
