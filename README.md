@@ -4,9 +4,10 @@
 Chạy hoàn toàn **offline**, **không AI**, **không quảng cáo**, **không tài khoản**, không dịch vụ trả phí.
 Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho app; không chứa nội dung có bản quyền của ETS.
 
-- 📥 **Tải APK:** [Releases](https://github.com/DuongKhang3666/Learn_TOEIC_App/releases/latest)
-- 🌐 **Trang giới thiệu:** <https://duongkhang3666.github.io/Learn_TOEIC_App/>
-- 📘 **Thiết kế chi tiết và nhật ký tiến độ:** [TOEIC_APP_SPEC.md](TOEIC_APP_SPEC.md)
+- **Bản web cho iPhone / máy tính:** <https://duongkhang3666.github.io/Learn_TOEIC_App/app/>
+- **Tải APK:** [Releases](https://github.com/DuongKhang3666/Learn_TOEIC_App/releases/latest)
+- **Trang giới thiệu:** <https://duongkhang3666.github.io/Learn_TOEIC_App/>
+- **Thiết kế chi tiết và nhật ký tiến độ:** [TOEIC_APP_SPEC.md](TOEIC_APP_SPEC.md)
 
 | | |
 |---|---|
@@ -128,6 +129,33 @@ ViewModel đưa trạng thái ra giao diện qua `StateFlow`; repository là l�
 
 ---
 
+## Bản web (iPhone, iPad, máy tính)
+
+Mở <https://duongkhang3666.github.io/Learn_TOEIC_App/app/> bằng Safari, bấm **Chia sẻ → Thêm vào MH chính**.
+App chạy toàn màn hình và học được cả khi không có mạng (PWA, service worker lưu sẵn toàn bộ nội dung).
+
+Bản web dùng **cùng bộ nội dung** với app Android (đọc trực tiếp `app/src/main/assets/content`), gồm:
+- Luyện Part 1–7 theo độ khó, chủ đề; luyện tính giờ Part 5–7; tra từ bằng cách chạm và thêm vào flashcard.
+- Nghe bằng giọng đọc có sẵn của máy (Web Speech), chọn giọng US/UK/AU/CA và tốc độ; transcript hiện sau khi trả lời, nghe lại từng câu thoại Part 3/4.
+- Thi thử: đề full, Listening, Reading, mini test, bài test đầu vào; bấm giờ, nghe 1 lần, chấm và quy đổi điểm, xem lại đáp án; lần làm lại không tính điểm.
+- Sổ tay câu sai ôn giãn cách 1 → 3 → 7 ngày, flashcard SM-2, ngữ pháp, lộ trình.
+- Speaking (ghi âm bằng micro, nghe lại) và Writing (đếm từ), câu mẫu, tự chấm, lịch sử điểm.
+- Thống kê: điểm ước tính, tỉ lệ đúng theo Part, điểm yếu kèm nút "Luyện", số câu và phút học mỗi ngày.
+- Sao lưu/khôi phục ra file JSON.
+
+Khác với app Android: Part 1 hiện mô tả thay cho ảnh, chưa có dictation/shadowing, chưa có nhận dạng giọng nói và nhận xét tự động S/W,
+bản ghi Speaking không được lưu lại, tiến độ lưu trong trình duyệt (Safari có thể xóa dữ liệu của trang lâu không mở — nên sao lưu định kỳ)
+và không chuyển qua lại được với app Android.
+
+Mã nguồn trong `web/` (HTML/CSS/JS thuần, không cần build). Chạy thử trên máy:
+
+```
+python tools/web/build_site.py          # ghép docs/ + web/ + nội dung vào build/site
+python -m http.server 8765 -d build/site   # mở http://localhost:8765/app/
+```
+
+Mỗi lần push lên `main` thay đổi `docs/`, `web/` hoặc nội dung, GitHub Actions tự build và deploy lên GitHub Pages.
+
 ## Cài APK lên điện thoại
 
 1. Tải `app-release.apk` ở mục [Releases](https://github.com/DuongKhang3666/Learn_TOEIC_App/releases/latest).
@@ -176,6 +204,8 @@ tools/content-gen/   nguồn nội dung, validator, script build
 tools/tts-gen/       sinh gói giọng đọc Piper
 tools/photos/        tìm ảnh CC0 + đóng gói ảnh Part 1
 docs/                trang giới thiệu (GitHub Pages)
+web/                 bản web PWA cho iPhone (deploy tại /app/)
+tools/web/           script ghép site cho GitHub Pages
 ```
 
 ## Giấy phép và nguồn

@@ -1,0 +1,335 @@
+import { C, S, save, esc, loadContent, loadStore, replaceStore, resetStore, shuffle, isPractice, dueMistakes, openMistakes, currentEstimate,
+  firstAttempts, dueCards, newCard, review, fmtDate, fmtDateTime, todayKey, speak, stopSpeech, DAY, uid } from './core.js';
+import { ui, go, md, wordCard, bindLookup } from './ui.js';
+import { startAttempt, inProgress, renderSession, renderResult, renderReview } from './session.js';
+import { renderSwHub, renderSwTask } from './speakwrite.js';
+
+const V = () => document.getElementById('view');
+const PART_NAMES = { 1: 'Mô tả tranh', 2: 'Hỏi – đáp', 3: 'Hội thoại', 4: 'Bài nói', 5: 'Hoàn thành câu', 6: 'Hoàn thành đoạn văn', 7: 'Đọc hiểu' };
+const TOPICS = { office: 'Văn phòng', hr: 'Nhân sự', finance: 'Tài chính', marketing: 'Marketing', travel: 'Du lịch', dining: 'Ăn uống', shopping: 'Mua sắm',
+  manufacturing: 'Sản xuất', health: 'Sức khỏe', housing: 'Nhà ở', transportation: 'Giao thông', technology: 'Công nghệ', events: 'Sự kiện', general: 'Chung', business: 'Kinh doanh' };
+const topicName = (t) => TOPICS[t] || t;
+const SKILL_VI = (t) => t ? t.split('.').pop().replace(/_/g, ' ') : '';
+
+// ------------------------------------------------------------ onboarding
+function onboarding() {
+  ui({ title: 'Chào mừng bạn', tabs: false });
+  const st = { target: 650, minutes: 30, exam: '' };
+  const draw = () => {
+    V().innerHTML = `<p class="muted">Vài thông tin để app lên kế hoạch học. Có thể đổi lại trong Cài đặt.</p>
+      <h2>Điểm mục tiêu (L&amp;R)</h2><div class="chips">${[450, 550, 650, 750, 850, 900].map((t) => `<button class="chip ${st.target === t ? 'on' : ''}" data-t="${t}">${t === 900 ? '900+' : t}</button>`).join('')}</div>
+      <h2>Ngày thi dự kiến (tùy chọn)</h2><input type="date" id="exam" value="${st.exam}">
+      <h2>Thời gian học mỗi ngày</h2><div class="chips">${[15, 30, 45, 60, 90].map((m) => `<button class="chip ${st.minutes === m ? 'on' : ''}" data-m="${m}">${m} phút</button>`).join('')}</div>
+      <button class="btn primary block" id="go" style="margin-top:24px">Bắt đầu</button>
+      <p class="small muted">Dữ liệu chỉ lưu trong trình duyệt này. Trên iPhone: bấm Chia sẻ → "Thêm vào MH chính" để dùng như app và học offline.</p>`;
+    V().querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { st.target = +b.dataset.t; draw(); });
+    V().querySelectorAll('[data-m]').forEach((b) => b.onclick = () => { st.minutes = +b.dataset.m; draw(); });
+    document.getElementById('exam').onchange = (e) => st.exam = e.target.value;
+    document.getElementById('go').onclick = () => { S.profile = { target: st.target, minutes: st.minutes, examDate: st.exam || null, createdAt: Date.now() }; save(); go('/', true); };
+  };
+  draw();
+}
+
+// ------------------------------------------------------------ home
+function home() {
+  if (!S.profile) return onboarding();
+  ui({ title: 'Learn TOEIC', tab: 'home' });
+  const est = currentEstimate(); const cur = inProgress();
+  const due = dueMistakes().length, open = openMistakes().length, cards = dueCards().length;
+  const days = S.profile.examDate ? Math.ceil((new Date(S.profile.examDate) - Date.now()) / DAY) : null;
+  const t = S.days[todayKey()] || { q: 0, c: 0, ms: 0 };
+  const plan = todayPlan(days, due, cards);
+  V().innerHTML = `
+    ${cur ? `<a class="card link hero" href="#/session/${cur.id}"><b>Tiếp tục bài đang làm</b><div class="small">${esc(cur.title)} · ${Object.keys(cur.answers).length}/${cur.qids.length} câu</div></a>` : ''}
+    <div class="card"><div class="row"><div class="grow"><div class="small muted">Điểm ước tính hiện tại</div>
+      <div class="big">${est.total ? '≈ ' + est.total : '—'}</div><div class="small muted">${est.total ? `L ${est.L.score} · R ${est.R.score}` : 'Làm bài test đầu vào để có điểm'} · mục tiêu ${S.profile.target}</div></div>
+      ${days != null ? `<div class="center"><div class="big">${Math.max(0, days)}</div><div class="small muted">ngày tới kỳ thi</div></div>` : ''}</div></div>
+    ${!firstAttempts().length ? `<button class="btn primary block" id="placement">Làm bài test đầu vào (50 câu)</button>` : ''}
+    <h2>Hôm nay</h2><p class="small muted">${t.q} câu · ${t.q ? Math.round(t.c * 100 / t.q) : 0}% đúng · ${Math.round(t.ms / 60000)} phút</p>
+    ${plan.map((p) => `<a class="card link" href="${p.href}"><div class="row"><div class="grow"><b>${p.title}</b><div class="small muted">${p.sub}</div></div><span>›</span></div></a>`).join('')}
+    <h2>Ôn tập</h2>
+    <div class="grid2"><a class="card link" href="#/mistakes"><div class="big">${due}</div><div class="small muted">câu sai đến hạn ôn (${open} đang mở)</div></a>
+    <a class="card link" href="#/vocab/study"><div class="big">${cards}</div><div class="small muted">thẻ từ đến hạn</div></a></div>`;
+  document.getElementById('placement')?.addEventListener('click', startPlacement);
+}
+function todayPlan(daysLeft, dueM, dueC) {
+  const out = [];
+  out.push({ title: 'Từ vựng', sub: dueC ? `${dueC} thẻ đến hạn + từ mới` : `${S.settings.newPerDay} từ mới`, href: '#/vocab/study' });
+  const final = daysLeft != null && daysLeft <= 14;
+  if (dueM) out.push({ title: 'Ôn câu sai', sub: `${dueM} câu đến hạn`, href: '#/mistakes' });
+  if (final) out.push({ title: 'Đề thi thử', sub: 'Hai tuần cuối: làm đề full mỗi 3 ngày', href: '#/tests' });
+  const weak = partAccuracy().filter((p) => p.t >= 10).sort((a, b) => a.c / a.t - b.c / b.t)[0];
+  const lp = weak && weak.part <= 4 ? weak.part : [1, 2, 3, 4][new Date().getDate() % 4];
+  out.push({ title: `Luyện nghe Part ${lp}`, sub: PART_NAMES[lp], href: `#/practice/${lp}` });
+  out.push({ title: 'Ngữ pháp Part 5', sub: '10 câu', href: '#/practice/5' });
+  out.push({ title: 'Đọc hiểu Part 7', sub: PART_NAMES[7], href: '#/practice/7' });
+  return out;
+}
+function startPlacement() {
+  const tests = C.tests.filter((t) => t.type === 'PLACEMENT');
+  const used = new Map(S.attempts.filter((a) => a.finishedAt).map((a) => [a.testId, a.finishedAt]));
+  const t = tests.slice().sort((a, b) => (used.get(a.id) || 0) - (used.get(b.id) || 0))[0];
+  startAttempt({ kind: 'PLACEMENT', testId: t.id, title: t.title, mode: 'exam', groupIds: t.items, limitMs: t.durationSec * 1000 });
+}
+
+// ------------------------------------------------------------ practice
+function practiceHub() {
+  ui({ title: 'Luyện tập', tab: 'practice' });
+  const acc = Object.fromEntries(partAccuracy().map((p) => [p.part, p]));
+  V().innerHTML = `<h2>Listening</h2>${[1, 2, 3, 4].map(partLink).join('')}<h2>Reading</h2>${[5, 6, 7].map(partLink).join('')}
+    <h2>Khác</h2><a class="card link" href="#/mistakes"><b>Sổ tay câu sai</b><div class="small muted">Ôn giãn cách 1 → 3 → 7 ngày</div></a>
+    <a class="card link" href="#/grammar"><b>Ngữ pháp</b><div class="small muted">${C.grammar.length} chủ đề</div></a>
+    <a class="card link" href="#/sw/SPEAKING"><b>Speaking</b></a><a class="card link" href="#/sw/WRITING"><b>Writing</b></a>`;
+  function partLink(p) { const a = acc[p]; return `<a class="card link" href="#/practice/${p}"><div class="row"><div class="grow"><b>Part ${p}</b> · ${PART_NAMES[p]}
+    <div class="small muted">${C.groups.filter((g) => g.part === p && isPractice(g)).length} nhóm câu${a ? ` · ${Math.round(a.c * 100 / a.t)}% đúng (${a.t} câu)` : ''}</div></div><span>›</span></div></a>`; }
+}
+function practiceSetup(part) {
+  ui({ title: `Part ${part} · ${PART_NAMES[part]}`, back: true, tab: 'practice' });
+  const pool = C.groups.filter((g) => g.part === part && isPractice(g));
+  const topics = [...new Set(pool.map((g) => g.topic))];
+  const st = { count: part <= 2 || part === 5 ? 10 : 3, topic: null, diff: null, timed: false };
+  const seen = new Set(S.attempts.flatMap((a) => Object.keys(a.answers)));
+  const draw = () => {
+    V().innerHTML = `<h2>Số nhóm câu</h2><div class="chips">${[3, 5, 10, 20].map((n) => `<button class="chip ${st.count === n ? 'on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
+      <h2>Độ khó</h2><div class="chips">${[null, 1, 2, 3, 4, 5].map((d) => `<button class="chip ${st.diff === d ? 'on' : ''}" data-d="${d}">${d ?? 'Tất cả'}</button>`).join('')}</div>
+      <h2>Chủ đề</h2><div class="chips"><button class="chip ${!st.topic ? 'on' : ''}" data-tp="">Tất cả</button>${topics.map((t) => `<button class="chip ${st.topic === t ? 'on' : ''}" data-tp="${t}">${esc(topicName(t))}</button>`).join('')}</div>
+      ${part >= 5 ? `<label class="row card"><span class="grow">Tính giờ (${{ 5: 20, 6: 30, 7: 60 }[part]} giây/câu)</span><input type="checkbox" id="timed" ${st.timed ? 'checked' : ''}></label>` : ''}
+      <button class="btn primary block" id="start" style="margin-top:18px">Bắt đầu</button><p class="small muted">Câu chưa làm được ưu tiên.</p>`;
+    V().querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { st.count = +b.dataset.n; draw(); });
+    V().querySelectorAll('[data-d]').forEach((b) => b.onclick = () => { st.diff = b.dataset.d === 'null' ? null : +b.dataset.d; draw(); });
+    V().querySelectorAll('[data-tp]').forEach((b) => b.onclick = () => { st.topic = b.dataset.tp || null; draw(); });
+    document.getElementById('timed')?.addEventListener('change', (e) => st.timed = e.target.checked);
+    document.getElementById('start').onclick = () => {
+      let gs = pool.filter((g) => (!st.topic || g.topic === st.topic) && (!st.diff || g.difficulty === st.diff));
+      if (!gs.length) return alert('Không có câu nào khớp bộ lọc.');
+      const fresh = shuffle(gs.filter((g) => !g.questions.some((q) => seen.has(q.id)))); const old = shuffle(gs.filter((g) => g.questions.some((q) => seen.has(q.id))));
+      gs = [...fresh, ...old].slice(0, st.count);
+      const n = gs.reduce((s, g) => s + g.questions.length, 0);
+      startAttempt({ kind: 'PRACTICE', title: `Luyện Part ${part}`, mode: 'practice', groupIds: gs.map((g) => g.id), limitMs: st.timed ? n * { 5: 20, 6: 30, 7: 60 }[part] * 1000 : null });
+    };
+  };
+  draw();
+}
+function partAccuracy() {
+  const t = {};
+  for (const a of S.attempts) for (const [qid, x] of Object.entries(a.answers)) { const g = C.groupOfQ.get(qid); if (!g) continue; const p = t[g.part] || (t[g.part] = { part: g.part, c: 0, t: 0 }); p.t++; if (x.correct) p.c++; }
+  return Object.values(t);
+}
+
+// ------------------------------------------------------------ mistakes
+function mistakes() {
+  ui({ title: 'Sổ tay câu sai', back: true, tab: 'practice' });
+  const open = openMistakes().sort((a, b) => a[1].next - b[1].next); const due = dueMistakes();
+  const fixed = Object.values(S.mistakes).filter((m) => m.status === 'FIXED').length;
+  V().innerHTML = `<div class="card hero"><b>${due.length}</b> câu đến hạn · ${open.length} đang mở · ${fixed} đã sửa
+    <p class="small muted">Câu sai được ôn lại sau 1, 3 rồi 7 ngày. Đúng 3 lần vào ngày đến hạn thì coi là đã sửa.</p></div>
+    <button class="btn primary block" id="review" ${open.length ? '' : 'disabled'}>${due.length ? `Ôn ${Math.min(due.length, 20)} câu đến hạn` : 'Ôn các câu đang mở'}</button>
+    ${open.slice(0, 100).map(([qid, m]) => { const q = C.qById.get(qid); const g = C.groupOfQ.get(qid); if (!q) return '';
+      return `<div class="list-item"><div class="grow"><span class="tag">Part ${g.part}</span> <span class="small">${esc((q.stem || g.transcript?.[0]?.text || q.options[q.answer]).slice(0, 90))}</span>
+      <div class="small muted">Sai ${m.wrong} lần · ${m.next <= Date.now() ? 'đến hạn' : 'ôn ngày ' + fmtDate(m.next)} · ${m.streak}/3</div></div></div>`; }).join('')}`;
+  document.getElementById('review').onclick = () => {
+    const ids = (due.length ? due : open.map(([id]) => id)).slice(0, 20);
+    const gids = [...new Set(ids.map((q) => C.groupOfQ.get(q)?.id).filter(Boolean))];
+    startAttempt({ kind: 'MISTAKES', title: 'Ôn câu sai', mode: 'practice', groupIds: gids });
+  };
+}
+
+// ------------------------------------------------------------ tests
+function tests() {
+  ui({ title: 'Thi thử', tab: 'tests' });
+  const done = new Set(S.attempts.filter((a) => a.finishedAt && a.mode === 'exam').map((a) => a.testId));
+  const groups = [['FULL', 'Đề full (200 câu, 120 phút)'], ['LISTENING', 'Đề Listening (100 câu)'], ['READING', 'Đề Reading (100 câu)'], ['MINI', 'Mini test'], ['PLACEMENT', 'Bài test đầu vào']];
+  const hist = S.attempts.filter((a) => a.finishedAt).sort((a, b) => b.finishedAt - a.finishedAt).slice(0, 30);
+  V().innerHTML = groups.map(([type, label]) => `<h2>${label}</h2>` + C.tests.filter((t) => t.type === type).map((t) => `
+    <div class="card"><div class="row"><div class="grow"><b>${esc(t.title)}</b><div class="small muted">${Math.round(t.durationSec / 60)} phút${done.has(t.id) ? ' · đã làm (làm lại không tính điểm)' : ''}</div></div></div>
+    <div class="row" style="margin-top:8px"><button class="btn primary sm" data-exam="${t.id}">Làm bài thi</button><button class="btn sm" data-prac="${t.id}">Luyện tập</button></div></div>`).join('')).join('') +
+    `<h2>Lịch sử</h2>${hist.length ? hist.map((a) => `<a class="list-item" href="#/result/${a.id}"><div class="grow"><b>${esc(a.title)}</b><div class="small muted">${fmtDateTime(a.finishedAt)}</div></div>
+      <b>${a.score?.total ? '≈ ' + a.score.total : `${a.qids.filter((q) => a.answers[q]?.correct).length}/${a.qids.length}`}</b></a>`).join('') : '<p class="muted">Chưa có bài nào.</p>'}`;
+  V().querySelectorAll('[data-exam]').forEach((b) => b.onclick = () => {
+    const t = C.tests.find((x) => x.id === b.dataset.exam);
+    if (done.has(t.id) && !confirm('Bạn đã làm đề này. Lần làm lại không tính vào điểm ước tính. Tiếp tục?')) return;
+    startAttempt({ kind: t.type, testId: t.id, title: t.title, mode: 'exam', groupIds: t.items, limitMs: t.durationSec * 1000 });
+  });
+  V().querySelectorAll('[data-prac]').forEach((b) => b.onclick = () => { const t = C.tests.find((x) => x.id === b.dataset.prac);
+    startAttempt({ kind: 'PRACTICE', testId: null, title: t.title + ' (luyện)', mode: 'practice', groupIds: t.items }); });
+}
+
+// ------------------------------------------------------------ vocab
+function vocabHub() {
+  ui({ title: 'Từ vựng', tab: 'vocab' });
+  const due = dueCards().length; const total = Object.keys(S.cards).length;
+  const known = Object.values(S.cards).filter((c) => c.ivl >= 21).length;
+  const topics = [...new Set(C.vocab.map((v) => v.topic))];
+  V().innerHTML = `<div class="card hero"><div class="row"><div class="grow"><b>${due}</b> thẻ đến hạn · ${total} từ trong sổ · ${known} đã thuộc</div></div>
+      <a class="btn primary block" href="#/vocab/study">Học ngay</a></div>
+    <input type="search" id="q" placeholder="Tìm từ (tiếng Anh hoặc tiếng Việt)"><div id="res"></div>
+    <h2>Chủ đề</h2>${topics.map((t) => `<a class="card link" href="#/vocab/topic/${t}"><div class="row"><span class="grow"><b>${esc(topicName(t))}</b></span><span class="small muted">${C.vocab.filter((v) => v.topic === t).length} từ</span></div></a>`).join('')}`;
+  document.getElementById('q').oninput = (e) => {
+    const s = e.target.value.trim().toLowerCase();
+    document.getElementById('res').innerHTML = s.length < 2 ? '' : C.vocab.filter((v) => v.word.toLowerCase().startsWith(s) || v.meaningVi.toLowerCase().includes(s)).slice(0, 30).map(wordRow).join('');
+  };
+}
+const wordRow = (v) => `<a class="list-item" href="#/word/${v.id}"><div class="grow"><b>${esc(v.word)}</b> <i class="small muted">${esc(v.pos || '')}</i><div class="small muted">${esc(v.meaningVi)}</div></div>${S.cards[v.id] ? '<span class="tag">Trong sổ</span>' : ''}</a>`;
+function vocabTopic(t) {
+  ui({ title: topicName(t), back: true, tab: 'vocab' });
+  const list = C.vocab.filter((v) => v.topic === t).sort((a, b) => (a.level || 0) - (b.level || 0));
+  V().innerHTML = `<button class="btn primary block" id="addall">Thêm cả chủ đề vào flashcard</button>` + list.map(wordRow).join('');
+  document.getElementById('addall').onclick = () => { let n = 0; for (const v of list) if (!S.cards[v.id]) { S.cards[v.id] = newCard(); n++; } save(); alert(`Đã thêm ${n} từ.`); vocabTopic(t); };
+}
+function wordDetail(id) {
+  const v = C.vocabById.get(id); if (!v) return go('/vocab');
+  ui({ title: v.word, back: true, tab: 'vocab' });
+  const c = S.cards[id];
+  V().innerHTML = `<div class="card">${wordCard(v, true)}</div>
+    ${c ? `<p class="small muted">${c.state === 'NEW' ? 'Thẻ mới, chưa học' : `Ôn lại: ${fmtDateTime(c.due)} · khoảng ${Math.round(c.ivl)} ngày`}</p><button class="btn block" id="rm">Xóa khỏi flashcard</button>`
+      : '<button class="btn primary block" id="add">Thêm vào flashcard</button>'}`;
+  V().querySelectorAll('[data-say]').forEach((b) => b.onclick = () => speak([{ text: v.word }]));
+  document.getElementById('add')?.addEventListener('click', () => { S.cards[id] = newCard(); save(); wordDetail(id); });
+  document.getElementById('rm')?.addEventListener('click', () => { if (confirm('Xóa từ này khỏi flashcard?')) { delete S.cards[id]; save(); wordDetail(id); } });
+}
+function study() {
+  ui({ title: 'Học flashcard', back: true, tabs: false });
+  const today = todayKey(); S.newToday = S.newToday?.day === today ? S.newToday : { day: today, n: 0 };
+  let queue = shuffle(dueCards());
+  const newLeft = Math.max(0, S.settings.newPerDay - S.newToday.n);
+  let fresh = Object.entries(S.cards).filter(([, c]) => c.state === 'NEW').sort((a, b) => a[1].addedAt - b[1].addedAt).map(([id]) => id);
+  if (fresh.length < newLeft) { // fill from the easiest words not in the notebook yet
+    for (const v of C.vocab.slice().sort((a, b) => (a.level || 0) - (b.level || 0))) { if (fresh.length >= newLeft) break; if (!S.cards[v.id]) { S.cards[v.id] = newCard(); fresh.push(v.id); } }
+  }
+  queue = [...queue, ...fresh.slice(0, newLeft)];
+  let flipped = false, done = 0;
+  const draw = () => {
+    const now = Date.now();
+    const learning = Object.entries(S.cards).filter(([id, c]) => (c.state === 'LEARNING' || c.state === 'RELEARNING') && c.due <= now + 60000 && !queue.includes(id)).map(([id]) => id);
+    queue.push(...learning);
+    if (!queue.length) { V().innerHTML = `<div class="card center pad"><h3>Xong phần hôm nay</h3><p class="muted">${done} lượt ôn.</p><a class="btn primary" href="#/vocab">Về Từ vựng</a></div>`; return; }
+    const id = queue[0]; const v = C.vocabById.get(id); const c = S.cards[id];
+    if (!v) { queue.shift(); delete S.cards[id]; return draw(); }
+    V().innerHTML = `<p class="small muted center">Còn ${queue.length} thẻ ${c.state === 'NEW' ? '· từ mới' : ''}</p>
+      <div class="card flash">${flipped ? wordCard(v) : `<div class="w">${esc(v.word)}</div><div class="muted">${esc(v.ipaUs || '')}</div>`}</div>
+      ${flipped ? `<div class="rate">${['Quên', 'Khó', 'Được', 'Dễ'].map((l, i) => `<button class="btn ${i === 2 ? 'primary' : ''}" data-r="${i + 1}">${l}</button>`).join('')}</div>`
+        : '<button class="btn primary block" id="flip">Xem nghĩa</button>'}`;
+    speakIfFront(v, flipped);
+    V().querySelectorAll('[data-say]').forEach((b) => b.onclick = () => speak([{ text: v.word }]));
+    document.getElementById('flip')?.addEventListener('click', () => { flipped = true; draw(); });
+    V().querySelectorAll('[data-r]').forEach((b) => b.onclick = () => {
+      if (c.state === 'NEW') S.newToday.n++;
+      S.cards[id] = review(c, +b.dataset.r); save(); done++; queue.shift(); flipped = false; draw();
+    });
+  };
+  draw();
+}
+function speakIfFront(v, flipped) { if (!flipped) try { speak([{ text: v.word }]); } catch { /* needs a tap on iOS */ } }
+
+// ------------------------------------------------------------ grammar
+function grammar() {
+  ui({ title: 'Ngữ pháp', back: true, tab: 'practice' });
+  V().innerHTML = C.grammar.map((g) => `<a class="list-item" href="#/grammar/${g.id}"><div class="grow"><b>${esc(g.title)}</b><div class="small muted">Cấp ${g.level}</div></div><span>›</span></a>`).join('');
+}
+function grammarTopic(id) {
+  const g = C.grammar.find((x) => x.id === id); if (!g) return go('/grammar');
+  ui({ title: g.title, back: true, tab: 'practice' });
+  const pool = C.groups.filter((x) => x.part === 5 && isPractice(x) && x.questions[0].skillTag === g.skillTag);
+  V().innerHTML = `<div class="md">${md(g.contentMd)}</div>${pool.length ? `<button class="btn primary block" id="ex">Làm ${Math.min(10, pool.length)} câu luyện tập</button>` : ''}`;
+  document.getElementById('ex')?.addEventListener('click', () => startAttempt({ kind: 'PRACTICE', title: g.title, mode: 'practice', groupIds: shuffle(pool).slice(0, 10).map((x) => x.id) }));
+}
+
+// ------------------------------------------------------------ stats
+function stats() {
+  ui({ title: 'Thống kê', back: true, tab: 'more' });
+  const est = currentEstimate(); const parts = partAccuracy().sort((a, b) => a.part - b.part);
+  const skills = {}; const traps = {};
+  for (const a of S.attempts) for (const [qid, x] of Object.entries(a.answers)) { const q = C.qById.get(qid); if (!q) continue;
+    for (const [map, tag] of [[skills, q.skillTag], [traps, q.trapTag]]) if (tag) { const s = map[tag] || (map[tag] = { tag, c: 0, t: 0 }); s.t++; if (x.correct) s.c++; } }
+  const weak = [...Object.values(skills).map((s) => ({ ...s, kind: 'skill' })), ...Object.values(traps).map((s) => ({ ...s, kind: 'trap' }))]
+    .filter((s) => s.t >= 6 && s.c / s.t < 0.8).sort((a, b) => a.c / a.t - b.c / b.t).slice(0, 5);
+  const days = Object.entries(S.days).sort().slice(-28);
+  let streak = 0; for (let d = Date.now(); S.days[todayKey(d)]?.q || S.days[todayKey(d)]?.ms; d -= DAY) streak++;
+  const hist = firstAttempts().filter((a) => a.score?.total);
+  V().innerHTML = `<div class="grid2"><div class="card center"><div class="small muted">Ước tính</div><div class="big">${est.total || '—'}</div></div>
+      <div class="card center"><div class="small muted">Chuỗi ngày học</div><div class="big">${streak}</div></div></div>
+    <h2>Điểm qua các bài thi</h2>${hist.length ? hist.map((a) => `<div class="list-item"><span class="grow">${esc(a.title)} <span class="small muted">${fmtDate(a.finishedAt)}</span></span><b>${a.score.total}</b></div>`).join('') : '<p class="muted">Chưa có bài thi tính điểm.</p>'}
+    <h2>Tỉ lệ đúng theo Part</h2>${parts.length ? parts.map((p) => `<div class="card"><div class="row"><span class="grow">Part ${p.part}</span><b>${Math.round(p.c * 100 / p.t)}%</b><span class="small muted">${p.t} câu</span></div><div class="bar"><i style="width:${p.c * 100 / p.t}%"></i></div></div>`).join('') : '<p class="muted">Chưa có dữ liệu.</p>'}
+    <h2>Điểm yếu</h2>${weak.length ? weak.map((w, i) => `<div class="card"><div class="row"><div class="grow"><b>${esc(SKILL_VI(w.tag))}</b><div class="small muted">${w.kind === 'trap' ? 'Bẫy' : 'Kỹ năng'} · ${Math.round(w.c * 100 / w.t)}% đúng (${w.t} câu)</div></div><button class="btn sm" data-w="${i}">Luyện</button></div></div>`).join('') : '<p class="muted">Cần ít nhất 6 câu mỗi dạng để xác định điểm yếu.</p>'}
+    <h2>28 ngày gần nhất</h2>${days.length ? days.map(([d, x]) => `<div class="list-item small"><span class="grow">${d}</span><span>${x.q} câu · ${Math.round(x.ms / 60000)} phút</span></div>`).join('') : '<p class="muted">Chưa có.</p>'}`;
+  V().querySelectorAll('[data-w]').forEach((b) => b.onclick = () => {
+    const w = weak[+b.dataset.w]; const field = w.kind === 'trap' ? 'trapTag' : 'skillTag';
+    const seen = new Set(S.attempts.flatMap((a) => Object.keys(a.answers)));
+    const gs = shuffle(C.groups.filter((g) => isPractice(g) && g.questions.some((q) => q[field] === w.tag))).sort((a, b) => (a.questions.some((q) => seen.has(q.id)) ? 1 : 0) - (b.questions.some((q) => seen.has(q.id)) ? 1 : 0));
+    const pick = []; let n = 0; for (const g of gs) { if (n >= 12) break; pick.push(g.id); n += g.questions.length; }
+    startAttempt({ kind: 'PRACTICE', title: 'Luyện: ' + SKILL_VI(w.tag), mode: 'practice', groupIds: pick });
+  });
+}
+
+// ------------------------------------------------------------ more + settings
+function more() {
+  ui({ title: 'Thêm', tab: 'more' });
+  V().innerHTML = ['#/stats|Thống kê|Điểm, tỉ lệ đúng, điểm yếu', '#/roadmap|Lộ trình|Các unit theo mốc điểm', '#/grammar|Ngữ pháp|Bài giảng + bài tập',
+    '#/sw/SPEAKING|Speaking|Ghi âm, tự chấm', '#/sw/WRITING|Writing|Viết, tự chấm', '#/mistakes|Sổ tay câu sai|Ôn giãn cách', '#/settings|Cài đặt|Giọng đọc, sao lưu']
+    .map((s) => { const [h, t, d] = s.split('|'); return `<a class="card link" href="${h}"><b>${t}</b><div class="small muted">${d}</div></a>`; }).join('') +
+    `<p class="small muted center">Nội dung v${C.version} · dữ liệu lưu trong trình duyệt</p>`;
+}
+function roadmap() {
+  ui({ title: 'Lộ trình', back: true, tab: 'more' });
+  V().innerHTML = C.roadmap.map((u) => `<div class="card"><span class="tag">Cấp ${u.level}</span> <b>${esc(u.title)}</b><p class="small muted">${esc(u.description || '')}</p>
+    <div class="chips">${(u.grammarTopicIds || []).map((g) => `<a class="chip" href="#/grammar/${g}">${esc(C.grammar.find((x) => x.id === g)?.title || g)}</a>`).join('')}
+    ${(u.practice || []).map((p) => `<a class="chip" href="#/practice/${p.part}">Part ${p.part}</a>`).join('')}</div></div>`).join('');
+}
+function settings() {
+  ui({ title: 'Cài đặt', back: true, tab: 'more' });
+  const s = S.settings;
+  V().innerHTML = `<h2>Giọng đọc</h2><div class="chips">${['US', 'UK', 'AU', 'CA'].map((a) => `<button class="chip ${s.accent === a ? 'on' : ''}" data-a="${a}">${a}</button>`).join('')}</div>
+    <div class="chips">${[0.75, 0.9, 1, 1.1, 1.25].map((r) => `<button class="chip ${s.rate == r ? 'on' : ''}" data-r="${r}">${r}×</button>`).join('')}</div>
+    <button class="btn block" id="test">Nghe thử</button>
+    <h2>Từ mới mỗi ngày</h2><div class="chips">${[5, 10, 15, 20, 30].map((n) => `<button class="chip ${s.newPerDay === n ? 'on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
+    <h2>Mục tiêu</h2><div class="chips">${[450, 550, 650, 750, 850, 900].map((t) => `<button class="chip ${S.profile?.target === t ? 'on' : ''}" data-t="${t}">${t}</button>`).join('')}</div>
+    <input type="date" id="exam" value="${S.profile?.examDate || ''}">
+    <h2>Sao lưu</h2><button class="btn block" id="export">Sao lưu ra file</button><label class="btn block">Khôi phục từ file<input type="file" id="import" accept=".json,application/json" hidden></label>
+    <p class="small muted">Dữ liệu nằm trong trình duyệt. Safari có thể xóa dữ liệu của trang web lâu không mở; hãy sao lưu định kỳ.</p>
+    <h2>Khác</h2><button class="btn block" id="reset" style="color:var(--bad);border-color:var(--bad)">Xóa toàn bộ tiến độ</button>`;
+  const re = () => { save(); settings(); };
+  V().querySelectorAll('[data-a]').forEach((b) => b.onclick = () => { s.accent = b.dataset.a; re(); });
+  V().querySelectorAll('[data-r]').forEach((b) => b.onclick = () => { s.rate = +b.dataset.r; re(); });
+  V().querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { s.newPerDay = +b.dataset.n; re(); });
+  V().querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { S.profile.target = +b.dataset.t; re(); });
+  document.getElementById('exam').onchange = (e) => { S.profile.examDate = e.target.value || null; save(); };
+  document.getElementById('test').onclick = () => speak([{ text: 'Welcome to your TOEIC practice. The meeting has been moved to Thursday afternoon.' }]);
+  document.getElementById('export').onclick = async () => {
+    const blob = new Blob([JSON.stringify({ app: 'learn-toeic-web', at: Date.now(), data: S })], { type: 'application/json' });
+    const name = `toeic-backup-${todayKey()}.json`; const file = new File([blob], name, { type: 'application/json' });
+    if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch { /* fall back to download */ } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  };
+  document.getElementById('import').onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try { const j = JSON.parse(await f.text()); if (j.app !== 'learn-toeic-web' || !j.data) throw new Error('Không phải file sao lưu của app');
+      if (!confirm('Thay toàn bộ tiến độ hiện tại bằng file này?')) return; replaceStore(j.data); alert('Đã khôi phục.'); go('/'); }
+    catch (err) { alert('File không hợp lệ: ' + err.message); }
+  };
+  document.getElementById('reset').onclick = () => { if (confirm('Xóa toàn bộ tiến độ? Không thể hoàn tác.') && confirm('Chắc chắn?')) { resetStore(); go('/'); } };
+}
+
+// ------------------------------------------------------------ router
+const routes = [
+  [/^\/$/, home], [/^\/practice$/, practiceHub], [/^\/practice\/(\d)$/, (p) => practiceSetup(+p)], [/^\/mistakes$/, mistakes],
+  [/^\/tests$/, tests], [/^\/session\/(\w+)$/, renderSession], [/^\/result\/(\w+)$/, renderResult], [/^\/review\/(\w+)$/, (id) => renderReview(id)],
+  [/^\/review\/(\w+)\/wrong$/, (id) => renderReview(id, true)], [/^\/vocab$/, vocabHub], [/^\/vocab\/study$/, study], [/^\/vocab\/topic\/(\w+)$/, vocabTopic],
+  [/^\/word\/([\w-]+)$/, wordDetail], [/^\/grammar$/, grammar], [/^\/grammar\/(\w+)$/, grammarTopic], [/^\/stats$/, stats], [/^\/more$/, more],
+  [/^\/roadmap$/, roadmap], [/^\/settings$/, settings], [/^\/sw\/(SPEAKING|WRITING)$/, renderSwHub], [/^\/sw\/task\/([\w-]+)$/, renderSwTask],
+];
+function route() {
+  stopSpeech();
+  const path = location.hash.replace(/^#/, '') || '/';
+  if (!S.profile && path !== '/') return go('/', true);
+  for (const [re, fn] of routes) { const m = path.match(re); if (m) { fn(...m.slice(1)); return; } }
+  go('/', true);
+}
+
+(async () => {
+  loadStore();
+  try { await loadContent(); } catch (e) { V().innerHTML = `<p class="bad pad center">Không tải được nội dung (${esc(e.message)}). Kiểm tra kết nối rồi mở lại.</p>`; return; }
+  window.addEventListener('hashchange', route);
+  route();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+export { uid };
