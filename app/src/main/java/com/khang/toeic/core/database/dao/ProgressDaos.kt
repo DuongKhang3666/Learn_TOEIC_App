@@ -162,6 +162,12 @@ interface MistakeDao {
 
     @Query("SELECT questionId FROM mistake WHERE status = 'OPEN' ORDER BY lastWrongAt DESC")
     suspend fun getOpenIds(): List<String>
+
+    @Query("SELECT questionId FROM mistake WHERE status = 'OPEN' AND nextReviewAt <= :now ORDER BY nextReviewAt, lastWrongAt DESC")
+    suspend fun getDueIds(now: Long): List<String>
+
+    @Query("SELECT COUNT(*) FROM mistake WHERE status = 'OPEN' AND nextReviewAt <= :now")
+    fun observeDueCount(now: Long): Flow<Int>
 }
 
 @Dao

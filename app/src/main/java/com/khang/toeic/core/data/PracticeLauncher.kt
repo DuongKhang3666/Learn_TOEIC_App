@@ -42,9 +42,14 @@ class PracticeLauncher @Inject constructor(
         return attempts.start(null, kind, SessionMode.PRACTICE, groups, partFilter = part)
     }
 
-    /** Re-do open mistakes (all Parts, or one), listening first, at most [MAX_REDO] questions. */
+    /**
+     * Re-do mistakes (all Parts, or one), listening first, at most [MAX_REDO] questions: those due
+     * for review, or every open one when none is due.
+     */
     suspend fun startMistakes(part: Int? = null): Long? {
-        val groups = questions.getGroupsForQuestions(mistakes.getOpenIds())
+        val due = mistakes.getDueIds()
+        val ids = if (due.isNotEmpty()) due else mistakes.getOpenIds()
+        val groups = questions.getGroupsForQuestions(ids)
             .filter { part == null || it.part == part }
             .sortedBy { it.part }
             .takeQuestions(MAX_REDO)

@@ -82,7 +82,7 @@ class HomeViewModel @Inject constructor(
         attempts.observeInProgress(),
         attempts.observeFinishedByKinds(DefaultLearningProgressRepository.SCORED_KINDS),
         tests.observeAllTests(),
-        mistakes.observeOpenCount(),
+        mistakes.observeDueCount(),
     ) { prefs, inProgress, scored, allTests, openMistakes ->
         HomeUiState(
             loading = false,

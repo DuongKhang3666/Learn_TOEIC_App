@@ -51,7 +51,7 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
  * Migration with a migration test (spec 7.1). Schemas are exported to app/schemas/.
  */
 @Database(
-    version = 5,
+    version = 6,
     exportSchema = true,
     autoMigrations = [
         // v2: attempt.mode, attempt.interrupted
@@ -62,6 +62,8 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
         AutoMigration(from = 3, to = 4),
         // v5: drop ai_usage (no AI features, spec 9)
         AutoMigration(from = 4, to = 5, spec = AppDatabase.DropAiUsage::class),
+        // v6: mistake.nextReviewAt (spaced review of mistakes)
+        AutoMigration(from = 5, to = 6),
     ],
     entities = [
         // Content

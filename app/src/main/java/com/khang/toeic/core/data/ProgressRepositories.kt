@@ -26,6 +26,7 @@ data class MistakeItem(
     val correctStreak: Int,
     val lastWrongAt: Long,
     val status: MistakeStatus,
+    val nextReviewAt: Long = 0,
 )
 
 /** Short text identifying a question: its stem, else the start of the audio script / scene. */
@@ -45,11 +46,18 @@ interface MistakeRepository {
 
     /** Open mistakes, most recent first. */
     suspend fun getOpenIds(): List<String>
+
+    /** Open mistakes due for review now, most overdue first. */
+    suspend fun getDueIds(): List<String>
+
+    /** Number of open mistakes due now (re-evaluated when the table changes). */
+    fun observeDueCount(): Flow<Int>
 }
 
 class DefaultMistakeRepository @Inject constructor(
     db: AppDatabase,
     private val questions: QuestionRepository,
+    private val clock: Clock,
 ) : MistakeRepository {
 
     private val dao = db.mistakeDao()
@@ -72,6 +80,7 @@ class DefaultMistakeRepository @Inject constructor(
                 correctStreak = m.correctStreak,
                 lastWrongAt = m.lastWrongAt,
                 status = m.status,
+                nextReviewAt = m.nextReviewAt,
             )
         }
     }
@@ -79,6 +88,10 @@ class DefaultMistakeRepository @Inject constructor(
     override fun observeOpenCount() = dao.observeOpenCount()
 
     override suspend fun getOpenIds() = dao.getOpenIds()
+
+    override suspend fun getDueIds() = dao.getDueIds(clock.millis())
+
+    override fun observeDueCount(): Flow<Int> = dao.observeDueCount(clock.millis())
 }
 
 data class QuestionBookmark(

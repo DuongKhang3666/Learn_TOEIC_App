@@ -179,6 +179,19 @@ private fun MistakeRow(item: MistakeItem, onClick: () -> Unit) {
                 } else if (item.correctStreak > 0) {
                     Text(stringResource(R.string.mistakes_streak, item.correctStreak), style = MaterialTheme.typography.labelMedium)
                 }
+                if (item.status == MistakeStatus.OPEN) {
+                    val now = System.currentTimeMillis()
+                    Text(
+                        if (item.nextReviewAt <= now) stringResource(R.string.mistakes_due_now)
+                        else stringResource(
+                            R.string.mistakes_next_review,
+                            java.time.Instant.ofEpochMilli(item.nextReviewAt).atZone(java.time.ZoneId.systemDefault())
+                                .toLocalDate().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM")),
+                        ),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
         }
     }

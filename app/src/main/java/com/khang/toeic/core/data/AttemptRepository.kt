@@ -218,7 +218,7 @@ class DefaultAttemptRepository @Inject constructor(
         )
     }
 
-    /** Spec 5.10: wrong → OPEN (again); right twice in a row on different days → FIXED. */
+    /** Spec 5.10 + spaced review: wrong → OPEN, due tomorrow; right on review days → 3 d, 7 d, then FIXED. */
     private suspend fun updateMistake(answer: AttemptAnswerEntity, now: Long, today: LocalDate) {
         val existing = mistakeDao.get(answer.questionId)
         if (!answer.isCorrect) {
@@ -228,19 +228,26 @@ class DefaultAttemptRepository @Inject constructor(
                     wrongCount = existing.wrongCount + 1,
                     correctStreak = 0,
                     status = MistakeStatus.OPEN,
-                ) ?: MistakeEntity(questionId = answer.questionId, firstWrongAt = now, lastWrongAt = now),
+                    nextReviewAt = MistakeSchedule.nextReviewAt(0, today, clock.zone),
+                ) ?: MistakeEntity(
+                    questionId = answer.questionId,
+                    firstWrongAt = now,
+                    lastWrongAt = now,
+                    nextReviewAt = MistakeSchedule.nextReviewAt(0, today, clock.zone),
+                ),
             )
             return
         }
         if (existing == null || existing.status == MistakeStatus.FIXED) return
         val lastCorrectDay = existing.lastCorrectAt?.let { today(it) }
-        if (lastCorrectDay == today) return
+        if (lastCorrectDay == today || now < existing.nextReviewAt) return // only due reviews count
         val streak = existing.correctStreak + 1
         mistakeDao.upsert(
             existing.copy(
                 correctStreak = streak,
                 lastCorrectAt = now,
-                status = if (streak >= FIXED_AFTER_STREAK) MistakeStatus.FIXED else MistakeStatus.OPEN,
+                status = if (streak >= MistakeSchedule.FIXED_AFTER_STREAK) MistakeStatus.FIXED else MistakeStatus.OPEN,
+                nextReviewAt = MistakeSchedule.nextReviewAt(streak, today, clock.zone),
             ),
         )
     }
@@ -252,7 +259,6 @@ class DefaultAttemptRepository @Inject constructor(
     private fun today(millis: Long): LocalDate = Instant.ofEpochMilli(millis).atZone(clock.zone).toLocalDate()
 
     private companion object {
-        const val FIXED_AFTER_STREAK = 2
         const val XP_PER_CORRECT = 1
         const val XP_PER_SESSION = 5
     }

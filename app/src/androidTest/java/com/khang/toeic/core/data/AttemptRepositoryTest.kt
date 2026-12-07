@@ -120,7 +120,7 @@ class AttemptRepositoryTest {
     }
 
     @Test
-    fun mistakeIsFixedAfterTwoCorrectAnswersOnDifferentDays() = runTest {
+    fun mistakeIsFixedAfterThreeCorrectReviewsOnDueDays() = runTest {
         val q = groups.first().questions.first()
         val wrong = (q.answer + 1) % q.options.size
 
@@ -132,12 +132,26 @@ class AttemptRepositoryTest {
 
         answerOnce(wrong)
         assertEquals(MistakeStatus.OPEN, db.mistakeDao().get(q.id)!!.status)
+        assertEquals(0, db.mistakeDao().getDueIds(clock.millis()).size) // due tomorrow
 
+        answerOnce(q.answer) // not due yet: does not count
+        assertEquals(0, db.mistakeDao().get(q.id)!!.correctStreak)
+
+        clock.now = clock.now.plus(Duration.ofDays(1))
+        assertEquals(listOf(q.id), db.mistakeDao().getDueIds(clock.millis()))
         answerOnce(q.answer)
         answerOnce(q.answer) // same day: does not count twice
         assertEquals(1, db.mistakeDao().get(q.id)!!.correctStreak)
 
+        clock.now = clock.now.plus(Duration.ofDays(2))
+        answerOnce(q.answer) // 2 days later but interval is 3: not counted
+        assertEquals(1, db.mistakeDao().get(q.id)!!.correctStreak)
+
         clock.now = clock.now.plus(Duration.ofDays(1))
+        answerOnce(q.answer)
+        assertEquals(2, db.mistakeDao().get(q.id)!!.correctStreak)
+
+        clock.now = clock.now.plus(Duration.ofDays(7))
         answerOnce(q.answer)
         val fixed = db.mistakeDao().get(q.id)
         assertNotNull(fixed)
@@ -173,7 +187,7 @@ class AttemptRepositoryTest {
         assertEquals(30_000, stat.studyMs)
         assertEquals(1, db.mistakeDao().get(q1.id)!!.wrongCount)
 
-        val mistakes = DefaultMistakeRepository(db, questions)
+        val mistakes = DefaultMistakeRepository(db, questions, clock)
         val listed = mistakes.observeMistakes(includeFixed = false).first()
         assertEquals(listOf(q1.id), listed.map { it.questionId })
         assertTrue(listed.single().preview.isNotBlank())

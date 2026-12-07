@@ -73,7 +73,7 @@ class StudyPlanRepositoryTest {
         attempts = DefaultAttemptRepository(db, clock)
         roadmap = DefaultRoadmapRepository(db.roadmapDao())
         val tests = DefaultTestRepository(db.testDao())
-        val mistakes = DefaultMistakeRepository(db, questions)
+        val mistakes = DefaultMistakeRepository(db, questions, clock)
         progress = DefaultLearningProgressRepository(db, attempts, roadmap, prefs, clock)
         plan = DefaultStudyPlanRepository(db, prefs, progress, roadmap, tests, attempts, mistakes, DefaultVocabStudyRepository(db, clock), clock)
         launcher = PracticeLauncher(

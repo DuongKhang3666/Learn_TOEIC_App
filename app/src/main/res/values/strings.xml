@@ -276,8 +276,10 @@
     <string name="lookup_added">Đã có trong sổ từ</string>
     <string name="session_key_vocab">Từ khóa: %1$s</string>
     <string name="lookup_tap_hint">Chạm vào một từ để tra nghĩa.</string>
-    <string name="home_mistakes_title">Làm lại câu sai</string>
-    <string name="home_mistakes_body">%1$d câu đang chờ bạn sửa.</string>
+    <string name="home_mistakes_title">Ôn câu sai đến hạn</string>
+    <string name="home_mistakes_body">%1$d câu sai đến hạn ôn hôm nay (lịch ôn 1 → 3 → 7 ngày).</string>
+    <string name="mistakes_next_review">Ôn lại: %1$s</string>
+    <string name="mistakes_due_now">Đến hạn ôn</string>
 
     <!-- Skill tags -->
     <string name="skill_grammar_connector">Ngữ pháp: từ nối</string>

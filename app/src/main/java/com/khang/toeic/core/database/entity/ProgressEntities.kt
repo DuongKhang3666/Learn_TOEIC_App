@@ -80,6 +80,8 @@ data class MistakeEntity(
     val correctStreak: Int = 0,
     val lastCorrectAt: Long? = null,
     val status: MistakeStatus = MistakeStatus.OPEN,
+    /** When the question is due for its next review (spaced re-test); 0 = due now. */
+    @ColumnInfo(defaultValue = "0") val nextReviewAt: Long = 0,
 )
 
 @Entity(
