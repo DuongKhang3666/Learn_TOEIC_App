@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn TOEIC — app Android tự học TOEIC 4 kỹ năng</title>
+<meta name="description" content="Ứng dụng Android offline, không AI, không quảng cáo để tự học TOEIC Listening, Reading, Speaking, Writing.">
+<style>
+  :root { --bg:#f7f8fc; --fg:#1b1d26; --muted:#5b6070; --card:#fff; --line:#e3e6ef; --brand:#1a4f9f; --accent:#ffd9c4; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12141b; --fg:#e8eaf2; --muted:#a2a8b8; --card:#1b1e28; --line:#2b2f3c; --brand:#8fb4ff; --accent:#5a3a2a; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  header { padding:72px 0 48px; }
+  h1 { font-size:clamp(2rem,5vw,3.2rem); line-height:1.15; margin:0 0 16px; letter-spacing:-.02em; }
+  h1 span { color:var(--brand); }
+  .lead { font-size:1.15rem; color:var(--muted); max-width:640px; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 28px; }
+  .tag { background:var(--accent); padding:4px 12px; border-radius:999px; font-size:.85rem; font-weight:600; }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:12px 22px; border-radius:999px; font-weight:600; text-decoration:none; border:1px solid var(--brand); color:var(--brand); }
+  .btn.primary { background:var(--brand); color:var(--bg); }
+  h2 { font-size:1.6rem; margin:56px 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; }
+  .card h3 { margin:0 0 8px; font-size:1.1rem; }
+  .card ul { margin:0; padding-left:18px; color:var(--muted); }
+  .card li { margin:4px 0; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; text-align:center; }
+  .stat b { display:block; font-size:1.8rem; color:var(--brand); }
+  .stat small { color:var(--muted); }
+  ol li { margin:6px 0; }
+  footer { margin:64px 0 32px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:20px; }
+  a { color:var(--brand); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Tự học <span>TOEIC 4 kỹ năng</span><br>ngay trên điện thoại Android</h1>
+    <p class="lead">Placement test, luyện Part 1–7, 10 đề full, flashcard SRS, ngữ pháp, nghe chép, shadowing,
+      Speaking &amp; Writing, lộ trình và kế hoạch học hằng ngày — tất cả chạy offline.</p>
+    <div class="tags">
+      <span class="tag">Offline</span><span class="tag">Không AI</span><span class="tag">Không quảng cáo</span>
+      <span class="tag">Không tài khoản</span><span class="tag">Android 8.0+</span>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/DuongKhang3666/Learn_TOEIC_App/releases/latest">📥 Tải APK</a>
+      <a class="btn" href="https://github.com/DuongKhang3666/Learn_TOEIC_App">Mã nguồn trên GitHub</a>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>2.330</b><small>nhóm câu luyện Part 1–7</small></div>
+    <div class="stat"><b>10</b><small>đề full 200 câu</small></div>
+    <div class="stat"><b>≈2.000</b><small>từ vựng, 15 chủ đề</small></div>
+    <div class="stat"><b>30</b><small>chủ đề ngữ pháp</small></div>
+    <div class="stat"><b>20 + 20</b><small>bộ Speaking / Writing</small></div>
+  </div>
+
+  <h2>Chức năng</h2>
+  <div class="grid">
+    <div class="card"><h3>🎯 Lộ trình cá nhân</h3><ul>
+      <li>Placement test 6 đề × 50 câu</li><li>22 unit theo mốc điểm</li>
+      <li>Kế hoạch mỗi ngày tự sinh, tự tick, dồn bù khi bỏ lỡ</li><li>2 tuần cuối: đề full + ôn lỗi</li></ul></div>
+    <div class="card"><h3>🎧 Listening &amp; Reading</h3><ul>
+      <li>Luyện theo Part, chế độ luyện tập / thi</li><li>Giọng US/UK/AU/CA, chỉnh tốc độ</li>
+      <li>Transcript ẩn đến khi trả lời, nghe lại từng câu</li><li>Ảnh thật Part 1, tra từ chạm-là-hiện</li></ul></div>
+    <div class="card"><h3>📝 Thi thử</h3><ul>
+      <li>10 đề full + 10 Listening + 10 Reading</li><li>Quy đổi điểm, hiệu chỉnh theo điểm thật</li>
+      <li>Tự lưu bài làm dở</li><li>Xem lại đáp án, giải thích tiếng Việt</li></ul></div>
+    <div class="card"><h3>🔁 Ôn lỗi giãn cách</h3><ul>
+      <li>Câu sai đến hạn sau 1 → 3 → 7 ngày</li><li>Đúng 3 lần đến hạn mới coi là đã sửa</li>
+      <li>Bookmark và ghi chú cho từng câu</li></ul></div>
+    <div class="card"><h3>📚 Từ vựng &amp; ngữ pháp</h3><ul>
+      <li>Flashcard SRS (SM-2)</li><li>Ví dụ lấy từ chính câu hỏi trong app</li>
+      <li>30 bài ngữ pháp + bài tập Part 5</li></ul></div>
+    <div class="card"><h3>🗣️ Speaking &amp; Writing</h3><ul>
+      <li>Đếm giờ, ghi âm, transcript</li><li>Nhận xét tự động theo luật: tốc độ, từ đệm, chính tả, từ nối</li>
+      <li>Tự chấm theo rubric, quy đổi 0–200</li></ul></div>
+    <div class="card"><h3>🎙️ Nghe chuyên sâu</h3><ul>
+      <li>Dictation tô màu từng từ</li><li>Shadowing karaoke, lặp A–B, ghi âm so sánh</li></ul></div>
+    <div class="card"><h3>📈 Thống kê</h3><ul>
+      <li>Điểm ước tính, xu hướng, dự báo</li><li>Điểm yếu theo kỹ năng/bẫy + nút "Luyện"</li>
+      <li>Tốc độ đọc Part 5/6/7, heatmap, chuỗi ngày</li></ul></div>
+  </div>
+
+  <h2>Cài đặt</h2>
+  <ol>
+    <li>Tải <code>app-release.apk</code> ở trang <a href="https://github.com/DuongKhang3666/Learn_TOEIC_App/releases/latest">Releases</a>.</li>
+    <li>Mở file trên điện thoại, cho phép “Cài ứng dụng không rõ nguồn gốc”.</li>
+    <li>Mở app, nhập mục tiêu, làm placement test và bắt đầu học.</li>
+  </ol>
+
+  <footer>
+    Nội dung học tự soạn, không sao chép đề/sách có bản quyền. “TOEIC” là nhãn hiệu của ETS; dự án không liên quan đến ETS.
+    Ảnh Part 1: CC0 từ Wikimedia Commons.
+  </footer>
+</div>
+</body>
+</html>

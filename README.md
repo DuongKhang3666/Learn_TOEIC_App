@@ -1,99 +1,185 @@
-# TOEIC — personal Android app
+# Learn TOEIC — ứng dụng Android tự học TOEIC 4 kỹ năng
 
-Personal Android app for learning all four TOEIC skills: placement test, Part 1–7 practice, full
-tests, flashcards (SRS), grammar, dictation/shadowing, Speaking/Writing with self-scoring, roadmap,
-stats, backup. Single user, offline, not published. No AI and no paid services.
+Ứng dụng Android cá nhân để tự học **TOEIC Listening & Reading** và **Speaking & Writing**.
+Chạy hoàn toàn **offline**, **không AI**, **không quảng cáo**, **không tài khoản**, không dịch vụ trả phí.
+Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho app; không chứa nội dung có bản quyền của ETS.
 
-The full design and progress log is in [TOEIC_APP_SPEC.md](TOEIC_APP_SPEC.md).
+- 📥 **Tải APK:** [Releases](https://github.com/DuongKhang3666/Learn_TOEIC_App/releases/latest)
+- 🌐 **Trang giới thiệu:** <https://duongkhang3666.github.io/Learn_TOEIC_App/>
+- 📘 **Thiết kế chi tiết và nhật ký tiến độ:** [TOEIC_APP_SPEC.md](TOEIC_APP_SPEC.md)
 
-## Requirements
+| | |
+|---|---|
+| Phiên bản | 1.0.0 |
+| Android | 8.0 trở lên (minSdk 26, targetSdk 37) |
+| Dung lượng APK | ≈ 4 MB, kèm toàn bộ nội dung chữ |
+| Ngôn ngữ giao diện | Tiếng Việt |
+| Dữ liệu | Chỉ lưu trên máy; sao lưu ra file JSON |
 
-- JDK 17+ on `PATH` (developed with Temurin 25; the Gradle wrapper downloads Gradle itself).
-- Android SDK with platform **37.1** and recent build-tools; set `ANDROID_HOME`
-  (Windows default: `%LOCALAPPDATA%\Android\Sdk`).
-- Phone or emulator with Android 8.0+ (minSdk 26).
-- Optional: Python 3.11+ to rebuild the bundled content (`tools/content-gen`).
+---
 
-## Build and test
+## Chức năng
 
-Run from the repo root (PowerShell or Git Bash):
+### Bắt đầu và lộ trình
+- **Onboarding:** nhập điểm mục tiêu (450 → 900+), ngày thi dự kiến và số phút học mỗi ngày.
+- **Placement test:** 6 đề × 50 câu (đề A–F), ước tính điểm L&R ban đầu. Khi làm lại, app chọn đề lâu chưa làm nhất.
+- **Lộ trình theo mốc điểm:** 22 unit phủ 30 chủ đề ngữ pháp, mỗi unit có bài kiểm tra cuối unit.
+- **Kế hoạch hằng ngày tự sinh:**
+  - Thời gian chia cho từ vựng, ngữ pháp, nghe, đọc và Speaking/Writing, nghiêng về Part yếu nhất.
+  - Nhiệm vụ tự đánh dấu là xong khi bạn học. Nếu bỏ lỡ vài ngày, phần còn thiếu được dồn bù.
+  - Hai tuần cuối trước ngày thi: đề full mỗi 3 ngày và ôn lỗi mỗi ngày.
+- **Nhắc học** bằng thông báo theo giờ bạn chọn.
+
+### Luyện Listening & Reading (Part 1–7)
+- **Luyện theo Part**, theo chủ đề hoặc độ khó.
+  - Chế độ luyện tập hiện đáp án và giải thích tiếng Việt ngay.
+  - Chế độ thi chỉ cho nghe một lần, không xem gì cho tới khi nộp bài.
+- **Audio:**
+  - Dùng TTS của máy, hoặc gói giọng đọc neural (Piper) tải về để nghe tự nhiên hơn.
+  - Có giọng Mỹ, Anh, Úc, Canada; chỉnh được tốc độ 0.75×–1.25×.
+- **Transcript Part 3/4:**
+  - Ẩn cho tới khi bạn trả lời xong cả nhóm câu, để bạn nghe trước rồi mới đọc.
+  - Câu đang phát được tô sáng; nút ▶ để **nghe lại riêng một câu thoại**.
+- **Part 1 có ảnh thật:** 170 ảnh CC0 từ Wikimedia Commons, tải riêng dưới dạng gói ảnh.
+- **Tra từ ngay trong câu hỏi:** chạm vào một từ để xem nghĩa, phiên âm, ví dụ và **thêm vào flashcard**. Chức năng này tắt ở chế độ thi.
+- **Luyện tính giờ** cho Part 5–7, theo nhịp 20 / 30 / 60 giây mỗi câu.
+- **Bookmark và ghi chú** cho từng câu.
+
+### Thi thử
+- **10 đề full** (200 câu, 120 phút), đúng bố cục đề thật: 6 / 25 / 39 / 30 / 30 / 16 / 54 câu cho Part 1–7.
+- **10 đề Listening** và **10 đề Reading** riêng (mỗi đề 100 câu).
+- **Mini test** để kiểm tra nhanh.
+- **Quy đổi điểm:** từ số câu đúng ra thang điểm 5–495 cho mỗi phần (bảng quy đổi xấp xỉ).
+- **Hiệu chỉnh theo điểm thật:** nhập điểm thi thật hoặc điểm sách ETS để app điều chỉnh cách quy đổi.
+- **Làm dở:**
+  - Bài đang làm được tự lưu; tiếp tục được sau khi thoát app.
+  - Khi có cuộc gọi đến, bài thi tạm dừng.
+- **Xem lại từng câu:** đáp án, giải thích, transcript, bản dịch.
+- **Làm lại đề:** app cảnh báo trước. Lần làm lại không tính vào điểm ước tính, vì bạn đã biết đáp án.
+
+### Sổ tay lỗi sai (ôn giãn cách)
+- **Lưu tự động:** câu làm sai được đưa vào sổ ngay.
+- **Lịch ôn giãn cách:** câu sai đến hạn ôn sau **1 → 3 → 7 ngày**.
+  - Trả lời đúng chỉ được tính khi câu đã đến hạn và khác ngày với lần trước.
+  - Đúng 3 lần đến hạn thì câu được đánh dấu "đã sửa".
+- **Trang chủ** báo số câu đến hạn; nút "Ôn lỗi" lấy những câu đến hạn trước.
+
+### Từ vựng và ngữ pháp
+- **Kho từ:** khoảng 2.000 từ, 15 chủ đề. Mỗi từ có phiên âm US/UK, nghĩa tiếng Việt, định nghĩa, ví dụ, cụm từ đi kèm và họ từ.
+- **Ví dụ thật:** mỗi từ kèm các câu trong chính app có dùng từ đó (mục "Gặp trong câu hỏi của app").
+- **Flashcard SRS** theo thuật toán SM-2 (kiểu Anki).
+  - Bài học trộn nhiều dạng: thẻ lật, chọn nghĩa, điền từ, nghe rồi viết.
+- **Ngữ pháp:** 30 chủ đề, mỗi chủ đề có bài giảng và bài tập Part 5.
+
+### Luyện nghe chuyên sâu
+- **Dictation (nghe chép):** nghe từng câu rồi gõ lại; chỗ sai được tô màu theo từng từ, có gợi ý.
+- **Shadowing (nghe nhại):**
+  - Chữ chạy theo audio kiểu karaoke; lặp lại được một đoạn A–B.
+  - Ghi âm giọng bạn để nghe lại và so sánh.
+  - Chấm % khớp bằng nhận dạng giọng nói của máy.
+
+### Speaking & Writing (tự chấm, không AI)
+- **Kho đề:** 20 bộ Speaking (11 câu) và 20 bộ Writing (8 câu), theo đúng dạng câu và thời gian của đề thật.
+- **Speaking:**
+  - Đếm giờ chuẩn bị và trả lời, có tiếng bíp; ghi âm câu trả lời.
+  - Transcript tự động, đo số từ mỗi phút, đếm từ đệm, kiểm tra độ phủ từ khóa so với câu mẫu.
+- **Writing:**
+  - Kiểm tra chính tả bằng bộ kiểm tra của máy.
+  - Đếm số từ, độ dài câu, từ lặp, từ nối; kiểm tra lời chào/kết và đủ ý đề yêu cầu.
+- **Chấm điểm:** bạn tự chấm theo rubric, app quy đổi ra thang 0–200.
+- **Lịch sử:** xem điểm tăng/giảm so với lần trước; gửi bài làm cho giáo viên qua nút chia sẻ.
+
+### Thống kê
+- **Điểm và tiến độ:** điểm ước tính hiện tại kèm khoảng sai số, xu hướng điểm, dự báo tới ngày thi.
+- **Tỉ lệ đúng:** theo Part và theo từng kỹ năng.
+- **Điểm yếu:** liệt kê tối đa 5 kỹ năng hoặc kiểu bẫy làm sai nhiều nhất, mỗi mục có nút **"Luyện"** tạo bài tập đúng dạng đó.
+- **Tốc độ đọc:** số giây mỗi câu của Part 5/6/7 theo tuần, so với mục tiêu.
+- **Chuỗi ngày học** và heatmap thời gian học.
+
+### Cài đặt và tiện ích
+- **Giao diện:** sáng, tối hoặc theo hệ thống; chỉnh cỡ chữ.
+- **Audio:** chọn giọng và tốc độ đọc.
+- **Sao lưu và khôi phục:**
+  - Sao lưu thủ công ra một file JSON.
+  - Tự động sao lưu mỗi 7 ngày, giữ 4 bản gần nhất.
+- **Nhập gói `.zip`:** gói nội dung, gói giọng đọc, gói ảnh.
+- **Thống kê từng câu:** xuất ra file CSV.
+
+---
+
+## Nội dung có sẵn
+
+| Loại | Số lượng |
+|---|---|
+| Kho luyện tập | P1 120 · P2 500 · P3 200 · P4 150 · P5 1.000 · P6 100 · P7 260 đoạn |
+| Đề thi | 10 full · 10 Listening · 10 Reading · mini test · 6 placement |
+| Từ vựng | ≈ 2.000 từ / 15 chủ đề |
+| Ngữ pháp | 30 chủ đề |
+| Speaking / Writing | 20 + 20 bộ đề |
+
+Gói giọng đọc (≈ 140 MB) và gói ảnh Part 1 (≈ 45 MB) **không nằm trong APK**. Bạn tự tạo chúng bằng
+`tools/tts-gen` và `tools/photos`, rồi nhập vào app ở *Cài đặt → Gói nội dung*.
+
+## Công nghệ
+
+Kotlin · Jetpack Compose (Material 3) · Hilt · Room · DataStore · Navigation Compose (route type-safe) ·
+Media3 · Coil · Vico (biểu đồ). Kiến trúc MVVM: mỗi màn hình có một `XxxScreen` và một `XxxViewModel`,
+ViewModel đưa trạng thái ra giao diện qua `StateFlow`; repository là lớp duy nhất làm việc với DAO.
+
+---
+
+## Cài APK lên điện thoại
+
+1. Tải `app-release.apk` ở mục [Releases](https://github.com/DuongKhang3666/Learn_TOEIC_App/releases/latest).
+2. Mở file trên điện thoại và cho phép *Cài ứng dụng không rõ nguồn gốc*.
+3. APK được ký bằng khoá debug. Nếu đã cài một bản ký bằng khoá khác, hãy sao lưu trong app → gỡ bản cũ → cài bản mới → khôi phục.
+
+## Tự build
+
+Cần:
+- JDK 17 trở lên.
+- Android SDK có platform **37.1**, đã đặt biến `ANDROID_HOME`.
+- Python 3.11 trở lên, nếu muốn build lại nội dung.
 
 ```
 ./gradlew assembleDebug              # app/build/outputs/apk/debug/app-debug.apk
-./gradlew testDebugUnitTest          # unit tests (JVM)
-./gradlew connectedDebugAndroidTest  # instrumented + UI flow tests, needs a device/emulator
+./gradlew assembleRelease            # app/build/outputs/apk/release/app-release.apk (R8)
+./gradlew testDebugUnitTest          # unit test
+./gradlew connectedDebugAndroidTest  # instrumented test — XOÁ dữ liệu app, chỉ chạy trên emulator
 ./gradlew lintDebug
 ```
 
-Instrumented tests run through the Android Test Orchestrator, which clears app data before
-every test: **running them on your phone erases the app's progress there.** Use an emulator
-(`emulator -avd <name>`), or make a backup first.
+Khi thêm một enum làm tham số route điều hướng, phải gắn `@Keep` cho enum đó; nếu không, bản release sẽ crash lúc khởi động.
 
-## Release build
+## Cập nhật nội dung
 
-```
-./gradlew assembleRelease   # app/build/outputs/apk/release/app-release.apk (R8 minify + resource shrinking)
-./gradlew installRelease    # build and install on the connected phone
-```
-
-There is no personal keystore: this app is never published, so the release build is signed with
-the debug key Android Studio/Gradle creates on this computer (`~/.android/debug.keystore`).
-Debug and release builds therefore replace each other without uninstalling.
-
-The catch: updates only install over an app signed with the **same** key. On a new computer (or
-after deleting `~/.android`), make a backup in the app first, then uninstall and reinstall, then
-restore. Copying the old `debug.keystore` to the new computer avoids this.
-
-When you add an enum as an argument of a navigation route (`navigation/TopLevelDestination.kt`),
-annotate it with `@Keep` (`androidx.annotation.Keep`), or the release build crashes at start.
-
-## Install on the phone
-
-1. On the phone: Settings → About → tap *Build number* 7 times; then Developer options →
-   enable *USB debugging*. Connect by USB and accept the prompt.
-2. `adb devices` should list the phone.
-3. Install: `./gradlew installRelease` (or `adb install -r app/build/outputs/apk/release/app-release.apk`).
-
-Debug and release builds are signed with the same key, so either one can be installed over the other.
-
-## Updating the content
-
-All questions, vocabulary, grammar lessons, Speaking/Writing sets, tests and the roadmap are
-hand-written sources in `tools/content-gen/src`. See [tools/content-gen/README.md](tools/content-gen/README.md)
-for the formats.
+Toàn bộ nội dung là file nguồn viết tay trong `tools/content-gen/src`. Định dạng file được mô tả trong
+[tools/content-gen/README.md](tools/content-gen/README.md).
 
 ```
 cd tools/content-gen
-python build.py --check   # validate only
-python build.py           # validate and write app/src/main/assets/content (bumps the manifest version)
+python build.py --check   # chỉ kiểm tra
+python build.py           # kiểm tra và ghi vào app/src/main/assets/content
 ```
 
-Then rebuild and install the app. When the app starts and sees a newer content version, it
-re-imports the bundled content; your progress is kept.
+Lần mở app tiếp theo sẽ tự nạp nội dung mới; tiến độ học vẫn được giữ nguyên.
 
-Extra content can also be added without rebuilding: in the app, Settings → *Gói nội dung* →
-pick a `.zip` with `manifest.json`, JSON files in the same format as `assets/content`, and
-optional `images/` and `audio/` folders. The package is validated before anything is imported.
-
-## Backup and restore
-
-- **Manual:** Settings → *Sao lưu & khôi phục* → *Sao lưu ra file* writes one JSON file
-  (attempts, mistakes, flashcards, plan, stats, settings; not Speaking recordings) wherever you
-  choose, e.g. Downloads or Google Drive. *Khôi phục từ file* replaces all progress with that file.
-- **Automatic:** a backup is written every 7 days inside the app (the last 4 are kept;
-  *Tạo bản ngay* / *Khôi phục bản gần nhất*). These are deleted if the app is uninstalled, so
-  export a file before uninstalling or moving to a new phone.
-
-## Project layout
+## Cấu trúc thư mục
 
 ```
 app/src/main/java/com/khang/toeic/
-  core/       data (repositories), database (Room), datastore, content seeding/import, audio (TTS,
-              Media3), scoring, SRS, backup, notifications, design system
-  feature/    one package per screen group: onboarding, home, practice, test (session, result,
-              review), vocab, grammar, listening (dictation/shadowing), speakwrite, roadmap,
-              stats, settings, mistakes, bookmarks
-  navigation/ type-safe routes and the NavHost
-app/src/main/assets/content/  bundled content (generated by tools/content-gen)
-tools/content-gen/            content sources, validator and build script
+  core/       data, database (Room), datastore, content, audio, scoring, SRS, backup, design system
+  feature/    onboarding, home, practice, test, vocab, grammar, listening, speakwrite,
+              roadmap, stats, settings, mistakes, bookmarks, questiontools
+  navigation/ route type-safe + NavHost
+tools/content-gen/   nguồn nội dung, validator, script build
+tools/tts-gen/       sinh gói giọng đọc Piper
+tools/photos/        tìm ảnh CC0 + đóng gói ảnh Part 1
+docs/                trang giới thiệu (GitHub Pages)
 ```
+
+## Giấy phép và nguồn
+
+- **Nội dung học:** tự soạn, không sao chép đề hoặc sách có bản quyền. "TOEIC" là nhãn hiệu của ETS; app này không liên quan đến ETS.
+- **Ảnh Part 1:** CC0 từ Wikimedia Commons; nguồn và tác giả của từng ảnh ghi trong `tools/photos/photos.json`.
+- **Mục đích:** app dùng cho học tập cá nhân.
