@@ -115,7 +115,7 @@ object PlanGenerator {
             val vocab = part(dayMinutes, shares.getValue(Area.VOCAB))
             tasks += PlannedTask(date, PlanTaskType.VOCAB, TaskSpec(count = (vocab * CARDS_PER_MINUTE).coerceIn(10, 100)), vocab)
 
-            val test = testFor(d, level, finalWeeks, input)
+            val test = testFor(d, level, finalWeeks, daysLeft, input)
             if (test != null) {
                 tasks += PlannedTask(date, test.first, TaskSpec(testId = test.second), (dayMinutes - vocab).coerceAtLeast(1))
                 continue
@@ -131,7 +131,12 @@ object PlanGenerator {
             val extraArea = shares.getValue(Area.EXTRA)
             if (extraArea > 0) {
                 val m = part(dayMinutes, extraArea)
-                tasks += extraTask(date, d, m, input)
+                val extraTask = extraTask(date, d, m, input)
+                tasks += extraTask
+                // Last two weeks: the mistake notebook every day.
+                if (finalWeeks && input.openMistakes > 0 && extraTask.type != PlanTaskType.MISTAKES) {
+                    tasks += PlannedTask(date, PlanTaskType.MISTAKES, TaskSpec(count = minOf(input.openMistakes, 10)), 5)
+                }
             } else if (finalWeeks && input.openMistakes > 0) {
                 tasks += PlannedTask(date, PlanTaskType.MISTAKES, TaskSpec(count = minOf(input.openMistakes, 10)), 5)
             }
@@ -180,10 +185,11 @@ object PlanGenerator {
         return (1..4).filter { it != weakest }.flatMap { listOf(weakest, it) }
     }
 
-    private fun testFor(day: Int, level: Int, finalWeeks: Boolean, input: PlanInput): Pair<PlanTaskType, String>? {
+    private fun testFor(day: Int, level: Int, finalWeeks: Boolean, daysLeft: Long, input: PlanInput): Pair<PlanTaskType, String>? {
         val full = input.fullTestId
         if (full != null) {
-            val fullDay = if (finalWeeks) day % 7 == 3 else level >= 3 && day % 14 == 13
+            // Last two weeks: a full test every third day (not the day before the exam).
+            val fullDay = if (finalWeeks) day % 3 == 2 && daysLeft > 1 else level >= 3 && day % 14 == 13
             if (fullDay) return PlanTaskType.FULL_TEST to full
         }
         val mini = input.miniTestId

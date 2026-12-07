@@ -43,6 +43,16 @@ class PlanGeneratorTest {
     }
 
     @Test
+    fun lastTwoWeeksFavourFullTestsAndDailyMistakes() {
+        val plan = PlanGenerator.generate(input(exam = today.plusDays(10), mistakes = 30).copy(fullTestId = "full"))
+        val fulls = plan.tasks.filter { it.type == PlanTaskType.FULL_TEST }.map { it.date }
+        assertEquals(listOf(2L, 5L, 8L).map { today.plusDays(it) }, fulls)
+        val days = plan.tasks.map { it.date }.distinct()
+        val study = days.filter { it !in fulls && plan.tasks.none { t -> t.date == it && t.type == PlanTaskType.MINI_TEST } }
+        assertTrue(study.all { d -> plan.tasks.any { it.date == d && it.type == PlanTaskType.MISTAKES } })
+    }
+
+    @Test
     fun everyDayHasVocabAndWeeklyMiniTest() {
         val tasks = PlanGenerator.generate(input()).tasks
         assertEquals(28, tasks.count { it.type == PlanTaskType.VOCAB })
