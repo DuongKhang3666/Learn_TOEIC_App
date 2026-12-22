@@ -141,12 +141,12 @@ tr: Chào buổi sáng. Đây là phòng khám bác sĩ Morgan gọi cho ông Ja
 - To ask for payment
 - To introduce a new doctor
 = Thông báo kết quả xét nghiệm.
-? What does the speaker say about the results? | listening.detail |
-* They are normal.
-- They are delayed.
-- They need to be repeated.
-- They were lost.
-= "came back normal".
+? What does the speaker imply when saying, "there's no need for a follow-up visit"? | listening.implied_meaning | | d=4 | r=1
+* There is no health problem that needs further checking.
+- The doctor is not available.
+- The listener missed an appointment.
+- The test must be repeated.
+= Kết quả bình thường → không cần tái khám.
 ? What does the doctor recommend? | listening.suggestion |
 * Booking a yearly checkup
 - Taking more tests
@@ -193,12 +193,12 @@ tr: Chào ông Brown. Tôi là Kelly ở Bảo hiểm Allied. Hợp đồng bả
 - A bank
 - A repair shop
 = Allied Insurance.
-? Why does the listener qualify for a lower rate? | listening.reason |
-* He has had no accidents.
-- He bought a new car.
-- He paid early.
-- He moved to a new area.
-= Không có tai nạn.
+? Why does the speaker say, "because you haven't had any accidents"? | listening.implied_meaning | | d=4 | r=1
+* To explain why the listener can pay less
+- To remind the listener to drive carefully
+- To ask about a recent accident
+- To announce a new insurance product
+= Không có tai nạn → đủ điều kiện mức phí thấp hơn.
 ? What is the listener asked to do? | listening.request |
 * Call back to renew
 - Send a payment
@@ -251,12 +251,12 @@ tr: Xin chào, tôi là Nina ở Oakwood Realty. Tôi gọi về căn nhà trên
 - It was repaired.
 - A garden was added.
 = Giảm giá 10.000 đô.
-? Why does the speaker suggest acting soon? | listening.reason | d=4
-* Another buyer is interested.
-- The price will go up.
-- The owner is leaving.
-- The offer ends today.
-= Có người mua khác quan tâm.
+? What does the speaker imply when she says, "There's also another buyer interested"? | listening.implied_meaning | | d=5 | r=1
+* The listener should act quickly.
+- The price will go up again.
+- The house has already been sold.
+- The owner has changed his mind.
+= Có người mua khác → nên đưa ra đề nghị sớm.
 ~ make an offer, reduce
 
 @p4_f_011 p=4 d=4 t=hr
@@ -401,12 +401,12 @@ tr: Chào mừng đến hội thảo trực tuyến hôm nay về tiết kiệm 
 - Starting a business
 - Paying off debt
 = Tiết kiệm cho hưu trí.
-? What point does the speaker make? | listening.detail | d=5
-* Starting to save early is beneficial.
-- Saving in your forties is best.
-- Only large amounts matter.
-- Retirement plans are risky.
-= Tiết kiệm sớm dù ít cũng tăng nhiều.
+? Why does the speaker say, "even small amounts saved early can grow a lot over time"? | listening.implied_meaning | | d=4 | r=1
+* To encourage listeners to start saving now
+- To explain why she became a planner
+- To recommend waiting until one's forties
+- To describe a new bank account
+= Phản bác suy nghĩ chờ đến tuổi bốn mươi → khuyến khích tiết kiệm sớm.
 ? How can listeners ask questions? | listening.detail |
 * By using a chat box
 - By calling a number

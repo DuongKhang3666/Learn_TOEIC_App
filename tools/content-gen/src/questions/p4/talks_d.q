@@ -89,12 +89,12 @@ tr: Chào cả nhóm. Tôi muốn báo rằng tối nay phòng IT sẽ cập nh�
 - New computers will arrive.
 - The power will be turned off.
 = Cập nhật máy tính.
-? What are listeners asked not to do? | listening.request | d=4
-* Turn off their computers
-- Log out
-- Save their work
-- Leave early
-= "don't turn off your computer".
+? Why does the speaker say, "but don't turn off your computer"? | listening.implied_meaning | | d=4 | r=1
+* Because the update needs the computers to be on
+- Because the computers are new
+- Because the help desk is closed
+- Because some files will be deleted
+= Cập nhật diễn ra qua đêm → máy phải để bật.
 ? Who should listeners contact about problems? | listening.detail |
 * The help desk
 - Their manager
@@ -147,12 +147,12 @@ tr: Bạn đang định mua căn nhà đầu tiên? Hãy đến Ngân hàng Summ
 - How to invest in stocks
 - How to sell a house
 = "how mortgages work".
-? How can listeners register? | listening.detail |
-* Online
-- By phone
-- At the door
-- By mail
-= "register online".
+? What does the speaker imply when saying, "Space is limited"? | listening.implied_meaning | | d=4 | r=1
+* Listeners should register soon.
+- The workshop room is small and uncomfortable.
+- Only bank customers may attend.
+- The workshop will be held online.
+= Chỗ có hạn → nên đăng ký sớm.
 ~ mortgage, credit score
 
 @p4_d_007 p=4 d=4 t=manufacturing
@@ -193,12 +193,12 @@ tr: Xin chào, đây là Nhà thuốc Greenway gọi cho ông Henry Cole. Thuố
 - To confirm an appointment
 - To announce a sale
 = "Your prescription is ready".
-? What has changed at the pharmacy? | listening.detail |
-* Its closing time
-- Its location
-- Its phone number
-- Its prices
-= Đóng cửa lúc 7 giờ thay vì 9.
+? Why does the speaker say, "We now close at seven P.M. on weekdays instead of nine"? | listening.implied_meaning | | d=4 | r=1
+* To let the listener know he has less time to pick up his order
+- To announce longer opening hours
+- To apologize for a late prescription
+- To explain a new delivery fee
+= Nhà thuốc đóng cửa sớm hơn → khách cần đến lấy thuốc trước bảy giờ.
 ? What does the pharmacy offer? | listening.offer | d=4
 * Free delivery
 - A discount
@@ -245,12 +245,12 @@ tr: Bạn đang tìm nơi ở gần trung tâm thành phố? Parkside Lofts đan
 - A hotel
 - Office space
 = Căn hộ Parkside Lofts.
-? What is mentioned about the location? | listening.detail |
-* It is near a subway station.
-- It is beside a park.
-- It is near the airport.
-- It has a view of the river.
-= Năm phút đi bộ đến ga tàu điện.
+? Why does the speaker say, "we're just a five-minute walk from the subway station"? | listening.implied_meaning | | d=4 | r=1
+* To show that the location is convenient
+- To give directions to a rental office
+- To explain why rents are high
+- To announce a new subway station
+= Gần ga tàu điện ngầm → vị trí thuận tiện.
 ? How can listeners get a free month? | listening.detail | d=4
 * By signing a lease early
 - By paying a year in advance
@@ -372,12 +372,12 @@ tr: Chào buổi sáng và chào mừng đến tour đi bộ Phố Cổ. Tôi l�
 - At a café
 - At a hotel
 = "finish at the famous Clock Tower".
-? Why should listeners stay with the group? | listening.reason |
-* The streets are busy.
-- The tour is timed.
-- Some areas are closed.
-- The guide has their tickets.
-= "the streets get crowded".
+? Why does the speaker say, "the streets get crowded"? | listening.implied_meaning | | d=4 | r=1
+* To explain why listeners should stay with the group
+- To suggest taking a different route
+- To warn that the tour may be canceled
+- To recommend visiting at another time
+= "Please stay with the group, as the streets get crowded" → giải thích vì sao phải đi theo đoàn.
 ? What can listeners try during the break? | listening.detail |
 * A local pastry
 - A famous coffee
@@ -505,10 +505,10 @@ tr: Tin địa phương, hội đồng thành phố đã thông qua kế hoạch
 - Park visitors
 - The national government
 = Nhóm công ty công nghệ địa phương.
-? What concern do some residents have? | listening.problem | d=5
-* Online safety
-- The project cost
-- Noise during construction
-- Fewer trees in parks
-= Lo ngại an ninh mạng.
+? What does the speaker imply when saying, "Some residents, however, are concerned about online security"? | listening.implied_meaning | | d=5 | r=1
+* Not everyone supports the plan.
+- The project has been canceled.
+- The parks will close in the summer.
+- Technology companies will pay residents.
+= "However... concerned" → không phải ai cũng ủng hộ kế hoạch Wi-Fi miễn phí.
 ~ council, resident

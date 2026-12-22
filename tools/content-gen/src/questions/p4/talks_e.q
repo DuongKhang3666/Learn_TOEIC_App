@@ -14,12 +14,12 @@ tr: Chào Marcus. Jenny ở quầy lễ tân đây. Có một bưu kiện gửi 
 - In the listener's office
 - In the parking lot
 = "in the mailroom on the first floor".
-? What does the listener need to open the door? | listening.detail |
-* An employee badge
-- A key
-- A password
-- A receipt
-= "your employee badge".
+? Why does the speaker say, "It's quite large"? | listening.implied_meaning | | d=4 | r=1
+* To explain why the package was put in another room
+- To ask the listener to bring a cart
+- To complain about the delivery company
+- To describe what is inside the package
+= Gói hàng lớn → để ở phòng thư tầng một chứ không ở quầy lễ tân.
 ~ mailroom, badge
 
 @p4_e_002 p=4 d=3 t=retail
@@ -37,12 +37,12 @@ tr: Mùa xuân đã đến, và Garden World ăn mừng bằng đợt giảm gi�
 - Free delivery
 - A gift card
 = Mua một tặng một.
-? Who can receive an extra discount? | listening.detail | d=4
-* Club members
-- First-time customers
-- Seniors
-- Online shoppers
-= Thành viên Green Club.
+? Why does the speaker say, "The sale runs this weekend only"? | listening.implied_meaning | | d=4 | r=1
+* To encourage listeners to shop soon
+- To announce a change in store hours
+- To explain why prices are high
+- To invite listeners to join a club
+= Giảm giá chỉ cuối tuần này → khuyến khích đến mua ngay.
 ~ outdoor furniture, seed
 
 @p4_e_003 p=4 d=4 t=travel
@@ -77,12 +77,12 @@ tr: Chào buổi sáng mọi người. Tôi vui mừng thông báo công ty chú
 - A magazine interview
 - A change in hours
 = Được bình chọn nơi làm việc tốt nhất.
-? Who named the company? | listening.detail |
-* A magazine
-- A government agency
-- A customer group
-- A university
-= Tạp chí Business Weekly.
+? Why does the speaker say, "This is thanks to all of your hard work"? | listening.implied_meaning | | d=4 | r=1
+* To give credit to the employees
+- To ask employees to work longer hours
+- To explain a change in management
+- To introduce a magazine writer
+= Ghi nhận công sức nhân viên cho giải thưởng nơi làm việc tốt nhất.
 ? What will employees receive? | listening.detail | d=4
 * Time off
 - A bonus
@@ -123,12 +123,12 @@ tr: Xin chào, tôi là Tony ở Bella Pizza gọi cho chị Sarah. Chúng tôi 
 - At a farm
 - At a café
 = Bella Pizza.
-? What is the problem? | listening.problem |
-* An ingredient is unavailable.
-- The order was lost.
+? What does the speaker imply when he says, "we're out of the mushroom topping today"? | listening.implied_meaning | | d=4 | r=1
+* The order cannot be made exactly as requested.
+- The restaurant is closing early.
 - The delivery will be late.
-- The payment failed.
-= Hết nấm.
+- The listener's order was canceled.
+= Hết nấm → không làm đúng như đơn, nên hỏi khách đổi sang ớt chuông hoặc ô liu.
 ? What does the speaker ask the listener to do? | listening.request |
 * Call back soon
 - Choose a new restaurant
@@ -238,12 +238,12 @@ tr: Chào Daniel. Alice ở nhóm phần mềm đây. Chúng tôi phát hiện l
 - Passwords were stolen.
 - Payments are slow.
 = Bị tính tiền hai lần.
-? What has the software team done? | listening.detail | d=4
-* Stopped an update
-- Refunded all customers
-- Released a new app
-- Hired more staff
-= Tạm dừng bản cập nhật.
+? What does the speaker imply when she says, "We've stopped the update for now"? | listening.implied_meaning | | d=5 | r=1
+* No more customers should be affected by the problem.
+- The app will no longer be offered.
+- Customers will receive a refund today.
+- The software team has finished the fix.
+= Dừng bản cập nhật → không có thêm khách bị trừ tiền hai lần trong lúc sửa lỗi.
 ? What will the speaker send by noon? | listening.next_action | d=5
 * A list of accounts
 - A new version of the app
@@ -313,12 +313,12 @@ tr: Chào buổi chiều mọi người. Trong nỗ lực giảm sử dụng gi�
 - By e-mail
 - In the library
 = Mạng nội bộ.
-? What will happen on Thursday? | listening.next_action |
-* A demonstration
-- A printing sale
-- A staff meeting
-- An inspection
-= Buổi hướng dẫn.
+? Why does the speaker say, "Thanks for helping us go green"? | listening.implied_meaning | | d=4 | r=1
+* To thank listeners for supporting an environmental goal
+- To announce a new recycling bin
+- To ask listeners to print fewer reports
+- To introduce a member of the IT team
+= Ngừng in báo cáo để giảm giấy → cảm ơn nhân viên ủng hộ mục tiêu bảo vệ môi trường.
 ~ intranet, go green
 
 @p4_e_015 p=4 d=3 t=travel
@@ -376,12 +376,12 @@ tr: Chào buổi sáng. Tôi triệu tập cuộc họp này để cập nhật 
 - A hiring plan
 - A budget cut
 = Đàm phán với Delta Supplies.
-? What condition did Delta Supplies set? | listening.detail | d=4
-* A longer contract
-- Faster payment
-- A larger first order
-- Exclusive rights
-= Ký hợp đồng ba năm.
+? What does the speaker imply when saying, "but only if we sign a three-year contract instead of one year"? | listening.implied_meaning | | d=5 | r=1
+* The discount comes with a condition.
+- The supplier has refused to lower prices.
+- The company has already signed a contract.
+- Prices will rise after one year.
+= Giảm giá 6% kèm điều kiện ký hợp đồng ba năm.
 ? What are department heads asked to do? | listening.request | d=5
 * Estimate future needs
 - Contact the supplier
@@ -399,12 +399,12 @@ tr: Xin chào mọi người và chào mừng đến lễ khai trương Thư vi�
 - A fundraising dinner
 - A city meeting
 = Khai trương thư viện.
-? How was the building funded? | listening.detail | d=4
-* By local donations
-- By the government
-- By a bank loan
-- By a technology company
-= Đóng góp của cư dân.
+? Why does the speaker mention "more than five hundred local residents"? | listening.implied_meaning | | d=4 | r=1
+* To thank the community for its support
+- To describe the library's members
+- To explain why the library is crowded
+- To announce a new volunteer program
+= Tòa nhà xây được nhờ quyên góp của hơn 500 cư dân → cảm ơn cộng đồng.
 ? What will happen after the ribbon cutting? | listening.next_action |
 * A tour of the building
 - A book signing

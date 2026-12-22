@@ -60,12 +60,12 @@ tr: Chào buổi sáng mọi người. Trước khi bắt đầu, có một thô
 - Through the back door
 - Through the lobby
 = "enter through the parking garage".
-? What will security staff do? | listening.detail | d=4
-* Check identification
-- Collect keys
-- Give directions
-- Hand out passes
-= Kiểm tra thẻ nhân viên.
+? What does the speaker imply when saying, "Security will be at the door to check your ID badge"? | listening.implied_meaning | | d=4 | r=1
+* Employees should bring their badges.
+- The building will be closed to everyone.
+- New badges will be issued.
+- Visitors are not allowed this week.
+= Bảo vệ kiểm tra thẻ ở cửa → nhân viên đến cuối tuần phải mang thẻ.
 ~ maintenance, badge
 
 @p4_c_004 p=4 d=3 t=retail
@@ -77,12 +77,12 @@ tr: Bạn chán trả quá nhiều tiền cho cà phê? Hãy thử Bean Street, 
 - A grocery store
 - A bakery
 = Quán cà phê mới.
-? What does the speaker say about the coffee beans? | listening.detail |
-* They are roasted daily.
-- They come from one farm.
-- They are organic.
-- They are sold online.
-= "roasted fresh every morning".
+? Why does the speaker say, "our prices are lower than the big chains"? | listening.implied_meaning | | d=4 | r=1
+* To suggest that the café offers good value
+- To explain why the café is crowded
+- To announce a price increase
+- To compare different types of coffee beans
+= Giá rẻ hơn chuỗi lớn → quán có giá trị tốt.
 ? How can listeners get a free drink? | listening.detail | d=4
 * By bringing a friend
 - By using an app
@@ -129,12 +129,12 @@ tr: Xin chào, tôi là Leon ở Apex Freight gọi lại về lô hàng đi Chi
 - On Tuesday
 - On Friday
 = "Wednesday afternoon".
-? What does the speaker say the driver will need? | listening.detail | d=4
-* Help unloading
-- A signed invoice
-- A parking permit
-- Directions
-= Cần người dỡ thùng.
+? Why does the speaker say, "they're quite heavy"? | listening.implied_meaning | | d=4 | r=1
+* To explain why help will be needed with the boxes
+- To justify a higher shipping fee
+- To apologize for a late delivery
+- To suggest sending smaller boxes
+= Thùng hàng nặng → cần người dỡ hàng cùng tài xế.
 ~ on schedule, unload
 
 @p4_c_007 p=4 d=4 t=finance
@@ -192,12 +192,12 @@ tr: Chào mọi người. Như các bạn biết, Martin Lowe sẽ nghỉ hưu v
 - A hiring decision
 - A cafeteria menu
 = Martin nghỉ hưu.
-? What does the speaker say about Martin? | listening.detail | d=4
-* He began in a junior position.
-- He founded the company.
-- He worked abroad.
-- He is moving to another company.
-= Bắt đầu là trợ lý bán hàng.
+? Why does the speaker say, "Martin started as a sales assistant and went on to lead our entire sales division"? | listening.implied_meaning | | d=4 | r=1
+* To highlight Martin's career progress
+- To announce Martin's replacement
+- To explain why the lunch is in the cafeteria
+- To ask listeners to join the sales team
+= Từ trợ lý bán hàng lên lãnh đạo toàn bộ bộ phận → nêu bật sự thăng tiến của Martin.
 ? Why should listeners see Hannah? | listening.reason |
 * To contribute to a gift
 - To sign up for lunch
@@ -215,12 +215,12 @@ tr: Cảm ơn quý khách đã gọi đến bộ phận hỗ trợ TechPoint. T�
 - An airline
 - A hotel
 = "TechPoint customer support".
-? How long is the wait time? | listening.detail |
-* Twelve minutes
-- Two minutes
-- Twenty minutes
-- One hour
-= "twelve minutes".
+? Why does the speaker say, "you can do it faster on our Web site"? | listening.implied_meaning | | d=4 | r=1
+* To suggest an alternative to waiting on the phone
+- To announce a new Web site design
+- To explain why the wait time is long
+- To ask callers to create an account
+= Chờ mười hai phút → đặt lại mật khẩu trên website nhanh hơn.
 ? Why would a caller press two? | listening.reason | d=4
 * To get a return call
 - To reset a password
@@ -284,12 +284,12 @@ tr: Bạn đang nghe chương trình Business Today. Khách mời sáng nay là 
 - A store manager
 - A product designer
 = Nhà sáng lập Bloom Cosmetics.
-? What does the speaker say about Bloom Cosmetics? | listening.detail | d=4
-* It has grown quickly.
-- It sells only online.
-- It was sold recently.
-- It is opening its first store.
-= Từ cửa hàng online nhỏ thành 200 cửa hàng trong năm năm.
+? Why does the speaker say, "In just five years"? | listening.implied_meaning | | d=4 | r=1
+* To emphasize how quickly a company grew
+- To announce a company anniversary
+- To explain when a store will open
+- To describe the length of a program
+= Chỉ năm năm mà từ cửa hàng online thành hơn hai trăm cửa hàng → tăng trưởng rất nhanh.
 ? What will Rita talk about? | listening.detail |
 * Using customer feedback
 - Hiring staff
@@ -313,12 +313,12 @@ tr: Chào chị Park. Tôi là Joe ở chung cư Westview. Tôi gọi để báo
 - Next week
 - This weekend
 = "tomorrow between ten and two".
-? What does the speaker say listeners do not need to do? | listening.detail | d=4
-* Leave their homes
-- Call the office
-- Turn off the power
-- Open their windows
-= "no need to leave your apartment".
+? What does the speaker imply when he says, "There's no need to leave your apartment"? | listening.implied_meaning | | d=4 | r=1
+* The alarms are only a test.
+- The building is safe from fire.
+- Residents must stay home all day.
+- The repairs will be done inside the apartments.
+= Chỉ là kiểm tra chuông báo cháy, không phải sự cố thật.
 ~ fire alarm, inconvenience
 
 @p4_c_015 p=4 d=4 t=events
@@ -330,12 +330,12 @@ tr: Cảm ơn mọi người đã đến Lễ hội Sách Lakeside. Rất tiếc
 - Because of construction
 - Because more people registered
 = Do trời mưa.
-? What does the speaker say about seating? | listening.detail | d=4
-* It is limited.
-- It must be reserved.
-- It costs extra.
-- It is outdoors.
-= Chỉ 100 chỗ, ai đến trước ngồi trước.
+? What does the speaker imply when saying, "The hall seats only one hundred people"? | listening.implied_meaning | | d=4 | r=1
+* Listeners should go to the hall early.
+- The reading has been canceled.
+- Tickets are required for the reading.
+- The author prefers small audiences.
+= Chỉ một trăm chỗ, ai đến trước ngồi trước → nên đến sớm.
 ? What will happen after the reading? | listening.next_action |
 * A book signing
 - A lunch
@@ -353,12 +353,12 @@ tr: Xin quý khách chú ý. Cửa hàng sẽ đóng cửa sau 15 phút nữa. V
 - To find a lost child
 - To introduce a new product
 = Cửa hàng sắp đóng cửa.
-? What does the speaker say about the self-checkout machines? | listening.detail |
-* They are closed.
-- They are out of order.
-- They are new.
-- They accept cash only.
-= "already closed for the night".
+? What does the speaker imply when saying, "The self-checkout machines are already closed for the night"? | listening.implied_meaning | | d=4 | r=1
+* Customers must pay at the staffed registers.
+- The store is having technical problems.
+- The store will reopen later tonight.
+- Customers can pay online instead.
+= Máy tự thanh toán đã đóng → phải thanh toán ở quầy phía trước.
 ? When will the store reopen? | listening.detail |
 * At eight A.M.
 - At seven A.M.
@@ -376,12 +376,12 @@ tr: Chào ông Grant. Tôi là Ellen Shaw ở Dịch vụ Pháp lý Shaw. Tôi �
 - A real estate agent
 - An accountant
 = Dịch vụ pháp lý, xem thỏa thuận.
-? What concern does the speaker mention? | listening.problem | d=5
-* A partner could sell a share freely.
-- The agreement is too long.
-- A signature is missing.
-- The price is too high.
-= Mục bảy cho phép bán phần vốn không cần đồng ý.
+? Why does the speaker say, "I strongly suggest changing that"? | listening.implied_meaning | | d=5 | r=1
+* She believes a section of the agreement is risky for the listener.
+- She thinks the whole agreement is poorly written.
+- She wants the listener to find a new partner.
+- She is asking for a higher fee.
+= Điều khoản 7 cho phép đối tác bán phần vốn mà không cần đồng ý → rủi ro cho khách.
 ? What does the speaker offer to do? | listening.offer |
 * Meet tomorrow morning
 - Rewrite the whole agreement
@@ -428,12 +428,12 @@ tr: Chào Kenji. Laura đây. Tôi đang kẹt xe trên đường cao tốc, và
 - Print slides
 - Pick her up
 = "Could you start without me?"
-? Where can the listener find the slides? | listening.location | d=4
-* In a shared folder
-- In an e-mail
-- On her desk
-- On a USB drive
-= "in the shared folder".
+? What does the speaker imply when she says, "I should be there by ten thirty"? | listening.implied_meaning | | d=4 | r=1
+* She will miss only part of the meeting.
+- The meeting has been moved to ten thirty.
+- She has finished the presentation slides.
+- She wants the meeting to be shorter.
+= Họp lúc 10 giờ, cô đến lúc 10:30 → chỉ lỡ phần đầu.
 ~ stuck in traffic, shared folder
 
 @p4_c_020 p=4 d=4 t=technology

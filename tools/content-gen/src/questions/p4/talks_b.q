@@ -8,12 +8,12 @@ tr: Chào buổi sáng cả nhóm. Tôi có tin vui. Đề xuất thiết kế l
 - A change in management
 - A Web site problem
 = "Our proposal… was accepted… the biggest contract we've won this year".
-? What will the company do because of the project? | listening.detail | 
-* Hire temporary staff
-- Move to a larger office
-- Buy new software
-- Extend working hours
-= "we're going to hire two temporary designers".
+? Why does the speaker say, "It's the biggest contract we've won this year"? | listening.implied_meaning | | d=4 | r=1
+* To emphasize the importance of a project
+- To explain why the project will start late
+- To ask for help writing a proposal
+- To compare the company with competitors
+= Nhấn mạnh tầm quan trọng của dự án website thư viện.
 ? What are listeners asked to do? | listening.request | 
 * Recommend possible candidates
 - Submit design ideas
@@ -31,12 +31,12 @@ tr: Chào buổi tối và chào mừng đến với bài giảng tối nay tạ
 - To announce a schedule change
 - To thank event sponsors
 = Giới thiệu diễn giả Dr. Bell.
-? What has Dr. Bell studied? | listening.detail | 
-* Ocean currents
-- Space travel
-- Climate policy
-- Marine animals
-= "studying ocean currents and how they affect our weather".
+? Why does the speaker say the book "is already a best seller"? | listening.implied_meaning | | d=4 | r=1
+* To show that the book is popular
+- To explain why the lecture is free
+- To announce a price change
+- To recommend buying a different book
+= Sách mới xuất bản tháng trước mà đã bán chạy → cuốn sách rất được ưa chuộng.
 ? What will happen after the lecture? | listening.next_action | 
 * A book signing
 - A question session online
@@ -54,12 +54,12 @@ tr: Bạn đang nghe Radio 98.4. Cập nhật giao thông: một vụ tai nạn 
 - Bad weather
 - A train problem
 = "An accident on the Southern Highway… is causing delays".
-? What does the speaker say about the North Line? | listening.detail | 
-* It is running as usual.
-- It has been canceled.
-- It is very crowded.
-- It is delayed by forty minutes.
-= "the North Line train service is running normally".
+? What does the speaker imply when saying, "Police expect the road to be cleared within the hour"? | listening.implied_meaning | | d=4 | r=1
+* The delays should end soon.
+- Drivers must take the train.
+- The accident was very serious.
+- Police are closing the highway all day.
+= Đường sẽ thông trong vòng một giờ → tình trạng chậm trễ sẽ sớm kết thúc.
 ? What will listeners hear next? | listening.next_action | 
 * Advertisements
 - A traffic update
@@ -100,12 +100,12 @@ tr: Xin chào bà Rivera. Tôi là Derek từ Ngân hàng Northgate. Tôi gọi 
 - To confirm a loan
 - To request missing documents
 = "we noticed an unusual purchase on your credit card".
-? What was purchased? | listening.detail | 
-* Electronics
-- Airline tickets
-- Furniture
-- Clothing
-= "an order… from an online electronics store".
+? What does the speaker mean when he says, "no action is needed"? | listening.implied_meaning | | d=4 | r=1
+* The listener does not have to call if she made the purchase.
+- The card has already been replaced.
+- The bank has canceled the order.
+- The listener should visit the bank.
+= Nếu chính khách mua thì không cần làm gì.
 ? What should the listener do if she did not make the purchase? | listening.request | 
 * Call the bank
 - Visit a branch
@@ -152,12 +152,12 @@ tr: Cảm ơn các bạn đã đến buổi giới thiệu chương trình thự
 - New employees
 - Professors
 = Buổi giới thiệu thực tập, cần thư giới thiệu của giáo sư → sinh viên.
-? What will interns do at the end of the program? | listening.detail | 
-* Give a presentation
-- Take an exam
-- Write a report
-- Attend a party
-= "you'll present your project to senior managers".
+? Why does the speaker say, "Many past interns have received full-time job offers"? | listening.implied_meaning | | d=4 | r=1
+* To encourage listeners to apply
+- To explain why applications are closed
+- To introduce a new mentor
+- To describe a recent change in the program
+= Nhiều thực tập sinh trước đã được nhận làm chính thức → khuyến khích nộp đơn.
 ? What must be included with an application? | listening.detail | 
 * A recommendation letter
 - A writing sample
@@ -198,12 +198,12 @@ tr: Xin chú ý, hành khách trên tàu 418 của Coastal Railways đi Port Ham
 - A missing crew member
 - Track maintenance
 = "Due to a signal problem ahead".
-? How long will the train stop at Bayview? | listening.detail | 
-* About twenty minutes
-- About ten minutes
-- About an hour
-- Until further notice
-= "for approximately twenty minutes".
+? Why does the speaker say, "The café car will remain open"? | listening.implied_meaning | | d=4 | r=1
+* To let passengers know they can get refreshments during the wait
+- To explain the cause of the delay
+- To ask passengers to move to another car
+- To announce a new food service
+= Tàu dừng khoảng hai mươi phút → hành khách vẫn có thể mua đồ ăn uống trong lúc chờ.
 ? What should passengers with connecting trains do? | listening.request | 
 * Talk to a conductor
 - Get off at Bayview
@@ -244,12 +244,12 @@ tr: Hãy xem kết quả khảo sát khách hàng về tai nghe X5. Nhìn chung 
 @p4_b_011 p=4 d=4 t=housing
 > M AU: Good evening, residents. I'm Paul Chen, the new building manager. I'd like to let you know about some upcoming work. Starting Monday, the elevators will be replaced one at a time, so only one elevator will be available for about three weeks. We understand this may cause some inconvenience, especially in the mornings. If you have mobility issues and need assistance, please contact my office, and we'll arrange help.
 tr: Chào buổi tối cư dân. Tôi là Paul Chen, quản lý tòa nhà mới. Tôi muốn thông báo về công việc sắp tới. Từ thứ Hai, thang máy sẽ được thay lần lượt từng chiếc, nên khoảng ba tuần chỉ có một thang hoạt động. Chúng tôi hiểu điều này có thể gây bất tiện, nhất là buổi sáng. Nếu quý vị đi lại khó khăn và cần hỗ trợ, xin liên hệ văn phòng tôi, chúng tôi sẽ sắp xếp giúp đỡ.
-? Who is the speaker? | listening.speaker | 
-* A building manager
-- An elevator technician
-- A resident
-- A city official
-= "I'm Paul Chen, the new building manager".
+? Why does the speaker say, "We understand this may cause some inconvenience, especially in the mornings"? | listening.implied_meaning | | d=5 | r=1
+* To acknowledge that residents may wait longer for an elevator
+- To announce new building hours
+- To apologize for a noisy repair
+- To ask residents to leave earlier for work
+= Chỉ còn một thang máy trong ba tuần → buổi sáng đông người, có thể phải chờ lâu.
 ? What will happen starting Monday? | listening.detail | 
 * Elevators will be replaced.
 - The lobby will be renovated.
@@ -273,12 +273,12 @@ tr: Chào mừng đến hội thảo trực tuyến hôm nay về bảo vệ doa
 - Hiring employees
 - Accounting software
 = "protecting your small business from online threats".
-? How can listeners ask questions? | listening.detail | 
-* By typing in a chat box
-- By calling a phone number
-- By sending an e-mail
-- By raising their hands
-= "Please type your questions in the chat box".
+? What does the speaker imply when she says, "I'll answer as many as I can at the end"? | listening.implied_meaning | | d=5 | r=1
+* Not every question may be answered.
+- Questions will be answered by e-mail.
+- The webinar will end early.
+- Only registered participants can ask questions.
+= "As many as I can" → có thể không trả lời hết tất cả câu hỏi.
 ? What will participants receive tomorrow? | listening.detail | 
 * A recording of the webinar
 - A certificate

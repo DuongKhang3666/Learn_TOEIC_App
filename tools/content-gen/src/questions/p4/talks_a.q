@@ -60,16 +60,16 @@ tr: Chào buổi sáng mọi người. Trước khi bắt đầu, xin nhắc r�
 - Sign up for training
 - Leave work early
 = "please make sure you know the location of your nearest exit".
-? According to the speaker, who will be wearing yellow vests? | listening.detail | 
-* Floor wardens
-- Firefighters
-- Security guards
-- New employees
-= "Floor wardens will be wearing yellow vests".
+? Why does the speaker say, "you don't need to leave the building"? | listening.implied_meaning | | d=4 | r=1
+* To make clear that Thursday's alarms are only a test
+- To announce that the drill has been canceled
+- To ask listeners to stay late on Friday
+- To explain where the nearest exit is
+= Thứ Năm chỉ kiểm tra chuông báo cháy, khác với buổi diễn tập sơ tán thật vào thứ Sáu.
 ~ evacuation drill, floor warden
 
 @p4_a_004 p=4 d=3 t=travel
-> M CA: Good afternoon, passengers. This is your captain speaking. We've reached our cruising altitude, and the flight to Lisbon should take about two hours and forty minutes. We're expecting some turbulence over the mountains in about an hour, so I'll turn the seat belt sign on before then. In a few minutes, our cabin crew will begin serving drinks and a light snack. Sit back and enjoy the flight.
+> M CA: Good afternoon, passengers. This is your captain speaking. We've reached our cruising altitude, and the flight to Lisbon should take about two hours and forty minutes. We're expecting some turbulence over the mountains in about an hour, so I'll turn the seat belt sign on before then. It's nothing to worry about. In a few minutes, our cabin crew will begin serving drinks and a light snack. Sit back and enjoy the flight.
 tr: Chào quý hành khách. Cơ trưởng xin thông báo. Chúng ta đã đạt độ cao bay bằng, chuyến bay đến Lisbon dự kiến mất khoảng 2 giờ 40 phút. Khoảng một giờ nữa dự kiến có nhiễu động khi bay qua vùng núi, nên tôi sẽ bật đèn báo thắt dây an toàn trước đó. Vài phút nữa tiếp viên sẽ bắt đầu phục vụ đồ uống và đồ ăn nhẹ. Chúc quý khách chuyến bay vui vẻ.
 ? Who is the speaker? | listening.speaker | 
 * A pilot
@@ -77,12 +77,12 @@ tr: Chào quý hành khách. Cơ trưởng xin thông báo. Chúng ta đã đạ
 - A travel agent
 - An airport employee
 = "This is your captain speaking".
-? What does the speaker expect in about an hour? | listening.detail | 
-* Turbulence
-- A meal service
-- A landing
-- A delay
-= "We're expecting some turbulence… in about an hour".
+? Why does the speaker say, "It's nothing to worry about"? | listening.implied_meaning | | d=4 | r=1
+* To reassure passengers about some turbulence
+- To apologize for a late departure
+- To explain a change in the route
+- To announce that snacks are free
+= Nói ngay sau khi báo trước nhiễu động trên núi → trấn an hành khách.
 ? What will happen in a few minutes? | listening.next_action | 
 * Refreshments will be served.
 - The plane will land.
@@ -100,12 +100,12 @@ tr: Bạn mệt vì mất hàng giờ dọn nhà? Hãy thử máy hút bụi rob
 - A mobile phone
 - A carpet store
 = "the new Brightmax robot vacuum".
-? What feature of the product is mentioned? | listening.detail | 
-* It can be controlled remotely.
-- It is very quiet.
-- It has a long battery life.
-- It is lightweight.
-= "you can control it from your phone, even when you're not at home".
+? Why does the speaker say, "even when you're not at home"? | listening.implied_meaning | | d=4 | r=1
+* To highlight how convenient the product is
+- To warn about a safety problem
+- To explain why the price is low
+- To suggest buying a second product
+= Điều khiển từ điện thoại ngay cả khi vắng nhà → nhấn mạnh sự tiện lợi.
 ? What do customers receive with a purchase this month? | listening.detail | 
 * Free replacement parts
 - A discount on their next purchase
@@ -175,12 +175,12 @@ tr: Chào Sandra, tôi là Leo bên Nhân sự. Tôi gọi về đề nghị là
 - Meet with her manager
 - Buy new equipment
 = "you'll need to complete our online remote work training before then".
-? What will the speaker send this afternoon? | listening.next_action | 
-* A link
-- A form
-- A schedule
-- A laptop
-= "I'll send you the link this afternoon".
+? What does the speaker mean when he says, "she's fine with it"? | listening.implied_meaning | | d=4 | r=1
+* The listener's request has been approved.
+- The manager is feeling better.
+- The training is easy to complete.
+- The listener's work has been praised.
+= Quản lý đồng ý cho Sandra làm việc tại nhà vào thứ Sáu.
 ~ remote work, training
 
 @p4_a_009 p=4 d=4 t=travel
@@ -221,12 +221,12 @@ tr: Nào, bắt đầu nhé. Như mọi người biết, tuần tới chúng ta 
 - Submit a report
 - Watch a video
 = "Please sign up for one on the sheet outside my office by tomorrow".
-? What is available on the company intranet? | listening.detail | 
-* A recording of the training
-- A user manual
-- A sign-up sheet
-- A meeting schedule
-= "there's a recorded version on the company intranet".
+? Why does the speaker say, "there's a recorded version on the company intranet"? | listening.implied_meaning | | d=4 | r=1
+* To offer an option to people who cannot attend a session
+- To explain why sessions are short
+- To complain about the IT department
+- To recommend replacing the training sessions
+= Ai không dự được buổi đào tạo nào có thể xem bản ghi.
 ~ launch, switch, intranet
 
 @p4_a_011 p=4 d=4 t=dining
@@ -290,12 +290,12 @@ tr: Chào ông Novak. Tôi là Kim từ Techfix Repairs. Chúng tôi đã kiểm
 - The screen is damaged.
 - A battery is missing.
 = "the problem is the hard drive, which needs to be replaced".
-? What good news does the speaker give? | listening.detail | 
-* The files were saved.
-- The repair is free.
-- The laptop is ready today.
-- A discount is available.
-= "we were able to save all of your files".
+? What does the speaker imply when saying, "the manufacturer may cover the cost"? | listening.implied_meaning | | d=5 | r=1
+* The listener might not have to pay for the repair.
+- The repair will take longer than expected.
+- The laptop should be replaced.
+- The shop will charge an extra fee.
+= Máy còn bảo hành → nhà sản xuất có thể chi trả, khách có thể không phải trả tiền.
 ? What does the speaker suggest? | listening.suggestion | 
 * Contacting the manufacturer
 - Buying a new laptop
