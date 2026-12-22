@@ -20,6 +20,7 @@ import com.khang.toeic.core.model.SwSkill
 import com.khang.toeic.core.model.PlanTaskType
 import com.khang.toeic.core.model.TestType
 import com.khang.toeic.core.scoring.ScoreEstimate
+import com.khang.toeic.feature.roadmap.domain.Streak
 import com.khang.toeic.feature.roadmap.domain.StreakInfo
 import com.khang.toeic.feature.vocab.study.StudyKind
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -52,7 +53,14 @@ data class HomeUiState(
     val dueCards: Int = 0,
     val today: TodayPlan? = null,
     val streak: StreakInfo = StreakInfo(0, 0, false),
+    /** Minutes studied today and the daily goal (onboarding). */
+    val todayMinutes: Int = 0,
+    val dailyMinutes: Int = 0,
+    /** Last 7 days, oldest first: did the learner study that day? */
+    val week: List<DayActivity> = emptyList(),
 )
+
+data class DayActivity(val date: LocalDate, val minutes: Int, val active: Boolean)
 
 /** Where a plan task leads. */
 sealed interface HomeEvent {
@@ -94,7 +102,18 @@ class HomeViewModel @Inject constructor(
             latestScored = scored.firstOrNull { it.total != null },
             placementTestId = leastRecentlyTaken(allTests.filter { it.type == TestType.PLACEMENT }.map { it.id }, scored),
             openMistakes = openMistakes,
+            dailyMinutes = prefs.dailyMinutes,
         )
+    }
+
+    private val week = progress.observeDayStats().map { stats ->
+        val byDate = stats.associateBy { it.date }
+        val today = LocalDate.now()
+        (6 downTo 0).map { back ->
+            val d = today.minusDays(back.toLong())
+            val ms = byDate[d]?.studyMs ?: 0L
+            DayActivity(d, (ms / 60_000L).toInt(), ms >= Streak.MIN_STUDY_MS)
+        }
     }
 
     val state: StateFlow<HomeUiState> = combine(
@@ -102,9 +121,18 @@ class HomeViewModel @Inject constructor(
         vocab.observeDueCount(),
         progress.observeCurrentScore(),
         plan.observeToday(),
-        progress.observeStreak(),
-    ) { s, due, current, today, streak ->
-        s.copy(dueCards = due, currentScore = current, today = today, streak = streak)
+        combine(progress.observeStreak(), week) { streak, days -> streak to days },
+    ) { s, due, current, today, (streak, days) ->
+        // Today also counts once a plan task is done (spec 5.11), as for the streak.
+        val week = if (streak.activeToday && days.isNotEmpty()) days.dropLast(1) + days.last().copy(active = true) else days
+        s.copy(
+            dueCards = due,
+            currentScore = current,
+            today = today,
+            streak = streak,
+            week = week,
+            todayMinutes = days.lastOrNull()?.minutes ?: 0,
+        )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
     private val _event = MutableStateFlow<HomeEvent?>(null)
@@ -126,6 +154,22 @@ class HomeViewModel @Inject constructor(
     }
 
     fun eventHandled() = _event.update { null }
+
+    /**
+     * The one big "Học tiếp" button: the most useful next step, in this order — finish the open
+     * test, the next task of today's plan, due flashcards, due mistakes, then the placement test.
+     */
+    fun continueStudy() {
+        val s = state.value
+        s.inProgress?.let { _event.value = HomeEvent.OpenAttempt(it.id); return }
+        s.today?.tasks?.firstOrNull { !it.done }?.let { open(it); return }
+        _event.value = when {
+            s.dueCards > 0 -> HomeEvent.OpenVocab(StudyKind.REVIEW)
+            s.openMistakes > 0 -> HomeEvent.OpenMistakes
+            s.latestScored == null && s.placementTestId != null -> HomeEvent.OpenTest(s.placementTestId)
+            else -> HomeEvent.OpenVocab(StudyKind.NEW)
+        }
+    }
 
     fun setDone(task: TodayTask, done: Boolean) {
         viewModelScope.launch { plan.setDone(task.id, done) }

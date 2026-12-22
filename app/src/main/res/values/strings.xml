@@ -868,4 +868,10 @@
     <string name="vocab_app_examples">Gặp trong câu hỏi của app</string>
     <string name="session_play_line">Nghe lại câu này</string>
     <string name="sw_delta">%1$s so với lần trước</string>
+    <string name="home_continue">Học tiếp</string>
+    <string name="home_ring_of">/ %1$d phút</string>
+    <string name="home_goal_left">Còn %1$d phút để đạt mục tiêu hôm nay</string>
+    <string name="home_goal_done">Đã đạt mục tiêu hôm nay</string>
+    <string name="home_tile_cards">thẻ từ vựng cần ôn</string>
+    <string name="home_tile_mistakes">câu sai cần làm lại</string>
 </resources>

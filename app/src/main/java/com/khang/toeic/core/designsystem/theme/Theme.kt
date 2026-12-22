@@ -1,9 +1,12 @@
 package com.khang.toeic.core.designsystem.theme
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 
 private val LightColors = lightColorScheme(
     primary = Blue40,
@@ -69,6 +72,15 @@ private val DarkColors = darkColorScheme(
     outlineVariant = NeutralVariant30,
 )
 
+/** Softer, rounder corners than the Material defaults (cards 16 dp, sheets 24 dp). */
+private val ToeicShapes = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(28.dp),
+)
+
 @Composable
 fun ToeicTheme(
     darkTheme: Boolean,
@@ -77,6 +89,7 @@ fun ToeicTheme(
     MaterialTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
         typography = ToeicTypography,
+        shapes = ToeicShapes,
         content = content,
     )
 }

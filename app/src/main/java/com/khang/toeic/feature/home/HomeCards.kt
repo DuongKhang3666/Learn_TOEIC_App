@@ -1,6 +1,15 @@
 package com.khang.toeic.feature.home
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +24,17 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import java.time.format.TextStyle
+import java.util.Locale
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -22,6 +42,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.khang.toeic.R
+import com.khang.toeic.core.designsystem.component.MotionMs
+import com.khang.toeic.core.designsystem.component.pressScale
+import com.khang.toeic.core.designsystem.component.rememberReducedMotion
 import com.khang.toeic.core.data.TodayPlan
 import com.khang.toeic.core.data.TodayTask
 import com.khang.toeic.core.designsystem.component.partNameRes
@@ -48,6 +71,116 @@ internal fun StreakRow(state: HomeUiState, onClick: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+    }
+}
+
+/** Today at a glance: minutes vs. the daily goal, the last 7 days, and one button to keep going. */
+@Composable
+internal fun HeroCard(state: HomeUiState, onContinue: () -> Unit, onOpenStats: () -> Unit) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(20.dp),
+                modifier = Modifier.clickable(onClick = onOpenStats),
+            ) {
+                val goal = state.dailyMinutes.coerceAtLeast(1)
+                GoalRing(state.todayMinutes.toFloat() / goal) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("${state.todayMinutes}", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.home_ring_of, goal), style = MaterialTheme.typography.labelSmall)
+                    }
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        if (state.todayMinutes >= goal) stringResource(R.string.home_goal_done)
+                        else stringResource(R.string.home_goal_left, goal - state.todayMinutes),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    WeekStrip(state.week)
+                }
+            }
+            val pressed = remember { MutableInteractionSource() }
+            Button(
+                onClick = onContinue,
+                interactionSource = pressed,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+                    .pressScale(pressed),
+            ) {
+                Text(stringResource(R.string.home_continue), style = MaterialTheme.typography.titleMedium)
+            }
+        }
+    }
+}
+
+/** Circular progress toward the daily goal; fills in when the screen opens. */
+@Composable
+private fun GoalRing(fraction: Float, content: @Composable () -> Unit) {
+    val reduced = rememberReducedMotion()
+    val target = fraction.coerceIn(0f, 1f)
+    val shown by animateFloatAsState(target, if (reduced) tween(0) else tween(MotionMs.LONG * 2), label = "goalRing")
+    val track = MaterialTheme.colorScheme.surface.copy(alpha = 0.6f)
+    val fill = MaterialTheme.colorScheme.primary
+    Box(Modifier.size(96.dp), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.size(96.dp)) {
+            val stroke = 10.dp.toPx()
+            val inset = stroke / 2
+            val arc = Size(size.width - stroke, size.height - stroke)
+            drawArc(track, -90f, 360f, false, Offset(inset, inset), arc, style = Stroke(stroke))
+            if (shown > 0f) {
+                drawArc(fill, -90f, 360f * shown, false, Offset(inset, inset), arc, style = Stroke(stroke, cap = StrokeCap.Round))
+            }
+        }
+        content()
+    }
+}
+
+/** Seven dots, Monday-style initials underneath; filled = studied that day. */
+@Composable
+private fun WeekStrip(days: List<DayActivity>) {
+    val vi = Locale.forLanguageTag("vi")
+    Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+        days.forEachIndexed { i, d ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                val today = i == days.lastIndex
+                Box(
+                    Modifier
+                        .size(if (today) 18.dp else 14.dp)
+                        .clip(CircleShape)
+                        .background(
+                            if (d.active) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
+                        ),
+                )
+                Text(
+                    d.date.dayOfWeek.getDisplayName(TextStyle.NARROW, vi),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = if (today) FontWeight.Bold else FontWeight.Normal,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
+    }
+}
+
+/** A big number and a label; tapping it opens that list. */
+@Composable
+internal fun ShortcutTile(count: Int, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val pressed = remember { MutableInteractionSource() }
+    Card(
+        onClick = onClick,
+        interactionSource = pressed,
+        modifier = modifier.pressScale(pressed),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text("$count", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            Text(label, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

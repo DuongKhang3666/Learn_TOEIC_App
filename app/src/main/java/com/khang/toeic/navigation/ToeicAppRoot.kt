@@ -1,6 +1,15 @@
 package com.khang.toeic.navigation
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import com.khang.toeic.core.designsystem.component.MotionMs
+import com.khang.toeic.core.designsystem.component.rememberReducedMotion
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -122,12 +131,25 @@ fun ToeicAppRoot(startDestination: Any) {
             }
         },
     ) { innerPadding ->
+        // Screens slide in a little and fade (forward), and back out the same way; none with reduced motion.
+        val reduced = rememberReducedMotion()
+        val shift = { full: Int -> full / 12 }
         NavHost(
             navController = navController,
             startDestination = startDestination,
             modifier = Modifier
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding),
+            enterTransition = {
+                if (reduced) EnterTransition.None
+                else fadeIn(tween(MotionMs.MEDIUM)) + slideInHorizontally(tween(MotionMs.MEDIUM), shift)
+            },
+            exitTransition = { if (reduced) ExitTransition.None else fadeOut(tween(MotionMs.SHORT)) },
+            popEnterTransition = { if (reduced) EnterTransition.None else fadeIn(tween(MotionMs.MEDIUM)) },
+            popExitTransition = {
+                if (reduced) ExitTransition.None
+                else fadeOut(tween(MotionMs.SHORT)) + slideOutHorizontally(tween(MotionMs.MEDIUM), shift)
+            },
         ) {
             composable<HomeRoute> {
                 HomeScreen(

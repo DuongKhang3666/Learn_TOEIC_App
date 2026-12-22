@@ -1,5 +1,14 @@
 package com.khang.toeic.feature.test.session
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.runtime.LaunchedEffect
+import com.khang.toeic.core.designsystem.component.MotionMs
+import com.khang.toeic.core.designsystem.component.SlideUpPanel
+import com.khang.toeic.core.designsystem.component.pressScale
+import com.khang.toeic.core.designsystem.component.rememberHaptics
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -338,35 +347,47 @@ fun QuestionBlock(
             }
         }
 
-        if (revealed) {
-            if (showVerdict) {
-                val correct = selected == question.answer
-                Text(
-                    if (correct) stringResource(R.string.session_correct)
-                    else stringResource(R.string.session_wrong, OPTION_LETTERS[question.answer]),
-                    color = if (correct) correctColor() else MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.titleSmall,
-                )
+        // Vibrate only when the answer is revealed now, not for questions shown already answered (review).
+        val revealedAtStart = remember(question.id) { revealed }
+        val haptics = rememberHaptics()
+        LaunchedEffect(revealed) {
+            if (revealed && !revealedAtStart && showVerdict && selected != null) {
+                if (selected == question.answer) haptics.correct() else haptics.wrong()
             }
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(stringResource(R.string.session_explanation), style = MaterialTheme.typography.labelLarge)
-                    Text(question.explanationVi, style = MaterialTheme.typography.bodyMedium)
-                    if (question.keyVocab.isNotEmpty() && onLookup == null) {
+        }
+        Column {
+            SlideUpPanel(revealed) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (showVerdict) {
+                        val correct = selected == question.answer
                         Text(
-                            stringResource(R.string.session_key_vocab, question.keyVocab.joinToString(", ")),
-                            style = MaterialTheme.typography.bodySmall,
+                            if (correct) stringResource(R.string.session_correct)
+                            else stringResource(R.string.session_wrong, OPTION_LETTERS[question.answer]),
+                            color = if (correct) correctColor() else MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.titleSmall,
                         )
                     }
-                }
-            }
-            if (question.keyVocab.isNotEmpty() && onLookup != null) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(start = 40.dp)) {
-                    question.keyVocab.forEach { word ->
-                        AssistChip(onClick = { onLookup(word) }, label = { Text(word) })
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(stringResource(R.string.session_explanation), style = MaterialTheme.typography.labelLarge)
+                            Text(question.explanationVi, style = MaterialTheme.typography.bodyMedium)
+                            if (question.keyVocab.isNotEmpty() && onLookup == null) {
+                                Text(
+                                    stringResource(R.string.session_key_vocab, question.keyVocab.joinToString(", ")),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                        }
+                    }
+                    if (question.keyVocab.isNotEmpty() && onLookup != null) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(start = 40.dp)) {
+                            question.keyVocab.forEach { word ->
+                                AssistChip(onClick = { onLookup(word) }, label = { Text(word) })
+                            }
+                        }
                     }
                 }
             }
@@ -383,20 +404,24 @@ private fun optionState(index: Int, selected: Int?, answer: Int, revealed: Boole
     else -> OptionState.NORMAL
 }
 
+/** Container and border colours; they cross-fade when an option is chosen or revealed. */
 @Composable
 private fun optionColors(state: OptionState): Pair<Color, Color> {
     val scheme = MaterialTheme.colorScheme
-    return when (state) {
+    val (container, border) = when (state) {
         OptionState.NORMAL -> scheme.surface to scheme.outlineVariant
         OptionState.SELECTED -> scheme.primaryContainer to scheme.primary
         OptionState.CORRECT -> correctColor().copy(alpha = 0.16f) to correctColor()
         OptionState.WRONG -> scheme.errorContainer to scheme.error
     }
+    val spec = tween<Color>(MotionMs.MEDIUM)
+    return animateColorAsState(container, spec, label = "optionFill").value to animateColorAsState(border, spec, label = "optionBorder").value
 }
 
 @Composable
 private fun OptionRow(letter: String, text: String, state: OptionState, enabled: Boolean, onClick: () -> Unit) {
     val (container, border) = optionColors(state)
+    val interaction = remember { MutableInteractionSource() }
     Surface(
         shape = RoundedCornerShape(12.dp),
         color = container,
@@ -404,8 +429,16 @@ private fun OptionRow(letter: String, text: String, state: OptionState, enabled:
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 40.dp)
+            .pressScale(interaction, pressed = 0.98f)
             .clip(RoundedCornerShape(12.dp))
-            .selectable(selected = state == OptionState.SELECTED, enabled = enabled, role = Role.RadioButton, onClick = onClick),
+            .selectable(
+                selected = state == OptionState.SELECTED,
+                enabled = enabled,
+                role = Role.RadioButton,
+                interactionSource = interaction,
+                indication = LocalIndication.current,
+                onClick = onClick,
+            ),
     ) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             LetterBadge(letter, state)
@@ -418,14 +451,23 @@ private fun OptionRow(letter: String, text: String, state: OptionState, enabled:
 @Composable
 private fun LetterButton(letter: String, state: OptionState, enabled: Boolean, onClick: () -> Unit) {
     val (container, border) = optionColors(state)
+    val interaction = remember { MutableInteractionSource() }
     Surface(
         shape = CircleShape,
         color = container,
         border = BorderStroke(if (state == OptionState.NORMAL) 1.dp else 2.dp, border),
         modifier = Modifier
             .size(56.dp)
+            .pressScale(interaction, pressed = 0.92f)
             .clip(CircleShape)
-            .selectable(selected = state == OptionState.SELECTED, enabled = enabled, role = Role.RadioButton, onClick = onClick),
+            .selectable(
+                selected = state == OptionState.SELECTED,
+                enabled = enabled,
+                role = Role.RadioButton,
+                interactionSource = interaction,
+                indication = LocalIndication.current,
+                onClick = onClick,
+            ),
     ) {
         Box(contentAlignment = Alignment.Center) {
             Text(letter, style = MaterialTheme.typography.titleLarge)
