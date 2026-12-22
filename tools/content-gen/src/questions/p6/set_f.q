@@ -358,7 +358,7 @@ tr: Thành thật xin lỗi vì sự chậm trễ. Để thể hiện thiện ch
 = "thắc mắc khác/thêm".
 ~ shipment, goodwill
 
-@p6_f_010 p=6 d=4 t=education
+@p6_f_010 p=6 d=4 t=hr
 # letter | Letter to parents
 Dear Parents,
 

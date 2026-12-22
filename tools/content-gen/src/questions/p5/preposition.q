@@ -43,7 +43,7 @@
 = Sau chỗ trống là danh từ "the presentation" → giới từ "during". "while / when / as" là liên từ, cần mệnh đề.
 ~ presentation
 
-@p5_pp_06 p=5 d=2 t=customer_service
+@p5_pp_06 p=5 d=2 t=retail
 ? Customers who place an order online will receive a confirmation e-mail ___ 24 hours. | grammar.preposition |
 * within
 - since
@@ -79,7 +79,7 @@
 = "throughout the conference" = suốt thời gian hội nghị. "among" (giữa nhiều vật), "along" (dọc theo), "beside" (bên cạnh) đều chỉ vị trí, không hợp nghĩa.
 ~ shuttle bus, convention center
 
-@p5_pp_10 p=5 d=3 t=real_estate
+@p5_pp_10 p=5 d=3 t=housing
 ? The new branch office is conveniently located ___ the train station, on the other side of the street. | grammar.preposition |
 * across from
 - in front

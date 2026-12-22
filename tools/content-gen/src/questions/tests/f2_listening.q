@@ -719,7 +719,7 @@ g| D | Beef noodle salad | $11
 = "each team should suggest three names".
 ~ focus group, impression, go on sale
 
-@f2_p4_06 p=4 d=3 t=news u=TEST
+@f2_p4_06 p=4 d=3 t=media u=TEST
 > M UK: Good evening. This is the Metro Traffic Report. Drivers on Highway 9 should expect heavy delays this evening due to road construction near the Elm Street exit. Two lanes are closed, and traffic is moving slowly. We recommend using Route 15 as an alternative. The construction is expected to continue until Friday.
 ? What is causing delays? | listening.reason |
 * Road work

@@ -130,7 +130,7 @@ tr: Khách hàng Valley Savings Bank giờ có thể nộp séc bằng điện t
 - It reduces fees.
 - Other banks had stopped it.
 = Khách muốn ít ra chi nhánh.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Larger checks must still be deposited at a branch." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Larger checks must still be deposited at a branch." | reading.sentence_insertion | d=5
 * [2]
 - [1]
 - [3]
@@ -501,7 +501,7 @@ tr: Thông báo chủ thẻ Summit Rewards: Từ 1/7 phí thường niên tăng 
 - Cash back on groceries
 - Lower interest rates
 = Phòng chờ sân bay.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Simply call the number on the back of your card." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Simply call the number on the back of your card." | reading.sentence_insertion | d=5
 * [4]
 - [1]
 - [2]
@@ -509,7 +509,7 @@ tr: Thông báo chủ thẻ Summit Rewards: Từ 1/7 phí thường niên tăng 
 = Cách đóng tài khoản → sau câu đóng tài khoản, [4].
 ~ annual fee, cardholder
 
-@p7_t_018 p=7 d=3 t=education
+@p7_t_018 p=7 d=3 t=hr
 # email | To: Course Participants | From: Riverside Community College | Date: January 15 | Subject: Spanish for Beginners
 Dear Participants,
 

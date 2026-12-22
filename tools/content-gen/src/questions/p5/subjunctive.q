@@ -25,7 +25,7 @@
 = Giả định ở dạng bị động: "be + V3" → "be signed".
 ~ application form, account holder
 
-@p5_sj_04 p=5 d=4 t=hospitality
+@p5_sj_04 p=5 d=4 t=travel
 ? The hotel asks that guests ___ in their rooms or on the balconies. | grammar.subjunctive | negative_subjunctive
 * not smoke
 - do not smoke
@@ -43,7 +43,7 @@
 = Sau "insisted that" (yêu cầu) dùng giả định; báo cáo "được hoàn thành" → bị động "be completed".
 ~ insist
 
-@p5_sj_06 p=5 d=4 t=legal
+@p5_sj_06 p=5 d=4 t=contracts
 ? One requirement of the contract is that the supplier ___ all deliveries for damage. | grammar.subjunctive | base_form
 * inspect
 - inspects

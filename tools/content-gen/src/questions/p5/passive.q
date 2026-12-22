@@ -52,7 +52,7 @@
 = "is currently being + V3" = đang được cài đặt (bị động tiếp diễn).
 ~ security software, currently
 
-@p5_ps_07 p=5 d=2 t=real_estate
+@p5_ps_07 p=5 d=2 t=housing
 ? The new apartments are ___ with modern kitchens and energy-saving appliances. | grammar.passive | adjectival_passive
 * equipped
 - equipping

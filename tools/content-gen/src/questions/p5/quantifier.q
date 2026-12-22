@@ -16,7 +16,7 @@
 = Danh từ "employee" ở dạng số ít và động từ "must" → cần "Every" (+ danh từ số ít). "All / Most / Several" phải đi với "employees".
 ~ safety training
 
-@p5_qt_03 p=5 d=2 t=sales
+@p5_qt_03 p=5 d=2 t=marketing
 ? We have received ___ complaints about the delivery service this month, so no changes are needed. | grammar.quantifier | few_vs_a_few
 * few
 - little

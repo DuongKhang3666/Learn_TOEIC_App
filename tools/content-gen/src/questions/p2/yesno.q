@@ -305,7 +305,7 @@ tr: Tuần sau bạn chủ trì buổi hội thảo, phải không?
 - It's a two-day workshop for managers.
 = Đính chính: ông Owens sẽ làm thay.
 
-@p2_yn_035 p=2 d=3 t=real_estate
+@p2_yn_035 p=2 d=3 t=housing
 > W AU: Has the office lease been renewed?
 tr: Hợp đồng thuê văn phòng đã được gia hạn chưa?
 ? _ | listening.yes_no | indirect_answer

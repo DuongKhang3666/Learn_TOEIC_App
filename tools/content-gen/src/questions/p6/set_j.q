@@ -356,7 +356,7 @@ tr: Để kỷ niệm, mọi lần lấy hàng trong ngày miễn phí suốt th
 = "thuận tiện".
 ~ pickup, courier
 
-@p6_j_010 p=6 d=3 t=education
+@p6_j_010 p=6 d=3 t=hr
 # notice | Online Course Registration
 Online Course Registration — Spring Term
 

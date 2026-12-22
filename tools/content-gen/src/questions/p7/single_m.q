@@ -112,7 +112,7 @@ tr: Harbor Mart, chuỗi 300 cửa hàng toàn quốc, thông báo tăng lương
 - Longer vacations
 - Company shares
 = Hỗ trợ học phí.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Workers will be eligible after six months of employment." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Workers will be eligible after six months of employment." | reading.sentence_insertion | d=5
 * [2]
 - [1]
 - [3]
@@ -372,7 +372,7 @@ tr: Gửi ông Wells: Lô linh kiện điện tử (mã GF-30981) đã đến c�
 - The shipment will be released.
 - Customs will inspect the parts.
 = Phí lưu kho 50 đô/ngày.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "You can upload it directly through our online portal." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "You can upload it directly through our online portal." | reading.sentence_insertion | d=5
 * [2]
 - [1]
 - [3]

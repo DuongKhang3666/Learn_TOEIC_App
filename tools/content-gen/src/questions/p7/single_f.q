@@ -226,7 +226,7 @@ tr: Từ 1/10, mọi nhân viên phải đổi mật khẩu máy tính 90 ngày 
 - A new system was installed.
 - A government law requires it.
 = Các vụ tấn công gần đây trong ngành.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "For example, 'Garden#2024day' would be acceptable." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "For example, 'Garden#2024day' would be acceptable." | reading.sentence_insertion | d=5
 * [2]
 - [1]
 - [3]
@@ -500,7 +500,7 @@ tr: Mời đề xuất bài trình bày — Hội nghị Doanh nghiệp Nhỏ T�
 - A hotel room
 - A speaking fee
 = Đăng ký miễn phí hai ngày.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Late proposals will not be considered." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Late proposals will not be considered." | reading.sentence_insertion | d=5
 * [2]
 - [1]
 - [3]

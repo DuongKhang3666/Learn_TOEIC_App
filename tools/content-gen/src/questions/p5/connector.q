@@ -25,7 +25,7 @@
 = Bổ sung thêm một ưu điểm → "In addition". "Otherwise" (nếu không thì), "Nevertheless" (tuy nhiên), "As a result" (kết quả là) sai nghĩa.
 ~ reference, fluently
 
-@p5_cn_04 p=5 d=3 t=customer_service
+@p5_cn_04 p=5 d=3 t=retail
 ? Please submit your request before Friday; ___, it may not be processed until next month. | grammar.connector | condition
 * otherwise
 - consequently

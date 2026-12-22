@@ -226,7 +226,7 @@ tr: Toàn bộ số tiền gây quỹ sẽ dùng để tài trợ các lớp m�
 = Mục đích: "để chúng tôi hoàn tất chương trình" → so that.
 ~ fundraising, restore, finalize
 
-@p6_c_007 p=6 d=4 t=customer_service
+@p6_c_007 p=6 d=4 t=retail
 # email | To: Ms. Irene Walsh | From: Vista Electronics | Subject: Your repair request
 Dear Ms. Walsh,
 

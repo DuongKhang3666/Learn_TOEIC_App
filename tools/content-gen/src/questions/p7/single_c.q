@@ -246,7 +246,7 @@ tr: Hệ thống e-mail công ty sẽ ngừng hoạt động thứ Bảy 17/5 t�
 = "will be delivered once the system is back online".
 ~ scheduled maintenance, back online
 
-@p7_c_010 p=7 d=4 t=real_estate
+@p7_c_010 p=7 d=4 t=housing
 # advertisement | Office Space for Rent — Harbor Point Business Center
 Office Space for Rent — Harbor Point Business Center
 

@@ -78,12 +78,12 @@ Silverline Bank
 - It was opened recently.
 - It has a high interest rate.
 = Dưới mức tối thiểu hai tháng.
-? What is one way to avoid the fee? | reading.detail |
-* Arranging a direct deposit
-- Visiting a branch
-- Opening a savings account
-- Using a credit card
-= Gửi lương trực tiếp.
+? The word "keep" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* maintain
+- delay
+- protect
+- hide
+= "simply keep at least $500 in your account" → duy trì số dư tối thiểu → maintain.
 
 @f4_p7_05 p=7 d=4 t=hr u=TEST
 # notice | Job Posting
@@ -160,12 +160,12 @@ Three local restaurants are taking part in the trial, which will run until Decem
 - To deliver food
 - To take orders
 = Giảm thời gian chờ.
-? Who is Ana Ruiz? | reading.detail |
-* A restaurant owner
-- A robot designer
-- A KitchenBot employee
-- A food critic
-= Chủ quán Green Plate Café.
+? The word "run" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* continue
+- hurry
+- direct
+- cost
+= "the trial, which will run until December" → chương trình thử nghiệm kéo dài đến tháng 12 → continue.
 
 @f4_p7_08 p=7 d=5 t=office u=TEST
 # email | To: All Employees | From: Brian Cole | Date: June 3 | Subject: Parking garage
@@ -199,7 +199,7 @@ Facilities Manager
 - What it costs
 - Where it stops
 = Có nêu: miễn phí, 15 phút/chuyến, bãi xe ↔ cửa chính. Không nói tài xế.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Those racks will not be affected by the repairs." | reading.insertion | sentence_insert
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Those racks will not be affected by the repairs." | reading.sentence_insertion | sentence_insert
 * [3]
 - [1]
 - [2]
@@ -211,9 +211,9 @@ Facilities Manager
 SoundWave Mini Speaker ★★★★☆
 Reviewed by Priya Shah
 
-I bought the SoundWave Mini for outdoor parties, and I've been very pleased. The sound is clear and surprisingly loud for such a small speaker. It is also waterproof, so I don't worry about using it by the pool.
+I bought the SoundWave Mini for outdoor parties, and I've been very pleased. — [1] — The sound is clear and surprisingly loud for such a small speaker. It is also waterproof, so I don't worry about using it by the pool. — [2] —
 
-My only complaint is the battery life. The box says twelve hours, but mine lasts about eight. Still, it charges quickly. At $59, it's a great value, and I've already recommended it to friends.
+My only complaint is the battery life. The box says twelve hours, but mine lasts about eight. — [3] — Still, it charges quickly. At $59, it's a great value, and I've already recommended it to friends. — [4] —
 ? Why did Ms. Shah buy the speaker? | reading.reason |
 * To use at outdoor events
 - To use in her car
@@ -232,12 +232,12 @@ My only complaint is the battery life. The box says twelve hours, but mine lasts
 - It takes long to charge.
 - It broke after a week.
 = Pin chỉ khoảng 8 tiếng.
-? What is suggested about Ms. Shah? | reading.inference |
-* She is satisfied with her purchase.
-- She plans to return the speaker.
-- She works for SoundWave.
-- She bought several speakers.
-= Rất hài lòng, đã giới thiệu bạn bè.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "That is still enough for most parties, though." | reading.sentence_insertion | sentence_insert | r=1
+* [3]
+- [1]
+- [2]
+- [4]
+= Câu này nói về thời lượng pin → đặt ngay sau "mine lasts about eight" ([3]); "though" thể hiện ý nhượng bộ trước lời phàn nàn.
 
 @f4_p7_10 p=7 d=4 t=manufacturing u=TEST
 # text_message | Online chat discussion
@@ -404,12 +404,12 @@ Michelle
 - Lunch with senior management
 - IT systems and security
 = Thứ Năm là họp phòng ban.
-? What time will Ms. Tran meet Mr. Bell on Thursday? | reading.detail |
-* At 8:30 A.M.
-- At 9:00 A.M.
-- At noon
-- At 1:00 P.M.
-= Rời sảnh lúc 8:30.
+? In the second e-mail, the word "warm" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* friendly
+- hot
+- heated
+- early
+= "Thank you for the warm welcome" → sự chào đón nồng hậu → friendly.
 ? What does Ms. Tran ask about? | reading.request |
 * What she should bring
 - Where the client's office is

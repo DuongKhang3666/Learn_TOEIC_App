@@ -141,12 +141,12 @@ Late check-out until 1 P.M. is available for a fee of $25, depending on availabi
 - Call the airport
 - Wait outside the Ocean Room
 = "Please reserve a seat… at least one day in advance".
-? What is indicated about late check-out? | reading.detail |
-* It costs extra.
-- It is always available.
-- It must be booked online.
-- It is free for members.
-= "for a fee of $25".
+? The word "runs" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* operates
+- hurries
+- manages
+- extends
+= "Free shuttle service to the airport runs every hour" → xe đưa đón chạy (hoạt động) mỗi giờ → operates.
 ~ shuttle, availability
 
 @f1_p7_07 p=7 d=3 t=finance u=TEST
@@ -217,7 +217,7 @@ Construction on the new line will begin in April and is expected to take about s
 = Câu chèn nói về tuyển dụng → đặt sau câu "plans to hire around 120 new workers" → [4].
 ~ output, demand
 
-@f1_p7_09 p=7 d=4 t=customer_service u=TEST
+@f1_p7_09 p=7 d=4 t=retail u=TEST
 # online_chat | Online chat discussion
 Ana Ruiz [10:02]: Hi, I ordered a coffee table from your Web site, but I received a bookshelf instead.
 Dev Patel (Homestyle Support) [10:03]: I'm very sorry about that, Ms. Ruiz. Could you give me your order number?
@@ -278,12 +278,12 @@ Event Coordinator
 - She owns a hotel.
 - She organized last year's conference.
 = "Your book on starting an online business".
-? How long will Ms. Han's entire session last? | reading.detail | d=4
-* One hour
-- Forty-five minutes
-- Fifteen minutes
-- Ninety minutes
-= 45 phút nói + 15 phút hỏi đáp = 1 giờ.
+? The word "cover" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* pay for
+- protect
+- report on
+- hide
+= "We would cover your travel and hotel costs" → chi trả chi phí đi lại, khách sạn → pay for.
 ~ on behalf of, speaking fee
 
 // Multiple passages
@@ -421,12 +421,12 @@ Rachel Kim
 - It was submitted by a supervisor.
 - It nominated a team.
 = Nộp ngày 22/11, hạn chót 30/11.
-? According to the form, what did Ms. Cho do? | reading.detail |
-* She created a system that reduced mistakes.
-- She hired twenty new workers.
-- She reduced shipping costs by half.
-- She designed a new warehouse.
-= Hệ thống dán nhãn mới giảm lỗi đóng gói hơn một nửa.
+? In the notice, the word "outstanding" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* excellent
+- unpaid
+- remaining
+- external
+= "outstanding contributions" = đóng góp xuất sắc → excellent. "unpaid", "remaining" là nghĩa khác của outstanding (khoản còn nợ).
 ? When were the award winners first announced? | reading.cross_reference | d=4
 * On December 18
 - On November 22
@@ -441,7 +441,7 @@ Rachel Kim
 = Cô thắng giải Innovation; người thắng nhận $500 và thêm một ngày nghỉ.
 ~ nomination, outstanding
 
-@f1_p7_14 p=7 d=5 t=real_estate u=TEST
+@f1_p7_14 p=7 d=5 t=housing u=TEST
 # advertisement | Office space for rent
 Office Space for Rent — Lakeview Business Park
 

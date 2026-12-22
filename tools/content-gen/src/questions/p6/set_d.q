@@ -228,7 +228,7 @@ tr: Chúng tôi hiểu điều này có thể bất tiện và sẽ cố gắng 
 = "nếu có thắc mắc/lo ngại" → concerns.
 ~ plumber, basement, restore
 
-@p6_d_007 p=6 d=4 t=education
+@p6_d_007 p=6 d=4 t=hr
 # email | To: Course Participants | From: Westbridge Learning Center | Subject: Business Writing course
 Dear Participants,
 

@@ -156,12 +156,12 @@ I use these headphones every day on my train commute. The noise cancellation is 
 - At the office
 - While sleeping
 = Trên tàu đi làm.
-? What does Mr. Lee like about the headphones? | reading.detail |
-* They block noise well.
-- They are inexpensive.
-- They are waterproof.
-- They have a long cord.
-= Chống ồn tốt.
+? The word "close" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* shut
+- finish
+- approach
+- near
+= "the carrying case... doesn't close properly" → hộp đựng không đóng kín được → shut.
 ? What problem does Mr. Lee mention? | reading.problem |
 * The case is poorly made.
 - The battery dies quickly.
@@ -196,7 +196,7 @@ The new branches will be located in Westfield, Lakeview, and Northgate. — [2] 
 - They will offer only loans.
 - They will replace the main office.
 = "full banking services, including loans and financial planning".
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Job openings will be posted on its website in the coming months." | reading.insertion | sentence_insert
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Job openings will be posted on its website in the coming months." | reading.sentence_insertion | sentence_insert
 * [4]
 - [1]
 - [2]
@@ -207,9 +207,9 @@ The new branches will be located in Westfield, Lakeview, and Northgate. — [2] 
 # email | To: All Staff | From: Laura White | Date: October 6 | Subject: Office supplies
 Hello everyone,
 
-To reduce costs, we're changing how office supplies are ordered. Starting next week, please submit all requests through the online form on the intranet instead of e-mailing me directly.
+To reduce costs, we're changing how office supplies are ordered. — [1] — Starting next week, please submit all requests through the online form on the intranet instead of e-mailing me directly. — [2] —
 
-Orders will be placed every Tuesday. Requests received after Monday at 5 P.M. will be included in the following week's order. Urgent requests can still be made by phone at extension 220.
+Orders will be placed every Tuesday. — [3] — Requests received after Monday at 5 P.M. will be included in the following week's order. Urgent requests can still be made by phone at extension 220. — [4] —
 
 Thank you for your help,
 Laura White
@@ -232,12 +232,12 @@ Office Administrator
 - On Fridays
 - Every day
 = Mỗi thứ Ba.
-? How can staff make urgent requests? | reading.detail |
-* By telephone
-- By e-mail
-- Through the intranet
-- By visiting the supplier
-= Gọi số máy lẻ 220.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "This schedule allows us to combine all requests into one delivery and save on shipping." | reading.sentence_insertion | sentence_insert | r=1
+* [3]
+- [1]
+- [2]
+- [4]
+= "This schedule" chỉ lịch đặt hàng mỗi thứ Ba ở câu ngay trước [3]: "Orders will be placed every Tuesday".
 
 @f9_p7_10 p=7 d=4 t=events u=TEST
 # text_message | Online chat discussion
@@ -398,12 +398,12 @@ Grand Lake Resort
 - $300
 - $1,500
 = 15 × $40.
-? Which activity will not be available? | reading.detail |
-* Kayaking
-- Hiking
-- Yoga
-- Swimming
-= Chèo thuyền kayak không có.
+? In the second e-mail, the word "accommodate" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* have room for
+- agree with
+- adjust
+- lend money to
+= "We can accommodate your group" → có đủ chỗ cho cả đoàn → have room for.
 ? What is the cost of the meeting room for the stay? | reading.cross_reference |
 * $600
 - $300
@@ -455,12 +455,12 @@ Ethan
 - Bright Films
 - Swift Media
 = Rẻ nhất trong nhóm kịp hạn (3 tuần) và trong ngân sách.
-? When will filming begin? | reading.detail |
-* Next week
-- Tomorrow
-- In May
-- Next month
-= Tuần tới.
+? In the second e-mail, the word "meet" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* satisfy
+- greet
+- gather
+- join
+= "the least expensive company that can meet our deadline" → đáp ứng thời hạn → satisfy.
 
 @f9_p7_15 p=7 d=5 t=office u=TEST
 # notice | Office Notice

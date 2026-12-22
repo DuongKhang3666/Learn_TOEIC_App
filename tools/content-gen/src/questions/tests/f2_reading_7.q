@@ -85,12 +85,12 @@ Human Resources Manager
 - A completed application form
 - Her laptop
 = "a copy of your portfolio" = tập hồ sơ tác phẩm.
-? What will Ms. Laurent do during the interview? | reading.detail |
-* Take a written test
-- Give a presentation
-- Meet the company president
-- Tour the building
-= "will include a short written test".
+? The word "last" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* continue
+- finish
+- follow
+- delay
+= "The interview will last about one hour" → buổi phỏng vấn kéo dài khoảng một giờ → continue.
 ~ portfolio, coordinator
 
 @f2_p7_05 p=7 d=3 t=retail u=TEST
@@ -428,12 +428,12 @@ Northfield Coffee announced the winners of its first Design Our Cup contest yest
 - $500
 - $300
 = Đạt giải nhất → $1.000.
-? Who is Peter Cross? | reading.detail |
-* The founder of Northfield Coffee
-- A university professor
-- A graphic design student
-- The manager of the Main Street store
-= "judge and company founder Peter Cross".
+? In the Web page, the word "open" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* available
+- honest
+- unlocked
+- started
+= "The contest is open to artists aged 18 and over" → cuộc thi dành cho (mở cho) nghệ sĩ từ 18 tuổi → available.
 ? What will happen on December 1? | reading.cross_reference | d=4
 * Ms. Harper's design will appear on cups.
 - A new store will open.
@@ -484,12 +484,12 @@ Carla
 - €520
 - €550
 = Đăng ký 13/5 → mức chuẩn €550, giảm 20% cho thành viên → €440.
-? What is indicated about the Elbe Hotel? | reading.detail |
-* It is near the conference center.
-- It offers a discount to members.
-- It is where the summit is held.
-- It provides a free dinner.
-= "a five-minute walk from the conference center".
+? In the first e-mail, the word "close" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* near
+- shut
+- similar
+- final
+= "please book a hotel close to the conference center" → khách sạn gần trung tâm hội nghị → near.
 ? What event will Ms. Ricci miss? | reading.cross_reference | d=4
 * The welcome dinner
 - The final lunch
@@ -498,7 +498,7 @@ Carla
 = Chuyến bay đến 8 P.M. ngày 4/6 → lỡ bữa tối chào mừng ngày 4/6.
 ~ summit, on-site
 
-@f2_p7_15 p=7 d=5 t=real_estate u=TEST
+@f2_p7_15 p=7 d=5 t=housing u=TEST
 # advertisement | Property listing
 For Sale — 18 Willow Lane
 

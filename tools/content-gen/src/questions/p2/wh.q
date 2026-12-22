@@ -305,7 +305,7 @@ tr: Ai sẽ thay ông Davis khi ông nghỉ hưu?
 - He's a very tired man.
 = Câu trả lời gián tiếp: vẫn đang phỏng vấn. "tired" bẫy âm với "retires".
 
-@p2_wh_035 p=2 d=3 t=real_estate
+@p2_wh_035 p=2 d=3 t=housing
 > M UK: How much is the rent for the office downtown?
 tr: Tiền thuê văn phòng ở trung tâm là bao nhiêu?
 ? _ | listening.wh_question | indirect_answer

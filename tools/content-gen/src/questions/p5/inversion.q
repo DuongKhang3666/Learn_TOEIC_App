@@ -1,4 +1,4 @@
-@p5_iv_01 p=5 d=3 t=customer_service
+@p5_iv_01 p=5 d=3 t=retail
 ? ___ you have any questions about the warranty, please contact our support team. | grammar.inversion | conditional_inversion
 * Should
 - Unless
@@ -16,7 +16,7 @@
 = Đảo ngữ "Enclosed is + danh từ số ít" (= A copy… is enclosed). Chủ ngữ thật là "a copy" (số ít) → "is".
 ~ enclosed, agreement, records
 
-@p5_iv_03 p=5 d=4 t=business
+@p5_iv_03 p=5 d=4 t=management
 ? Rarely ___ a new product sold out so quickly in our company's history. | grammar.inversion | negative_adverb
 * has
 - it has

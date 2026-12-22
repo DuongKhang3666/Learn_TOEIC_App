@@ -83,12 +83,12 @@ Operations Director
 - Because of a budget issue
 - Because of a staff shortage
 = Vấn đề xây dựng.
-? Where can employees get boxes? | reading.detail |
-* In the storage room
-- At the front desk
-- At the new office
-- From their managers
-= Phòng kho.
+? The word "issues" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* problems
+- editions
+- topics
+- releases
+= "delayed by two weeks due to construction issues" → do các vấn đề xây dựng → problems.
 
 @f10_p7_05 p=7 d=4 t=finance u=TEST
 # form | Expense Report
@@ -151,7 +151,7 @@ The basic version is free, while a premium version with extra features costs $8 
 Bella Vista Pizzeria ★★★★☆
 By Daniel Moore
 
-I've eaten at Bella Vista three times now, and the pizza is consistently excellent. The crust is thin and crispy, and the ingredients taste fresh. The staff are friendly, though service can be slow on busy nights. Prices are reasonable, and the outdoor patio is a lovely place to eat in summer.
+I've eaten at Bella Vista three times now, and the pizza is consistently excellent. — [1] — The crust is thin and crispy, and the ingredients taste fresh. — [2] — The staff are friendly, though service can be slow on busy nights. — [3] — Prices are reasonable, and the outdoor patio is a lovely place to eat in summer. — [4] —
 ? How many times has Mr. Moore visited the restaurant? | reading.detail |
 * Three
 - Once
@@ -164,12 +164,12 @@ I've eaten at Bella Vista three times now, and the pizza is consistently excelle
 - It is unfriendly.
 - It is expensive.
 = Chậm khi đông.
-? What does Mr. Moore recommend? | reading.suggestion |
-* Eating outside in summer
-- Ordering the salad
-- Visiting on weekdays
-- Making a reservation
-= Ăn ngoài sân mùa hè.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "On a Saturday evening, we waited almost forty minutes for our food." | reading.sentence_insertion | sentence_insert | r=1
+* [3]
+- [1]
+- [2]
+- [4]
+= Ví dụ cho ý "service can be slow on busy nights" ngay trước [3].
 
 @f10_p7_08 p=7 d=5 t=manufacturing u=TEST
 # email | To: All Production Staff | From: Henry Ward | Date: August 4 | Subject: Factory tour
@@ -203,7 +203,7 @@ Plant Manager
 - Office employees
 - Warehouse workers
 = Nhân viên dây chuyền lắp ráp và phòng QC.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Please answer them clearly and politely." | reading.insertion | sentence_insert
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Please answer them clearly and politely." | reading.sentence_insertion | sentence_insert
 * [2]
 - [1]
 - [3]
@@ -310,12 +310,12 @@ Anna White
 - Parking availability
 - The length of the talk
 = Có phù hợp trẻ 8 tuổi không.
-? How many seats are available at each talk? | reading.detail |
-* 50
-- 25
-- 100
-- 8
-= Tối đa 50 chỗ.
+? In the e-mail, the word "reserve" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* book
+- protect
+- delay
+- return
+= "I'd like to reserve two seats for the talk" → đặt trước hai chỗ → book.
 
 @f10_p7_12 p=7 d=5 t=retail u=TEST
 # advertisement | Advertisement
@@ -404,12 +404,12 @@ Greenfield Bank HR
 - At a school
 - At a store
 = Lễ tân khách sạn.
-? Where will the interview take place? | reading.detail |
-* At the downtown branch
-- At the main office
-- Online
-- At a hotel
-= Chi nhánh trung tâm.
+? In the first e-mail, the word "handled" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* dealt with
+- touched
+- carried
+- sold
+= "where I handled guest questions and payments" → giải quyết câu hỏi và thanh toán của khách → dealt with.
 ? What is Mr. Garcia asked to bring? | reading.request |
 * Identification
 - Reference letters

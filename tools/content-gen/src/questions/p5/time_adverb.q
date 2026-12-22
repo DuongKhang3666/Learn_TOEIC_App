@@ -34,7 +34,7 @@
 = "By the time + hiện tại" (tương lai) → mệnh đề chính tương lai hoàn thành "will have finished".
 ~ caterer, set up
 
-@p5_ta_05 p=5 d=3 t=customer_service
+@p5_ta_05 p=5 d=3 t=retail
 ? A customer service representative will contact you ___ to confirm your appointment. | grammar.time_adverb | future_adverb
 * shortly
 - lately
@@ -61,7 +61,7 @@
 = Hạn chót cho một hành động (nộp) → "by". "until" dùng với hành động kéo dài.
 ~ timesheet
 
-@p5_ta_08 p=5 d=3 t=business
+@p5_ta_08 p=5 d=3 t=management
 ? Mr. Okafor ___ worked as a financial analyst before joining our firm. | grammar.time_adverb | previously
 * previously
 - shortly

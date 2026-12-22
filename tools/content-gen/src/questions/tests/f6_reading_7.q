@@ -31,12 +31,12 @@ Leo Grant [1:20 P.M.]: Great, I'll get some help bringing them up.
 - The talk has been moved to the basement.
 - Nobody has signed up for the talk.
 = "About half of them. We're short on chairs." C lặp "basement".
-? What will Mr. Grant most likely do next? | reading.next_action |
-* Bring additional chairs from downstairs
-- Order chairs from a supplier
-- Ask Ms. Moss to move the talk
-- Clean the auditorium
-= Ghế dư trong kho tầng hầm; anh sẽ nhờ người mang lên.
+? At 1:19 P.M., what does Ms. Moss mean when she writes, "There are extra ones in the basement storage room"? | reading.implied_meaning | implied_meaning | r=1
+* Mr. Grant can get more chairs there.
+- The talk will be moved to the basement.
+- The storage room needs to be cleaned.
+- Some chairs need to be repaired.
+= Trả lời "We're short on chairs" → bà chỉ chỗ lấy thêm ghế; ông Grant đáp sẽ nhờ người mang lên.
 
 @f6_p7_03 p=7 d=2 t=retail u=TEST
 # advertisement | Advertisement
@@ -137,19 +137,19 @@ The ferry runs six times a day and can carry up to 300 passengers. Bicycles are 
 - It runs all night.
 - It carries cars.
 = 45 phút so với gần hai giờ lái xe.
-? What is stated about bicycles? | reading.detail |
-* They can be brought for free.
-- They are not allowed.
-- They require a special ticket.
-- They can be rented on board.
-= Không tính phí thêm.
+? The word "carry" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* transport
+- support
+- sell
+- lift
+= "can carry up to 300 passengers" → chở được tối đa 300 hành khách → transport.
 
 @f6_p7_07 p=7 d=3 t=technology u=TEST
 # review | Product Review
 FlexDesk Standing Desk ★★★★★
 Reviewed by Owen Clarke
 
-I've been using the FlexDesk for three months in my home office, and I love it. The desk moves smoothly between sitting and standing positions with the push of a button. Assembly took about an hour, and the instructions were clear. It's more expensive than other models, but the quality is excellent. My back pain has improved since I started standing for part of the day.
+I've been using the FlexDesk for three months in my home office, and I love it. — [1] — The desk moves smoothly between sitting and standing positions with the push of a button. — [2] — Assembly took about an hour, and the instructions were clear. — [3] — It's more expensive than other models, but the quality is excellent. — [4] — My back pain has improved since I started standing for part of the day.
 ? Where does Mr. Clarke use the desk? | reading.detail |
 * At home
 - At a library
@@ -162,12 +162,12 @@ I've been using the FlexDesk for three months in my home office, and I love it. 
 - It is noisy.
 - It is too small.
 = Lắp ráp một giờ, hướng dẫn rõ.
-? What benefit does Mr. Clarke mention? | reading.inference |
-* Better physical health
-- Faster work speed
-- More storage space
-- Lower electricity bills
-= Đau lưng giảm.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "In fact, I put it together on my own without any help." | reading.sentence_insertion | sentence_insert | r=1
+* [3]
+- [1]
+- [2]
+- [4]
+= "put it together" nói về việc lắp ráp → đặt ngay sau "Assembly took about an hour, and the instructions were clear" ([3]).
 
 @f6_p7_08 p=7 d=5 t=manufacturing u=TEST
 # email | To: Production Staff | From: Alan Brooks | Date: September 2 | Subject: New equipment training
@@ -201,7 +201,7 @@ Plant Manager
 - They work faster.
 - They will raise output.
 = Có: faster, safer, tăng sản lượng 25%. Không nói về chi phí.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Each session is limited to ten people." | reading.insertion | sentence_insert
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Each session is limited to ten people." | reading.sentence_insertion | sentence_insert
 * [2]
 - [1]
 - [3]
@@ -230,12 +230,12 @@ Bookings must be made through the online calendar. For assistance, contact the f
 - Fifteen minutes
 - Two weeks
 = Tối đa ba giờ.
-? What happens if a room is not used on time? | reading.detail |
-* The reservation is canceled.
-- A fee is charged.
-- The team receives a warning.
-- The room is locked.
-= Tự động hủy.
+? The word "fair" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* equal
+- light
+- attractive
+- outdoor
+= "fair access to meeting space" → quyền sử dụng công bằng → equal.
 ? What is indicated about food? | reading.inference |
 * It is not permitted in some rooms.
 - It is provided by the company.
@@ -334,12 +334,12 @@ My classes are on weekday mornings, so I am free in the afternoons, evenings, an
 
 Sincerely,
 Jacob Moore
-? What is one responsibility of the position? | reading.detail | word_repeat
-* Keeping materials in order
-- Teaching history to students
-- Installing catalog software
-- Planning library events
-= "organizing shelves". B lặp "history" (ngành học của Mr. Moore).
+? In the e-mail, the word "position" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* job
+- location
+- opinion
+- posture
+= "apply for the library assistant position" → vị trí công việc → job.
 ? What is indicated about the position? | reading.inference | inference
 * It requires some work outside regular weekday hours.
 - It requires a university degree.

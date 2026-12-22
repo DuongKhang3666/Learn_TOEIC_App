@@ -1,4 +1,4 @@
-@p5_cd_01 p=5 d=1 t=customer_service
+@p5_cd_01 p=5 d=1 t=retail
 ? If you ___ any questions about your account, please call our help line. | grammar.conditional | type1
 * have
 - will have
@@ -79,7 +79,7 @@
 = "mang ô phòng khi trời mưa" → "in case" + mệnh đề.
 ~ walking tour
 
-@p5_cd_10 p=5 d=4 t=business
+@p5_cd_10 p=5 d=4 t=management
 ? If Ms. Lee ___ the head of the department, she would reorganize the entire team. | grammar.conditional | type2
 * were
 - is

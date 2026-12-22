@@ -24,7 +24,7 @@
     }]
   },
   {
-    "id": "p1_g0003", "part": 1, "topic": "restaurant", "difficulty": 2,
+    "id": "p1_g0003", "part": 1, "topic": "dining", "difficulty": 2,
     "imageDescription": "A waiter is pouring water into glasses on a table set for two. The chairs at the table are empty.",
     "questions": [{
       "id": "p1_g0003_q1",
@@ -36,7 +36,7 @@
     }]
   },
   {
-    "id": "p1_g0004", "part": 1, "topic": "street", "difficulty": 3,
+    "id": "p1_g0004", "part": 1, "topic": "outdoors", "difficulty": 3,
     "imageDescription": "Several bicycles are parked in a row along a metal rack on a sidewalk. There are no people in the picture.",
     "questions": [{
       "id": "p1_g0004_q1",
@@ -48,7 +48,7 @@
     }]
   },
   {
-    "id": "p1_g0005", "part": 1, "topic": "library", "difficulty": 2,
+    "id": "p1_g0005", "part": 1, "topic": "facilities", "difficulty": 2,
     "imageDescription": "A man is standing on a ladder and placing a book on a high shelf in a library.",
     "questions": [{
       "id": "p1_g0005_q1",
@@ -60,7 +60,7 @@
     }]
   },
   {
-    "id": "p1_g0006", "part": 1, "topic": "meeting", "difficulty": 2,
+    "id": "p1_g0006", "part": 1, "topic": "office", "difficulty": 2,
     "imageDescription": "Several people are seated around a conference table, looking at a chart projected on a screen.",
     "questions": [{
       "id": "p1_g0006_q1",
@@ -72,7 +72,7 @@
     }]
   },
   {
-    "id": "p1_g0007", "part": 1, "topic": "harbor", "difficulty": 3,
+    "id": "p1_g0007", "part": 1, "topic": "outdoors", "difficulty": 3,
     "imageDescription": "Boats are tied to a wooden dock. The water is calm and there is no one on the dock.",
     "questions": [{
       "id": "p1_g0007_q1",
@@ -84,7 +84,7 @@
     }]
   },
   {
-    "id": "p1_g0008", "part": 1, "topic": "shopping", "difficulty": 2,
+    "id": "p1_g0008", "part": 1, "topic": "retail", "difficulty": 2,
     "imageDescription": "A woman is trying on a jacket in front of a mirror in a clothing store.",
     "questions": [{
       "id": "p1_g0008_q1",
@@ -96,7 +96,7 @@
     }]
   },
   {
-    "id": "p1_g0009", "part": 1, "topic": "kitchen", "difficulty": 1,
+    "id": "p1_g0009", "part": 1, "topic": "dining", "difficulty": 1,
     "imageDescription": "A man wearing an apron is chopping vegetables on a cutting board in a kitchen.",
     "questions": [{
       "id": "p1_g0009_q1",
@@ -194,7 +194,7 @@
     }]
   },
   {
-    "id": "p2_g0007", "part": 2, "topic": "meeting", "difficulty": 3,
+    "id": "p2_g0007", "part": 2, "topic": "office", "difficulty": 3,
     "transcript": [{"speaker": "W", "accent": "US", "text": "Isn't the budget meeting on Thursday?"}],
     "translationVi": "Cuộc họp ngân sách là vào thứ Năm phải không?",
     "questions": [{
@@ -206,7 +206,7 @@
     }]
   },
   {
-    "id": "p2_g0008", "part": 2, "topic": "restaurant", "difficulty": 3,
+    "id": "p2_g0008", "part": 2, "topic": "dining", "difficulty": 3,
     "transcript": [{"speaker": "M", "accent": "AU", "text": "Should we take a taxi or walk to the restaurant?"}],
     "translationVi": "Chúng ta nên đi taxi hay đi bộ tới nhà hàng?",
     "questions": [{
@@ -419,7 +419,7 @@
     ]
   },
   {
-    "id": "p4_g0002", "part": 4, "topic": "shopping", "difficulty": 2,
+    "id": "p4_g0002", "part": 4, "topic": "retail", "difficulty": 2,
     "transcript": [
       {"speaker": "M", "accent": "US", "text": "Attention, shoppers. Thank you for shopping at Fresh Market. For the next thirty minutes, all bakery items will be twenty percent off. That includes our freshly baked breads, muffins, and cakes. Also, don't forget that our store will be closing early today, at six P.M., because of the national holiday. We'll return to our regular hours tomorrow morning at eight. If you haven't joined our rewards program yet, you can sign up at any checkout counter and receive a free reusable bag."}
     ],
@@ -450,7 +450,7 @@
     ]
   },
   {
-    "id": "p4_g0003", "part": 4, "topic": "sales", "difficulty": 4,
+    "id": "p4_g0003", "part": 4, "topic": "marketing", "difficulty": 4,
     "graphic": {
       "title": "Quarterly Sales by Region (units)",
       "columns": ["Region", "Units sold"],
@@ -486,7 +486,7 @@
     ]
   },
   {
-    "id": "p4_g0004", "part": 4, "topic": "business_news", "difficulty": 3,
+    "id": "p4_g0004", "part": 4, "topic": "media", "difficulty": 3,
     "transcript": [
       {"speaker": "M", "accent": "CA", "text": "You're listening to Business Today on Radio 98. In local news, Lakeside Motors announced yesterday that it will open a new manufacturing plant in Riverton next spring. The company says the plant will create about four hundred jobs, mostly in assembly and quality control. Riverton's mayor welcomed the news, saying it will help the town's economy grow. Lakeside will hold a job fair at the Riverton Community Center on March third for anyone interested in applying. Stay tuned. After a short break, we'll have the weekend weather forecast."}
     ],

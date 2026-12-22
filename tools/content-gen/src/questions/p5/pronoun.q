@@ -34,7 +34,7 @@
 = Chỗ trống làm chủ ngữ và thay cho "their proposal" → đại từ sở hữu "theirs". "their" cần danh từ theo sau; "they're" = they are.
 ~ submit, deadline
 
-@p5_pr_05 p=5 d=2 t=business
+@p5_pr_05 p=5 d=2 t=management
 ? The company has improved ___ customer service by hiring more support staff. | grammar.pronoun | its_vs_its
 * its
 - it's
@@ -70,7 +70,7 @@
 = Đại từ phản thân đặt cuối câu để nhấn mạnh "tự cô ấy làm" → "herself". Câu đã có tân ngữ "all budget requests" nên không cần "her".
 ~ budget request, delegate
 
-@p5_pr_09 p=5 d=3 t=sales
+@p5_pr_09 p=5 d=3 t=marketing
 ? Of all the sales representatives, ___ who exceeded the target will receive a bonus. | grammar.pronoun | those_who
 * those
 - them

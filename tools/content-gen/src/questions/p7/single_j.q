@@ -117,7 +117,7 @@ tr: Gửi đồng nghiệp: Cuối năm, tôi muốn cảm ơn từng người v
 - It will close permanently.
 - It is moving to a new office.
 = Chào đón hơn 30 thành viên mới.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Customer support will still be available by e-mail during this time." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Customer support will still be available by e-mail during this time." | reading.sentence_insertion | d=5
 * [1]
 - [2]
 - [3]
@@ -313,7 +313,7 @@ tr: Bản ghi nhớ từ phòng pháp chế: Có hiệu lực ngay, mọi hợp 
 - Get approval from the CEO
 - Sign them with a lawyer present
 = Gửi bản sao trong một tuần.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "This includes contracts with both new and existing suppliers." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "This includes contracts with both new and existing suppliers." | reading.sentence_insertion | d=5
 * [1]
 - [2]
 - [3]

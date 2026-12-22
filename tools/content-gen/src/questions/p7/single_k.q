@@ -117,7 +117,7 @@ tr: Công ty phần mềm Brightpath thông báo sẽ thử tuần làm việc b
 - It will be handled by a partner company.
 - It will be available online only.
 = Thay phiên trực thứ Sáu.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "These results will be shared with all employees at the end of the trial." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "These results will be shared with all employees at the end of the trial." | reading.sentence_insertion | d=5
 * [2]
 - [1]
 - [3]
@@ -395,7 +395,7 @@ tr: Bản ghi nhớ từ quản lý kho Gary Hunt: Do lượng đơn tăng mạn
 - They start on October 31.
 - They are shorter than weekday shifts.
 = Trả 1,5 lần.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "They will start on November 3, a week before the new schedule begins." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "They will start on November 3, a week before the new schedule begins." | reading.sentence_insertion | d=5
 * [2]
 - [1]
 - [3]

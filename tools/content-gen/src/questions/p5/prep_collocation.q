@@ -1,4 +1,4 @@
-@p5_pk_01 p=5 d=3 t=legal
+@p5_pk_01 p=5 d=3 t=contracts
 ? All suppliers must comply ___ the safety standards outlined in the agreement. | grammar.prep_collocation | verb_prep
 * with
 - to
@@ -16,7 +16,7 @@
 = "be eligible for + danh từ" (đủ điều kiện hưởng).
 ~ eligible, paid vacation
 
-@p5_pk_03 p=5 d=3 t=business
+@p5_pk_03 p=5 d=3 t=management
 ? Online orders now account ___ nearly half of the store's total revenue. | grammar.prep_collocation | verb_prep
 * for
 - to
@@ -70,7 +70,7 @@
 = "participate in" (tham gia).
 ~ leadership
 
-@p5_pk_09 p=5 d=4 t=legal
+@p5_pk_09 p=5 d=4 t=contracts
 ? The building was renovated in accordance ___ the city's new energy guidelines. | grammar.prep_collocation | fixed_phrase
 * with
 - to
@@ -79,7 +79,7 @@
 = Cụm cố định "in accordance with" (theo đúng).
 ~ renovate, guidelines
 
-@p5_pk_10 p=5 d=3 t=customer_service
+@p5_pk_10 p=5 d=3 t=retail
 ? Detailed product specifications are available ___ request. | grammar.prep_collocation | fixed_phrase
 * upon
 - at

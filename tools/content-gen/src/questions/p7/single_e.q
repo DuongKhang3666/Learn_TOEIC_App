@@ -219,7 +219,7 @@ tr: Phiếu đăng ký Small Business Expo — Tên: Thomas Greene; công ty: Gr
 = Workshop cuối được chọn là "Hiring Your First Employee (2:00 P.M.)".
 ~ exhibitor, electrical outlet
 
-@p7_e_009 p=7 d=4 t=real_estate
+@p7_e_009 p=7 d=4 t=housing
 # article | Historic Theater to Become Apartments
 SPRINGFIELD — The Grand Theater on Elm Street, which has been empty since 2015, will be turned into 40 apartments, developers announced on Wednesday.
 

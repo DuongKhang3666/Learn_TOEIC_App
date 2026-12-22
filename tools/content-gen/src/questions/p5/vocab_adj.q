@@ -1,4 +1,4 @@
-@p5_va_01 p=5 d=3 t=hospitality
+@p5_va_01 p=5 d=3 t=travel
 ? Guests staying at the Lakeside Inn receive a ___ breakfast every morning. | vocab.adjective | meaning
 * complimentary
 - complementary
@@ -52,7 +52,7 @@
 = "khoản đầu tư đáng kể" → "considerable". "considerate" là chu đáo (chỉ người).
 ~ renewable energy
 
-@p5_va_07 p=5 d=3 t=real_estate
+@p5_va_07 p=5 d=3 t=housing
 ? There are currently three ___ offices on the fifth floor available for rent. | vocab.adjective | meaning
 * vacant
 - occupied
@@ -61,7 +61,7 @@
 = "có sẵn để cho thuê" → "vacant" (còn trống).
 ~ available for rent
 
-@p5_va_08 p=5 d=4 t=automotive
+@p5_va_08 p=5 d=4 t=transportation
 ? Customers looking for an ___ car should consider the new hybrid model. | vocab.adjective | confusable_adj
 * economical
 - economic

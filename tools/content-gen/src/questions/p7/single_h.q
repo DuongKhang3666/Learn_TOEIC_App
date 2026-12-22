@@ -151,7 +151,7 @@ tr: Hơn 18.000 vận động viên tham gia Marathon Thành phố Riverton Ch�
 - They moved the race to Saturday.
 - They charged a higher fee.
 = Thêm trạm nước.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Temperatures were high, so the additional water was especially welcome." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Temperatures were high, so the additional water was especially welcome." | reading.sentence_insertion | d=5
 * [2]
 - [1]
 - [3]
@@ -277,7 +277,7 @@ tr: Gửi khách hàng CloudBox: Từ 1/9, tài khoản miễn phí có 10 GB th
 - By deleting old files
 - By inviting a friend
 = Chuyển sang thanh toán theo năm trước 1/9.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "You will receive a warning e-mail 30 days before this happens." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "You will receive a warning e-mail 30 days before this happens." | reading.sentence_insertion | d=5
 * [1]
 - [2]
 - [3]

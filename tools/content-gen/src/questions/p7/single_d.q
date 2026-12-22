@@ -1,5 +1,5 @@
 // Part 7 — single passages (set D)
-@p7_d_001 p=7 d=3 t=customer_service
+@p7_d_001 p=7 d=3 t=retail
 # email | To: Support Team | From: Megan Ross | Date: January 12 | Subject: Subscription charge
 Hello,
 

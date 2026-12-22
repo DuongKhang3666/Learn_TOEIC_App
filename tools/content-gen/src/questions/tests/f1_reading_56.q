@@ -79,7 +79,7 @@
 - while
 = "for + khoảng thời gian" (fifteen years); since + mốc thời gian.
 
-@f1_p5_11 p=5 d=3 t=customer_service u=TEST
+@f1_p5_11 p=5 d=3 t=retail u=TEST
 ? Customers ___ wish to return an item must present the original receipt. | grammar.relative_clause |
 * who
 - whom
@@ -223,7 +223,7 @@
 - Only when
 = "No sooner had S V3 than…" (vừa mới… thì). Hardly đi với "when".
 
-@f1_p5_29 p=5 d=5 t=legal u=TEST
+@f1_p5_29 p=5 d=5 t=contracts u=TEST
 ? The contract will be considered ___ unless it is signed by both parties. | vocab.adjective |
 * invalid
 - invaluable
@@ -277,7 +277,7 @@ Facilities Department
 = Sau tính từ sở hữu "your" cần danh từ; "appreciate your patience" = cảm ơn sự kiên nhẫn.
 ~ repave, garage
 
-@f1_p6_02 p=6 d=3 t=customer_service u=TEST
+@f1_p6_02 p=6 d=3 t=retail u=TEST
 # letter | Letter to a customer
 Dear Ms. Romero,
 

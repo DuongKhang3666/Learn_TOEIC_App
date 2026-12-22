@@ -7,7 +7,7 @@
 - from
 = "move to + thời điểm mới" = dời sang.
 
-@f2_p5_02 p=5 d=1 t=customer_service u=TEST
+@f2_p5_02 p=5 d=1 t=retail u=TEST
 ? Our staff is always ___ to answer any questions you may have. | vocab.adjective |
 * happy
 - happily
@@ -143,7 +143,7 @@
 - would have
 = Điều kiện loại 2: If + quá khứ đơn, could + V.
 
-@f2_p5_19 p=5 d=4 t=legal u=TEST
+@f2_p5_19 p=5 d=4 t=contracts u=TEST
 ? It is essential that the agreement ___ by both parties before the end of the week. | grammar.subjunctive |
 * be signed
 - is signed
@@ -199,7 +199,7 @@
 - had
 = Đảo ngữ "Only after + mệnh đề" → trợ động từ + S + V: did the team begin.
 
-@f2_p5_26 p=5 d=4 t=customer_service u=TEST
+@f2_p5_26 p=5 d=4 t=retail u=TEST
 ? We apologize for the delay and appreciate your ___ while we resolve the issue. | vocab.noun |
 * understanding
 - understand
@@ -223,7 +223,7 @@
 - seen the company has
 = Trạng từ phủ định "Rarely" đầu câu → đảo ngữ: has the company seen.
 
-@f2_p5_29 p=5 d=5 t=legal u=TEST
+@f2_p5_29 p=5 d=5 t=contracts u=TEST
 ? The tenant is ___ for any damage caused to the apartment during the lease. | vocab.adjective |
 * liable
 - likely
@@ -240,7 +240,7 @@
 = Mệnh đề danh từ làm chủ ngữ đầu câu dùng Whether (không dùng If).
 
 // Part 6 — 4 passages
-@f2_p6_01 p=6 d=3 t=customer_service u=TEST
+@f2_p6_01 p=6 d=3 t=retail u=TEST
 # email | To: Valued Customers | From: Brookside Internet | Subject: Scheduled maintenance
 Dear Customer,
 

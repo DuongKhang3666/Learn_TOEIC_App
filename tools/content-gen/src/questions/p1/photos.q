@@ -49,7 +49,7 @@ img: A large blue screen at an airport lists the names of cities and departure t
 = Bảng hiển thị tên thành phố và giờ khởi hành. Không có hành khách hay ai lắp đặt.
 ~ departure, display
 
-@p1_ph_006 p=1 d=2 t=outdoor img=p1_ph_006.jpg
+@p1_ph_006 p=1 d=2 t=outdoors img=p1_ph_006.jpg
 img: A glass shelter for bicycles stands beside a street. A few bicycles are parked under it. No one is around.
 ? _ | listening.photo_state | person_absent
 * Some bicycles have been parked under a shelter.
@@ -79,7 +79,7 @@ img: A worker in a yellow shirt is driving a forklift inside a truck that is fil
 = Người công nhân đang lái xe nâng.
 ~ forklift, operate
 
-@p1_ph_009 p=1 d=1 t=outdoor img=p1_ph_009.jpg
+@p1_ph_009 p=1 d=1 t=outdoors img=p1_ph_009.jpg
 img: A round fountain stands in the middle of a paved area in a park. Trees and lampposts are in the background. No one is nearby.
 ? _ | listening.photo_state | person_absent
 * A fountain is in the middle of a park.
@@ -139,7 +139,7 @@ img: A long white table with black chairs fills a meeting room. A large screen i
 = Phòng họp trống (unoccupied) → loại câu có người.
 ~ unoccupied, meeting room
 
-@p1_ph_015 p=1 d=3 t=outdoor img=p1_ph_015.jpg
+@p1_ph_015 p=1 d=3 t=outdoors img=p1_ph_015.jpg
 img: A man is standing in a narrow wooden boat, rowing across a calm lake. Hills are in the background.
 ? _ | listening.photo_action |
 * A man is rowing a boat.
@@ -159,7 +159,7 @@ img: A man in a dark jacket is sitting in a waiting area, looking down at his ph
 = Người đàn ông đang ngồi ở khu chờ, nhìn điện thoại; không nói chuyện với lễ tân.
 ~ waiting area, reception desk
 
-@p1_ph_017 p=1 d=3 t=outdoor img=p1_ph_017.jpg
+@p1_ph_017 p=1 d=3 t=outdoors img=p1_ph_017.jpg
 img: An electric hedge trimmer with a green handle is lying on some dry grass. No one is holding it.
 ? _ | listening.photo_state | person_absent
 * A tool has been left on the ground.

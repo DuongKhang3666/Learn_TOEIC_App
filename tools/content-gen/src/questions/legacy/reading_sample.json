@@ -60,7 +60,7 @@
     }]
   },
   {
-    "id": "p5_0006", "part": 5, "topic": "sales", "difficulty": 3,
+    "id": "p5_0006", "part": 5, "topic": "marketing", "difficulty": 3,
     "questions": [{
       "id": "p5_0006_q1",
       "stem": "Since the company ------- its online store last year, sales have increased by 30 percent.",
@@ -84,7 +84,7 @@
     }]
   },
   {
-    "id": "p5_0008", "part": 5, "topic": "meeting", "difficulty": 2,
+    "id": "p5_0008", "part": 5, "topic": "office", "difficulty": 2,
     "questions": [{
       "id": "p5_0008_q1",
       "stem": "Mr. Chen asked his assistant to ------- the meeting until the following Tuesday.",
@@ -141,7 +141,7 @@
         "options": ["The cafeteria will offer a new menu next week.", "All elevators should be fully working again by Monday morning.", "Please submit your timesheets by Thursday.", "The east wing was built ten years ago."],
         "answer": 1,
         "explanationVi": "Câu trước nói việc bảo trì kéo dài gần hết ngày thứ Bảy → câu phù hợp nói khi nào thang máy hoạt động lại. Các câu khác lạc chủ đề.",
-        "skillTag": "reading.insert_sentence", "difficulty": 3
+        "skillTag": "reading.sentence_insertion", "difficulty": 3
       },
       {
         "id": "p6_g0001_q3",
@@ -160,7 +160,7 @@
     ]
   },
   {
-    "id": "p6_g0002", "part": 6, "topic": "community", "difficulty": 3,
+    "id": "p6_g0002", "part": 6, "topic": "events", "difficulty": 3,
     "passages": [{
       "type": "notice",
       "title": "Notice: Greenfield Public Library",
@@ -180,7 +180,7 @@
         "options": ["Visitors can also borrow laptops for use within the building.", "Membership fees will increase next year.", "The library was founded more than fifty years ago.", "Please return all overdue books immediately."],
         "answer": 0,
         "explanationVi": "Câu trước liệt kê tiện ích mới của phòng đọc → câu tiếp theo bổ sung thêm tiện ích (mượn laptop), có từ nối \"also\". Các câu khác không liên quan đến phòng đọc mới.",
-        "skillTag": "reading.insert_sentence", "difficulty": 3
+        "skillTag": "reading.sentence_insertion", "difficulty": 3
       },
       {
         "id": "p6_g0002_q3",
@@ -200,7 +200,7 @@
   },
 
   {
-    "id": "p7_g0001", "part": 7, "topic": "services", "difficulty": 2,
+    "id": "p7_g0001", "part": 7, "topic": "retail", "difficulty": 2,
     "passages": [{
       "type": "advertisement",
       "title": "Bright Smile Cleaning Services",
@@ -226,7 +226,7 @@
     ]
   },
   {
-    "id": "p7_g0002", "part": 7, "topic": "business_visit", "difficulty": 2,
+    "id": "p7_g0002", "part": 7, "topic": "management", "difficulty": 2,
     "passages": [{
       "type": "email",
       "title": "From: Olivia Grant | To: Marcus Lee | Date: May 3 | Subject: Visit next week",
@@ -259,7 +259,7 @@
     ]
   },
   {
-    "id": "p7_g0003", "part": 7, "topic": "sales", "difficulty": 3,
+    "id": "p7_g0003", "part": 7, "topic": "marketing", "difficulty": 3,
     "passages": [{
       "type": "chat",
       "title": "Online chat discussion",
@@ -340,7 +340,7 @@
         "options": ["expensive", "personal", "thorough", "delayed"],
         "answer": 2,
         "explanationVi": "\"detailed budgets\" = ngân sách chi tiết → thorough (kỹ lưỡng, đầy đủ). Câu hỏi từ đồng nghĩa: thay từng đáp án vào câu gốc để kiểm tra nghĩa.",
-        "skillTag": "reading.synonym", "difficulty": 3,
+        "skillTag": "reading.vocab_in_context", "difficulty": 3,
         "keyVocab": ["caterer", "preference", "fluent", "detailed"]
       }
     ]

@@ -154,12 +154,12 @@ I visited Olive & Thyme last Friday with two colleagues. The restaurant, which o
 - The fish was overcooked.
 - The ingredients were imported.
 = "The grilled fish was excellent".
-? What did Mr. Hughes find disappointing? | reading.detail |
-* The limited dessert options
-- The unfriendly service
-- The high prices
-- The location
-= Chỉ có hai món tráng miệng.
+? The word "serves" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* offers
+- assists
+- works for
+- satisfies
+= "The restaurant... serves Mediterranean dishes" → nhà hàng phục vụ (có) các món Địa Trung Hải → offers.
 ? What is suggested about the restaurant? | reading.inference |
 * It is popular.
 - It is closing soon.
@@ -194,7 +194,7 @@ The Marston site was chosen because of its access to the railway and lower land 
 - Cheaper land
 - Its location near Greenville
 = Bài nêu "access to the railway", "lower land costs", "nearby Marston"; không nói về lao động có kinh nghiệm.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Applicants with experience operating textile machinery are especially encouraged to attend." | reading.insertion | sentence_insert
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Applicants with experience operating textile machinery are especially encouraged to attend." | reading.sentence_insertion | sentence_insert
 * [4]
 - [1]
 - [2]
@@ -205,9 +205,9 @@ The Marston site was chosen because of its access to the railway and lower land 
 # email | To: All Staff | From: Paul Jensen | Date: September 9 | Subject: Recycling program
 Dear colleagues,
 
-Beginning on September 15, our office will introduce a new recycling program. Separate bins for paper, plastic, and cans will be placed in every kitchen and near each printer. Please do not put food waste in these bins.
+Beginning on September 15, our office will introduce a new recycling program. — [1] — Separate bins for paper, plastic, and cans will be placed in every kitchen and near each printer. Please do not put food waste in these bins. — [2] —
 
-To encourage participation, the department that recycles the most by the end of November will win a team lunch. Each bin will be weighed every Friday, and results will be posted on the bulletin board.
+To encourage participation, the department that recycles the most by the end of November will win a team lunch. — [3] — Each bin will be weighed every Friday, and results will be posted on the bulletin board. — [4] —
 
 If you have questions, please contact Nadia Shaw in the facilities office.
 
@@ -232,12 +232,12 @@ Office Manager
 - At a staff meeting
 - On the company Web site
 = "results will be posted on the bulletin board".
-? Who should employees contact with questions? | reading.detail |
-* Ms. Shaw
-- Mr. Jensen
-- A department head
-- A recycling company
-= "contact Nadia Shaw in the facilities office".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Instead, it should go in the green containers that are already in each kitchen." | reading.sentence_insertion | sentence_insert | r=1
+* [2]
+- [1]
+- [3]
+- [4]
+= "Instead" nối với câu ngay trước [2]: "Please do not put food waste in these bins" → rác thực phẩm bỏ vào thùng xanh.
 
 @f3_p7_10 p=7 d=4 t=events u=TEST
 # text_message | Online chat discussion
@@ -358,12 +358,12 @@ Sofia Bennett
 - The full-time weekend schedule
 - The April 30 start date
 = Ba năm lễ tân ≥ "at least two years of office experience" (phải đọc cả hai văn bản).
-? When did Ms. Bennett send her application? | reading.detail | word_repeat
-* Before the deadline
-- On the deadline
-- After the deadline
-- In June
-= Gửi ngày 22/4, hạn 30/4. D lặp "June".
+? In the notice, the word "strong" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* advanced
+- heavy
+- loud
+- healthy
+= "strong computer skills" = kỹ năng máy tính tốt → advanced.
 
 @f3_p7_13 p=7 d=5 t=events u=TEST
 # notice | Program
@@ -461,12 +461,12 @@ Metro Customer Service
 - On June 9
 - At the end of July
 = Đến khi thi công xong; thông báo cho biết đến 27/6.
-? What did Metro Customer Service give Mr. Wright? | reading.detail |
-* A free travel pass
-- A refund
-- A new schedule
-- A parking permit
-= Vé tuần miễn phí.
+? In the notice, the word "run" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* operate
+- hurry
+- manage
+- extend
+= "Buses will run every 12 minutes" → xe buýt chạy (hoạt động) mỗi 12 phút → operate.
 
 @f3_p7_15 p=7 d=5 t=marketing u=TEST
 # email | To: Amy Cho | From: Lucas Grant | Date: August 4 | Subject: Brochure printing

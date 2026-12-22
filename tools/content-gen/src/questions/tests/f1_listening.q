@@ -740,7 +740,7 @@ g| Lamps | 25% off
 = "finish at the fish market".
 ~ harbor, maritime
 
-@f1_p4_07 p=4 d=4 t=news u=TEST
+@f1_p4_07 p=4 d=4 t=media u=TEST
 > M UK: In business news, Atlas Motors announced today that it will build a new electric vehicle factory just outside of Millbrook. The factory is expected to create around two thousand jobs when it opens in three years. Local officials welcomed the news, saying it will bring new life to the area's economy. However, some residents have expressed concerns about increased traffic on the region's roads.
 ? What is the news report mainly about? | listening.main_idea |
 * Plans for a new factory

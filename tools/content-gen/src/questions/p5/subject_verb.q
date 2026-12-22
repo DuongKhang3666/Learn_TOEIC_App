@@ -79,7 +79,7 @@
 = Chủ ngữ chính là "The results" (số nhiều), "of the customer survey" chỉ bổ nghĩa → động từ số nhiều "show". "shows / is showing / has shown" là dạng số ít.
 ~ survey, prefer
 
-@p5_sv_10 p=5 d=4 t=business
+@p5_sv_10 p=5 d=4 t=management
 ? The number of companies offering flexible schedules ___ increased steadily over the past decade. | grammar.subject_verb | number_of
 * has
 - have

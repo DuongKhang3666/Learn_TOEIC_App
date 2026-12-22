@@ -307,6 +307,10 @@
     <string name="skill_grammar_verb_tense">Ngữ pháp: thì động từ</string>
     <string name="skill_grammar_word_form">Ngữ pháp: từ loại</string>
     <string name="skill_vocab">Từ vựng</string>
+    <string name="skill_grammar_other">Ngữ pháp: cấu trúc khác</string>
+    <string name="skill_listening_request">Nghe: đề nghị / yêu cầu / gợi ý</string>
+    <string name="skill_listening_implied">Nghe: hàm ý câu nói</string>
+    <string name="skill_reading_implied">Đọc: hàm ý trong tin nhắn</string>
     <string name="skill_listening_photo">Nghe: mô tả tranh</string>
     <string name="skill_listening_question_type">Nghe: dạng câu hỏi Part 2</string>
     <string name="skill_listening_detail">Nghe: chi tiết</string>
@@ -317,7 +321,7 @@
     <string name="skill_reading_detail">Đọc: chi tiết</string>
     <string name="skill_reading_main_idea">Đọc: mục đích / ý chính</string>
     <string name="skill_reading_inference">Đọc: suy luận</string>
-    <string name="skill_reading_vocab">Đọc: từ đồng nghĩa / diễn đạt lại</string>
+    <string name="skill_reading_vocab">Đọc: từ đồng nghĩa trong ngữ cảnh</string>
     <string name="skill_reading_insert_sentence">Đọc: chèn câu</string>
     <string name="skill_reading_cross_reference">Đọc: liên kết nhiều đoạn</string>
     <string name="skill_reading_not_true">Đọc: câu NOT true</string>

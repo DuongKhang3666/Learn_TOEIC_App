@@ -1,5 +1,5 @@
 // Part 7 — double and triple passages (set D). 5 questions each.
-@p7_m_111 p=7 d=3 t=education
+@p7_m_111 p=7 d=3 t=hr
 # advertisement | Brookside Library — Free Workshops
 Brookside Library — Free Workshops in March
 

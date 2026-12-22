@@ -139,12 +139,12 @@ Under her leadership, customer satisfaction scores in her department rose by 18 
 - She started her own company.
 - She works in sales.
 = Thăng chức trưởng nhóm.
-? What will Ms. Hassan receive? | reading.detail |
-* Additional time off
-- A new car
-- A larger office
-- Stock options
-= Thêm một tuần nghỉ.
+? The word "last" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* previous
+- final
+- permanent
+- slowest
+= "promoted to team leader last spring" → mùa xuân năm ngoái (vừa qua) → previous.
 
 @f5_p7_07 p=7 d=3 t=dining u=TEST
 # review | Customer Review
@@ -192,13 +192,13 @@ The center employs twenty technicians, many of whom were hired from a local tech
 - It was located in Dayton.
 - It had no trained technicians.
 = "mail their devices ... up to three weeks". B sai: bài không nói vậy, và trung tâm mới nhận máy "bought anywhere".
-? What is indicated about the technicians at the new center? | reading.detail | word_repeat
-* Many of them studied in the area.
-- Most of them moved from Columbus.
-- They will open two more centers.
-- They work only on laptops.
-= "hired from a local technical college". C lặp "two more centers" — kế hoạch của công ty.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Customers can also drop off devices in person." | reading.insertion | sentence_insert
+? The word "handle" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* deal with
+- lift
+- touch
+- sell
+= "The center will handle repairs for laptops, tablets, and phones" → trung tâm xử lý (đảm nhận) việc sửa chữa → deal with.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Customers can also drop off devices in person." | reading.sentence_insertion | sentence_insert
 * [1]
 - [2]
 - [3]
@@ -209,11 +209,11 @@ The center employs twenty technicians, many of whom were hired from a local tech
 # email | To: All Staff | From: Henry Park | Date: May 12 | Subject: Office move
 Dear colleagues,
 
-As you know, we will move to our new office at 250 Bay Street at the end of this month. To prepare, please pack your personal items and files into the boxes provided by Friday, May 23. Label each box with your name and new desk number, which will be sent to you next week.
+As you know, we will move to our new office at 250 Bay Street at the end of this month. — [1] — To prepare, please pack your personal items and files into the boxes provided by Friday, May 23. Label each box with your name and new desk number, which will be sent to you next week. — [2] —
 
-The movers will arrive on Saturday, May 24. IT staff will set up all computers on Sunday so that everything is ready when we open on Monday, May 26.
+The movers will arrive on Saturday, May 24. — [3] — IT staff will set up all computers on Sunday so that everything is ready when we open on Monday, May 26.
 
-Please note that parking at the new building is limited. Employees are encouraged to use public transportation.
+Please note that parking at the new building is limited. — [4] — Employees are encouraged to use public transportation.
 
 Henry Park
 Operations Manager
@@ -235,12 +235,12 @@ Operations Manager
 - On May 24
 - On May 26
 = Chủ nhật sau thứ Bảy 24 → 25.
-? What are employees encouraged to do? | reading.suggestion |
-* Use public transit
-- Work from home
-- Arrive early on Monday
-- Bring their own boxes
-= Đi phương tiện công cộng.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Boxes without this information may not be delivered to the correct desk." | reading.sentence_insertion | sentence_insert | r=1
+* [2]
+- [1]
+- [3]
+- [4]
+= "this information" chỉ tên và số bàn mới ở câu ngay trước [2]: "Label each box with your name and new desk number".
 
 @f5_p7_10 p=7 d=4 t=marketing u=TEST
 # text_message | Online chat discussion
@@ -458,12 +458,12 @@ Paula Grant
 - She traded it in late.
 - She did not have a receipt.
 = Màn hình bị nứt.
-? What did Ms. Grant do on September 13? | reading.detail |
-* She made a purchase.
-- She visited the Oakwood store.
-- She returned a laptop.
-- She requested a refund.
-= Dùng tín dụng mua laptop.
+? In the first e-mail, the word "credit" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* an amount available to spend
+- praise
+- a loan
+- a course unit
+= "we are able to offer $110 in store credit" → khoản tiền dùng để mua hàng tại cửa hàng → an amount available to spend.
 ? What does Ms. Grant ask about? | reading.request |
 * A delivery date
 - A store location

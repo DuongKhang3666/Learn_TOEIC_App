@@ -32,12 +32,12 @@ Paula Diaz [7:11 A.M.]: Good idea. I'll e-mail them now.
 - Her flight was moved to the morning.
 - She lost her ticket.
 = Chuyến bay bị huỷ vì tuyết.
-? What does Mr. Carter suggest? | reading.detail |
-* Holding a meeting remotely
-- Taking the 6 P.M. flight
-- Driving to Denver
-- Postponing the meeting until tomorrow
-= "do it by video call instead".
+? At 7:08 A.M., what does Ms. Diaz mean when she writes, "Probably"? | reading.implied_meaning | implied_meaning | r=1
+* She does not expect to arrive in time for a meeting.
+- She will probably cancel her trip.
+- She thinks the snow will stop soon.
+- She is not sure where the meeting is.
+= Trả lời câu "Will you miss the client meeting this afternoon?" và chuyến tiếp theo 6 giờ tối → nhiều khả năng lỡ cuộc họp.
 
 @f8_p7_03 p=7 d=2 t=retail u=TEST
 # advertisement | Advertisement
@@ -137,19 +137,19 @@ The Nova 9 will be available in stores on October 1, with prices starting at $69
 - Better battery life
 - An improved camera
 = Không nhắc chống nước.
-? How can customers receive a free case? | reading.detail |
-* By ordering early
-- By trading in an old phone
-- By visiting San Francisco
-- By paying in cash
-= Đặt trước 20/9.
+? The word "features" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* includes
+- stars
+- describes
+- resembles
+= "The new phone features a larger screen..." → điện thoại có (bao gồm) màn hình lớn hơn → includes.
 
 @f8_p7_07 p=7 d=3 t=dining u=TEST
 # review | Restaurant Review
 Sakura Garden ★★★★★
 By Jenna Moore
 
-Sakura Garden is the best Japanese restaurant I've visited in years. The sushi was incredibly fresh, and the chef explained each dish to us. Prices are a bit high, but the quality makes it worthwhile. The restaurant is small, with only ten tables, so reservations are a must, especially on weekends.
+Sakura Garden is the best Japanese restaurant I've visited in years. — [1] — The sushi was incredibly fresh, and the chef explained each dish to us. — [2] — Prices are a bit high, but the quality makes it worthwhile. — [3] — The restaurant is small, with only ten tables, so reservations are a must, especially on weekends. — [4] —
 ? What does Ms. Moore say about the food? | reading.detail |
 * It was very fresh.
 - It was too spicy.
@@ -162,12 +162,12 @@ Sakura Garden is the best Japanese restaurant I've visited in years. The sushi w
 - Gave a cooking lesson
 - Took the order
 = Giải thích từng món.
-? Why does Ms. Moore recommend making a reservation? | reading.reason |
-* The restaurant has few tables.
-- The restaurant closes early.
-- The menu changes daily.
-- Prices are lower for reservations.
-= Chỉ có mười bàn.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "In fact, when I called on a Friday, the earliest table available was the following Tuesday." | reading.sentence_insertion | sentence_insert | r=1
+* [4]
+- [1]
+- [2]
+- [3]
+= "In fact" nhấn mạnh ý ngay trước [4]: "reservations are a must, especially on weekends".
 
 @f8_p7_08 p=7 d=5 t=hr u=TEST
 # email | To: All Staff | From: Patricia Hill | Date: January 10 | Subject: Mentoring program
@@ -201,7 +201,7 @@ Human Resources Director
 - Attend an information session
 - Choose a mentee
 = Hạn điền đơn 31/1; ghép cặp giữa tháng Hai.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Participation is voluntary." | reading.insertion | sentence_insert
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Participation is voluntary." | reading.sentence_insertion | sentence_insert
 * [4]
 - [1]
 - [2]
@@ -305,12 +305,12 @@ Jason Lee
 - He is a store member.
 - The sofa arrived late.
 = Ông ấy dựa vào giá gốc $1,000 (trên mức $800).
-? When did the sale end? | reading.detail |
-* On May 18
-- On May 17
-- On May 20
-- On May 15
-= Chủ nhật 18/5.
+? In the e-mail, the word "qualified" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* been eligible
+- been trained
+- been tested
+- been limited
+= "my purchase should have qualified for free delivery" → đơn hàng lẽ ra đủ điều kiện được giao miễn phí → been eligible.
 ? What is suggested about Mr. Lee's request? | reading.inference |
 * It may not be accepted.
 - It has already been approved.
@@ -340,12 +340,12 @@ Maria Gomez
 - Serving meals to guests
 - Training front desk staff
 = "preparing financial reports". C lặp "meals" (phúc lợi).
-? What is mentioned as a benefit? | reading.detail |
-* Extra pay for working at night
-- A free room at the hotel
-- Paid college courses
-- Weekends off
-= Thưởng ca đêm $3/giờ và bữa ăn miễn phí.
+? In the e-mail, the word "handle" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* manage
+- lift
+- hold
+- sell
+= "where I handle daily accounts and monthly reports" → phụ trách sổ sách hằng ngày → manage.
 ? Which requirement does Ms. Gomez meet? | reading.cross_reference | cross_reference
 * Experience in a financial role
 - Experience at a hotel front desk

@@ -137,7 +137,7 @@ tr: Chào mừng đến với Giải thưởng Doanh nghiệp Greenfield thườ
 = "vote for the People's Choice Award using the cards on your tables".
 ~ sponsor, vote
 
-@p4_a_007 p=4 d=3 t=news
+@p4_a_007 p=4 d=3 t=media
 > W CA: In local news, construction on the new Harbor Bridge is expected to begin next month. The bridge will connect the downtown area with the east side of the city and should reduce traffic on Route Nine by up to thirty percent. However, during construction, River Road will be closed to cars on weekends. City officials recommend that drivers use Park Avenue instead. The project is scheduled to be completed in two years.
 tr: Tin địa phương, việc xây dựng cầu Harbor mới dự kiến bắt đầu vào tháng tới. Cây cầu sẽ nối khu trung tâm với phía đông thành phố và có thể giảm lưu lượng giao thông trên Đường số Chín tới 30%. Tuy nhiên trong thời gian thi công, đường River sẽ cấm ô tô vào cuối tuần. Chính quyền khuyên tài xế đi đường Park Avenue thay thế. Dự án dự kiến hoàn thành trong hai năm.
 ? What is the news report mainly about? | listening.main_idea | 

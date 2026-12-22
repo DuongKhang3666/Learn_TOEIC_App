@@ -34,7 +34,7 @@
 = Vế sau "but they are welcome to do so" (nhưng vẫn được phép) → nghĩa "không bắt buộc" = "do not have to". "must not / cannot" là cấm; "should not" là khuyên không nên.
 ~ suit, welcome to
 
-@p5_md_05 p=5 d=2 t=customer_service
+@p5_md_05 p=5 d=2 t=retail
 ? ___ you please confirm your shipping address by replying to this e-mail? | grammar.modal | polite_request
 * Could
 - Must

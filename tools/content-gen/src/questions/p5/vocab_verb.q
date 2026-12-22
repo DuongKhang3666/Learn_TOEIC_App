@@ -34,7 +34,7 @@
 = "thực hiện / triển khai chính sách" → "implement".
 ~ board, remote work
 
-@p5_vv_05 p=5 d=3 t=hospitality
+@p5_vv_05 p=5 d=3 t=travel
 ? The hotel's banquet hall can ___ up to 300 guests. | vocab.verb | meaning
 * accommodate
 - appoint
@@ -52,7 +52,7 @@
 = "hoãn đến thứ Bảy tuần sau" → "postponed".
 ~ outdoor
 
-@p5_vv_07 p=5 d=4 t=business
+@p5_vv_07 p=5 d=4 t=management
 ? The CEO ___ the company's record profits to its loyal customer base. | vocab.verb | structure
 * attributed
 - contributed
@@ -70,7 +70,7 @@
 = Cấu trúc "prevent sb from V-ing" (ngăn ai làm gì).
 ~ security gate, unauthorized
 
-@p5_vv_09 p=5 d=3 t=customer_service
+@p5_vv_09 p=5 d=3 t=retail
 ? The automated system will ___ you of your appointment one day in advance. | vocab.verb | structure
 * remind
 - remember

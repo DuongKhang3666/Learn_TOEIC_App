@@ -117,7 +117,7 @@ tr: Halston Grocery thông báo 40 nhân viên đã hoàn thành Chương trình
 - New stores will open.
 - Managers will be hired from outside.
 = Nhận đơn từ tháng Một.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Several more are expected to move up later this year." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Several more are expected to move up later this year." | reading.sentence_insertion | d=5
 * [2]
 - [1]
 - [3]
@@ -393,7 +393,7 @@ tr: Bản ghi nhớ từ giám đốc marketing Rachel Kim: Dòng sản phẩm c
 - Write advertisements
 - Visit a factory
 = Giao hàng mẫu tận tay.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Each package contains a full-size bottle of every product in the line." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Each package contains a full-size bottle of every product in the line." | reading.sentence_insertion | d=5
 * [2]
 - [1]
 - [3]

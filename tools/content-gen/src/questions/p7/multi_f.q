@@ -367,7 +367,7 @@ tr: E-mail: Raul muốn làm ca thứ Bảy 4/10 và 11/10. Cuối tháng anh đ
 = 24/9, trước 26/9.
 ~ overtime, sign-up sheet
 
-@p7_m_138 p=7 d=5 t=education
+@p7_m_138 p=7 d=5 t=hr
 # advertisement | Global Language Center — Evening Courses
 Global Language Center — Evening Courses
 

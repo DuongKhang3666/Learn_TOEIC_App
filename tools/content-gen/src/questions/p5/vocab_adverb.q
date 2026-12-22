@@ -16,7 +16,7 @@
 = Cụm cố định "strictly prohibited" (nghiêm cấm).
 ~ prohibit
 
-@p5_vd_03 p=5 d=3 t=real_estate
+@p5_vd_03 p=5 d=3 t=housing
 ? The hotel is ___ located near the train station and the convention center. | vocab.adverb | collocation
 * conveniently
 - comfortably
@@ -52,7 +52,7 @@
 = Cụm "fully booked" (kín chỗ).
 ~ popular
 
-@p5_vd_07 p=5 d=3 t=business
+@p5_vd_07 p=5 d=3 t=management
 ? The merger will create a company with ___ 12,000 employees worldwide. | vocab.adverb | before_number
 * approximately
 - extremely
@@ -61,7 +61,7 @@
 = Trạng từ đứng trước số chỉ "khoảng" → "approximately".
 ~ merger, worldwide
 
-@p5_vd_08 p=5 d=3 t=customer_service
+@p5_vd_08 p=5 d=3 t=retail
 ? Our staff aims to respond ___ to all customer inquiries. | vocab.adverb | meaning
 * promptly
 - lately

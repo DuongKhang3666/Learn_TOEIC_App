@@ -61,7 +61,7 @@
 = Cấu trúc "It is essential that + S + V(nguyên mẫu)" → "that".
 ~ essential, procedure
 
-@p5_nc_08 p=5 d=3 t=customer_service
+@p5_nc_08 p=5 d=3 t=retail
 ? Could you tell me where ___? | grammar.noun_clause | indirect_question_order
 * the nearest branch is
 - is the nearest branch
@@ -70,7 +70,7 @@
 = Câu hỏi gián tiếp giữ trật tự câu kể (chủ ngữ + động từ) → "where the nearest branch is".
 ~ branch
 
-@p5_nc_09 p=5 d=4 t=business
+@p5_nc_09 p=5 d=4 t=management
 ? The fact ___ the merger was announced early surprised many analysts. | grammar.noun_clause | the_fact_that
 * that
 - what

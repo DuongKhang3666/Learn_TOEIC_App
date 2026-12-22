@@ -34,7 +34,7 @@
 = "run out of" = hết, cạn.
 ~ printer paper
 
-@p5_pv_05 p=5 d=3 t=customer_service
+@p5_pv_05 p=5 d=3 t=retail
 ? A customer service manager will look ___ your complaint and respond within two days. | grammar.phrasal_verb |
 * into
 - after
@@ -79,7 +79,7 @@
 = "drop off" = để lại, gửi lại (hành lý).
 ~ luggage, check-in
 
-@p5_pv_10 p=5 d=4 t=sales
+@p5_pv_10 p=5 d=4 t=marketing
 ? Ms. Reyes promised to follow ___ with the client after sending the revised quote. | grammar.phrasal_verb |
 * up
 - through on

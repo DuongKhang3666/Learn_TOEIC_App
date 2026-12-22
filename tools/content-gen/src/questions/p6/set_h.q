@@ -353,7 +353,7 @@ tr: Vui lòng trả máy quét cũ về phòng vật tư trước cuối tuần.
 = "xử lý đơn".
 ~ scanner, battery life
 
-@p6_h_010 p=6 d=3 t=education
+@p6_h_010 p=6 d=3 t=hr
 # email | To: Students | From: City College Library | Subject: Extended hours
 Dear Students,
 

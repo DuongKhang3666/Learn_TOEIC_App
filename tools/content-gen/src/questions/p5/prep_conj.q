@@ -34,7 +34,7 @@
 = Hai vế trái ngược (không có kinh nghiệm – nhưng thành người giỏi nhất) và sau chỗ trống là mệnh đề → "Although". "Despite" là giới từ; "Because" sai nghĩa; "Unless" = trừ khi.
 ~ top performer
 
-@p5_pc_05 p=5 d=3 t=customer_service
+@p5_pc_05 p=5 d=3 t=retail
 ? Refunds will not be issued ___ the original receipt is presented. | grammar.prep_conj | unless
 * unless
 - if

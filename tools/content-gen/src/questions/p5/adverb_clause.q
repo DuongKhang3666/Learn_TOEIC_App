@@ -70,7 +70,7 @@
 = Hai vế đối lập (online tăng – cửa hàng giảm) → "whereas" (trong khi).
 ~ sharply, decline
 
-@p5_ac_09 p=5 d=3 t=customer_service
+@p5_ac_09 p=5 d=3 t=retail
 ? Our representatives are available to help ___ you have a problem with your device. | grammar.adverb_clause | conjunction_meaning
 * whenever
 - whatever

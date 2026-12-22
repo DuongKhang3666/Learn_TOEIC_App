@@ -117,7 +117,7 @@ tr: Gửi các trưởng phòng: Chúng tôi triển khai chương trình cố v
 - Hire new employees
 - Meet with HR in February
 = Gửi tên người cố vấn.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "These meetings can take place in person or online." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "These meetings can take place in person or online." | reading.sentence_insertion | d=5
 * [1]
 - [2]
 - [3]
@@ -455,7 +455,7 @@ tr: Chuỗi cà phê Morning Cup với 120 cửa hàng đang thử gói thuê ba
 - Few people have signed up.
 - Prices must be raised.
 = Ghé 20 ngày so với 8 ngày.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Sandwiches and pastries are especially popular among this group." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Sandwiches and pastries are especially popular among this group." | reading.sentence_insertion | d=5
 * [3]
 - [1]
 - [2]

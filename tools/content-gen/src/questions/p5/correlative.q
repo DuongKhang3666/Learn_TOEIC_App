@@ -7,7 +7,7 @@
 = Cặp "both… and".
 ~ printer
 
-@p5_cr_02 p=5 d=2 t=customer_service
+@p5_cr_02 p=5 d=2 t=retail
 ? You can contact our support team either by phone ___ through the online chat service. | grammar.correlative | pair
 * or
 - and

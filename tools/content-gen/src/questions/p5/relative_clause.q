@@ -16,7 +16,7 @@
 = Danh từ chỉ vật "The printer" làm chủ ngữ cho "was installed" → "that/which". "what" không đứng sau danh từ.
 ~ install
 
-@p5_rc_03 p=5 d=2 t=business
+@p5_rc_03 p=5 d=2 t=management
 ? We are pleased to welcome Ms. Brandt, ___ company has supplied our office furniture for ten years. | grammar.relative_clause | whose
 * whose
 - who

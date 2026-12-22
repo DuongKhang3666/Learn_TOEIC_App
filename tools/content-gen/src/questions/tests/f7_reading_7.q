@@ -31,12 +31,12 @@ Ana Reyes [3:23 P.M.]: Perfect, thanks.
 - He needs money from the bank.
 - Some product samples have not arrived.
 = Khách đến sớm cho cuộc họp 4 giờ.
-? What is suggested about Ms. Reyes? | reading.inference | inference
-* She expects to return before the meeting begins.
-- She forgot about the meeting.
-- She works at a bank.
-- She will meet the client at the bank.
-= 3:21 + 15 phút ≈ 3:36, trước 4 giờ.
+? At 3:22 P.M., what does Mr. Tracy mean when he writes, "No worries"? | reading.implied_meaning | implied_meaning | r=1
+* He can take care of the client until Ms. Reyes returns.
+- He will reschedule the meeting.
+- The client is not in a hurry.
+- He has already finished the meeting.
+= Ms. Reyes báo còn 15 phút nữa mới về → ông trấn an và sẽ tiếp khách (mời cà phê, cho xem mẫu sản phẩm).
 
 @f7_p7_03 p=7 d=2 t=retail u=TEST
 # advertisement | Advertisement
@@ -150,7 +150,7 @@ Pinewood Savings Bank announced on Tuesday that customers can now deposit checks
 Parkside Hotel ★★★★☆
 Reviewed by Marcus Hill
 
-I stayed at the Parkside Hotel for a conference. The location is excellent — it's right across from the convention center. My room was spacious and quiet, and the bed was very comfortable. The only downside was the Wi-Fi, which was slow in the evenings. The staff were helpful and even printed my presentation slides for free.
+I stayed at the Parkside Hotel for a conference. — [1] — The location is excellent — it's right across from the convention center. — [2] — My room was spacious and quiet, and the bed was very comfortable. — [3] — The only downside was the Wi-Fi, which was slow in the evenings. — [4] — The staff were helpful and even printed my presentation slides for free.
 ? Why did Mr. Hill stay at the hotel? | reading.reason |
 * To attend a conference
 - To go on vacation
@@ -163,12 +163,12 @@ I stayed at the Parkside Hotel for a conference. The location is excellent — i
 - It had a view of the park.
 - It was too small.
 = "spacious".
-? What did the staff do for Mr. Hill? | reading.detail |
-* Printed some documents
-- Upgraded his room
-- Gave him a discount
-- Booked a taxi
-= In slide miễn phí.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "I had to go down to the lobby to send some large files." | reading.sentence_insertion | sentence_insert | r=1
+* [4]
+- [1]
+- [2]
+- [3]
+= Phải xuống sảnh để gửi tệp vì Wi-Fi chậm → đặt ngay sau "The only downside was the Wi-Fi, which was slow in the evenings" ([4]).
 
 @f7_p7_08 p=7 d=5 t=manufacturing u=TEST
 # article | Industry News
@@ -197,7 +197,7 @@ Several large supermarket chains have already expressed interest in the new prod
 - They have invested $5 million.
 - They will stop selling plastic containers.
 = "expressed interest in the new products". B, C lặp chi tiết của Carver Plastics.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Residents will be able to drop off plastic bottles and containers there." | reading.insertion | sentence_insert
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Residents will be able to drop off plastic bottles and containers there." | reading.sentence_insertion | sentence_insert
 * [4]
 - [1]
 - [2]
@@ -234,12 +234,12 @@ Office Services
 - By credit card
 - At the front desk
 = Trừ vào lương tháng.
-? When will the kitchens be unavailable? | reading.detail |
-* On Monday morning
-- All day Monday
-- On Friday afternoon
-- Next weekend
-= Thứ Hai 8–10 giờ sáng.
+? The word "note" in paragraph 3 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* be aware
+- write down
+- sign
+- mention
+= "Please note that the kitchens will be closed" → xin lưu ý (biết rằng) → be aware.
 
 @f7_p7_10 p=7 d=4 t=retail u=TEST
 # text_message | Online chat discussion
@@ -286,12 +286,12 @@ I'd like to sign up for the pottery class. I recently moved to Lakeside, so I be
 Also, do I need to bring anything to the first class?
 
 Oliver Grant
-? What is true about all the classes? | reading.detail |
-* They last eight weeks.
-- They meet in the evening.
-- They cost the same.
-- They include materials.
-= Mỗi lớp tám tuần.
+? In the notice, the word "run" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* last
+- race
+- manage
+- operate
+= "All classes run for eight weeks" → các lớp kéo dài tám tuần → last.
 ? On what day will Mr. Grant attend class? | reading.cross_reference |
 * Saturday
 - Tuesday
@@ -455,12 +455,12 @@ Harbor City Museum
 - Museum curator
 - Translator
 = Giáo viên lịch sử.
-? What will Mr. Chen do during the interview? | reading.detail |
-* Lead a short tour
-- Take a written test
-- Meet the museum director
-- Translate a document
-= Hướng dẫn 5 phút.
+? In the first e-mail, the word "lead" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* guide
+- win
+- control
+- begin
+= "I often lead student trips to museums" → dẫn học sinh đi tham quan → guide.
 ? Why is Mr. Chen likely a good fit for the schedule? | reading.cross_reference |
 * He is free on weekends.
 - He works only mornings.

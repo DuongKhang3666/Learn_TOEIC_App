@@ -34,7 +34,7 @@
 = Cụm "take inventory" (kiểm kê hàng tồn kho).
 ~ close early
 
-@p5_vn_05 p=5 d=3 t=customer_service
+@p5_vn_05 p=5 d=3 t=retail
 ? Because the laptop is still under ___, the repair will be free of charge. | vocab.noun | collocation
 * warranty
 - guidance

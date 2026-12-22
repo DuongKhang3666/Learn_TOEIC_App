@@ -69,29 +69,42 @@ fun partNameRes(part: Int): Int = when (part) {
 @StringRes
 fun skillTagRes(tag: String?): Int? = when (tag) {
     null -> R.string.tag_none
-    "grammar.connector" -> R.string.skill_grammar_connector
-    "grammar.gerund_infinitive" -> R.string.skill_grammar_gerund_infinitive
-    "grammar.prep_conj" -> R.string.skill_grammar_prep_conj
+    "grammar.connector", "grammar.conjunction", "grammar.transition", "grammar.correlative" -> R.string.skill_grammar_connector
+    "grammar.gerund_infinitive", "grammar.gerund", "grammar.infinitive" -> R.string.skill_grammar_gerund_infinitive
+    "grammar.prep_conj", "grammar.preposition", "grammar.prep_collocation" -> R.string.skill_grammar_prep_conj
     "grammar.relative_clause" -> R.string.skill_grammar_relative_clause
-    "grammar.verb_tense" -> R.string.skill_grammar_verb_tense
+    "grammar.verb_tense", "grammar.tense", "grammar.time_adverb" -> R.string.skill_grammar_verb_tense
     "grammar.word_form" -> R.string.skill_grammar_word_form
-    "listening.photo_action", "listening.photo_state", "listening.location" -> R.string.skill_listening_photo
-    "listening.wh_question", "listening.choice_question", "listening.negative_question",
-    "listening.statement", "listening.offer_request", "listening.request",
+    "listening.photo_action", "listening.photo_state" -> R.string.skill_listening_photo
+    "listening.wh_question", "listening.choice", "listening.choice_question", "listening.negative_question",
+    "listening.statement", "listening.offer_request", "listening.yes_no", "listening.tag_question",
+    "listening.indirect_question",
     -> R.string.skill_listening_question_type
-    "listening.detail", "listening.paraphrase", "listening.speaker_identity" -> R.string.skill_listening_detail
+    "listening.request", "listening.offer", "listening.suggestion" -> R.string.skill_listening_request
+    "listening.detail", "listening.paraphrase", "listening.speaker_identity", "listening.speaker",
+    "listening.listener", "listening.audience", "listening.location", "listening.reason", "listening.problem",
+    "listening.decision",
+    -> R.string.skill_listening_detail
     "listening.main_idea", "listening.purpose" -> R.string.skill_listening_main_idea
     "listening.inference", "listening.intention" -> R.string.skill_listening_inference
+    "listening.implied_meaning" -> R.string.skill_listening_implied
     "listening.next_action" -> R.string.skill_listening_next_action
     "listening.graphic" -> R.string.skill_listening_graphic
-    "reading.detail", "reading.next_action" -> R.string.skill_reading_detail
+    "reading.detail", "reading.next_action", "reading.reason", "reading.problem", "reading.request",
+    "reading.suggestion", "reading.offer", "reading.location", "reading.audience",
+    -> R.string.skill_reading_detail
     "reading.purpose", "reading.main_idea" -> R.string.skill_reading_main_idea
     "reading.intention", "reading.inference" -> R.string.skill_reading_inference
-    "reading.synonym", "reading.paraphrase" -> R.string.skill_reading_vocab
-    "reading.insert_sentence" -> R.string.skill_reading_insert_sentence
+    "reading.implied_meaning" -> R.string.skill_reading_implied
+    "reading.vocab_in_context", "reading.synonym", "reading.paraphrase" -> R.string.skill_reading_vocab
+    "reading.sentence_insertion", "reading.insertion", "reading.insert_sentence" -> R.string.skill_reading_insert_sentence
     "reading.cross_reference" -> R.string.skill_reading_cross_reference
     "reading.not_true" -> R.string.skill_reading_not_true
-    else -> if (tag.startsWith("vocab.")) R.string.skill_vocab else null
+    else -> when {
+        tag.startsWith("vocab.") -> R.string.skill_vocab
+        tag.startsWith("grammar.") -> R.string.skill_grammar_other
+        else -> null
+    }
 }
 
 @StringRes

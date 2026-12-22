@@ -157,7 +157,7 @@ tr: Khảo sát mới của Viện Tiết kiệm Quốc gia cho thấy người 
 - Interest rates
 - Credit card debt
 = Chi phí nhà ở.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Users often say they hardly notice the money is gone." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Users often say they hardly notice the money is gone." | reading.sentence_insertion | d=5
 * [1]
 - [2]
 - [3]
@@ -364,7 +364,7 @@ tr: Chào mọi người, do đình công ở cảng Southhaven, hàng từ nhà
 - Customers must cancel in writing.
 - They will be refunded in two weeks.
 = Không phải trả phí hủy.
-? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "A sample message is attached for you to use." | reading.insertion | d=5
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "A sample message is attached for you to use." | reading.sentence_insertion | d=5
 * [1]
 - [2]
 - [3]

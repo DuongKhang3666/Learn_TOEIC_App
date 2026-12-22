@@ -1,4 +1,4 @@
-@p5_cf_01 p=5 d=4 t=business
+@p5_cf_01 p=5 d=4 t=management
 ? The rising cost of raw materials will directly ___ the price of our products. | vocab.confusable | affect_effect
 * affect
 - effect
@@ -70,7 +70,7 @@
 = Ngân hàng cho công ty vay: "lend + người + tiền" → "lend". "borrow" là đi vay.
 ~ warehouse
 
-@p5_cf_09 p=5 d=4 t=customer_service
+@p5_cf_09 p=5 d=4 t=retail
 ? The consultant's ___ was to reduce the number of products in the catalog. | vocab.confusable | advice_advise
 * advice
 - advise

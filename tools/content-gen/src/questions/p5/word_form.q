@@ -16,7 +16,7 @@
 = Sau tính từ sở hữu "her" cần danh từ → "contribution" (sự đóng góp, đi với "to").
 ~ praise, contribution
 
-@p5_wf_03 p=5 d=2 t=customer_service
+@p5_wf_03 p=5 d=2 t=retail
 ? Our technicians respond ___ to all service requests submitted before noon. | grammar.word_form |
 * promptly
 - prompt

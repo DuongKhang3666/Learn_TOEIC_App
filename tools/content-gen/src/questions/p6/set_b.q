@@ -197,7 +197,7 @@ tr: Giá cả hợp lý, đa số món chính từ 14 đến 20 đô. Lantern Ho
 = Phải chờ bàn (bất lợi) NHƯNG vẫn đáng → Nevertheless.
 ~ talked-about, reasonable
 
-@p6_b_006 p=6 d=4 t=real_estate
+@p6_b_006 p=6 d=4 t=housing
 # letter | Dear Tenant,
 This letter is to remind you that your lease for Apartment 5B at 18 Oak Lane will [[1]] on June 30. If you would like to renew your lease for another year, please sign and return the enclosed form by May 31.
 

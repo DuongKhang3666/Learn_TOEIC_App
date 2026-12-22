@@ -45,7 +45,7 @@ tr: Chào buổi tối và chào mừng đến với bài giảng tối nay tạ
 = "Dr. Bell will be signing copies of his book in the lobby".
 ~ lecture, best seller
 
-@p4_b_003 p=4 d=3 t=news
+@p4_b_003 p=4 d=3 t=media
 > M AU: You're listening to Radio 98.4. Here's your traffic update. An accident on the Southern Highway near Exit 12 is causing delays of up to forty minutes for drivers heading into the city. Police expect the road to be cleared within the hour. Meanwhile, the North Line train service is running normally this morning. We'll be back with the weather after these messages.
 tr: Bạn đang nghe Radio 98.4. Cập nhật giao thông: một vụ tai nạn trên Xa lộ Phía Nam gần lối ra số 12 đang gây chậm trễ tới 40 phút cho tài xế đi vào thành phố. Cảnh sát dự kiến dọn đường trong vòng một giờ. Trong khi đó, tuyến tàu North Line sáng nay hoạt động bình thường. Chúng tôi sẽ trở lại với bản tin thời tiết sau đây.
 ? What is causing delays? | listening.detail | 

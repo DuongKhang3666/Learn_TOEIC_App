@@ -53,7 +53,7 @@ tr: E-mail: Hannah tổ chức hội thảo đào tạo một ngày cho Hiệp h
 = "Please send me a quote for the room and the catering".
 ~ capacity, non-profit, quote
 
-@p7_m_009 p=7 d=4 t=customer_service
+@p7_m_009 p=7 d=4 t=retail
 # email | To: support@homechef.com | From: Olivia Grant | Date: September 9 | Subject: Damaged order
 Hello,
 
@@ -225,7 +225,7 @@ tr: E-mail: Đơn đến sáng nay nhưng chỉ có hai hộp mực thay vì b�
 = "please refund the cost of the missing items instead".
 ~ subtotal, toner cartridge, urgently
 
-@p7_m_012 p=7 d=4 t=real_estate
+@p7_m_012 p=7 d=4 t=housing
 # advertisement | For Rent — Apartments at Linden Park
 For Rent — Apartments at Linden Park
 

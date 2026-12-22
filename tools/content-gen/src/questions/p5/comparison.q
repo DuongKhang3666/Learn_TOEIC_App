@@ -70,7 +70,7 @@
 = Có "as" phía sau → cấu trúc "the same + N + as". Câu đã có "the same printer" làm ví dụ; ở đây cần "the same price as".
 ~ printer
 
-@p5_cp_09 p=5 d=3 t=business
+@p5_cp_09 p=5 d=3 t=management
 ? Revenue from the overseas branch was ___ the best in the company's history. | grammar.comparison | intensifier
 * by far
 - more

@@ -16,7 +16,7 @@
 = "have + vật + V3" (căn phòng được dọn) → "cleaned".
 ~ conference room
 
-@p5_cs_03 p=5 d=3 t=purchasing
+@p5_cs_03 p=5 d=3 t=shipping
 ? The purchasing manager got the supplier ___ the delivery fee. | grammar.causative | get_person_to_v
 * to waive
 - waive
@@ -34,7 +34,7 @@
 = "enable + người + to V" → "to access".
 ~ enable, access
 
-@p5_cs_05 p=5 d=2 t=customer_service
+@p5_cs_05 p=5 d=2 t=retail
 ? Please let us ___ if you experience any problems with your order. | grammar.causative | let_person_v
 * know
 - to know
@@ -61,7 +61,7 @@
 = "make + người + V nguyên mẫu" ở dạng chủ động → "sign".
 ~ confidentiality agreement
 
-@p5_cs_08 p=5 d=4 t=automotive
+@p5_cs_08 p=5 d=4 t=transportation
 ? Before the trip, Ms. Patel had her car ___ by a certified mechanic. | grammar.causative | have_object_v3
 * inspected
 - inspect

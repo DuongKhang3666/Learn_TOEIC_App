@@ -9,7 +9,32 @@ const PART_NAMES = { 1: 'Mô tả tranh', 2: 'Hỏi – đáp', 3: 'Hội thoạ
 const TOPICS = { office: 'Văn phòng', hr: 'Nhân sự', finance: 'Tài chính', marketing: 'Marketing', travel: 'Du lịch', dining: 'Ăn uống', shopping: 'Mua sắm',
   manufacturing: 'Sản xuất', health: 'Sức khỏe', housing: 'Nhà ở', transportation: 'Giao thông', technology: 'Công nghệ', events: 'Sự kiện', general: 'Chung', business: 'Kinh doanh' };
 const topicName = (t) => TOPICS[t] || t;
-const SKILL_VI = (t) => t ? t.split('.').pop().replace(/_/g, ' ') : '';
+const SKILL_NAMES = [
+  [/^listening\.(photo_action|photo_state)$/, 'Nghe: mô tả tranh'],
+  [/^listening\.(wh_question|choice|choice_question|negative_question|statement|yes_no|tag_question|indirect_question)$/, 'Nghe: dạng câu hỏi Part 2'],
+  [/^listening\.(request|offer|suggestion)$/, 'Nghe: đề nghị / yêu cầu / gợi ý'],
+  [/^listening\.(main_idea|purpose)$/, 'Nghe: ý chính / mục đích'],
+  [/^listening\.implied_meaning$/, 'Nghe: hàm ý câu nói'],
+  [/^listening\.(inference|intention)$/, 'Nghe: suy luận'],
+  [/^listening\.next_action$/, 'Nghe: hành động tiếp theo'],
+  [/^listening\.graphic$/, 'Nghe: câu có biểu đồ'],
+  [/^listening\./, 'Nghe: chi tiết'],
+  [/^reading\.(purpose|main_idea)$/, 'Đọc: mục đích / ý chính'],
+  [/^reading\.implied_meaning$/, 'Đọc: hàm ý trong tin nhắn'],
+  [/^reading\.(inference|intention)$/, 'Đọc: suy luận'],
+  [/^reading\.(vocab_in_context|synonym|paraphrase)$/, 'Đọc: từ đồng nghĩa trong ngữ cảnh'],
+  [/^reading\.sentence_insertion$/, 'Đọc: chèn câu'],
+  [/^reading\.cross_reference$/, 'Đọc: liên kết nhiều đoạn'],
+  [/^reading\.not_true$/, 'Đọc: câu NOT true'],
+  [/^reading\./, 'Đọc: chi tiết'],
+  [/^vocab\./, 'Từ vựng'],
+];
+const SKILL_VI = (t) => {
+  if (!t) return '';
+  const hit = SKILL_NAMES.find(([re]) => re.test(t));
+  if (hit) return hit[1];
+  return t.startsWith('grammar.') ? 'Ngữ pháp: ' + t.slice(8).replace(/_/g, ' ') : t.split('.').pop().replace(/_/g, ' ');
+};
 
 // ------------------------------------------------------------ onboarding
 function onboarding() {

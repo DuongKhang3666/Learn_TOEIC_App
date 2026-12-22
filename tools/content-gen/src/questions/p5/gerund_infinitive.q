@@ -7,7 +7,7 @@
 = "decide + to V" → "to postpone".
 ~ postpone, data
 
-@p5_gi_02 p=5 d=2 t=customer_service
+@p5_gi_02 p=5 d=2 t=retail
 ? We appreciate ___ the time to complete our customer satisfaction survey. | grammar.gerund_infinitive | verb_pattern
 * your taking
 - you to take

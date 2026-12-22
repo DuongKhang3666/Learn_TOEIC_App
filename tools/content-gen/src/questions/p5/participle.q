@@ -16,7 +16,7 @@
 = Kết quả (vật) gây ra cảm giác khích lệ → "encouraging". "encouraged" dùng cho người cảm thấy được khích lệ.
 ~ advertising campaign
 
-@p5_pt_03 p=5 d=2 t=customer_service
+@p5_pt_03 p=5 d=2 t=retail
 ? Customers ___ with our service can request a full refund within 30 days. | grammar.participle | ing_vs_ed
 * dissatisfied
 - dissatisfying
@@ -34,7 +34,7 @@
 = Rút gọn mệnh đề quan hệ chủ động "Employees who work overtime" → "working".
 ~ overtime, notify
 
-@p5_pt_05 p=5 d=3 t=business
+@p5_pt_05 p=5 d=3 t=management
 ? ___ in 1985, Harlow Industries is now one of the largest furniture makers in the region. | grammar.participle | reduced_adverbial
 * Founded
 - Founding
