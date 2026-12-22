@@ -94,6 +94,24 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun migrate6To7_addsFsrsStateAndKeepsCards() {
+        helper.createDatabase(DB, 6).use { db ->
+            db.execSQL(
+                "INSERT INTO vocab_card (vocabId, state, ease, intervalDays, step, reps, lapses, dueAt, lastReviewAt, origin, addedAt) " +
+                    "VALUES ('voc_budget', 'REVIEW', 2.3, 12.0, 0, 5, 1, 1000, 900, 'SYSTEM', 100)",
+            )
+        }
+        helper.runMigrationsAndValidate(DB, 7, true).use { db ->
+            db.query("SELECT intervalDays, stability, difficulty FROM vocab_card WHERE vocabId = 'voc_budget'").use { c ->
+                c.moveToFirst()
+                assertEquals(12.0, c.getDouble(0), 0.0)
+                assertEquals(0.0, c.getDouble(1), 0.0)
+                assertEquals(0.0, c.getDouble(2), 0.0)
+            }
+        }
+    }
+
     private companion object {
         const val DB = "migration-test.db"
     }

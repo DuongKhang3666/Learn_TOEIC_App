@@ -9,9 +9,10 @@ enum class StudyKind { REVIEW, NEW }
 
 /** What the user picked in the hub; MIXED rotates the quiz exercises. */
 @Keep
-enum class StudyMode { FLIP, MEANING, LISTEN, FILL, MIXED }
+enum class StudyMode { FLIP, MEANING, LISTEN, FILL, TYPE, MIXED }
 
-enum class Exercise { FLIP, MEANING, LISTEN, FILL }
+/** TYPE = see the Vietnamese meaning, type the English word (active recall, spelling for Writing). */
+enum class Exercise { FLIP, MEANING, LISTEN, FILL, TYPE }
 
 object StudyExercises {
     const val BLANK = "_____"
@@ -48,6 +49,7 @@ object StudyExercises {
             StudyMode.MEANING -> Exercise.MEANING
             StudyMode.LISTEN -> Exercise.LISTEN
             StudyMode.FILL -> Exercise.FILL
+            StudyMode.TYPE -> Exercise.TYPE
             StudyMode.MIXED -> MIXED_ORDER[index % MIXED_ORDER.size]
         }
         return when {
@@ -57,5 +59,9 @@ object StudyExercises {
         }
     }
 
-    private val MIXED_ORDER = listOf(Exercise.MEANING, Exercise.FILL, Exercise.LISTEN, Exercise.FLIP)
+    /** "b _ _ _ _ t" for budget: first letter and length, spaces kept for phrases. */
+    fun hint(word: String): String =
+        word.mapIndexed { i, c -> if (i == 0 || !c.isLetter()) c.toString() else "_" }.joinToString(" ")
+
+    private val MIXED_ORDER = listOf(Exercise.MEANING, Exercise.FILL, Exercise.LISTEN, Exercise.TYPE, Exercise.FLIP)
 }

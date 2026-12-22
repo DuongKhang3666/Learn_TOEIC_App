@@ -51,7 +51,7 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
  * Migration with a migration test (spec 7.1). Schemas are exported to app/schemas/.
  */
 @Database(
-    version = 6,
+    version = 7,
     exportSchema = true,
     autoMigrations = [
         // v2: attempt.mode, attempt.interrupted
@@ -64,6 +64,8 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
         AutoMigration(from = 4, to = 5, spec = AppDatabase.DropAiUsage::class),
         // v6: mistake.nextReviewAt (spaced review of mistakes), attempt.timeLimitMs (timed practice)
         AutoMigration(from = 5, to = 6),
+        // v7: vocab_card.stability / difficulty (FSRS-6 replaces SM-2)
+        AutoMigration(from = 6, to = 7),
     ],
     entities = [
         // Content

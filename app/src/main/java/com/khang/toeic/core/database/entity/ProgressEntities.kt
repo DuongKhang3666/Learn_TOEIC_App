@@ -112,6 +112,9 @@ data class VocabCardEntity(
     val lastReviewAt: Long? = null,
     val origin: CardOrigin = CardOrigin.SYSTEM,
     val addedAt: Long,
+    /** FSRS memory state (v7); 0 on cards last scheduled by SM-2. */
+    @ColumnInfo(defaultValue = "0") val stability: Double = 0.0,
+    @ColumnInfo(defaultValue = "0") val difficulty: Double = 0.0,
 )
 
 @Entity(tableName = "vocab_review_log", indices = [Index("vocabId"), Index("reviewedAt")])

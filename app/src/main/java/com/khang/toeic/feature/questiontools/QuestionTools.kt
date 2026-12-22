@@ -1,5 +1,6 @@
 package com.khang.toeic.feature.questiontools
 
+import com.khang.toeic.core.designsystem.theme.IpaTextStyle
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -153,7 +154,7 @@ private fun LookupSheet(lookup: LookupUi, onAdd: () -> Unit, onDismiss: () -> Un
                         Text(item.pos, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
                     }
                     (item.ipaUs ?: item.ipaUk)?.let {
-                        Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(it, style = MaterialTheme.typography.bodyMedium.merge(IpaTextStyle), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Text(item.meaningVi, style = MaterialTheme.typography.titleMedium)
                     item.definitionEn?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }

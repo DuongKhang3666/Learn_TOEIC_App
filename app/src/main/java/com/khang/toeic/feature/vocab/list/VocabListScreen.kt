@@ -93,7 +93,7 @@ fun VocabListScreen(
             }
             item {
                 val filters = if (state.topic == null) {
-                    listOf(ListFilter.IN_NOTEBOOK, ListFilter.NEW, ListFilter.LEARNING, ListFilter.KNOWN, ListFilter.UNSTARTED, ListFilter.ALL)
+                    listOf(ListFilter.IN_NOTEBOOK, ListFilter.NEW, ListFilter.LEARNING, ListFilter.KNOWN, ListFilter.LEECH, ListFilter.UNSTARTED, ListFilter.ALL)
                 } else {
                     listOf(ListFilter.ALL, ListFilter.UNSTARTED, ListFilter.NEW, ListFilter.LEARNING, ListFilter.KNOWN)
                 }
@@ -156,4 +156,5 @@ private fun ListFilter.labelRes(): Int = when (this) {
     ListFilter.LEARNING -> R.string.word_status_learning
     ListFilter.KNOWN -> R.string.word_status_known
     ListFilter.UNSTARTED -> R.string.word_status_unstarted
+    ListFilter.LEECH -> R.string.vocab_filter_leech
 }

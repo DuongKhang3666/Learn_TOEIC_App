@@ -235,7 +235,14 @@ interface VocabCardDao {
     @Query("SELECT COUNT(*) FROM vocab_card WHERE intervalDays >= 21")
     fun observeMatureCount(): Flow<Int>
 
-    @Insert suspend fun insertLog(log: VocabReviewLogEntity)
+    @Insert suspend fun insertLog(log: VocabReviewLogEntity): Long
+
+    @Query("DELETE FROM vocab_review_log WHERE id = :id")
+    suspend fun deleteLog(id: Long)
+
+    /** Leeches: words forgotten at least [minLapses] times, most-forgotten first. */
+    @Query("SELECT * FROM vocab_card WHERE lapses >= :minLapses ORDER BY lapses DESC, dueAt")
+    fun observeLeeches(minLapses: Int): Flow<List<VocabCardEntity>>
 
     @Query("SELECT COUNT(*) FROM vocab_review_log WHERE reviewedAt >= :since")
     suspend fun countReviewsSince(since: Long): Int

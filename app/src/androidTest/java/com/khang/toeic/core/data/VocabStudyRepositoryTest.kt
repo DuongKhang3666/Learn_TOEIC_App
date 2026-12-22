@@ -92,16 +92,17 @@ class VocabStudyRepositoryTest {
         val id = repo.getNew(1).single().vocab.id
 
         // Learning steps within the first session (1 min, 10 min) until it graduates.
-        var card = repo.rate(id, Rating.GOOD)
+        var card = repo.rate(id, Rating.GOOD).card
         var guard = 0
         while (card.state != CardState.REVIEW && guard++ < 5) {
             assertTrue(repo.getDue(10).none { it.vocab.id == id })
             clock.now = Instant.ofEpochMilli(card.dueAt)
             assertTrue(repo.getDue(10).any { it.vocab.id == id })
-            card = repo.rate(id, Rating.GOOD)
+            card = repo.rate(id, Rating.GOOD).card
         }
         assertEquals(CardState.REVIEW, card.state)
-        assertEquals(1.0, card.intervalDays, 0.0)
+        // FSRS-6: first interval = initial stability for Good (≈ 2.3 days → 2).
+        assertEquals(2.0, card.intervalDays, 0.0)
 
         // Not due later the same day, due the next day.
         clock.now = clock.now.plus(Duration.ofHours(12))
@@ -112,17 +113,33 @@ class VocabStudyRepositoryTest {
         // Intervals keep growing on Good; Again sends it back to relearning.
         var previous = card.intervalDays
         repeat(3) {
-            card = repo.rate(id, Rating.GOOD)
+            card = repo.rate(id, Rating.GOOD).card
             assertTrue(card.intervalDays > previous)
             previous = card.intervalDays
             clock.now = Instant.ofEpochMilli(card.dueAt)
         }
-        val lapsed = repo.rate(id, Rating.AGAIN)
+        val lapsed = repo.rate(id, Rating.AGAIN).card
         assertEquals(CardState.RELEARNING, lapsed.state)
         assertEquals(1, lapsed.lapses)
         assertEquals(clock.millis() + 10 * 60_000L, lapsed.dueAt)
 
         assertEquals(1 + guard + 3 + 1, db.vocabCardDao().getLogs(id).size)
+    }
+
+    @Test
+    fun undo_restoresCardLogAndStats() = runTest {
+        val id = repo.getNew(1).single().vocab.id
+        val first = repo.rate(id, Rating.GOOD)
+        val second = repo.rate(id, Rating.AGAIN)
+        repo.undo(second.undo)
+        val card = db.vocabCardDao().get(id)!!
+        assertEquals(first.card.dueAt, card.dueAt)
+        assertEquals(first.card.step, card.step)
+        assertEquals(1, db.vocabCardDao().getLogs(id).size)
+        assertEquals(1, db.dailyStatDao().get(LocalDate.of(2026, 12, 1))!!.cardsReviewed)
+        repo.undo(first.undo)
+        assertEquals(null, db.vocabCardDao().get(id))
+        assertEquals(0, db.vocabCardDao().getLogs(id).size)
     }
 
     @Test

@@ -1,6 +1,11 @@
 package com.khang.toeic.feature.vocab.study
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,9 +38,13 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -49,6 +58,11 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.khang.toeic.R
+import com.khang.toeic.core.designsystem.component.AnswerHaptics
+import com.khang.toeic.core.designsystem.component.MotionMs
+import com.khang.toeic.core.designsystem.component.SlideUpPanel
+import com.khang.toeic.core.designsystem.component.pressScale
+import com.khang.toeic.core.designsystem.component.rememberReducedMotion
 import com.khang.toeic.core.srs.Rating
 import com.khang.toeic.feature.test.session.correctColor
 import com.khang.toeic.feature.vocab.WordBody
@@ -76,6 +90,11 @@ fun VocabStudyScreen(
                     )
                 },
                 actions = {
+                    if (state.canUndo) {
+                        IconButton(onClick = viewModel::undo) {
+                            Icon(painterResource(R.drawable.ic_undo), contentDescription = stringResource(R.string.vocab_undo))
+                        }
+                    }
                     if (!state.finished && !state.empty && !state.loading) {
                         Text(
                             stringResource(R.string.vocab_study_remaining, state.remaining),
@@ -95,7 +114,7 @@ fun VocabStudyScreen(
             when {
                 state.loading -> Unit
                 state.empty -> Message(stringResource(R.string.vocab_study_empty), onBack)
-                state.finished -> Finished(state, onBack)
+                state.finished -> Finished(state, onBack, viewModel::undo)
                 else -> state.current?.let { StudyContent(state, it, viewModel) }
             }
         }
@@ -118,7 +137,7 @@ private fun Message(text: String, onBack: () -> Unit) {
 }
 
 @Composable
-private fun Finished(state: VocabStudyUiState, onBack: () -> Unit) {
+private fun Finished(state: VocabStudyUiState, onBack: () -> Unit, onUndo: () -> Unit) {
     Column(
         Modifier
             .fillMaxSize()
@@ -135,15 +154,24 @@ private fun Finished(state: VocabStudyUiState, onBack: () -> Unit) {
         )
         Spacer(Modifier.height(24.dp))
         Button(onClick = onBack) { Text(stringResource(R.string.vocab_study_back)) }
+        if (state.canUndo) {
+            TextButton(onClick = onUndo) { Text(stringResource(R.string.vocab_undo_last)) }
+        }
     }
 }
 
 @Composable
 private fun StudyContent(state: VocabStudyUiState, card: StudyCard, vm: VocabStudyViewModel) {
+    AnswerHaptics(state.correct)
     Column(Modifier.fillMaxSize()) {
         val total = state.doneCount + state.remaining
+        val progress by animateFloatAsState(
+            if (total == 0) 0f else state.doneCount.toFloat() / total,
+            tween(MotionMs.MEDIUM),
+            label = "studyProgress",
+        )
         LinearProgressIndicator(
-            progress = { if (total == 0) 0f else state.doneCount.toFloat() / total },
+            progress = { progress },
             modifier = Modifier.fillMaxWidth(),
         )
         Column(
@@ -165,6 +193,7 @@ private fun StudyContent(state: VocabStudyUiState, card: StudyCard, vm: VocabStu
                 Exercise.MEANING -> MeaningQuiz(state, card, vm)
                 Exercise.LISTEN -> ListenQuiz(state, card, vm)
                 Exercise.FILL -> FillQuiz(state, card, vm)
+                Exercise.TYPE -> TypeQuiz(state, card, vm)
             }
         }
         BottomActions(state, card, vm)
@@ -174,9 +203,23 @@ private fun StudyContent(state: VocabStudyUiState, card: StudyCard, vm: VocabStu
 @Composable
 private fun FlipCard(state: VocabStudyUiState, card: StudyCard, vm: VocabStudyViewModel) {
     val item = card.word.vocab
+    val reduced = rememberReducedMotion()
+    // On reveal the back of the card turns in from edge-on (a quarter turn), like flipping a card.
+    val turn = remember(card) { Animatable(0f) }
+    LaunchedEffect(state.revealed, card) {
+        if (state.revealed && !reduced) {
+            turn.snapTo(90f)
+            turn.animateTo(0f, tween(MotionMs.LONG))
+        }
+    }
     Card(
         onClick = { if (!state.revealed) vm.reveal() },
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer {
+                rotationY = turn.value
+                cameraDistance = 16 * density
+            },
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -226,6 +269,29 @@ private fun ListenQuiz(state: VocabStudyUiState, card: StudyCard, vm: VocabStudy
         OutlinedButton(onClick = { vm.speak(item.word, slow = true) }) { Text(stringResource(R.string.vocab_listen_slow)) }
     }
     Text(stringResource(R.string.vocab_listen_hint, item.pos, item.meaningVi), style = MaterialTheme.typography.bodyMedium)
+    TypedField(state, vm)
+    Feedback(state, card, vm)
+}
+
+@Composable
+private fun TypeQuiz(state: VocabStudyUiState, card: StudyCard, vm: VocabStudyViewModel) {
+    val item = card.word.vocab
+    Text(stringResource(R.string.vocab_quiz_type), style = MaterialTheme.typography.titleMedium)
+    Text(item.meaningVi, style = MaterialTheme.typography.headlineSmall)
+    Text(
+        stringResource(R.string.vocab_type_hint, item.pos, StudyExercises.hint(item.word)),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    item.definitionEn?.let {
+        Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    TypedField(state, vm)
+    Feedback(state, card, vm)
+}
+
+@Composable
+private fun TypedField(state: VocabStudyUiState, vm: VocabStudyViewModel) {
     OutlinedTextField(
         value = state.typed,
         onValueChange = vm::onTyped,
@@ -237,7 +303,6 @@ private fun ListenQuiz(state: VocabStudyUiState, card: StudyCard, vm: VocabStudy
         isError = state.correct == false,
         modifier = Modifier.fillMaxWidth(),
     )
-    Feedback(state, card, vm)
 }
 
 @Composable
@@ -250,11 +315,13 @@ private fun Options(state: VocabStudyUiState, card: StudyCard, vm: VocabStudyVie
                 index == state.chosenIndex -> MaterialTheme.colorScheme.error
                 else -> MaterialTheme.colorScheme.outlineVariant
             }
+            val interaction = remember { MutableInteractionSource() }
             OutlinedCard(
                 border = BorderStroke(if (state.revealed && (index == card.answerIndex || index == state.chosenIndex)) 2.dp else 1.dp, border),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(enabled = !state.revealed) { vm.choose(index) },
+                    .pressScale(interaction)
+                    .clickable(interactionSource = interaction, indication = LocalIndication.current, enabled = !state.revealed) { vm.choose(index) },
             ) {
                 Text(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(16.dp))
             }
@@ -264,7 +331,11 @@ private fun Options(state: VocabStudyUiState, card: StudyCard, vm: VocabStudyVie
 
 @Composable
 private fun Feedback(state: VocabStudyUiState, card: StudyCard, vm: VocabStudyViewModel) {
-    if (!state.revealed) return
+    Column { SlideUpPanel(state.revealed) { FeedbackBody(state, card, vm) } }
+}
+
+@Composable
+private fun FeedbackBody(state: VocabStudyUiState, card: StudyCard, vm: VocabStudyViewModel) = Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
     val item = card.word.vocab
     Text(
         stringResource(if (state.correct == true) R.string.vocab_quiz_right else R.string.vocab_quiz_wrong, item.word),
@@ -293,7 +364,7 @@ private fun BottomActions(state: VocabStudyUiState, card: StudyCard, vm: VocabSt
             card.exercise == Exercise.FLIP && !state.revealed ->
                 Button(onClick = vm::reveal, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.vocab_show_answer)) }
             card.exercise == Exercise.FLIP -> RatingRow(state, vm)
-            !state.revealed && card.exercise == Exercise.LISTEN ->
+            !state.revealed && (card.exercise == Exercise.LISTEN || card.exercise == Exercise.TYPE) ->
                 Button(onClick = vm::checkTyped, enabled = state.typed.isNotBlank(), modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.vocab_check))
                 }

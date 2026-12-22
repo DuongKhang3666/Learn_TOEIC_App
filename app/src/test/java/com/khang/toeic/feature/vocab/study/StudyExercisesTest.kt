@@ -49,7 +49,13 @@ class StudyExercisesTest {
         assertEquals(Exercise.FLIP, StudyExercises.exerciseFor(StudyMode.MEANING, isNew = true, index = 0, canListen = true, item = noExample))
         assertEquals(Exercise.MEANING, StudyExercises.exerciseFor(StudyMode.LISTEN, false, 0, canListen = false, item = noExample))
         assertEquals(Exercise.MEANING, StudyExercises.exerciseFor(StudyMode.FILL, false, 0, true, noExample))
-        val mixed = (0..3).map { StudyExercises.exerciseFor(StudyMode.MIXED, false, it, true, word("2", "launch", example = "We launch today.")) }
-        assertEquals(listOf(Exercise.MEANING, Exercise.FILL, Exercise.LISTEN, Exercise.FLIP), mixed)
+        val mixed = (0..4).map { StudyExercises.exerciseFor(StudyMode.MIXED, false, it, true, word("2", "launch", example = "We launch today.")) }
+        assertEquals(listOf(Exercise.MEANING, Exercise.FILL, Exercise.LISTEN, Exercise.TYPE, Exercise.FLIP), mixed)
+    }
+
+    @Test
+    fun hint_keepsFirstLetterAndSpaces() {
+        assertEquals("b _ _ _ _ _", StudyExercises.hint("budget"))
+        assertEquals("b _ _ _ _   _ _ _ _ _ _ _", StudyExercises.hint("board meeting"))
     }
 }

@@ -153,6 +153,9 @@ def parse_questions(path: Path) -> list[dict]:
             for f in fields[1:]:
                 if f.startswith("d="):
                     extra["difficulty"] = int(f[2:])
+                elif f.startswith("r="):
+                    # revision: a rewritten question gets a new id so old answers/mistakes don't point at it
+                    extra["rev"] = f[2:]
                 else:
                     rest.append(f)
             if stem in ("", "_"):
@@ -160,7 +163,7 @@ def parse_questions(path: Path) -> list[dict]:
             elif g["part"] == 5:
                 stem = re.sub(r"_{3,}|-{3,}", P5_BLANK, stem)
             q = {
-                "id": f"{g['id']}_q{len(g['questions']) + 1}",
+                "id": f"{g['id']}_q{len(g['questions']) + 1}" + (f"r{extra['rev']}" if "rev" in extra else ""),
                 "stem": stem,
                 "options": [],
                 "answer": 0,

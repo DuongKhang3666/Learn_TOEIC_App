@@ -27,6 +27,8 @@ data class VocabUiState(
     val newPerDay: Int = 0,
     val mode: StudyMode = StudyMode.FLIP,
     val topics: List<TopicProgress> = emptyList(),
+    /** Words forgotten again and again. */
+    val leeches: Int = 0,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -52,8 +54,8 @@ class VocabViewModel @Inject constructor(
         }.sortedBy { it.topic }
     }
 
-    val state: StateFlow<VocabUiState> = combine(summary, topics, mode) { (n, s), t, m ->
-        VocabUiState(loading = false, summary = s, newPerDay = n, mode = m, topics = t)
+    val state: StateFlow<VocabUiState> = combine(summary, topics, mode, repository.observeLeeches()) { (n, s), t, m, l ->
+        VocabUiState(loading = false, summary = s, newPerDay = n, mode = m, topics = t, leeches = l.size)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), VocabUiState())
 
     fun setMode(value: StudyMode) {

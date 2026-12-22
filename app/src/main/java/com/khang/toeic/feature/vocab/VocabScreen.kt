@@ -39,6 +39,7 @@ import com.khang.toeic.feature.vocab.study.StudyMode
 fun VocabScreen(
     onStudy: (StudyKind, StudyMode) -> Unit,
     onOpenList: (topic: String?) -> Unit,
+    onOpenLeeches: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: VocabViewModel = hiltViewModel(),
 ) {
@@ -112,6 +113,23 @@ fun VocabScreen(
                 }
             }
         }
+        if (state.leeches > 0) {
+            item {
+                Card(
+                    onClick = onOpenLeeches,
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.vocab_leeches), style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.vocab_leeches_body, state.leeches), style = MaterialTheme.typography.bodyMedium)
+                        }
+                        Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null)
+                    }
+                }
+            }
+        }
         item { Text(stringResource(R.string.vocab_topics), style = MaterialTheme.typography.titleMedium) }
         items(state.topics, key = { it.topic }) { t ->
             Card(onClick = { onOpenList(t.topic) }, modifier = Modifier.fillMaxWidth()) {
@@ -146,5 +164,6 @@ private fun StudyMode.labelRes(): Int = when (this) {
     StudyMode.MEANING -> R.string.vocab_mode_meaning
     StudyMode.LISTEN -> R.string.vocab_mode_listen
     StudyMode.FILL -> R.string.vocab_mode_fill
+    StudyMode.TYPE -> R.string.vocab_mode_type
     StudyMode.MIXED -> R.string.vocab_mode_mixed
 }

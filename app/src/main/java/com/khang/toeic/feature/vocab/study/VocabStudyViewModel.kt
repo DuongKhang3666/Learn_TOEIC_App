@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.khang.toeic.core.data.StudyWord
+import com.khang.toeic.core.data.UndoToken
 import com.khang.toeic.core.data.VocabStudyRepository
 import com.khang.toeic.core.datastore.UserPreferencesRepository
 import com.khang.toeic.core.model.CardState
@@ -52,6 +53,8 @@ data class VocabStudyUiState(
     val finished: Boolean = false,
     val empty: Boolean = false,
     val elapsedMs: Long = 0,
+    /** The last rating can be taken back (wrong button, misread card). */
+    val canUndo: Boolean = false,
 )
 
 @HiltViewModel
@@ -71,6 +74,10 @@ class VocabStudyViewModel @Inject constructor(
     private var startedAt = 0L
     private var lastMark = 0L
     private var speakJob: Job? = null
+
+    /** The last rated card, to put it back on Undo. */
+    private class LastRating(val word: StudyWord, val token: UndoToken, val requeued: Boolean, val counted: Boolean)
+    private var last: LastRating? = null
 
     private val _state = MutableStateFlow(VocabStudyUiState(kind = route.kind))
     val state: StateFlow<VocabStudyUiState> = _state.asStateFlow()
@@ -170,17 +177,48 @@ class VocabStudyViewModel @Inject constructor(
     }
 
     private suspend fun record(word: StudyWord, rating: Rating) {
-        val updated = repository.rate(word.vocab.id, rating)
+        val result = repository.rate(word.vocab.id, rating)
+        val updated = result.card
         saveStudyTime()
         // Cards still in a short learning step come back later in this session.
+        var requeued = false
         if (updated.state == CardState.LEARNING || updated.state == CardState.RELEARNING) {
-            if (updated.dueAt - clock.millis() <= REQUEUE_WINDOW_MS) queue.addLast(word.copy(card = updated))
+            if (updated.dueAt - clock.millis() <= REQUEUE_WINDOW_MS) {
+                queue.addLast(word.copy(card = updated))
+                requeued = true
+            }
         }
+        val right = rating != Rating.AGAIN
+        last = LastRating(word, result.undo, requeued, right)
         _state.update {
             it.copy(
                 doneCount = it.doneCount + 1,
-                correctCount = it.correctCount + if (rating == Rating.AGAIN) 0 else 1,
+                correctCount = it.correctCount + if (right) 1 else 0,
+                canUndo = true,
             )
+        }
+    }
+
+    /** Takes back the last rating and shows that card again. */
+    fun undo() {
+        val l = last ?: return
+        last = null
+        viewModelScope.launch {
+            repository.undo(l.token)
+            if (l.requeued) queue.removeLastOrNull()
+            // The card on screen (if any) goes back to the front of the queue.
+            _state.value.current?.takeIf { it.word.vocab.id != l.word.vocab.id }?.let { queue.addFirst(it.word) }
+            queue.addFirst(l.word)
+            shown = (shown - 1).coerceAtLeast(0)
+            _state.update {
+                it.copy(
+                    finished = false,
+                    doneCount = (it.doneCount - 1).coerceAtLeast(0),
+                    correctCount = (it.correctCount - if (l.counted) 1 else 0).coerceAtLeast(0),
+                    canUndo = false,
+                )
+            }
+            showNext()
         }
     }
 

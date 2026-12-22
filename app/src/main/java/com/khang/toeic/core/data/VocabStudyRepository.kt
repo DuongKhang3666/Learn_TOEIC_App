@@ -10,7 +10,7 @@ import com.khang.toeic.core.model.CardOrigin
 import com.khang.toeic.core.model.CardState
 import com.khang.toeic.core.model.VocabItem
 import com.khang.toeic.core.srs.Rating
-import com.khang.toeic.core.srs.Sm2Scheduler
+import com.khang.toeic.core.srs.FsrsScheduler
 import com.khang.toeic.core.srs.SrsCard
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -35,6 +35,14 @@ data class StudyWord(val vocab: VocabItem, val card: SrsCard?) {
             else -> WordStatus.LEARNING
         }
 }
+
+/** What [VocabStudyRepository.undo] needs to put a card back as it was before a rating. */
+data class UndoToken(val vocabId: String, val previous: VocabCardEntity?, val logId: Long, val reviewedAt: Long)
+
+data class RateResult(val card: SrsCard, val undo: UndoToken)
+
+/** Forgotten this many times after learning = a leech, "từ hay quên" (Anki uses 8; 3 suits a word list). */
+const val LEECH_LAPSES = 3
 
 /** Notebook filter (spec 5.5): not in notebook / new / learning / known. */
 enum class WordStatus { UNSTARTED, NEW, LEARNING, KNOWN }
@@ -65,7 +73,13 @@ interface VocabStudyRepository {
     suspend fun getAllVocab(): List<VocabItem>
 
     /** Applies [rating], logs it and counts it in today's stats; returns the updated card. */
-    suspend fun rate(vocabId: String, rating: Rating): SrsCard
+    suspend fun rate(vocabId: String, rating: Rating): RateResult
+
+    /** Takes back a rating: restores the card, deletes its log entry and today's count. */
+    suspend fun undo(token: UndoToken)
+
+    /** Words forgotten again and again ("từ hay quên"), most-forgotten first. */
+    fun observeLeeches(): Flow<List<StudyWord>>
 
     /** Time until due (ms) that each rating would give [card] (null = a word never studied). */
     fun preview(card: SrsCard?): Map<Rating, Long>
@@ -89,7 +103,7 @@ class DefaultVocabStudyRepository @Inject constructor(
     private val cards = db.vocabCardDao()
     private val vocab = db.vocabDao()
     private val dailyStats = db.dailyStatDao()
-    private val scheduler = Sm2Scheduler()
+    private val scheduler = FsrsScheduler()
 
     private fun startOfToday(): Long =
         LocalDate.now(clock).atStartOfDay(clock.zone).toInstant().toEpochMilli()
@@ -161,7 +175,7 @@ class DefaultVocabStudyRepository @Inject constructor(
         return list.mapNotNull { c -> words[c.vocabId]?.let { StudyWord(it.toModel(), c.toSrs()) } }
     }
 
-    override suspend fun rate(vocabId: String, rating: Rating): SrsCard = db.withTransaction {
+    override suspend fun rate(vocabId: String, rating: Rating): RateResult = db.withTransaction {
         val now = clock.millis()
         val existing = cards.get(vocabId)
         val before = existing?.toSrs() ?: SrsCard()
@@ -179,9 +193,11 @@ class DefaultVocabStudyRepository @Inject constructor(
                 lastReviewAt = after.lastReviewAt,
                 origin = existing?.origin ?: CardOrigin.SYSTEM,
                 addedAt = existing?.addedAt ?: now,
+                stability = after.stability,
+                difficulty = after.difficulty,
             ),
         )
-        cards.insertLog(
+        val logId = cards.insertLog(
             VocabReviewLogEntity(
                 vocabId = vocabId,
                 rating = rating.value,
@@ -193,8 +209,25 @@ class DefaultVocabStudyRepository @Inject constructor(
         val today = Instant.ofEpochMilli(now).atZone(clock.zone).toLocalDate()
         val stat = dailyStats.get(today) ?: DailyStatEntity(date = today)
         dailyStats.upsert(stat.copy(cardsReviewed = stat.cardsReviewed + 1, xp = stat.xp + XP_PER_CARD))
-        after
+        RateResult(after, UndoToken(vocabId, existing, logId, now))
     }
+
+    override suspend fun undo(token: UndoToken): Unit = db.withTransaction {
+        if (token.previous == null) cards.delete(token.vocabId) else cards.upsert(token.previous)
+        cards.deleteLog(token.logId)
+        val day = Instant.ofEpochMilli(token.reviewedAt).atZone(clock.zone).toLocalDate()
+        dailyStats.get(day)?.let {
+            dailyStats.upsert(
+                it.copy(cardsReviewed = (it.cardsReviewed - 1).coerceAtLeast(0), xp = (it.xp - XP_PER_CARD).coerceAtLeast(0)),
+            )
+        }
+    }
+
+    override fun observeLeeches(): Flow<List<StudyWord>> =
+        combine(vocab.observeAll(), cards.observeLeeches(LEECH_LAPSES)) { words, leeches ->
+            val byId = words.associateBy { it.id }
+            leeches.mapNotNull { c -> byId[c.vocabId]?.let { StudyWord(it.toModel(), c.toSrs()) } }
+        }
 
     override fun preview(card: SrsCard?): Map<Rating, Long> = scheduler.preview(card ?: SrsCard(), clock.millis())
 
@@ -240,4 +273,6 @@ internal fun VocabCardEntity.toSrs() = SrsCard(
     lapses = lapses,
     dueAt = dueAt,
     lastReviewAt = lastReviewAt,
+    stability = stability,
+    difficulty = difficulty,
 )

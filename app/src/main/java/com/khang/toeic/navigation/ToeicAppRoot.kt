@@ -244,6 +244,7 @@ fun ToeicAppRoot(startDestination: Any) {
                 VocabScreen(
                     onStudy = { kind, mode -> navController.navigate(VocabStudyRoute(kind, mode)) },
                     onOpenList = { navController.navigate(VocabListRoute(it)) },
+                    onOpenLeeches = { navController.navigate(VocabListRoute(leeches = true)) },
                 )
             }
             composable<VocabStudyRoute> { VocabStudyScreen(onBack = { navController.popIfResumed() }) }

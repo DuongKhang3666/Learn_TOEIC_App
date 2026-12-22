@@ -19,22 +19,33 @@ data class SrsCard(
     val lapses: Int = 0,
     val dueAt: Long = 0,
     val lastReviewAt: Long? = null,
+    /** FSRS memory state (0 = not yet known, e.g. a card last scheduled by SM-2). */
+    val stability: Double = 0.0,
+    val difficulty: Double = 0.0,
 ) {
     /** Spec 6.4: a word is "known" once its interval reaches 21 days. */
     val isMature: Boolean get() = intervalDays >= Sm2Scheduler.MATURE_DAYS
 }
 
+/** A spaced-repetition algorithm. */
+interface Scheduler {
+    fun review(card: SrsCard, rating: Rating, now: Long): SrsCard
+
+    /** What each button would do, for labels like "10 ph" / "4 ngày". */
+    fun preview(card: SrsCard, now: Long): Map<Rating, Long>
+}
+
 /**
- * SM-2, Anki flavour (spec 6.4).
+ * SM-2, Anki flavour (spec 6.4). Replaced by [FsrsScheduler]; kept for its ease constant and tests.
  *
  * - Learning steps 1 min → 10 min; Good after the last step graduates with 1 day, Easy with 4 days.
  * - Review: Again → RELEARNING (10 min), lapses+1, ease −0.2, interval × 0.5 (≥ 1 day);
  *   Hard → × 1.2, ease −0.15; Good → × ease; Easy → × ease × 1.3, ease +0.15. Ease ≥ 1.3.
  * - ±5 % fuzz on intervals ≥ 3 days.
  */
-class Sm2Scheduler(private val random: Random = Random.Default) {
+class Sm2Scheduler(private val random: Random = Random.Default) : Scheduler {
 
-    fun review(card: SrsCard, rating: Rating, now: Long): SrsCard {
+    override fun review(card: SrsCard, rating: Rating, now: Long): SrsCard {
         val next = when (card.state) {
             CardState.NEW, CardState.LEARNING -> learning(card, rating, now, LEARNING_STEPS_MIN)
             CardState.RELEARNING -> relearning(card, rating, now)
@@ -43,8 +54,7 @@ class Sm2Scheduler(private val random: Random = Random.Default) {
         return next.copy(reps = card.reps + 1, lastReviewAt = now)
     }
 
-    /** What each button would do, for labels like "10 ph" / "4 ngày". */
-    fun preview(card: SrsCard, now: Long): Map<Rating, Long> =
+    override fun preview(card: SrsCard, now: Long): Map<Rating, Long> =
         Rating.entries.associateWith { review(card, it, now).dueAt - now }
 
     private fun learning(card: SrsCard, rating: Rating, now: Long, steps: List<Int>): SrsCard {

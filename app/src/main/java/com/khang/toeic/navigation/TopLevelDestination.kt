@@ -43,7 +43,7 @@ data class TestSessionRoute(
 @Serializable data object BookmarksRoute
 @Serializable data class QuestionDetailRoute(val questionId: String)
 @Serializable data class VocabStudyRoute(val kind: StudyKind, val mode: StudyMode)
-@Serializable data class VocabListRoute(val topic: String? = null)
+@Serializable data class VocabListRoute(val topic: String? = null, val leeches: Boolean = false)
 @Serializable data class WordDetailRoute(val vocabId: String)
 @Serializable data object GrammarRoute
 @Serializable data class GrammarLessonRoute(val topicId: String)

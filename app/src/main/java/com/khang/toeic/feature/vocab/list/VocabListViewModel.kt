@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
+import com.khang.toeic.core.data.LEECH_LAPSES
 import com.khang.toeic.core.data.StudyWord
 import com.khang.toeic.core.data.VocabRepository
 import com.khang.toeic.core.data.VocabStudyRepository
@@ -25,7 +26,8 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** IN_NOTEBOOK = every word with a card; the others match [WordStatus]. */
-enum class ListFilter { ALL, IN_NOTEBOOK, NEW, LEARNING, KNOWN, UNSTARTED }
+/** LEECH = forgotten [LEECH_LAPSES]+ times after learning ("từ hay quên"). */
+enum class ListFilter { ALL, IN_NOTEBOOK, NEW, LEARNING, KNOWN, UNSTARTED, LEECH }
 
 data class VocabListUiState(
     val loading: Boolean = true,
@@ -46,9 +48,16 @@ class VocabListViewModel @Inject constructor(
     private val vocab: VocabRepository,
 ) : ViewModel() {
 
-    private val topic = savedStateHandle.toRoute<VocabListRoute>().topic
+    private val route = savedStateHandle.toRoute<VocabListRoute>()
+    private val topic = route.topic
     private val query = MutableStateFlow("")
-    private val filter = MutableStateFlow(if (topic == null) ListFilter.IN_NOTEBOOK else ListFilter.ALL)
+    private val filter = MutableStateFlow(
+        when {
+            route.leeches -> ListFilter.LEECH
+            topic == null -> ListFilter.IN_NOTEBOOK
+            else -> ListFilter.ALL
+        },
+    )
     private val added = MutableStateFlow<Int?>(null)
 
     /** Ids matching the search (FTS over word, meaning, example); null = no search. */
@@ -60,7 +69,8 @@ class VocabListViewModel @Inject constructor(
         val inScope = if (topic == null) all else all.filter { it.vocab.topic == topic }
         val shown = inScope
             .filter { ids == null || it.vocab.id in ids }
-            .filter { f.accepts(it.status) }
+            .filter { f.accepts(it) }
+            .let { list -> if (f == ListFilter.LEECH) list.sortedByDescending { it.card?.lapses ?: 0 } else list }
         VocabListUiState(
             loading = false,
             topic = topic,
@@ -93,7 +103,11 @@ class VocabListViewModel @Inject constructor(
     }
 }
 
+fun ListFilter.accepts(word: StudyWord): Boolean =
+    if (this == ListFilter.LEECH) (word.card?.lapses ?: 0) >= LEECH_LAPSES else accepts(word.status)
+
 fun ListFilter.accepts(status: WordStatus): Boolean = when (this) {
+    ListFilter.LEECH -> false
     ListFilter.ALL -> true
     ListFilter.IN_NOTEBOOK -> status != WordStatus.UNSTARTED
     ListFilter.NEW -> status == WordStatus.NEW

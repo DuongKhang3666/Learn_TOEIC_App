@@ -1,5 +1,6 @@
 package com.khang.toeic.feature.vocab
 
+import com.khang.toeic.core.designsystem.theme.IpaTextStyle
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -91,7 +92,7 @@ fun WordHeader(item: VocabItem, onSpeak: () -> Unit, modifier: Modifier = Modifi
             val ipa = listOfNotNull(item.ipaUs?.let { "US $it" }, item.ipaUk?.let { "UK $it" }).joinToString("  ·  ")
             Text(
                 listOf(item.pos, ipa).filter { it.isNotBlank() }.joinToString("  ·  "),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyMedium.merge(IpaTextStyle),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }

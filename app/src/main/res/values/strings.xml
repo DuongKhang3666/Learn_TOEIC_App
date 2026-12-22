@@ -372,6 +372,10 @@
     <string name="vocab_mode_meaning">Chọn nghĩa</string>
     <string name="vocab_mode_listen">Nghe – gõ</string>
     <string name="vocab_mode_fill">Điền vào câu</string>
+    <string name="vocab_mode_type">Nhìn nghĩa, gõ từ</string>
+    <string name="vocab_filter_leech">Hay quên</string>
+    <string name="vocab_leeches">Từ hay quên</string>
+    <string name="vocab_leeches_body">%1$d từ đã quên từ 3 lần trở lên. Xem lại ví dụ và tự đặt câu với chúng.</string>
     <string name="vocab_mode_mixed">Trộn</string>
     <string name="vocab_mode_hint">Từ mới luôn được giới thiệu bằng thẻ lật. Bài trắc nghiệm: đúng = Tốt, sai = Quên.</string>
     <string name="vocab_notebook">Sổ từ của tôi</string>
@@ -412,6 +416,10 @@
     <string name="vocab_quiz_meaning">Chọn nghĩa đúng</string>
     <string name="vocab_quiz_fill">Chọn từ điền vào chỗ trống</string>
     <string name="vocab_quiz_listen">Nghe và gõ lại từ</string>
+    <string name="vocab_quiz_type">Gõ từ tiếng Anh có nghĩa này</string>
+    <string name="vocab_type_hint">(%1$s)  %2$s</string>
+    <string name="vocab_undo">Hoàn tác</string>
+    <string name="vocab_undo_last">Hoàn tác thẻ vừa chấm</string>
     <string name="vocab_quiz_right">Đúng: %1$s</string>
     <string name="vocab_quiz_wrong">Chưa đúng — đáp án: %1$s</string>
     <string name="vocab_listen_again">Nghe lại</string>
