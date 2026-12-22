@@ -286,29 +286,32 @@ img: A whiteboard is mounted on a wall. Diagrams with circles and arrows have be
 - Write tomorrow's agenda
 = "I'll print copies for everyone." B: người gửi là anh ấy.
 
-@f7_p3_02 p=3 d=2 t=retail u=TEST
-> W US: Hi, I'm looking for a gift for my coworker. She's retiring next week.
-> M AU: How about this photo album? You can add a message on the cover.
-> W US: That's nice. How long does it take to add the message?
-> M AU: About two days. We'll call you when it's ready.
-? Why is the woman buying a gift? | listening.reason |
-* A coworker is retiring.
-- A friend is getting married.
-- A client signed a contract.
-- Her manager has a birthday.
-= Đồng nghiệp nghỉ hưu.
-? What does the man suggest? | listening.suggestion |
-* A photo album
-- A gift card
-- A watch
-- Flowers
-= Album ảnh.
-? What will the store do? | listening.next_action |
-* Call the woman
-- Deliver the album
-- Wrap the gift
-- Give a discount
-= Gọi khi xong.
+@f7_p3_02r p=3 d=2 t=retail u=TEST
+> W1 US: Hi, we'd like to return this coffee machine. We bought it here last week as a gift for our manager.
+> M CA: I'm sorry to hear that. Was there something wrong with it?
+> W2 UK: No, it works fine. It's just that she already has the same model at home.
+> M CA: I see. Do you have the receipt?
+> W1 US: Yes, here it is.
+> M CA: Great. I can give you a refund, or you can choose something else from the store.
+? Why are the women returning an item? | listening.reason |
+* The person it was for already owns one.
+- It does not work properly.
+- It was the wrong color.
+- It was more expensive than expected.
+= "she already has the same model at home".
+? What does the man ask for? | listening.request |
+* A receipt
+- An identification card
+- The original box
+- A credit card
+= "Do you have the receipt?"
+? What does the man offer the women? | listening.offer |
+* A choice between a refund and another item
+- A discount on their next purchase
+- Free delivery to their office
+- A longer warranty
+= "I can give you a refund, or you can choose something else".
+~ return, refund, receipt
 
 @f7_p3_03 p=3 d=2 t=travel u=TEST
 > M CA: Excuse me, I'm supposed to meet a tour group here at nine for the city bus tour.
@@ -430,35 +433,33 @@ img: A whiteboard is mounted on a wall. Diagrams with circles and arrows have be
 - The rain will stop on Saturday.
 = "I'll be home all day."
 
-@f7_p3_08 p=3 d=4 t=office u=TEST
-g: Office Supply Order
-g| Item | Quantity
-g| Printer paper | 20 boxes
-g| Pens | 10 packs
-g| Notebooks | 50
-g| Folders | 30
-> W CA: Daniel, I'm about to submit the office supply order. Can you double-check it?
-> M UK: Sure. Hmm, we ordered fifty notebooks last month, and most of them are still in the cabinet.
-> W CA: Good point. Let's reduce that to ten.
-> M UK: And we're running low on folders, so maybe double that item.
-? What are the speakers doing? | listening.main_idea |
-* Reviewing an order
-- Cleaning a cabinet
-- Preparing a budget
-- Counting inventory
-= Kiểm tra đơn văn phòng phẩm.
-? Look at the graphic. Which quantity will be reduced? | listening.graphic | d=4
-* 50
-- 20 boxes
-- 10 packs
-- 30
-= Sổ tay giảm từ 50 xuống 10.
-? What does the man suggest about folders? | listening.suggestion |
-* Ordering more
-- Buying a different brand
-- Removing them from the order
-- Using old ones
-= Tăng gấp đôi.
+@f7_p3_08r p=3 d=4 t=office u=TEST
+> M1 UK: So, the plan is to move the accounting team to the fifth floor next weekend. Is everything ready?
+> W AU: Almost. The movers are booked for Saturday morning, and the new desks arrived yesterday.
+> M2 US: What about the phones and computers? The technicians said they need a full day to connect everything.
+> W AU: They're coming on Sunday.
+> M1 UK: Well, the end of the quarter is the following Tuesday.
+> M2 US: Right. If anything goes wrong, the team won't have time to finish the quarterly reports.
+> W AU: I'll ask the technicians whether they can start on Saturday afternoon instead.
+? What is being planned? | listening.main_idea |
+* An office move
+- A new hiring process
+- A computer upgrade
+- A company retreat
+= "move the accounting team to the fifth floor next weekend".
+? What does the man imply when he says, "the end of the quarter is the following Tuesday"? | listening.implied_meaning | d=5
+* The schedule leaves little time to fix problems.
+- The move should be postponed until Tuesday.
+- The reports have already been completed.
+- The technicians are too expensive.
+= Hạn chót quý ngay sau đó → nếu kỹ thuật viên làm Chủ nhật mà gặp sự cố sẽ không kịp xử lý.
+? What will the woman ask the technicians? | listening.request |
+* Whether they can begin earlier
+- Whether they can bring new computers
+- How much their work will cost
+- Where the new desks should go
+= "whether they can start on Saturday afternoon instead".
+~ mover, quarterly report, technician
 
 @f7_p3_09 p=3 d=4 t=finance u=TEST
 > M US: Hi, Laura. I've reviewed our travel expenses for last quarter. They were twenty percent over budget.
@@ -539,54 +540,67 @@ g| Brighton | 9
 - Checking the schedule online
 = Đi ngay để có chỗ.
 
-@f7_p3_12 p=3 d=3 t=media u=TEST
-> W AU: Hi, Steve. The photos for the magazine cover arrived from the photographer.
-> M UK: Great. Are they good?
-> W AU: Most of them are, but the lighting is too dark in the ones we wanted for the cover.
-> M UK: Let's ask the designer if she can brighten them. If not, we'll use one of the other shots.
-? What are the speakers discussing? | listening.main_idea |
-* Photos for a magazine
-- A new camera
-- An article deadline
-- A photographer's fee
-= Ảnh bìa tạp chí.
-? What problem does the woman mention? | listening.problem |
-* Some photos are too dark.
-- Some photos are missing.
-- The photographer is late.
-- The magazine is too long.
-= Ánh sáng quá tối.
-? What will the man do? | listening.next_action |
-* Ask a designer for help
-- Hire a new photographer
-- Delay the magazine
-- Take new photos
-= Hỏi nhà thiết kế.
+@f7_p3_12r p=3 d=4 t=media u=TEST
+g: Radio Advertising Rates
+g| Time slot | Hours | Cost per ad
+g| Morning drive | 6–10 A.M. | $220
+g| Midday | 10 A.M.–3 P.M. | $140
+g| Afternoon drive | 3–7 P.M. | $200
+g| Evening | 7 P.M.–midnight | $90
+> W CA: Hello, I'm calling from Lakeside Fitness. We'd like to run a radio ad for our new early-morning classes.
+> M AU: Certainly. When would you like it to air?
+> W CA: We want people who drive to work to hear it, but the morning slot is a bit over our budget.
+> M AU: Then I'd suggest the afternoon drive time. Many of the same commuters listen on their way home. I can send you a sample script if you like.
+? What does the woman's business offer? | listening.detail |
+* Fitness classes
+- Driving lessons
+- Radio equipment
+- Travel services
+= "I'm calling from Lakeside Fitness... our new early-morning classes".
+? Look at the graphic. How much will each ad most likely cost? | listening.graphic | d=4
+* $200
+- $220
+- $140
+- $90
+= Khung sáng vượt ngân sách → chọn "afternoon drive" = $200.
+? What does the man offer to send? | listening.offer |
+* An example of an ad script
+- A contract
+- A list of listeners
+- A discount code
+= "I can send you a sample script".
+~ air, commuter, budget
 
-@f7_p3_13 p=3 d=4 t=retail u=TEST
-> M CA: Hi, Wendy. The new self-checkout machines are being installed this weekend.
-> W US: That's good. Lines have been really long lately.
-> M CA: Yes. But some older customers might find them confusing.
-> W US: Why don't we have a staff member stand nearby to help for the first few weeks?
-> M CA: Good idea. I'll put it on the schedule.
+@f7_p3_13r p=3 d=5 t=retail u=TEST
+g: Customer Loyalty Program
+g| Level | Points needed | Reward
+g| Silver | 500 | Free coffee
+g| Gold | 1,000 | 10% off all purchases
+g| Platinum | 2,000 | Free shipping all year
+g| Diamond | 5,000 | Personal shopping service
+> M US: Hi, I'd like to check how many points I have on my loyalty card.
+> W UK: Let me scan it. You have one thousand four hundred points.
+> M US: Oh, so I'm close to the next level. I order a lot online, so that reward would really help.
+> W UK: Then here's some good news. This weekend, every purchase earns double points.
+? What does the man ask about? | listening.detail |
+* His point balance
+- A delivery date
+- A product's price
+- The store's hours
+= "how many points I have on my loyalty card".
+? Look at the graphic. Which reward does the man want? | listening.graphic | d=5
+* Free shipping all year
+- Free coffee
+- 10% off all purchases
+- Personal shopping service
+= 1.400 điểm → cấp kế tiếp là Platinum (2.000) với quyền lợi miễn phí giao hàng, hợp với việc anh hay mua online.
 ? What will happen this weekend? | listening.detail |
-* Machines will be installed.
-- A sale will begin.
-- The store will close.
-- New staff will start.
-= Lắp máy tự thanh toán.
-? What concern does the man mention? | listening.problem |
-* Some customers may have difficulty.
-- The machines are expensive.
-- Installation will take too long.
-- Staff will lose their jobs.
-= Khách lớn tuổi có thể lúng túng.
-? What does the woman suggest? | listening.suggestion |
-* Assigning a helper
-- Delaying the installation
-- Printing instructions
-- Offering a discount
-= Bố trí nhân viên hỗ trợ.
+* Customers will earn extra points.
+- The store will be closed.
+- A new product will be released.
+- Shipping prices will increase.
+= "every purchase earns double points".
+~ loyalty card, reward, double points
 
 // Part 4 — 10 talks
 @f7_p4_01 p=4 d=2 t=retail u=TEST

@@ -311,29 +311,31 @@ img: Young people are sitting side by side at a long table, each working on a la
 - Extend a warranty
 = Gói quà miễn phí.
 
-@f4_p3_03 p=3 d=2 t=transportation u=TEST
-> W UK: Excuse me, does this bus go to the Science Museum?
-> M AU: It does, but it takes the long route. You'd get there faster on the number 14.
-> W UK: Where does that one stop?
-> M AU: Right across the street, in front of the bank. It comes every ten minutes.
-? What does the woman want to know? | listening.main_idea |
-* Which bus goes to a museum
-- How much a ticket costs
-- When the museum opens
-- Where to buy a map
-= Hỏi xe buýt đến bảo tàng.
-? Why does the man recommend the number 14? | listening.reason |
-* It is faster.
-- It is cheaper.
-- It is less crowded.
-- It stops at the museum entrance.
-= Đi nhanh hơn.
-? Where is the bus stop for the number 14? | listening.detail |
-* In front of a bank
-- Next to a museum
-- Behind a station
-- Near a park
-= "in front of the bank".
+@f4_p3_03r p=3 d=2 t=transportation u=TEST
+> W US: Excuse me, are you two also waiting for the shuttle to the airport?
+> M1 UK: Yes, but it was supposed to come at two fifteen, and it's almost two thirty.
+> M2 AU: I just called the shuttle company. The driver is stuck in traffic on the bridge.
+> W US: Oh no. My flight leaves at four. Do you think we should share a taxi instead?
+> M1 UK: That's a good idea. The taxi stand is just around the corner.
+? What are the speakers waiting for? | listening.detail |
+* An airport shuttle
+- A train
+- A tour bus
+- A ferry
+= "waiting for the shuttle to the airport".
+? According to one of the men, what caused the delay? | listening.reason |
+* Heavy traffic
+- Bad weather
+- A mechanical problem
+- A scheduling error
+= "The driver is stuck in traffic on the bridge".
+? What will the speakers probably do next? | listening.next_action |
+* Take a taxi together
+- Call the airport
+- Wait for the next shuttle
+- Walk to the bridge
+= Đề nghị đi chung taxi và đồng ý → "The taxi stand is just around the corner".
+~ shuttle, stuck in traffic, taxi stand
 
 @f4_p3_04 p=3 d=4 t=hr u=TEST
 > M UK: Hi, Angela. I wanted to talk to you about the leadership training program. Are you still interested?
@@ -434,35 +436,32 @@ img: Young people are sitting side by side at a long table, each working on a la
 - It will not change.
 = "Maybe by a day or two."
 
-@f4_p3_08 p=3 d=4 t=travel u=TEST
-g: Flights to Madrid — Friday
-g| Flight | Departure | Price
-g| SA 210 | 7:15 A.M. | $420
-g| SA 318 | 11:40 A.M. | $380
-g| SA 452 | 3:05 P.M. | $350
-g| SA 590 | 8:30 P.M. | $310
-> M US: I need to be in Madrid for a dinner meeting on Friday at seven P.M. The flight is about four hours.
-> W CA: Then you should leave by noon to be safe. Do you want the cheapest one that gets you there in time?
-> M US: Yes, please. The company is watching travel costs closely this quarter.
-> W CA: All right. I'll book it now and send you the confirmation.
-? Why is the man traveling? | listening.purpose |
-* To attend a meeting
-- To visit family
-- To see a client's factory
-- To go on vacation
-= Bữa tối gặp gỡ công việc.
-? Look at the graphic. Which flight will the woman most likely book? | listening.graphic | d=4
-* SA 318
-- SA 210
-- SA 452
-- SA 590
-= Phải đi trước trưa và rẻ nhất → SA 318.
-? What does the man say about the company? | listening.detail |
-* It is trying to reduce costs.
-- It is opening an office in Madrid.
-- It requires first-class travel.
-- It has a new travel agent.
-= "watching travel costs closely".
+@f4_p3_08r p=3 d=4 t=travel u=TEST
+> W1 CA: Okay, let's finalize the plan for the sales trip to Singapore. Mei, did you book the flights?
+> W2 US: Yes, we leave on the ninth and return on the fourteenth. But the hotel near the convention center was full.
+> M UK: I found another one about ten minutes away by train. It has meeting rooms we can rent.
+> W1 CA: That's actually better. We could meet our distributors there instead of at a restaurant.
+> M UK: I'll reserve a meeting room for the eleventh, then.
+> W2 US: And I'll update the trip schedule and share it with everyone.
+? What is the purpose of the trip? | listening.purpose |
+* To do sales work
+- To attend a training course
+- To open a new office
+- To take a vacation
+= "the plan for the sales trip to Singapore".
+? What does the man say about the hotel he found? | listening.detail |
+* It has rooms for meetings.
+- It is next to the convention center.
+- It includes free breakfast.
+- It was recently renovated.
+= "It has meeting rooms we can rent".
+? What will the man do? | listening.next_action |
+* Reserve a room for a meeting
+- Book a restaurant table
+- Contact some distributors
+- Share a schedule
+= "I'll reserve a meeting room for the eleventh".
+~ distributor, convention center, finalize
 
 @f4_p3_09 p=3 d=4 t=marketing u=TEST
 > W AU: Hi, Ben. Did you see the sales figures for our new energy drink?
@@ -544,54 +543,67 @@ g| 4 | Electronics
 - The escalator will be repaired.
 = Giảm 30%.
 
-@f4_p3_12 p=3 d=3 t=finance u=TEST
-> M UK: Hi, Patricia. Have you finished the expense report for the Tokyo trip?
-> W AU: Almost. I'm missing the receipt for the taxi from the airport.
-> M UK: You could ask the taxi company for a copy. They usually e-mail it within a day.
-> W AU: Good idea. I'll call them right now.
-? What are the speakers discussing? | listening.main_idea |
-* An expense report
-- A business trip schedule
-- A taxi booking
-- A hotel bill
-= Báo cáo chi phí chuyến Tokyo.
-? What is the woman missing? | listening.problem |
-* A receipt
-- A ticket
-- A passport
-- A credit card
-= Biên lai taxi.
-? What will the woman do next? | listening.next_action |
-* Contact a company
-- Go to the airport
-- Speak to her manager
-- Fill out a form
-= Gọi hãng taxi.
+@f4_p3_12r p=3 d=4 t=finance u=TEST
+g: Business Account Plans
+g| Plan | Monthly fee | Free transfers | Online banking
+g| Basic | $0 | 10 | Yes
+g| Standard | $15 | 50 | Yes
+g| Plus | $30 | Unlimited | Yes
+g| Premium | $60 | Unlimited | Yes + advisor
+> M CA: Hello, I run a small catering company, and I'd like to open a business account.
+> W AU: Of course. How many payments do you usually make each month?
+> M CA: Around forty. We pay a lot of food suppliers. I'd like to keep the monthly fee as low as possible, though.
+> W AU: Then this plan should be right for you. I'll just need a copy of your business registration certificate.
+? What kind of business does the man own? | listening.detail |
+* A catering company
+- A grocery store
+- A cleaning service
+- A travel agency
+= "I run a small catering company".
+? Look at the graphic. Which plan will the man most likely choose? | listening.graphic | d=4
+* Standard
+- Basic
+- Plus
+- Premium
+= Khoảng 40 lần chuyển/tháng, phí thấp nhất có thể → Standard (50 lần miễn phí, $15).
+? What does the woman ask the man to provide? | listening.request |
+* A registration document
+- A list of suppliers
+- A recent bank statement
+- A signed contract
+= "a copy of your business registration certificate".
+~ business account, monthly fee, certificate
 
-@f4_p3_13 p=3 d=4 t=events u=TEST
-> W CA: Raymond, how are preparations going for the charity run next month?
-> M US: Pretty well. We've already got four hundred runners registered.
-> W CA: That's more than last year. Do we have enough volunteers?
-> M US: Not quite. We need about twenty more people to hand out water along the course.
-> W CA: I'll mention it in the company newsletter this week. I'm sure some employees will help.
-? What event are the speakers discussing? | listening.main_idea |
-* A charity race
-- A company picnic
-- A sports competition on TV
-- A fund-raising dinner
-= Giải chạy từ thiện.
-? What does the man say they need? | listening.problem |
-* More volunteers
-- More runners
-- A larger venue
-- Additional funding
-= Cần thêm khoảng 20 tình nguyện viên.
-? How will the woman help? | listening.next_action |
-* By writing about it in a newsletter
-- By calling local businesses
-- By handing out water herself
-- By changing the race route
-= Đưa tin lên bản tin công ty.
+@f4_p3_13r p=3 d=5 t=events u=TEST
+g: Seminar Schedule — Saturday
+g| Time | Session | Room
+g| 9:00 | Digital Marketing Basics | 101
+g| 10:30 | Negotiation Skills | 204
+g| 1:00 | Managing Remote Teams | 102
+g| 2:30 | Personal Finance | 305
+> W CA: Hi, Tom. Are you going to any sessions at the seminar on Saturday?
+> M US: Yes, the one right after lunch. My department has just started working from home two days a week, so I think it'll be useful.
+> W CA: I'll join you. Oh, but I heard the speaker for that session changed. It's now the author of the book we read last year.
+> M US: Really? Then I'll bring my copy. Maybe she'll sign it.
+? Why is the man interested in a session? | listening.reason |
+* His team has started working remotely.
+- He is learning about marketing.
+- He wants to improve his negotiating.
+- He is planning his retirement.
+= "My department has just started working from home two days a week".
+? Look at the graphic. Which room will the speakers go to? | listening.graphic | d=5
+* 102
+- 101
+- 204
+- 305
+= Buổi ngay sau giờ trưa là "Managing Remote Teams" lúc 1:00 → phòng 102.
+? What does the man say he will bring? | listening.detail |
+* A book
+- A laptop
+- A business card
+- A registration form
+= "Then I'll bring my copy" (cuốn sách của tác giả).
+~ seminar, session, remote
 
 // Part 4 — 10 talks
 @f4_p4_01 p=4 d=2 t=transportation u=TEST

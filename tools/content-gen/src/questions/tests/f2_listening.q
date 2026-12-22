@@ -462,36 +462,33 @@ img: Rows of white folding chairs have been set up in a large hall. Some chairs 
 = "could you send me a reminder by text message?"
 ~ appointment, opening
 
-@f2_p3_09 p=3 d=4 t=travel u=TEST
-g: Flights to Chicago — Friday
-g| Flight | Departs | Price
-g| BA 210 | 7:00 A.M. | $320
-g| BA 214 | 10:30 A.M. | $280
-g| BA 218 | 1:15 P.M. | $250
-g| BA 222 | 6:45 P.M. | $210
-> M AU: I need to book a flight to Chicago for Friday. The client meeting there starts at five P.M.
-> W CA: The flight takes about two and a half hours. Do you want the cheapest option?
-> M AU: Normally, yes, but the cheapest one leaves too late. I'd like the least expensive flight that still gets me there before the meeting with time to spare.
-> W CA: OK. I'll book it now and send you the confirmation.
-? Why is the man traveling to Chicago? | listening.purpose |
-* To meet a client
-- To attend a conference
-- To visit family
-- To interview for a job
-= "The client meeting there starts at five P.M."
-? Look at the graphic. Which flight will the man most likely take? | listening.graphic | d=5
-* BA 218
-- BA 210
-- BA 214
-- BA 222
-= Chuyến rẻ nhất (6:45 P.M.) quá muộn; rẻ kế tiếp là BA 218 (1:15 P.M., đến khoảng 3:45) → kịp họp lúc 5 giờ.
-? What will the woman send the man? | listening.next_action |
-* A booking confirmation
-- A meeting agenda
-- A hotel list
-- A taxi receipt
-= "send you the confirmation".
-~ confirmation, time to spare
+@f2_p3_09r p=3 d=4 t=hr u=TEST
+> W1 US: Rachel and I wanted to talk to you about the new employee orientation, Mr. Owens.
+> M UK: Of course. Is there a problem?
+> W2 AU: Not exactly, but the new hires keep telling us the first day is too long. We cover benefits, safety rules, and computer setup all in one afternoon.
+> W1 US: We'd like to split it over two mornings instead.
+> M UK: Hmm, the warehouse supervisors will want the new staff on the floor by the second day.
+> W2 AU: We could hold the second session during their lunch break that week.
+> M UK: All right. Send me a draft schedule and I'll look at it.
+? What problem do the women mention? | listening.problem |
+* An orientation session is too long.
+- New employees are arriving late.
+- A safety rule has been ignored.
+- Some computers are not working.
+= "the first day is too long. We cover benefits, safety rules, and computer setup all in one afternoon".
+? Why does the man say, "the warehouse supervisors will want the new staff on the floor by the second day"? | listening.implied_meaning | d=5
+* To express a concern about a proposal
+- To announce a change in a schedule
+- To praise the work of the supervisors
+- To explain why he hired more staff
+= Đề xuất chia buổi định hướng ra hai buổi sáng → ông lo nhân viên mới không có mặt ở kho đúng hạn.
+? What does the man ask the women to send? | listening.request |
+* A draft schedule
+- A list of new hires
+- A safety manual
+- A benefits form
+= "Send me a draft schedule".
+~ orientation, new hire, supervisor
 
 @f2_p3_10 p=3 d=4 t=marketing u=TEST
 > W UK: Steve, the new logo designs came in from the agency this morning. Have you had a chance to look at them?
@@ -518,80 +515,98 @@ g| BA 222 | 6:45 P.M. | $210
 = Thử màu xanh nhạt hơn và bản không có khẩu hiệu.
 ~ agency, slogan
 
-@f2_p3_11 p=3 d=4 t=finance u=TEST
-> M CA: Hi, I'm calling about a charge on my credit card statement. There's a payment of ninety dollars to Westfield Electronics, but I didn't buy anything there.
-> W AU: I'm sorry to hear that. I can see the charge. Was your card ever lost or stolen?
-> M CA: No, it's been in my wallet the whole time.
-> W AU: Then someone may have copied your card details. I'll cancel this card right away and send you a new one. You won't be responsible for the charge.
-? Why is the man calling? | listening.purpose |
-* To report an unfamiliar charge
-- To pay a bill
-- To order electronics
-- To increase his credit limit
-= Có khoản thanh toán anh không thực hiện.
-? What does the man say about his card? | listening.detail |
-* It has not left his possession.
-- It was stolen last week.
-- It expired recently.
-- He gave it to a friend.
-= "it's been in my wallet the whole time".
-? What does the woman say she will do? | listening.next_action |
-* Issue a replacement card
-- Call the electronics store
-- Increase his payment
-- Close his bank account
-= Hủy thẻ và gửi thẻ mới.
-~ statement, charge
+@f2_p3_11r p=3 d=4 t=travel u=TEST
+g: Flight Departures — Gate Area C
+g| Flight | Destination | Time | Status
+g| CA 208 | Denver | 10:15 | On time
+g| CA 314 | Chicago | 10:40 | Delayed
+g| CA 519 | Boston | 11:05 | Boarding
+g| CA 622 | Seattle | 11:30 | On time
+> M US: Excuse me, I just got a text saying my flight has been delayed by an hour. I have a connection to catch in Chicago this afternoon.
+> W UK: Let me check. Yes, unfortunately the aircraft is still at its previous airport because of the weather.
+> M US: If I wait, I'll definitely miss my connection. Is there anything else you can do?
+> W UK: I can put you on a later connecting flight from Chicago. I'll also give you a meal voucher you can use at any café in the terminal.
+? Why is the man concerned? | listening.problem |
+* He may miss a connecting flight.
+- He has lost his boarding pass.
+- His seat has been changed.
+- His luggage is overweight.
+= "If I wait, I'll definitely miss my connection".
+? Look at the graphic. Which flight is the man booked on? | listening.graphic | d=4
+* CA 314
+- CA 208
+- CA 519
+- CA 622
+= Chuyến bị trễ và bay tới Chicago → CA 314.
+? What will the woman give the man? | listening.offer |
+* A voucher for food
+- A seat upgrade
+- A hotel room
+- A refund
+= "I'll also give you a meal voucher".
+~ connection, aircraft, voucher
 
-@f2_p3_12 p=3 d=4 t=housing u=TEST
-> W US: Hi, I'm calling from apartment 4B. The kitchen sink has been leaking since last night.
-> M CA: I'm sorry about that. Our plumber is fixing a pipe in another building right now.
-> W US: The water is starting to reach the floor. I put a bucket under it, though.
-> M CA: OK, please turn off the water valve under the sink. I'll send the plumber to you as soon as he's done.
-? What problem does the woman report? | listening.problem |
-* A sink is leaking.
-- A window is broken.
-- The heating is off.
-- A door won't lock.
-= "The kitchen sink has been leaking".
-? Who most likely is the man? | listening.speaker_identity |
-* A building manager
-- A plumber
-- A neighbor
-- A real estate agent
-= Anh điều phối thợ sửa ống nước cho các tòa nhà → quản lý tòa nhà.
-? What does the man ask the woman to do? | listening.request |
-* Turn off the water supply
-- Call a plumber herself
-- Buy a new bucket
-- Leave the apartment
-= "turn off the water valve under the sink".
-~ leak, valve
+@f2_p3_12r p=3 d=4 t=technology u=TEST
+g: Laptop Models
+g| Model | Screen | Battery | Weight
+g| Aero 13 | 13 inches | 10 hours | 1.1 kg
+g| Aero 14 | 14 inches | 14 hours | 1.3 kg
+g| Vista 15 | 15 inches | 8 hours | 1.8 kg
+g| Vista 16 | 16 inches | 12 hours | 2.1 kg
+> W CA: Daniel, I'm ordering new laptops for the sales team. They travel a lot, so I want to choose carefully.
+> M AU: Right. The main complaint I hear is that their batteries die halfway through a long flight.
+> W CA: Then battery life should be our priority. Weight matters too, but none of these are really heavy.
+> M AU: Agreed. Let's go with the one that lasts longest. I'll ask the IT department to set them up before the next trip.
+? Who will use the laptops? | listening.detail |
+* Sales staff
+- IT technicians
+- New interns
+- Designers
+= "I'm ordering new laptops for the sales team".
+? Look at the graphic. Which model will the speakers most likely order? | listening.graphic | d=4
+* Aero 14
+- Aero 13
+- Vista 15
+- Vista 16
+= Ưu tiên pin lâu nhất → Aero 14 (14 giờ).
+? What will the man ask the IT department to do? | listening.next_action |
+* Prepare the computers
+- Repair some batteries
+- Approve a budget
+- Train the sales team
+= "I'll ask the IT department to set them up".
+~ battery life, priority, set up
 
-@f2_p3_13 p=3 d=5 t=management u=TEST
-> M UK: Olivia, our customer service team received almost twice as many calls last month as usual.
-> W AU: That's because of the new billing system. Many customers were confused by the new invoice format.
-> M UK: Maybe we should create a short video explaining the new invoices.
-> W AU: Good idea. Actually, our marketing intern is very good at video editing. I'll ask if she can help.
-? What does the man say about last month? | listening.detail |
-* There were more calls than normal.
-- Sales decreased.
-- Several staff members left.
-- A new office opened.
-= "almost twice as many calls last month as usual".
-? What caused the problem? | listening.reason |
-* A change in invoice format
-- A shortage of staff
-- A broken phone system
-- An increase in prices
-= Khách bối rối vì mẫu hóa đơn mới.
-? Why does the woman mention the marketing intern? | listening.implied_meaning | d=5
-* The intern could help make a video.
-- The intern designed the invoices.
-- The intern answered customer calls.
-- The intern will be hired full-time.
-= Thực tập sinh giỏi dựng video → có thể giúp làm video hướng dẫn.
-~ invoice, billing
+@f2_p3_13r p=3 d=5 t=dining u=TEST
+g: Catering Menu — Lunch Boxes
+g| Box | Main dish | Price
+g| A | Chicken sandwich | $9
+g| B | Vegetable wrap | $8
+g| C | Grilled salmon | $12
+g| D | Beef noodle salad | $11
+> M US: Hi, I'd like to order lunch boxes for a board meeting on Thursday. Twelve people.
+> W UK: Sure. Do any of your guests have dietary requirements?
+> M US: Yes. Several of them don't eat meat, and two can't eat fish, so I'll order the same box for everyone to keep it simple.
+> W UK: That's no problem. We'll deliver them at noon. Could I have a phone number in case our driver can't find your building?
+? What event is the man ordering food for? | listening.detail |
+* A board meeting
+- A training session
+- A retirement party
+- A client visit
+= "lunch boxes for a board meeting on Thursday".
+? Look at the graphic. Which box will the man most likely order? | listening.graphic | d=5
+* Box B
+- Box A
+- Box C
+- Box D
+= Nhiều người không ăn thịt, hai người không ăn cá, đặt một loại cho tất cả → chọn hộp cuốn rau (Box B).
+? What does the woman ask for? | listening.request |
+* A contact number
+- A delivery address
+- A credit card number
+- The number of guests
+= "Could I have a phone number in case our driver can't find your building?"
+~ dietary requirement, deliver, board meeting
 
 // Part 4 — 10 talks
 @f2_p4_01 p=4 d=2 t=retail u=TEST

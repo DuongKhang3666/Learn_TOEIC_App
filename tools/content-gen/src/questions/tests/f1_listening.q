@@ -462,36 +462,32 @@ img: A man is speaking into a microphone at a podium. A slide is projected onto 
 = "spaces cost an extra fifty dollars a month".
 ~ available, garage
 
-@f1_p3_09 p=3 d=4 t=marketing u=TEST
-g: Social Media Campaign — Weekly Results
-g| Week | New followers
-g| Week 1 | 850
-g| Week 2 | 1,200
-g| Week 3 | 640
-g| Week 4 | 1,500
-> W UK: Here are the results from our social media campaign. Overall, it went well.
-> M AU: Yes, but look at this week. We gained fewer followers than in any other week. What happened?
-> W UK: That was the week our video ad was paused because of a technical problem with the platform.
-> M AU: I see. Well, let's make sure the video runs the whole time in the next campaign. Can you prepare a proposal for the next quarter?
+@f1_p3_09r p=3 d=4 t=marketing u=TEST
+> W UK: Thanks for joining me, both of you. The client wants the product brochure redesigned before the trade fair on the twelfth.
+> M AU: The twelfth? That gives us barely two weeks. Our designers are still finishing the packaging project.
+> M2 US: I could take over the brochure layout. I did the last version, so I already have the photos and the brand guidelines.
+> W UK: That would help a lot. Kenji, can you check whether the printer can handle a rush order?
+> M AU: Sure. Although, you know, the printer's closed every Friday in May.
+> W UK: Then let's plan to send the files by Wednesday.
 ? What are the speakers mainly discussing? | listening.main_idea |
-* The results of a campaign
-- A new product design
-- A company's hiring plan
-- The cost of a video
-= Họ thảo luận kết quả chiến dịch mạng xã hội.
-? Look at the graphic. Which week does the man ask about? | listening.graphic | d=4
-* Week 3
-- Week 1
-- Week 2
-- Week 4
-= "fewer followers than in any other week" → tuần có số thấp nhất là Week 3 (640).
-? What does the man ask the woman to do? | listening.request |
-* Prepare a proposal
-- Contact the platform
-- Make a new video
-- Post more photos
-= "Can you prepare a proposal for the next quarter?"
-~ campaign, follower, proposal
+* Preparing a brochure for an event
+- Hiring new designers
+- Changing a product's packaging
+- Attending a printing workshop
+= Khách hàng muốn thiết kế lại tờ brochure trước hội chợ thương mại ngày 12.
+? Why does one of the men offer to do the layout? | listening.reason |
+* He worked on a previous version.
+- He has more free time than usual.
+- He knows the client personally.
+- He designed the trade fair booth.
+= "I did the last version, so I already have the photos and the brand guidelines".
+? Why does the man say, "the printer's closed every Friday in May"? | listening.implied_meaning | d=5
+* To point out that there is less time than expected
+- To suggest using a different company
+- To explain why an order was cancelled
+- To complain about a printing mistake
+= Nhà in nghỉ thứ Sáu → thời gian còn ít hơn tưởng; vì vậy người phụ nữ chốt gửi file trước thứ Tư.
+~ brochure, trade fair, rush order
 
 @f1_p3_10 p=3 d=4 t=finance u=TEST
 > M CA: Sara, I noticed that our office supply costs went up by almost thirty percent this quarter.
@@ -518,80 +514,98 @@ g| Week 4 | 1,500
 = "I'll send you the details".
 ~ supplier, quarter, contract
 
-@f1_p3_11 p=3 d=4 t=events u=TEST
-> W AU: Daniel, the caterer just called. They can't deliver the lunch for our sales conference until twelve thirty.
-> M UK: But lunch is scheduled for twelve. The afternoon sessions start at one.
-> W AU: I know. What if we move the panel discussion before lunch and push lunch to twelve thirty?
-> M UK: That could work. The panel speakers are already here. I'll let them know about the change.
-? What problem does the woman report? | listening.problem |
-* A food delivery will be late.
-- A speaker has cancelled.
-- A room is double-booked.
-- The conference is over budget.
-= "They can't deliver the lunch… until twelve thirty".
-? What does the woman suggest? | listening.suggestion |
-* Changing the order of events
-- Finding a different caterer
-- Ending the conference early
-- Serving lunch in another room
-= Đề nghị đưa phần thảo luận lên trước bữa trưa.
-? What does the man mean when he says, "The panel speakers are already here"? | listening.implied_meaning | d=5
-* The schedule change is possible.
-- The room is getting too crowded.
-- The speakers want to have lunch.
-- The panel has already started.
-= Diễn giả đã có mặt → có thể dời phần thảo luận lên sớm hơn.
-~ caterer, panel
+@f1_p3_11r p=3 d=4 t=events u=TEST
+g: Riverside Hall — Room Rates
+g| Room | Seats | Price per day
+g| Willow Room | 40 | $300
+g| Maple Room | 80 | $550
+g| Cedar Room | 120 | $700
+g| Grand Ballroom | 250 | $1,200
+> M US: Hi, I'm organizing a training day for our sales staff next month, and I'm looking at your room rates online.
+> W CA: Great. How many people are you expecting?
+> M US: About ninety. We'd also like to set up a few tables at the back for coffee and snacks.
+> W CA: Then you'll want a room with some extra space. I'd recommend the room just above the size you need. I can e-mail you a booking form right away.
+? What is the man planning? | listening.main_idea |
+* A training day
+- A product launch
+- A company dinner
+- A job fair
+= "I'm organizing a training day for our sales staff".
+? Look at the graphic. How much will the man most likely pay per day? | listening.graphic | d=4
+* $700
+- $300
+- $550
+- $1,200
+= Khoảng 90 người, cần thêm chỗ đặt bàn cà phê → phòng lớn hơn 80 chỗ là Cedar Room (120 chỗ) = $700.
+? What will the woman send the man? | listening.next_action |
+* A booking form
+- A floor plan
+- A catering menu
+- A receipt
+= "I can e-mail you a booking form right away".
+~ rate, booking form, snacks
 
-@f1_p3_12 p=3 d=4 t=shipping u=TEST
-> M AU: Hello, I'm calling from Fernwood Bakery. We ordered fifty bags of flour from you, but only thirty were delivered this morning.
-> W CA: I'm sorry about that. Let me look up your order... It seems the rest are on back order. They should arrive at our warehouse on Thursday.
-> M AU: We really need them before the weekend. It's our busiest time.
-> W CA: I understand. I'll arrange for express delivery on Thursday afternoon at no extra charge.
-? Where does the man work? | listening.speaker_identity |
-* At a bakery
-- At a warehouse
-- At a farm
-- At a grocery store
-= "I'm calling from Fernwood Bakery".
-? What is the problem with the order? | listening.problem |
-* It was incomplete.
-- It was sent to the wrong address.
-- It contained damaged items.
-- It was charged twice.
-= Đặt 50 bao nhưng chỉ nhận 30.
-? What does the woman offer to do? | listening.offer |
-* Send the rest quickly for free
-- Give the man a refund
-- Find a different supplier
-- Deliver the items on the weekend
-= "express delivery on Thursday afternoon at no extra charge".
-~ back order, express delivery
+@f1_p3_12r p=3 d=4 t=shipping u=TEST
+g: Shipping Options
+g| Service | Delivery time | Cost
+g| Economy | 7–10 days | $12
+g| Standard | 4–5 days | $18
+g| Priority | 2 days | $29
+g| Overnight | Next day | $45
+> W US: Hello, I'd like to send these product samples to a customer in Toronto.
+> M UK: Certainly. When do they need to arrive?
+> W US: The customer is presenting them at a meeting on Friday, and today's Tuesday. I'd rather not pay for next-day service, though, if I don't have to.
+> M UK: Then this option will get them there on Thursday. Could you fill out this customs form while I weigh the box?
+? Who most likely is the man? | listening.speaker_identity |
+* A shipping clerk
+- A customer in Toronto
+- A sales manager
+- A truck driver
+= Anh ta hỏi thời gian giao, cân hộp, đưa tờ khai hải quan → nhân viên dịch vụ vận chuyển.
+? Look at the graphic. How much will the woman pay? | listening.graphic | d=4
+* $29
+- $12
+- $18
+- $45
+= Gửi thứ Ba, cần đến trước thứ Sáu, không muốn dùng dịch vụ qua đêm → Priority (2 ngày, đến thứ Năm) = $29.
+? What does the man ask the woman to do? | listening.request |
+* Complete a form
+- Weigh a package
+- Call a customer
+- Show some identification
+= "Could you fill out this customs form".
+~ sample, customs form, weigh
 
-@f1_p3_13 p=3 d=5 t=management u=TEST
-> W UK: Peter, I've been thinking about letting staff work from home on Fridays. Several people have asked for it.
-> M US: I'm open to the idea. But how will we make sure customer calls are still answered?
-> W UK: We could create a schedule so that two people are always in the office. The others could forward their phones to their laptops.
-> M US: Let's try it for one month and then ask the team and our customers for feedback.
-? What are the speakers discussing? | listening.main_idea |
-* A flexible work arrangement
-- A new phone system
-- A customer survey
-- An office relocation
-= Cho nhân viên làm việc tại nhà vào thứ Sáu.
-? What concern does the man raise? | listening.problem |
-* Customer calls might be missed.
-- Laptops are too expensive.
-- Staff might work fewer hours.
-- The office will be too quiet.
-= "how will we make sure customer calls are still answered?"
-? What do the speakers agree to do? | listening.next_action |
-* Try a plan temporarily
-- Hire more staff
-- Close the office on Fridays
-- Buy new phones
-= "Let's try it for one month".
-~ forward, feedback
+@f1_p3_13r p=3 d=5 t=retail u=TEST
+g: Spring Sale — This Week Only
+g| Item | Discount
+g| Office chairs | 10% off
+g| Desks | 15% off
+g| Bookshelves | 20% off
+g| Lamps | 25% off
+> M CA: Excuse me, I saw your spring sale advertisement. I'm furnishing a small home office.
+> W AU: Welcome! Is there anything in particular you're looking for?
+> M CA: Well, I already bought a desk last month, so I mainly need somewhere to store my files and books.
+> W AU: Those are over here. And if you buy one today, we can deliver it tomorrow at no charge.
+? Why is the man shopping? | listening.reason |
+* He is setting up a home office.
+- He is moving to a new city.
+- He is replacing a broken desk.
+- He is buying a gift.
+= "I'm furnishing a small home office".
+? Look at the graphic. What discount will the man most likely receive? | listening.graphic | d=5
+* 20% off
+- 10% off
+- 15% off
+- 25% off
+= Cần chỗ cất hồ sơ và sách → mua kệ sách (Bookshelves) → giảm 20%.
+? What does the woman offer? | listening.offer |
+* Free delivery
+- An extra discount
+- A store membership
+- Assembly service
+= "we can deliver it tomorrow at no charge".
+~ furnish, store, at no charge
 
 // Part 4 — 10 talks
 @f1_p4_01 p=4 d=2 t=transportation u=TEST

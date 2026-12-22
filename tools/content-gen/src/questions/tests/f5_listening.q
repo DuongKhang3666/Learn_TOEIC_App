@@ -310,29 +310,31 @@ img: Stacks of wooden flooring boards are strapped together on a sidewalk. A red
 - A meal option
 = Phí đổi 50 đô.
 
-@f5_p3_03 p=3 d=2 t=dining u=TEST
-> M UK: Excuse me, I ordered the vegetable pasta about thirty minutes ago. Is it almost ready?
-> W CA: I'm so sorry. The kitchen is very busy tonight. Let me check on it for you.
-> M UK: Thanks. I have to leave for a show at eight.
-> W CA: I understand. I'll make sure it comes out right away, and your dessert will be free tonight.
-? Where most likely are the speakers? | listening.location |
+@f5_p3_03r p=3 d=2 t=dining u=TEST
+> M1 US: Hi, we have a reservation for four at seven o'clock under Bennett. Two more people are on their way.
+> W UK: Welcome, Mr. Bennett. Your table is ready by the window. Would you like to see the drinks menu while you wait?
+> M2 CA: Yes, please. Also, is the kitchen still serving the seafood special that was in the newspaper?
+> W UK: It is, but only until eight thirty, so you might want to order it early.
+> M1 US: Thanks. We'll order as soon as the others arrive.
+? Where is the conversation taking place? | listening.location |
 * At a restaurant
-- At a theater
-- At a grocery store
-- At a cooking class
-= Gọi mì, nhà bếp → nhà hàng.
-? Why is the man concerned? | listening.reason |
-* He has to leave soon.
-- His order is wrong.
-- His food is cold.
-- The bill is too high.
-= Phải đi xem diễn lúc tám giờ.
-? What does the woman offer? | listening.offer |
-* A free dessert
-- A discount on the meal
-- A different table
-- A free drink
-= Món tráng miệng miễn phí.
+- At a newspaper office
+- At a fish market
+- At a hotel front desk
+= Đặt bàn, bàn cạnh cửa sổ, thực đơn đồ uống → nhà hàng.
+? What does one of the men ask about? | listening.detail |
+* A special dish
+- A table by the window
+- The price of drinks
+- A parking area
+= "is the kitchen still serving the seafood special".
+? What does the woman suggest? | listening.suggestion |
+* Ordering a dish soon
+- Changing a reservation
+- Reading a newspaper article
+- Sitting at a different table
+= "only until eight thirty, so you might want to order it early".
+~ reservation, special, serve
 
 @f5_p3_04 p=3 d=4 t=hr u=TEST
 > W US: Steve, the new hires are starting on Monday. Is their equipment ready?
@@ -432,35 +434,32 @@ img: Stacks of wooden flooring boards are strapped together on a sidewalk. A red
 - She thinks the inspector made a mistake.
 = Hy vọng chỉ chậm một ngày.
 
-@f5_p3_08 p=3 d=4 t=office u=TEST
-g: Printing Price List
-g| Copies | Price per copy
-g| 1–99 | $0.20
-g| 100–249 | $0.15
-g| 250–499 | $0.12
-g| 500+ | $0.10
-> W UK: We need copies of the new catalog for the trade fair. How many should we order?
-> M CA: Last year we gave out about two hundred, but more people are coming this year.
-> W UK: Let's order three hundred, then. We'll have some left for clients who visit the office.
-> M CA: Sounds good. I'll send the file to the print shop this afternoon.
-? What will the speakers use the copies for? | listening.purpose |
-* A trade fair
-- A training session
-- A press conference
-- A board meeting
-= Hội chợ thương mại.
-? Look at the graphic. How much will each copy cost? | listening.graphic | d=4
-* $0.12
-- $0.20
-- $0.15
-- $0.10
-= 300 bản → mức 250–499 → $0.12.
-? What will the man do this afternoon? | listening.next_action |
-* Send a file
-- Visit a client
-- Pick up the copies
-- Pay an invoice
-= Gửi tệp cho tiệm in.
+@f5_p3_08r p=3 d=4 t=office u=TEST
+> W1 US: Daniel, Priya and I are putting together the agenda for Monday's department meeting. Is there anything you'd like to add?
+> M AU: Yes, I'd like ten minutes to talk about the new expense reporting software.
+> W2 UK: The agenda's already pretty full. Could you send everyone an e-mail about it instead?
+> M AU: I could, but most people never open those attachments.
+> W1 US: Fair enough. We'll give you ten minutes at the end, then.
+> W2 UK: In that case, please keep it short. Several people have to leave at eleven for a client call.
+? What are the women preparing? | listening.main_idea |
+* A meeting agenda
+- A training manual
+- An expense report
+- A client presentation
+= "putting together the agenda for Monday's department meeting".
+? What does the man imply when he says, "most people never open those attachments"? | listening.implied_meaning | d=5
+* An e-mail would not be effective.
+- The software is difficult to use.
+- He did not receive a file.
+- His e-mail account is full.
+= Phản hồi đề nghị gửi e-mail → anh cho rằng gửi e-mail sẽ không ai đọc, nên cần trình bày trực tiếp.
+? Why should the man keep his talk short? | listening.reason |
+* Some people must leave early.
+- The room is booked for another meeting.
+- The software is still being tested.
+- The manager will be absent.
+= "Several people have to leave at eleven for a client call".
+~ agenda, expense report, attachment
 
 @f5_p3_09 p=3 d=4 t=finance u=TEST
 > M AU: Michelle, I've been looking at our office expenses. Our electricity bill went up thirty percent this quarter.
@@ -541,53 +540,67 @@ g| All day | $22
 - Show his ID
 = Giữ vé.
 
-@f5_p3_12 p=3 d=3 t=technology u=TEST
-> W US: Hi, Raj. My computer has been running really slowly since yesterday.
-> M AU: Did you install anything new?
-> W US: Just the update the IT department sent out.
-> M AU: A few people have reported the same thing. We're working on a fix. In the meantime, restarting your computer should help a little.
-? What problem does the woman have? | listening.problem |
-* Her computer is slow.
-- Her screen is broken.
-- She forgot her password.
-- She lost a file.
-= Máy chạy chậm.
-? What did the woman do recently? | listening.detail |
-* She installed an update.
-- She bought a new computer.
-- She deleted some files.
-- She changed her password.
-= Cài bản cập nhật.
-? What does the man suggest? | listening.suggestion |
-* Restarting the computer
-- Calling the manufacturer
-- Uninstalling the update
-- Using a different computer
-= Khởi động lại máy.
+@f5_p3_12r p=3 d=4 t=technology u=TEST
+g: Phone Plans
+g| Plan | Data | Calls | Price per month
+g| Lite | 5 GB | 300 minutes | $20
+g| Smart | 15 GB | Unlimited | $35
+g| Pro | 40 GB | Unlimited | $50
+g| Max | Unlimited | Unlimited | $70
+> W CA: Hi, I'd like to change my phone plan. I'm on the cheapest one now, but I keep going over my data limit.
+> M US: How much data do you think you need?
+> W CA: I started a new job, and I watch training videos on the train every day. Probably around thirty gigabytes a month. I don't want to pay for unlimited, though.
+> M US: Then this plan should be enough. The change will start on your next billing date.
+? Why does the woman want to change her plan? | listening.reason |
+* She uses more data than her plan allows.
+- She is moving to a new country.
+- Her phone was damaged.
+- Her bill was incorrect.
+= "I keep going over my data limit".
+? Look at the graphic. How much will the woman pay each month? | listening.graphic | d=4
+* $50
+- $20
+- $35
+- $70
+= Cần khoảng 30 GB, không muốn gói không giới hạn → gói Pro (40 GB) = $50.
+? When will the change take effect? | listening.detail |
+* On the next billing date
+- Immediately
+- At the end of the year
+- After a new contract is signed
+= "The change will start on your next billing date".
+~ data limit, billing date, unlimited
 
-@f5_p3_13 p=3 d=4 t=marketing u=TEST
-> M UK: Jane, did you see the comments customers left on our new website?
-> W CA: Yes. Most people like the design, but several said it's hard to find our contact information.
-> M UK: Right. It's only at the very bottom of the page.
-> W CA: Let's add a contact button at the top. I'll ask our web designer to make the change this week.
+@f5_p3_13r p=3 d=5 t=marketing u=TEST
+g: Customer Survey — Reasons for Choosing Us
+g| Reason | Percentage
+g| Low prices | 41%
+g| Fast delivery | 27%
+g| Product quality | 20%
+g| Customer service | 12%
+> M UK: Here are the survey results. I was surprised that our customer service came last.
+> W AU: Me too, but the second most common reason is the one I want to focus on. Our competitors are getting faster.
+> M UK: Right. If they start delivering in one day, we could lose a lot of customers.
+> W AU: Let's look at opening a second warehouse in the north. I'll ask the logistics team for a cost estimate.
 ? What are the speakers discussing? | listening.main_idea |
-* Feedback on a website
+* The results of a survey
 - A new advertising campaign
-- A customer complaint about a product
-- A job applicant
-= Ý kiến khách hàng về website.
-? What do customers say is difficult? | listening.problem |
-* Finding contact details
-- Placing an order
-- Reading the text
-- Creating an account
-= Khó tìm thông tin liên hệ.
-? What will the woman do? | listening.next_action |
-* Speak to a designer
-- Write a customer survey
-- Update the prices
-- Hire a new employee
-= Nhờ nhà thiết kế web sửa.
+- A customer complaint
+- A competitor's prices
+= "Here are the survey results".
+? Look at the graphic. What percentage of customers does the woman want to focus on? | listening.graphic | d=5
+* 27%
+- 41%
+- 20%
+- 12%
+= Lý do phổ biến thứ hai là "Fast delivery" = 27%.
+? What will the woman ask the logistics team for? | listening.request |
+* A cost estimate
+- A delivery schedule
+- A list of competitors
+- A warehouse tour
+= "I'll ask the logistics team for a cost estimate".
+~ survey, competitor, warehouse
 
 // Part 4 — 10 talks
 @f5_p4_01 p=4 d=2 t=retail u=TEST

@@ -383,29 +383,32 @@ img: A close-up of a worker's hands operating a weaving loom. Colourful threads 
 - The replacement is unavailable.
 = Tổ chức tiệc tuần tới.
 
-@f10_p3_06 p=3 d=3 t=technology u=TEST
-> M AU: Jenny, the printer on the third floor keeps printing blank pages.
-> W CA: The ink cartridge might be empty. Did you check it?
-> M AU: I did. It's almost full.
-> W CA: Then it may be a software problem. I'll restart the print server. Try again in ten minutes.
-? What problem does the man mention? | listening.problem |
-* A printer prints blank pages.
-- A printer is out of paper.
-- A computer won't start.
-- A file was deleted.
-= In ra trang trắng.
-? What did the man already check? | listening.detail |
-* The ink
-- The paper
-- The cable
-- The power
-= Hộp mực gần đầy.
-? What will the woman do? | listening.next_action |
-* Restart a server
-- Order new ink
-- Call a technician
-- Replace the printer
-= Khởi động lại máy chủ in.
+@f10_p3_06r p=3 d=3 t=technology u=TEST
+> M1 US: Hi, Sarah. Leo and I are having trouble with the video conference system in Room B.
+> W UK: What's happening?
+> M2 AU: The camera works, but the people on the other end can't hear us.
+> W UK: It's probably the microphone settings. They were changed after last week's software update.
+> M1 US: Our call with the Berlin office starts in ten minutes. Can you help?
+> W UK: Sure, I'll come right up. In the meantime, you could use the speakerphone on the table.
+? What problem are the men having? | listening.problem |
+* Others cannot hear them on a call.
+- A camera is broken.
+- A room is double-booked.
+- A software license has expired.
+= "the people on the other end can't hear us".
+? What does the woman say caused the problem? | listening.reason |
+* A software update
+- A power failure
+- A damaged cable
+- A new password
+= "They were changed after last week's software update".
+? What does the woman suggest doing for now? | listening.suggestion |
+* Using a different device
+- Postponing a call
+- Moving to another room
+- Restarting a computer
+= "you could use the speakerphone on the table".
+~ video conference, software update, speakerphone
 
 @f10_p3_07 p=3 d=4 t=finance u=TEST
 > W UK: Hello, I'm calling about my credit card statement. There's a charge of three hundred dollars from a hotel I've never stayed at.
@@ -431,35 +434,32 @@ img: A close-up of a worker's hands operating a weaving loom. Colourful threads 
 - Send the woman a new statement
 = Mở điều tra và huỷ thẻ, thẻ mới trong một tuần.
 
-@f10_p3_08 p=3 d=4 t=events u=TEST
-g: Conference Registration Fees
-g| Registration Type | Fee
-g| Early (before May 1) | $250
-g| Regular | $350
-g| Student | $150
-g| One-day pass | $120
-> M CA: Hi, Lisa. Have you registered for the marketing conference yet?
-> W AU: Not yet. I only want to attend the second day, when the digital marketing sessions are held.
-> M CA: Then you should get the cheapest option. It's perfect for you.
-> W AU: Good idea. I'll register this afternoon.
-? What event are the speakers discussing? | listening.main_idea |
-* A conference
-- A job fair
-- A training course
+@f10_p3_08r p=3 d=4 t=events u=TEST
+> W1 CA: Let's finalize the details for the awards dinner. Mark, did the hotel confirm the menu?
+> M UK: Yes, and they'll send the final bill after the event.
+> W2 US: What about the speeches? Last year they went on for almost two hours.
+> M UK: Well, this year we have twelve awards to present.
+> W1 CA: Then let's limit each winner to two minutes. I'll write to them today.
+> W2 US: And I'll ask the hotel to serve dessert during the awards, not after.
+? What event are the speakers planning? | listening.main_idea |
+* An awards dinner
+- A hotel opening
+- A training seminar
 - A product launch
-= Hội nghị marketing.
-? Look at the graphic. How much will the woman most likely pay? | listening.graphic | d=4
-* $120
-- $250
-- $350
-- $150
-= Vé một ngày rẻ nhất phù hợp (sinh viên không áp dụng).
-? Why does the woman want to attend only the second day? | listening.reason |
-* She is interested in specific sessions.
-- She has a meeting on the first day.
-- She is traveling.
-- The first day is full.
-= Phiên digital marketing.
+= "the details for the awards dinner".
+? What does the man imply when he says, "this year we have twelve awards to present"? | listening.implied_meaning | d=5
+* The event could run long again.
+- There are fewer awards than last year.
+- The budget will need to increase.
+- More guests have been invited.
+= Đáp lại lo ngại phát biểu quá dài → năm nay có tới mười hai giải nên có thể lại kéo dài.
+? What will the first woman do today? | listening.next_action |
+* Contact the award winners
+- Confirm a menu
+- Pay a bill
+- Book a hotel room
+= "let's limit each winner to two minutes. I'll write to them today".
+~ award, confirm, speech
 
 @f10_p3_09 p=3 d=4 t=manufacturing u=TEST
 > W US: Paul, I just heard from the supplier. The glass bottles we ordered will be delayed by a week.
@@ -540,53 +540,67 @@ g| SUV | $85
 - Insurance
 = Hành lý có thể không vừa.
 
-@f10_p3_12 p=3 d=3 t=media u=TEST
-> M US: Hi, Chloe. Did you finish the article about the new city park?
-> W UK: Almost. I just need a quote from the mayor.
-> M US: Her office said she's available for a phone interview tomorrow morning.
-> W UK: Great. I'll call her at nine and finish the article by noon.
-? What is the woman writing? | listening.main_idea |
-* A news article
-- A speech
-- A press release
-- A book review
-= Bài báo về công viên.
-? What does the woman still need? | listening.detail |
-* A quote
-- A photo
-- A map
-- An editor's approval
-= Câu trích dẫn của thị trưởng.
-? When will the woman call the mayor? | listening.detail |
-* Tomorrow morning
-- This afternoon
-- Tonight
-- Next week
-= 9 giờ sáng mai.
+@f10_p3_12r p=3 d=4 t=media u=TEST
+g: Website Visitors by Source — May
+g| Source | Visitors
+g| Search engines | 12,400
+g| Social media | 8,700
+g| E-mail newsletter | 3,100
+g| Online ads | 5,600
+> M AU: Here are last month's website numbers. Most visitors still come from search engines.
+> W CA: True, but look at the newsletter. We spent a lot of time redesigning it, and it brought in the fewest visitors.
+> M AU: Maybe the subject lines aren't catchy enough. People might not even be opening it.
+> W CA: Let's test two different subject lines next week and compare the results.
+? What did the speakers' company redesign? | listening.detail |
+* A newsletter
+- A website
+- An advertisement
+- A search engine
+= "We spent a lot of time redesigning it" (bản tin e-mail).
+? Look at the graphic. How many visitors came from the source the woman is concerned about? | listening.graphic | d=4
+* 3,100
+- 12,400
+- 8,700
+- 5,600
+= Bản tin e-mail mang lại ít lượt truy cập nhất → 3,100.
+? What do the speakers plan to do next week? | listening.next_action |
+* Test different subject lines
+- Hire a web designer
+- Stop sending the newsletter
+- Buy more online ads
+= "Let's test two different subject lines next week".
+~ newsletter, subject line, compare
 
-@f10_p3_13 p=3 d=4 t=retail u=TEST
-> W AU: Hi, Marco. Our online orders have doubled since we launched the new website.
-> M CA: That's great, but we're having trouble packing them all on time.
-> W AU: Maybe we should hire some part-time workers for the warehouse.
-> M CA: Good idea. I'll post a job ad this afternoon.
-? What has happened since the new website launched? | listening.detail |
-* Online orders have increased.
-- Customer complaints have increased.
-- Prices have dropped.
-- The store has closed.
-= Đơn hàng tăng gấp đôi.
-? What problem does the man mention? | listening.problem |
-* Orders are not being packed fast enough.
-- The website is slow.
-- Products are out of stock.
-- Deliveries are lost.
-= Khó đóng gói kịp.
-? What will the man do this afternoon? | listening.next_action |
-* Post a job advertisement
-- Fix the website
-- Order supplies
-- Call customers
-= Đăng tin tuyển dụng.
+@f10_p3_13r p=3 d=5 t=retail u=TEST
+g: Gift Card Bonus Offer
+g| Card value | Bonus
+g| $25 | —
+g| $50 | $5
+g| $100 | $15
+g| $200 | $40
+> W US: Hi, I'd like to buy a gift card for my sister's birthday. How does the bonus offer work?
+> M CA: When you buy a card, you get a bonus card for free. The bigger the card, the bigger the bonus.
+> W US: I was planning to spend around a hundred dollars, but I'd like to keep the bonus for myself.
+> M CA: Sure. The bonus card is separate, so you can keep it. It's valid until the end of next month.
+? What is the woman buying a gift card for? | listening.purpose |
+* A family member's birthday
+- A coworker's retirement
+- A store promotion
+- A wedding
+= "a gift card for my sister's birthday".
+? Look at the graphic. What bonus will the woman receive? | listening.graphic | d=5
+* $15
+- $5
+- $40
+- No bonus
+= Định mua khoảng $100 → thẻ thưởng $15.
+? What does the man say about the bonus card? | listening.detail |
+* It expires next month.
+- It can only be used online.
+- It must be used with the gift card.
+- It is valid for one year.
+= "It's valid until the end of next month".
+~ gift card, bonus, valid
 
 // Part 4 — 10 talks
 @f10_p4_01 p=4 d=2 t=transportation u=TEST

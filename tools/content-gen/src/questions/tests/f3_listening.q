@@ -360,30 +360,32 @@ img: A long hallway with a shiny floor. Some chairs have been placed against the
 - Hold a dinner on a different weekend
 = "Tomorrow is fine." B là lựa chọn người đàn ông đưa ra nhưng cô không chọn.
 
-@f3_p3_05 p=3 d=3 t=travel u=TEST
-> M CA: Hi, I'm checking in. My name is Adam Novak. I have a reservation for three nights.
-> W US: Welcome, Mr. Novak. I see you requested a room with a view of the harbor. I'm afraid those rooms are all taken tonight.
-> M CA: Oh, that's disappointing. I booked weeks ago.
-> W US: I apologize. I can move you to a harbor-view room tomorrow, and tonight's breakfast will be complimentary.
-> M CA: All right, that sounds fair.
-? Where is the conversation taking place? | listening.location |
+@f3_p3_05r p=3 d=3 t=travel u=TEST
+> M1 US: Hi, we're checking in. We booked two rooms under the name Fairfield Consulting.
+> W UK: Welcome. Let me see... Yes, two standard rooms for three nights.
+> M2 CA: Actually, we asked for rooms with a desk. We'll be preparing a presentation in the evenings.
+> W UK: I'm sorry, those rooms are all taken tonight. But our business lounge on the second floor is open until midnight.
+> M1 US: Well, it's only for tonight. Tomorrow the client is hosting us at their office.
+> W UK: Then you should be fine. Here are your key cards and breakfast vouchers.
+? Where most likely are the speakers? | listening.location |
 * At a hotel
+- At a conference center
 - At an airport
-- At a travel agency
-- At a harbor office
-= Đang làm thủ tục nhận phòng.
-? Why is the man disappointed? | listening.reason |
-* He cannot get the room he requested.
-- His reservation was canceled.
-- The price is higher than expected.
-- The breakfast is not included.
-= Phòng hướng cảng đã hết.
-? What does the woman offer? | listening.offer |
-* A free meal
-- A discount on parking
-- A late checkout
-- A larger room tonight
-= Bữa sáng miễn phí.
+- At a client's office
+= Nhận phòng, phòng tiêu chuẩn, thẻ khóa phòng → khách sạn.
+? Why do the men want rooms with a desk? | listening.reason |
+* They need to work on a presentation.
+- They are expecting a delivery.
+- They have to make some phone calls.
+- They will interview job candidates.
+= "We'll be preparing a presentation in the evenings".
+? What does the man imply when he says, "it's only for tonight"? | listening.implied_meaning | d=5
+* The problem is not a serious one.
+- They want a discount on the room.
+- They plan to check out early.
+- The lounge closes too early.
+= Chỉ cần chỗ làm việc tối nay, mai đã làm ở văn phòng khách hàng → bất tiện không đáng kể.
+~ check in, business lounge, key card
 
 @f3_p3_06 p=3 d=3 t=manufacturing u=TEST
 > W UK: Raj, the packaging machine on line two stopped again this morning. That's the third time this week.
@@ -434,35 +436,32 @@ img: A long hallway with a shiny floor. Some chairs have been placed against the
 - The loan amount will be increased.
 = "approval usually takes two business days".
 
-@f3_p3_08 p=3 d=4 t=events u=TEST
-g: Room Booking — Friday
-g| Room | Capacity
-g| Maple Room | 20
-g| Cedar Room | 40
-g| Oak Hall | 80
-g| Pine Hall | 150
-> W AU: We need a room for the product launch on Friday. How many people have registered?
-> M UK: Sixty-five so far, and a few more will probably sign up.
-> W AU: Then let's book the smallest room that can hold everyone, with some extra space.
-> M UK: Okay. I'll also ask the hotel to set up a stage and a microphone.
+@f3_p3_08r p=3 d=4 t=events u=TEST
+> W1 AU: Thanks for coming in. As you know, the company's fiftieth anniversary is in October, and we'd like your firm to organize the celebration.
+> M US: We'd be happy to. How many guests are you expecting?
+> W2 CA: Around three hundred, including our biggest clients. We'd like a dinner with a short video about the company's history.
+> M US: We can certainly produce the video. Have you chosen a venue yet?
+> W1 AU: Not yet. The hotel we used last time has been sold to a new owner.
+> M US: I know several places that could work. I'll send you a list with prices by Friday.
 ? What event are the speakers planning? | listening.main_idea |
-* A product launch
-- A job fair
-- A training course
-- A retirement party
-= "the product launch on Friday".
-? Look at the graphic. Which room will the speakers most likely book? | listening.graphic | d=4
-* Oak Hall
-- Maple Room
-- Cedar Room
-- Pine Hall
-= 65+ người → phòng nhỏ nhất đủ chỗ là Oak Hall (80).
-? What will the man ask the hotel to do? | listening.request |
-* Set up some equipment
-- Provide lunch
-- Lower the price
-- Send a contract
-= Sân khấu và micro.
+* A company anniversary celebration
+- A product launch
+- A client training course
+- A hotel opening
+= "the company's fiftieth anniversary is in October... organize the celebration".
+? Why does the woman say, "The hotel we used last time has been sold to a new owner"? | listening.implied_meaning | d=5
+* To explain why they need help finding a location
+- To suggest buying a hotel
+- To complain about a recent event
+- To recommend a new owner
+= Trả lời câu "đã chọn địa điểm chưa": khách sạn cũ đã đổi chủ → họ cần tìm địa điểm mới.
+? What does the man say he will do? | listening.next_action |
+* Send a list of venues
+- Visit the company's office
+- Book a hotel room
+- Show a video
+= "I'll send you a list with prices by Friday".
+~ anniversary, venue, celebration
 
 @f3_p3_09 p=3 d=4 t=transportation u=TEST
 > M CA: Did you hear that the city is closing Bridge Street for repairs next month?
@@ -543,54 +542,67 @@ g| Parking | 12%
 - Closing on Mondays
 = Món trưa đặc biệt giá thấp hơn.
 
-@f3_p3_12 p=3 d=3 t=technology u=TEST
-> W CA: Hi, I'm calling from Room 412. The Internet connection isn't working on my laptop.
-> M US: I'm sorry. We updated our network this morning. Did you enter the new password?
-> W CA: No, I didn't know about a new one.
-> M US: It's printed on the card on your desk. If that doesn't work, I'll send someone up.
-? What problem does the woman report? | listening.problem |
-* She cannot connect to the Internet.
-- Her laptop is broken.
-- Her room is too noisy.
-- She lost her room key.
-= Không kết nối được Internet.
-? What happened this morning? | listening.detail |
-* A network was updated.
-- A room was cleaned.
-- A card was replaced.
-- A laptop was delivered.
-= "We updated our network this morning."
-? What does the man say about the password? | listening.detail |
-* It is on a card.
-- It was sent by e-mail.
-- It will change tomorrow.
-- It is at the front desk.
-= In trên tấm thẻ trên bàn.
+@f3_p3_12r p=3 d=4 t=technology u=TEST
+g: Help Desk Request Log
+g| Ticket | Problem | Submitted
+g| 1041 | Printer jam | Monday
+g| 1042 | Password reset | Tuesday
+g| 1043 | Slow internet | Tuesday
+g| 1044 | Broken monitor | Wednesday
+> M AU: Hi, Ana. I submitted a request to the help desk on Tuesday, but no one has contacted me yet.
+> W US: Let me look... Is it the one about your password?
+> M AU: No, that was fixed right away. The other one. Pages take minutes to load, and I can't download the files I need for my report.
+> W US: I see. A technician is replacing the network cable on your floor this afternoon. That should solve it.
+? What is the man's problem? | listening.problem |
+* A request has not been answered.
+- He forgot his password.
+- His report was deleted.
+- A technician missed an appointment.
+= "I submitted a request... but no one has contacted me yet".
+? Look at the graphic. Which ticket is the man asking about? | listening.graphic | d=4
+* 1043
+- 1041
+- 1042
+- 1044
+= Gửi thứ Ba, không phải đổi mật khẩu, trang tải chậm → "Slow internet" = 1043.
+? What will happen this afternoon? | listening.next_action |
+* A cable will be replaced.
+- A new computer will arrive.
+- A report will be submitted.
+- The help desk will close.
+= "A technician is replacing the network cable on your floor this afternoon".
+~ help desk, technician, network
 
-@f3_p3_13 p=3 d=4 t=office u=TEST
-> M AU: Jenny, are you going to the conference in Denver next month?
-> W UK: I'd like to, but I'm not sure the department can pay for it this year.
-> M AU: Actually, the company announced it will cover travel for anyone presenting a paper.
-> W UK: Really? Then I'll submit the research I did on customer behavior. When's the deadline?
-> M AU: The end of this week, I think. Check the conference website.
-? What is the woman concerned about? | listening.problem |
-* The cost of attending
-- The length of a flight
-- The topic of a presentation
-- The weather in Denver
-= Không chắc phòng có chi trả không.
-? What did the company announce? | listening.detail |
-* It will pay travel costs for presenters.
-- It will open an office in Denver.
-- It will hire more researchers.
-- It will hold its own conference.
-= Chi trả đi lại cho người trình bày.
-? What does the man suggest the woman do? | listening.suggestion |
-* Look at a website
-- Call the organizers
-- Ask her manager
-- Book a flight now
-= "Check the conference website."
+@f3_p3_13r p=3 d=5 t=office u=TEST
+g: Office Supply Order
+g| Item | Quantity | Unit price
+g| Printer paper (box) | 10 | $25
+g| Ink cartridges | 6 | $40
+g| Folders (pack) | 20 | $4
+g| Sticky notes (pack) | 15 | $3
+> W UK: Greg, before I send this order, could you look at it? I want to make sure we stay under budget.
+> M CA: It looks fine, but we still have plenty of folders from last month. Let's not order any this time.
+> W UK: Good idea. That saves us eighty dollars. Should I use the company card?
+> M CA: No, the supplier gives a two percent discount if we pay by bank transfer. I'll ask Accounting to arrange it.
+? What does the woman want to check? | listening.detail |
+* That an order is within budget
+- That a supplier is reliable
+- That a delivery has arrived
+- That a printer is working
+= "I want to make sure we stay under budget".
+? Look at the graphic. Which item will be removed from the order? | listening.graphic | d=5
+* Folders
+- Printer paper
+- Ink cartridges
+- Sticky notes
+= "we still have plenty of folders... Let's not order any" → 20 × $4 = $80, khớp với "saves us eighty dollars".
+? Why does the man prefer a bank transfer? | listening.reason |
+* It comes with a discount.
+- It is faster than a card.
+- The card has expired.
+- The supplier requires it.
+= "the supplier gives a two percent discount if we pay by bank transfer".
+~ budget, supplier, bank transfer
 
 // Part 4 — 10 talks
 @f3_p4_01 p=4 d=2 t=retail u=TEST

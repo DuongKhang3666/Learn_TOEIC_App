@@ -334,29 +334,32 @@ img: Several people are standing in a room. A man is holding some papers, and a 
 - She gives him a map.
 = Gợi ý dịch vụ hỗ trợ chuyển chỗ ở.
 
-@f6_p3_04 p=3 d=3 t=dining u=TEST
-> M UK: Hi, I'd like to order a birthday cake for Saturday. Chocolate, for about twenty people.
-> W AU: Sure. Would you like a message written on it?
-> M UK: Yes, "Happy 60th Birthday, Linda."
-> W AU: No problem. We need a deposit of twenty dollars today, and you can pick it up after ten on Saturday morning.
-? Where most likely is the woman? | listening.location |
-* At a bakery
-- At a party supply store
-- At a flower shop
-- At a restaurant
-= Nhận đặt bánh sinh nhật, lấy tiền cọc.
-? What information does the woman request? | listening.detail | word_repeat
-* What should be written on an item
-- How many people will attend
-- What flavor the man prefers
-- Where the party will be held
-= "Would you like a message written on it?" B, C người đàn ông đã tự nói (20 người, sô-cô-la).
-? What will the man most likely do today? | listening.next_action | time_shift
-* Leave a partial payment
-- Pick up the cake
-- Write a birthday card
-- Return after ten o'clock
-= Đặt cọc 20 đô hôm nay; lấy bánh sáng thứ Bảy.
+@f6_p3_04r p=3 d=3 t=dining u=TEST
+> M1 CA: Sofia, Marco, thanks for staying late. We need to decide what to do about the lunch menu.
+> W US: Sales of the pasta dishes have dropped since we raised the prices in March.
+> M2 UK: We could make the portions a little smaller and go back to the old prices.
+> M1 CA: Hmm. Customers always comment on our generous portions in online reviews.
+> W US: Then maybe we could offer a lunch set with a drink included instead.
+> M1 CA: Let's try that for a month and see what happens.
+? Who most likely are the speakers? | listening.speaker_identity |
+* Restaurant staff
+- Food critics
+- Farmers
+- Delivery drivers
+= Bàn về thực đơn trưa, giá món mì, khẩu phần → nhân viên nhà hàng.
+? What problem does the woman mention? | listening.problem |
+* Sales of some dishes have fallen.
+- A supplier raised its prices.
+- Customers posted negative reviews.
+- The restaurant is short of staff.
+= "Sales of the pasta dishes have dropped since we raised the prices".
+? Why does the man say, "Customers always comment on our generous portions in online reviews"? | listening.implied_meaning | d=5
+* To reject a suggestion
+- To praise the kitchen staff
+- To ask for more reviews
+- To explain a price increase
+= Đáp lại đề xuất giảm khẩu phần → khẩu phần lớn là điểm khách thích nên không nên giảm.
+~ portion, lunch set, review
 
 @f6_p3_05 p=3 d=3 t=technology u=TEST
 > W CA: Hi, Tim. The website has been down for about an hour. Customers can't place orders.
@@ -430,35 +433,33 @@ img: Several people are standing in a room. A man is holding some papers, and a 
 - Pay the printing company
 = Gọi Brightway yêu cầu sửa hoá đơn.
 
-@f6_p3_08 p=3 d=4 t=events u=TEST
-g: Catering Menu Options
-g| Package | Price per person
-g| Basic Lunch | $15
-g| Deluxe Lunch | $22
-g| Hot Buffet | $28
-g| Premium Buffet | $35
-> M UK: We need to choose a lunch package for the sales conference. Our budget is twenty-five dollars per person.
-> W US: The hot buffet looks nice, but it's over budget.
-> M UK: Right. Let's go with the most expensive option we can afford. People appreciate a good meal.
-> W US: Agreed. I'll call the caterer and confirm the number of guests.
-? What event are the speakers planning? | listening.main_idea |
-* A sales conference
-- A wedding reception
-- A retirement party
-- A product launch
-= Hội nghị bán hàng.
-? Look at the graphic. Which package will the speakers choose? | listening.graphic | d=4
-* Deluxe Lunch
-- Basic Lunch
-- Hot Buffet
-- Premium Buffet
-= Đắt nhất trong ngân sách $25 → $22.
-? What will the woman do next? | listening.next_action |
-* Call a caterer
-- Visit a venue
-- Send invitations
-- Revise a budget
-= Gọi nhà cung cấp đồ ăn.
+@f6_p3_08r p=3 d=4 t=events u=TEST
+> W1 UK: Okay, the job fair is next Thursday. Kevin, how many companies have signed up?
+> M US: Thirty-two so far. That's eight more than last year.
+> W2 CA: That's great, but the gym only has room for about thirty booths.
+> M US: We could put some tables in the hallway outside.
+> W1 UK: The fire department told us last year to keep the hallways clear.
+> W2 CA: What about the cafeteria next door? It's closed in the afternoon anyway.
+> M US: Good thinking. I'll call the facilities manager to check.
+? What event are the speakers organizing? | listening.main_idea |
+* A job fair
+- A sports competition
+- A fire safety course
+- A company lunch
+= "the job fair is next Thursday".
+? Why does the woman say, "The fire department told us last year to keep the hallways clear"? | listening.implied_meaning | d=5
+* To indicate that a suggestion is not possible
+- To recommend inviting firefighters
+- To explain why an event was cancelled
+- To report a recent inspection result
+= Đáp lại ý đặt bàn ngoài hành lang: sở cứu hỏa yêu cầu để trống hành lang → không làm được.
+? What will the man do next? | listening.next_action |
+* Contact a manager
+- Remove some booths
+- Cancel some registrations
+- Visit the fire department
+= "I'll call the facilities manager to check".
+~ booth, sign up, facilities
 
 @f6_p3_09 p=3 d=4 t=manufacturing u=TEST
 > W CA: Hi, Omar. The quality control team found scratches on some of the phone cases from yesterday's production.
@@ -539,53 +540,67 @@ g| 10:00 A.M. | 10:40 A.M.
 - A late checkout
 = Gọi báo thức.
 
-@f6_p3_12 p=3 d=3 t=media u=TEST
-> M AU: Hi, Diane. Did you finish editing the interview with the mayor?
-> W US: Almost. The audio quality is poor in a few places because of the wind.
-> M AU: Can you fix it?
-> W US: I can improve it a little, but it might be better to add subtitles for those parts.
-? What are the speakers working on? | listening.main_idea |
-* An interview recording
-- A news article
-- A press release
-- A photo exhibit
-= Bài phỏng vấn thị trưởng.
-? What problem does the woman mention? | listening.problem |
-* The sound is unclear in places.
-- The video is too long.
-- The mayor canceled.
-- A file was deleted.
-= Âm thanh kém vì gió.
-? What does the woman suggest? | listening.suggestion |
-* Adding text on screen
-- Recording the interview again
-- Removing some parts
-- Asking for more time
-= Thêm phụ đề.
+@f6_p3_12r p=3 d=4 t=media u=TEST
+g: Podcast Episodes — This Month
+g| Week | Guest | Topic
+g| 1 | Laura Diaz | Starting a business
+g| 2 | Ken Ito | Online marketing
+g| 3 | Ruth Okafor | Hiring your first employee
+g| 4 | Sam Patel | Business taxes
+> M AU: Jenny, we've got a problem with the podcast. One of our guests just cancelled. He's flying to Tokyo to open a new branch.
+> W US: Which week was he scheduled for?
+> M AU: The one about marketing. Could you ask your friend from the design agency to fill in? She gives great talks about social media.
+> W US: I'll call her this afternoon. If she can't do it, we can repeat an earlier episode that week.
+? What problem does the man report? | listening.problem |
+* A guest cancelled.
+- A recording was lost.
+- A sponsor withdrew.
+- A flight was delayed.
+= "One of our guests just cancelled".
+? Look at the graphic. Who cancelled? | listening.graphic | d=4
+* Ken Ito
+- Laura Diaz
+- Ruth Okafor
+- Sam Patel
+= Khách mời của tập về marketing → tuần 2, Ken Ito.
+? What does the woman say she will do? | listening.next_action |
+* Call a friend
+- Fly to Tokyo
+- Write a social media post
+- Cancel an episode
+= "I'll call her this afternoon".
+~ podcast, episode, fill in
 
-@f6_p3_13 p=3 d=4 t=retail u=TEST
-> W AU: Martin, sales of our winter jackets are much lower than last year.
-> M UK: It's been a warm winter. People don't need heavy jackets.
-> W AU: Should we reduce prices to clear the stock?
-> M UK: Let's wait one more week. The forecast says it'll get colder. If sales are still slow, we'll start a sale on the fifteenth.
-? What are the speakers discussing? | listening.main_idea |
-* Slow sales of a product
-- A new store location
-- A supplier's prices
-- A customer complaint
-= Doanh số áo khoác giảm.
-? What reason does the man give? | listening.reason |
-* The weather has been mild.
-- The prices are too high.
-- The styles are old.
-- There is a new competitor.
-= Mùa đông ấm.
-? What does the man suggest? | listening.suggestion |
-* Waiting before lowering prices
-- Ordering more jackets
-- Returning the jackets
-- Advertising online
-= Chờ thêm một tuần.
+@f6_p3_13r p=3 d=5 t=retail u=TEST
+g: Store Directory — Level 2
+g| Store | Category
+g| Bloom & Co. | Flowers and gifts
+g| Page Turner | Books and stationery
+g| Spark | Electronics
+g| Trail Mark | Outdoor clothing
+> W CA: Excuse me, I'm looking for a present for a colleague who's retiring. She loves hiking.
+> M UK: There's a store on this level that sells hiking jackets and boots, but those might be hard to size for a gift.
+> W CA: That's true. Actually, she also told me she wants to write about her travels.
+> M UK: Then you could get her a nice notebook and a pen. The store at the end of this hallway has a good selection, and they gift-wrap for free.
+? Why is the woman buying a present? | listening.reason |
+* A colleague is retiring.
+- A friend is getting married.
+- She is going hiking.
+- A coworker got promoted.
+= "a present for a colleague who's retiring".
+? Look at the graphic. Which store does the man recommend? | listening.graphic | d=5
+* Page Turner
+- Bloom & Co.
+- Spark
+- Trail Mark
+= Gợi ý mua sổ tay và bút → cửa hàng sách và văn phòng phẩm Page Turner.
+? What does the man say about the store? | listening.detail |
+* It wraps gifts at no cost.
+- It is having a sale.
+- It closes early today.
+- It is on another level.
+= "they gift-wrap for free".
+~ retire, gift-wrap, directory
 
 // Part 4 — 10 talks
 @f6_p4_01 p=4 d=2 t=transportation u=TEST

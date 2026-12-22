@@ -311,29 +311,32 @@ img: A large hall with a wooden floor is empty. A staircase leads up to a balcon
 - A discount coupon
 = Thêm 10% nếu lấy tín dụng cửa hàng.
 
-@f9_p3_03 p=3 d=2 t=travel u=TEST
-> M AU: Hello, I'm calling about my hotel reservation for next week. I'd like to add one more night.
-> W CA: Certainly. You're currently booked from Tuesday to Friday. So you'd check out on Saturday?
-> M AU: Yes, exactly.
-> W CA: That's no problem. The rate for Friday night is a little higher, though — one hundred sixty dollars.
-? Why is the man calling? | listening.purpose |
-* To extend a stay
-- To cancel a reservation
-- To change rooms
-- To ask for directions
-= Thêm một đêm.
-? When will the man check out? | listening.detail |
-* On Saturday
-- On Friday
-- On Tuesday
-- On Sunday
-= Trả phòng thứ Bảy.
-? What does the woman mention? | listening.detail |
-* A higher rate
-- A free breakfast
-- A room upgrade
-- A late checkout fee
-= Giá đêm thứ Sáu cao hơn.
+@f9_p3_03r p=3 d=2 t=travel u=TEST
+> M1 AU: Excuse me, we're trying to get to the Harbor Museum. Is it within walking distance?
+> W CA: It's about twenty-five minutes on foot. But the number twelve bus stops right in front of it.
+> M2 UK: Where can we catch the bus?
+> W CA: Across the street, next to the bank. They come every ten minutes.
+> M1 AU: Great, thanks. Do we need to buy tickets in advance?
+> W CA: No, you can pay the driver, but you'll need exact change.
+? Where do the men want to go? | listening.detail |
+* To a museum
+- To a bank
+- To a harbor
+- To a bus station
+= "we're trying to get to the Harbor Museum".
+? Where is the bus stop? | listening.location |
+* Next to a bank
+- In front of the museum
+- At the end of the street
+- Inside a station
+= "Across the street, next to the bank".
+? What does the woman say about paying for the bus? | listening.detail |
+* Riders must have the exact amount.
+- Tickets must be bought in advance.
+- Credit cards are accepted.
+- The ride is free for tourists.
+= "you can pay the driver, but you'll need exact change".
+~ within walking distance, exact change, in advance
 
 @f9_p3_04 p=3 d=4 t=hr u=TEST
 > W US: Michael, I'm organizing the onboarding for the three new engineers. Could you be a mentor for one of them?
@@ -434,35 +437,33 @@ img: A large hall with a wooden floor is empty. A staircase leads up to a balcon
 - Send a revised price
 = Mang mẫu đá khi đến đo. Việc thi công bắt đầu thứ Ba.
 
-@f9_p3_08 p=3 d=4 t=office u=TEST
-g: Meeting Room Availability — Thursday
-g| Room | Available
-g| Room A | 9:00–11:00
-g| Room B | 10:00–12:00
-g| Room C | 1:00–3:00
-g| Room D | 3:00–5:00
-> W CA: We need a room for the budget review on Thursday. It'll take about two hours.
-> M AU: I have a client call until eleven thirty, so it has to be after that.
-> W CA: And I need to leave at four for a doctor's appointment.
-> M AU: Then there's only one room that works for both of us. I'll book it now.
-? What will the speakers discuss at the meeting? | listening.main_idea |
-* A budget
-- A client contract
-- A new hire
-- A product design
-= Xem xét ngân sách.
-? Look at the graphic. Which room will the man book? | listening.graphic | d=4
-* Room C
-- Room A
-- Room B
-- Room D
-= Sau 11:30, trước 4:00 → Room C (1–3).
-? Why does the woman need to leave at four? | listening.reason |
-* She has a medical appointment.
-- She has a flight.
-- She is picking up her child.
-- She has another meeting.
-= Hẹn bác sĩ.
+@f9_p3_08r p=3 d=4 t=office u=TEST
+> W1 UK: Let's talk about the new printer for our floor. We need to decide by Friday.
+> M US: I've compared three models. The cheapest one is only four hundred dollars.
+> W2 AU: Isn't that the one the marketing department bought last year?
+> M US: Yes, why?
+> W2 AU: Their printer's been out of order for the past two weeks.
+> W1 UK: Then let's look at the other two. Can you send us the details of those?
+> M US: Sure. I'll e-mail you both the specifications this afternoon.
+? What do the speakers need to decide? | listening.main_idea |
+* Which printer to buy
+- Which department to move
+- When to hold a meeting
+- Who will repair a machine
+= "Let's talk about the new printer for our floor".
+? Why does the woman say, "Their printer's been out of order for the past two weeks"? | listening.implied_meaning | d=5
+* To suggest that a model is unreliable
+- To ask for help with a repair
+- To explain why she was late
+- To recommend the marketing department
+= Máy rẻ nhất cùng loại phòng marketing đã mua và hỏng hai tuần → mẫu này không đáng tin.
+? What will the man send? | listening.next_action |
+* Product information
+- A purchase order
+- A repair estimate
+- A budget report
+= "I'll e-mail you both the specifications".
+~ compare, out of order, specification
 
 @f9_p3_09 p=3 d=4 t=finance u=TEST
 > M US: Natalie, I've been reviewing the quotes for our new office cleaning service.
@@ -544,53 +545,67 @@ g| Decaf | 140
 - Removing the product
 = Phát mẫu dùng thử.
 
-@f9_p3_12 p=3 d=3 t=media u=TEST
-> W CA: Hi, Daniel. Our newspaper wants to do a story on your bakery's fiftieth anniversary.
-> M UK: That's wonderful! My grandfather opened it in 1975.
-> W CA: Could we send a photographer next week to take some pictures?
-> M UK: Sure. Tuesday mornings are best, when we're baking our special bread.
-? Why is the woman contacting the man? | listening.purpose |
-* To arrange a news story
-- To order some bread
-- To apply for a job
-- To advertise a newspaper
-= Viết bài về kỷ niệm 50 năm.
-? Who opened the bakery? | listening.detail |
-* The man's grandfather
-- The man's father
-- The man himself
-- A local chef
-= Ông của anh ấy.
-? What does the man suggest? | listening.suggestion |
-* Coming on a Tuesday morning
-- Calling later
-- Visiting on the weekend
-- Using old photos
-= Sáng thứ Ba.
+@f9_p3_12r p=3 d=4 t=media u=TEST
+g: Video Production Packages
+g| Package | Length | Filming days | Price
+g| Basic | 1 minute | 1 | $1,500
+g| Standard | 3 minutes | 1 | $2,800
+g| Premium | 3 minutes | 2 | $4,200
+g| Deluxe | 5 minutes | 3 | $6,500
+> W US: Hello, our hotel wants a short promotional video for our website. I saw your price list online.
+> M CA: Thank you for calling. How long would you like the video to be?
+> W US: Three minutes. We'd like to show both our rooms and the beach area, which is a two-hour drive from the hotel.
+> M CA: Then you'll need two days of filming. I'll e-mail you a contract and our available dates.
+? What will the video be used for? | listening.purpose |
+* Promoting a hotel online
+- Training new employees
+- Selling beach property
+- Announcing a renovation
+= "a short promotional video for our website" (của khách sạn).
+? Look at the graphic. Which package will the woman most likely choose? | listening.graphic | d=4
+* Premium
+- Basic
+- Standard
+- Deluxe
+= Video 3 phút, cần 2 ngày quay → gói Premium.
+? What will the man send? | listening.next_action |
+* A contract
+- A sample video
+- A map
+- An invoice
+= "I'll e-mail you a contract and our available dates".
+~ promotional, filming, package
 
-@f9_p3_13 p=3 d=4 t=manufacturing u=TEST
-> M AU: Carla, our largest customer just placed an order that's twice the usual size.
-> W US: That's great, but can we produce that much by the deadline?
-> M AU: Only if we add a weekend shift for the next three weeks.
-> W US: Okay. I'll ask the staff who wants overtime and send you the list tomorrow.
-? What news does the man share? | listening.main_idea |
-* A customer placed a large order.
-- A machine has broken.
-- A new employee was hired.
-- A deadline was extended.
-= Đơn hàng gấp đôi.
-? According to the man, what is necessary? | listening.detail |
-* An additional shift
-- A new supplier
-- More machines
-- A price increase
-= Thêm ca cuối tuần.
-? What will the woman do? | listening.next_action |
-* Ask staff about working overtime
-- Call the customer
-- Order materials
-- Repair equipment
-= Hỏi ai muốn làm thêm.
+@f9_p3_13r p=3 d=5 t=manufacturing u=TEST
+g: Production Line Output — Last Week
+g| Line | Units produced | Target
+g| Line A | 4,800 | 5,000
+g| Line B | 5,200 | 5,000
+g| Line C | 3,900 | 5,000
+g| Line D | 5,050 | 5,000
+> M UK: The weekly production numbers just came in. Most lines met their targets.
+> W AU: Except one. It was more than a thousand units short. That's the line where the new packaging machine was installed, right?
+> M UK: Yes. The operators are still getting used to it.
+> W AU: Let's ask the manufacturer to send a trainer for a few days. I'll call them this morning.
+? What are the speakers discussing? | listening.main_idea |
+* Production results
+- A shipping delay
+- Hiring new operators
+- A product design
+= "The weekly production numbers just came in".
+? Look at the graphic. Which line has a new machine? | listening.graphic | d=5
+* Line C
+- Line A
+- Line B
+- Line D
+= Thiếu hơn 1.000 đơn vị so với chỉ tiêu → Line C (3.900/5.000).
+? What does the woman plan to do? | listening.next_action |
+* Request training from a manufacturer
+- Replace a machine
+- Increase a target
+- Hire more operators
+= "ask the manufacturer to send a trainer... I'll call them this morning".
+~ target, operator, manufacturer
 
 // Part 4 — 10 talks
 @f9_p4_01 p=4 d=2 t=retail u=TEST

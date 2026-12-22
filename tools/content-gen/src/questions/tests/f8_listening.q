@@ -384,29 +384,32 @@ img: A mechanic is reaching into the open hood of a car, working on the engine. 
 - Wait for delivery
 = Đến lấy.
 
-@f8_p3_06 p=3 d=3 t=technology u=TEST
-> M UK: Hi, Lisa. The video projector in the training room keeps turning off by itself.
-> W CA: I think it's overheating. The fan inside might be blocked with dust.
-> M UK: I have a training session in an hour. Can it be fixed by then?
-> W CA: Probably not, but you can use the portable projector from the IT office.
-? What problem does the man report? | listening.problem |
-* A projector keeps shutting off.
-- A training room is locked.
-- A laptop is broken.
-- A session was canceled.
-= Máy chiếu tự tắt.
-? What does the woman think is the cause? | listening.reason |
-* Overheating
-- A power failure
-- A loose cable
-- Old software
-= Quá nóng.
-? What does the woman suggest? | listening.suggestion |
-* Using another device
-- Postponing the session
-- Calling the manufacturer
-- Moving to another room
-= Dùng máy chiếu di động.
+@f8_p3_06r p=3 d=3 t=technology u=TEST
+> W1 CA: Are you two coming to the training session on the new design software this afternoon?
+> M AU: I was planning to, but a client just moved our meeting to three o'clock.
+> W2 US: I can't go either. I'm still finishing the report for the board.
+> W1 CA: That's a shame. The trainer is only here today.
+> M AU: Will the session be recorded?
+> W1 CA: I think so. I'll ask the organizer to send you both the video link.
+? What are the speakers discussing? | listening.main_idea |
+* A training session
+- A client presentation
+- A board meeting
+- A software purchase
+= "the training session on the new design software this afternoon".
+? Why can't the man attend? | listening.reason |
+* A meeting was rescheduled.
+- He is going on a business trip.
+- He has a report to finish.
+- He is not feeling well.
+= "a client just moved our meeting to three o'clock".
+? What will the first woman do? | listening.next_action |
+* Ask for a recording to be shared
+- Lead the training herself
+- Reschedule the session
+- Contact the client
+= "I'll ask the organizer to send you both the video link".
+~ training session, recorded, organizer
 
 @f8_p3_07 p=3 d=4 t=finance u=TEST
 > W US: Mr. Grant, I'm calling from Westside Bank. We noticed an unusual purchase on your credit card this morning — about eight hundred dollars at an electronics store in Miami.
@@ -433,35 +436,32 @@ img: A mechanic is reaching into the open hood of a car, working on the engine. 
 - Investigating the store
 = Khoá thẻ "right away"; thẻ mới mất khoảng năm ngày.
 
-@f8_p3_08 p=3 d=4 t=events u=TEST
-g: Venue Options
-g| Venue | Capacity | Cost
-g| Garden Hall | 100 | $1,500
-g| River Lounge | 150 | $2,000
-g| Sky Terrace | 200 | $2,800
-g| Grand Ballroom | 300 | $3,500
-> W UK: We need to book a venue for the company's anniversary party. We're expecting about one hundred eighty guests.
-> M US: Our budget is three thousand dollars.
-> W UK: Then there's only one option that fits both the number of guests and our budget.
-> M US: Great. I'll call them this afternoon to check availability.
-? What event are the speakers planning? | listening.main_idea |
-* An anniversary party
-- A trade show
-- A wedding
-- A product launch
-= Tiệc kỷ niệm công ty.
-? Look at the graphic. Which venue will the speakers most likely book? | listening.graphic | d=4
-* Sky Terrace
-- Garden Hall
-- River Lounge
-- Grand Ballroom
-= 180 khách, ≤ $3,000 → Sky Terrace.
-? What will the man do this afternoon? | listening.next_action |
-* Contact a venue
-- Send invitations
-- Revise the budget
-- Visit the venue
-= Gọi kiểm tra còn chỗ.
+@f8_p3_08r p=3 d=4 t=events u=TEST
+> M1 US: Okay, the charity run is two weeks away. Hannah, how's the registration going?
+> W UK: Very well. We have over four hundred runners, so we've closed online sign-ups.
+> M2 CA: That's great, but we only ordered three hundred and fifty T-shirts.
+> W UK: The supplier needs ten days for a new order.
+> M1 US: Then we'd better call them today.
+> M2 CA: I'll do it right after this meeting. I'll ask for a hundred more, just to be safe.
+? What event are the speakers preparing for? | listening.main_idea |
+* A charity race
+- A clothing sale
+- A sports award ceremony
+- A fundraising dinner
+= "the charity run is two weeks away".
+? Why does the woman say, "The supplier needs ten days for a new order"? | listening.implied_meaning | d=5
+* To stress that an order must be placed soon
+- To complain about a supplier
+- To suggest canceling the order
+- To explain why sign-ups were closed
+= Còn hai tuần, nhà cung cấp cần mười ngày → phải đặt thêm áo ngay.
+? What will one of the men do after the meeting? | listening.next_action |
+* Order more shirts
+- Reopen online registration
+- Design a new logo
+- Contact the runners
+= "I'll do it right after this meeting. I'll ask for a hundred more".
+~ charity run, registration, supplier
 
 @f8_p3_09 p=3 d=4 t=manufacturing u=TEST
 > M CA: Rita, our supplier just told me that the price of aluminum will go up ten percent next month.
@@ -543,53 +543,68 @@ g| University | 8:20
 - The bus is less crowded.
 = Có công trình gần thư viện.
 
-@f8_p3_12 p=3 d=3 t=media u=TEST
-> W US: Hi, Nate. Our podcast episode with the famous chef is ready to publish.
-> M CA: Great. When will it go live?
-> W US: I was planning for Monday, but the chef asked us to wait until his new restaurant opens on Friday.
-> M CA: That makes sense. It's good publicity for him. Let's schedule it for Friday morning.
-? What are the speakers discussing? | listening.main_idea |
-* A podcast episode
-- A restaurant review
-- A cooking class
-- A TV show
-= Tập podcast.
-? Why does the chef want to wait? | listening.reason |
-* His restaurant opens on Friday.
-- He wants to edit the episode.
-- He is traveling on Monday.
-- He prefers a weekend release.
-= Chờ nhà hàng mới khai trương.
-? When will the episode be published? | listening.detail |
-* On Friday morning
-- On Monday morning
-- On Friday evening
-- Next week
-= Sáng thứ Sáu.
+@f8_p3_12r p=3 d=4 t=media u=TEST
+g: Magazine Advertising Prices
+g| Ad size | Black and white | Color
+g| Quarter page | $400 | $650
+g| Half page | $700 | $1,100
+g| Full page | $1,300 | $2,000
+g| Back cover | — | $3,500
+> M CA: Hi, I'm interested in placing an ad for my bakery in your next issue.
+> W US: Wonderful. Do you know what size you'd like?
+> M CA: Half a page should be enough. And it has to be in color, because the photos of our cakes are the main attraction.
+> W US: No problem. The deadline for the next issue is this Friday, so please send us your design by then.
+? Who most likely is the man? | listening.speaker_identity |
+* A bakery owner
+- A photographer
+- A magazine editor
+- A graphic designer
+= "an ad for my bakery".
+? Look at the graphic. How much will the man pay? | listening.graphic | d=4
+* $1,100
+- $650
+- $700
+- $2,000
+= Nửa trang, in màu → $1,100.
+? What does the woman remind the man about? | listening.detail |
+* A deadline
+- A payment method
+- A discount
+- A photo size
+= "The deadline for the next issue is this Friday".
+~ issue, deadline, attraction
 
-@f8_p3_13 p=3 d=4 t=retail u=TEST
-> M UK: Jennifer, customers keep asking whether we sell organic vegetables.
-> W AU: We don't have space for a big organic section.
-> M UK: What about a small display near the entrance? We could start with a few popular items.
-> W AU: That's worth trying. Let's ask the local farm on Cedar Road if they can supply us.
-? What have customers been asking about? | listening.problem |
-* Organic produce
-- Longer hours
-- Delivery service
-- Lower prices
-= Rau hữu cơ.
-? What does the man suggest? | listening.suggestion |
-* Creating a small display
-- Expanding the store
-- Opening a second location
-- Starting a website
-= Kệ nhỏ gần lối vào.
-? What will the speakers do next? | listening.next_action |
-* Contact a farm
-- Survey customers
-- Rearrange the store
-- Hire more staff
-= Hỏi trang trại địa phương.
+@f8_p3_13r p=3 d=5 t=retail u=TEST
+g: Return Policy
+g| Item type | Return period
+g| Clothing | 30 days
+g| Electronics | 14 days
+g| Furniture | 7 days
+g| Sale items | No returns
+> W AU: Hi, I'd like to return these headphones. I bought them two weeks ago, but the sound cuts out.
+> M US: Let me see the receipt. Hmm, you bought them exactly fourteen days ago, so you're just in time.
+> W AU: That's a relief. I was worried they were a sale item.
+> M US: No, they were full price. Would you like a replacement or a refund?
+> W AU: A replacement, please. I really like this brand.
+? What is wrong with the headphones? | listening.problem |
+* The sound stops at times.
+- They are too small.
+- They were damaged in delivery.
+- The battery does not charge.
+= "the sound cuts out".
+? Look at the graphic. Which return period applies to the woman's purchase? | listening.graphic | d=5
+* 14 days
+- 30 days
+- 7 days
+- No returns
+= Tai nghe là đồ điện tử, không phải hàng giảm giá → 14 ngày.
+? What does the woman choose? | listening.detail |
+* A replacement
+- A refund
+- Store credit
+- A repair
+= "A replacement, please".
+~ return period, replacement, cut out
 
 // Part 4 — 10 talks
 @f8_p4_01 p=4 d=2 t=transportation u=TEST
