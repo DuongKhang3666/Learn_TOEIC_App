@@ -645,26 +645,27 @@ g| $200 | $40
 - Andrea
 = "The client asked if we could include some sales figures".
 
-@f10_p4_03 p=4 d=3 t=events u=TEST
-> W CA: Good evening, and welcome to the Hillside Theater's production of "The Summer Garden." Tonight's performance will last about two hours, with a fifteen-minute intermission. Refreshments will be available in the lobby during the break. Please remember that photography and video recording are not allowed during the show.
+@f10_p4_03r p=4 d=3 t=events u=TEST
+> M UK: Good afternoon, and welcome to the Harborview Food Festival. We have over sixty food stands this year, from local seafood to desserts from around the world. The cooking demonstration on the main stage begins at three. Chef Marco Bell will be making his famous fish soup. Seating is limited, so... you may want to head over soon. Also, don't forget to vote for your favorite stand using the festival app. The winner will be announced at six.
 ? Where is the announcement being made? | listening.location |
-* At a theater
-- At a museum
-- At a garden
-- At a cinema
-= Nhà hát.
-? How long is the intermission? | listening.detail |
-* Fifteen minutes
-- Ten minutes
-- Twenty minutes
-- Thirty minutes
-= 15 phút.
-? What are listeners NOT allowed to do? | listening.detail |
-* Take photos
-- Buy refreshments
-- Leave the theater
-- Use the restroom
-= Không chụp ảnh.
+* At a food festival
+- At a cooking school
+- At a restaurant opening
+- At a fish market
+= "welcome to the Harborview Food Festival".
+? What does the speaker imply when he says, "Seating is limited, so... you may want to head over soon"? | listening.implied_meaning | d=4
+* Listeners should go early to get a seat.
+- The demonstration has been moved.
+- More chairs are being brought in.
+- The event will be shorter than planned.
+= Ghế có hạn → nên đến sân khấu sớm để có chỗ.
+? How can listeners vote? | listening.detail |
+* By using an app
+- By filling out a card
+- By visiting the main stage
+- By sending a text message
+= "vote for your favorite stand using the festival app".
+~ stand, demonstration, vote
 
 @f10_p4_04 p=4 d=3 t=hr u=TEST
 > M AU: Good morning, everyone. I'm pleased to welcome you to the first day of our customer service training program. Over the next three days, you'll learn how to handle customer complaints and use our new support software. Each afternoon, you'll practice with role-playing exercises. At the end of the program, you'll take a short test.
@@ -687,26 +688,27 @@ g| $200 | $40
 - New software will be installed.
 = Bài kiểm tra ngắn.
 
-@f10_p4_05 p=4 d=4 t=media u=TEST
-> W UK: Good morning, and welcome to Travel Tips on Radio 9. Today we're talking about how to save money on summer vacations. My guest is Mark Chen, a travel blogger who has visited over fifty countries. Mark says the best way to save is to book flights at least two months in advance and to travel on weekdays. We'll take your calls after the break.
-? Who is Mark Chen? | listening.detail | word_repeat
-* Someone who writes about travel online
-- The host of Travel Tips
-- A travel agent
-- An airline pilot
-= Blogger du lịch đã tới hơn 50 nước.
-? According to Mr. Chen, how can people save money? | listening.suggestion | word_repeat
-* By avoiding weekend travel
-- By traveling during the summer
-- By booking flights two weeks ahead
-- By visiting fewer countries
-= Đặt vé trước ít nhất hai tháng và đi ngày thường. C sai thời gian.
-? What will happen after the break? | listening.next_action |
-* The audience will be able to phone in.
-- Mr. Chen will describe a recent trip.
-- A travel news report will be read.
-- Another guest will be introduced.
-= "We'll take your calls after the break."
+@f10_p4_05r p=4 d=3 t=media u=TEST
+> W AU: You're listening to the Morning Show on River Radio. In local news, Pinehill Library will reopen on Monday after a six-month renovation. The library now has a children's reading room, a recording studio, and twice as many computers. And for those of you who used to fight for a parking space, the library has added a second parking lot. To celebrate, the library is offering free membership for new residents all of next month.
+? What is the news report about? | listening.main_idea |
+* A library reopening
+- A new radio station
+- A parking fee increase
+- A school renovation
+= "Pinehill Library will reopen on Monday after a six-month renovation".
+? Why does the speaker say, "for those of you who used to fight for a parking space"? | listening.implied_meaning | d=5
+* To point out that parking was a problem before
+- To complain about rude drivers
+- To announce a new parking fee
+- To warn about traffic on Monday
+= "Trước đây phải giành chỗ đậu xe" → bãi đậu xe từng là vấn đề, nay đã thêm bãi thứ hai.
+? What is the library offering new residents? | listening.offer |
+* Free membership
+- A free book
+- Computer classes
+- Free parking passes
+= "free membership for new residents all of next month".
+~ renovation, recording studio, membership
 
 @f10_p4_06 p=4 d=3 t=finance u=TEST
 > M CA: Hello, Mr. Fisher. This is Jennifer from Valley Accounting. I wanted to remind you that the deadline for submitting your quarterly tax payment is next Friday. I've prepared the forms, and they're ready for your signature. Could you stop by our office this week to sign them? We're open until six every day.
@@ -729,32 +731,27 @@ g| $200 | $40
 - Call back tomorrow
 = Ghé ký tên.
 
-@f10_p4_07 p=4 d=4 t=retail u=TEST
-g: Store Locations
-g| Store | Address
-g| Downtown | 12 Main Street
-g| Northside | 85 Park Avenue
-g| Westfield | 230 Lake Road
-g| Eastgate | 47 River Drive
-> W AU: Thank you for calling Fresh Market. Please note that our Park Avenue location is temporarily closed for renovation and will reopen next month. In the meantime, customers can visit our Downtown store, which is the closest location. All stores are open from seven A.M. to ten P.M. For online orders, please visit our website.
-? Look at the graphic. Which store is temporarily closed? | listening.graphic | d=4
-* Northside
-- Downtown
-- Westfield
-- Eastgate
-= Park Avenue → Northside.
-? Why is the store closed? | listening.reason |
-* It is being renovated.
-- It is moving.
-- A holiday is being observed.
-- It has a staff shortage.
-= Đang sửa chữa.
-? What are the store hours? | listening.detail |
-* 7 A.M. to 10 P.M.
-- 8 A.M. to 9 P.M.
-- 9 A.M. to 6 P.M.
-- 24 hours
-= 7 giờ sáng đến 10 giờ tối.
+@f10_p4_07r p=4 d=4 t=retail u=TEST
+> M CA: Hi, this is Sam from Cooper Electronics, returning your call about the laptop you brought in for repair. Our technician found that the keyboard needs to be replaced. That's covered by your warranty. The part should arrive on Thursday. Normally the repair takes one day, but we have a lot of laptops waiting this week. I'll call you as soon as it's ready. If you need a computer in the meantime, we can lend you one for free.
+? Why is the speaker calling? | listening.purpose |
+* To give an update on a repair
+- To sell a new laptop
+- To confirm a warranty purchase
+- To schedule a technician visit
+= Gọi lại về chiếc laptop mang đến sửa.
+? What does the speaker imply when he says, "we have a lot of laptops waiting this week"? | listening.implied_meaning | d=5
+* The repair may take longer than usual.
+- The store is having a sale.
+- The technician is on vacation.
+- The part has been delayed.
+= Bình thường sửa 1 ngày, nhưng tuần này nhiều máy chờ → có thể lâu hơn.
+? What does the speaker offer? | listening.offer |
+* A computer to use for free
+- A discount on a new keyboard
+- An extended warranty
+- Home delivery
+= "we can lend you one for free".
+~ warranty, technician, in the meantime
 
 @f10_p4_08 p=4 d=4 t=construction u=TEST
 > M US: Good morning, team. Before we begin, I want to update you on the progress of the hospital construction project. We're about two weeks ahead of schedule, thanks to the good weather. However, the delivery of steel beams has been delayed until Thursday. Until then, we'll focus on interior work on the first floor. Please check with your supervisor for your assignments.
@@ -777,26 +774,33 @@ g| Eastgate | 47 River Drive
 - Take Thursday off
 = "Please check with your supervisor for your assignments."
 
-@f10_p4_09 p=4 d=4 t=technology u=TEST
-> W CA: Thank you for attending this webinar on cybersecurity for small businesses. One of the most common risks is weak passwords. I recommend using passwords that are at least twelve characters long and changing them every three months. In a few minutes, I'll show you a free tool that can help you manage your passwords safely.
-? What is the topic of the webinar? | listening.main_idea |
-* Online security
-- Website design
-- Social media marketing
-- Accounting software
-= An ninh mạng.
-? What does the speaker recommend? | listening.suggestion |
-* Using long passwords
-- Hiring an IT firm
-- Buying new computers
-- Avoiding e-mail
-= Mật khẩu ít nhất 12 ký tự.
-? What will the speaker do next? | listening.next_action |
-* Demonstrate a tool
-- Answer questions
-- Show a video
-- Introduce a guest
-= Giới thiệu công cụ miễn phí.
+@f10_p4_09r p=4 d=4 t=technology u=TEST
+g: Website Update Timeline
+g| Step | Start date
+g| Design approval | April 2
+g| Content writing | April 9
+g| Testing | April 20
+g| Launch | May 1
+> W US: I have an update on the new website. The designers finished early, and the design was approved last week. But the content writing step has been pushed back by a week, because two of our writers are working on the annual report. That means testing and the launch will also move back by a week. I know the sales team was hoping to use the site at the trade show on May third. Unfortunately, that's no longer possible. I'll let them know today.
+? What is the talk mainly about? | listening.main_idea |
+* A change to a project schedule
+- A trade show booth
+- An annual report
+- New designers
+= Cập nhật lịch dự án website bị lùi một tuần.
+? Look at the graphic. When will content writing now begin? | listening.graphic | d=4
+* April 16
+- April 9
+- April 20
+- May 1
+= "Content writing" vốn bắt đầu April 9, lùi một tuần → April 16.
+? What will the speaker do today? | listening.next_action |
+* Inform the sales team
+- Approve a design
+- Hire more writers
+- Attend a trade show
+= "I'll let them know today" (nhóm bán hàng).
+~ timeline, push back, launch
 
 @f10_p4_10 p=4 d=4 t=events u=TEST
 g: Festival Activities

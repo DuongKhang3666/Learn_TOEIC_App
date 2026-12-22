@@ -650,26 +650,27 @@ g| Line D | 5,050 | 5,000
 - It has not been written yet.
 = "The agenda is in the shared folder."
 
-@f9_p4_03 p=4 d=3 t=travel u=TEST
-> W UK: Welcome aboard the Harbor Island ferry. Our crossing today will take about forty minutes. Snacks and drinks are available on the upper deck. For your safety, please stay seated while the ferry is docking. When we arrive, buses to the town center will be waiting at the pier exit.
-? How long will the trip take? | listening.detail |
-* About forty minutes
-- About twenty minutes
-- About an hour
-- About two hours
-= 40 phút.
-? Where can listeners buy food? | listening.detail |
-* On the upper deck
-- At the pier exit
-- At the town center
-- In the lower cabin
-= Tầng trên.
-? What will be waiting at the pier? | listening.detail |
-* Buses
-- Taxis
-- A tour guide
-- Rental cars
-= Xe buýt vào trung tâm.
+@f9_p4_03r p=4 d=3 t=travel u=TEST
+> W UK: Good morning, everyone, and welcome to day two of our mountain tour. Today we're driving to Silver Lake, which takes about three hours. Some of you asked about lunch yesterday. Don't worry, I've booked a table at a lovely restaurant by the lake. In the afternoon, you can take a boat ride or walk the trail around the lake. The trail is about eight kilometers. If you choose the walk, please bring water. There are no shops along the way.
+? Who most likely is the speaker? | listening.speaker_identity |
+* A tour guide
+- A boat captain
+- A restaurant owner
+- A park ranger
+= "welcome to day two of our mountain tour".
+? What does the speaker mean when she says, "There are no shops along the way"? | listening.implied_meaning | d=4
+* Walkers will not be able to buy drinks.
+- The trail is far from the town.
+- The tour does not include shopping.
+- The listeners should buy souvenirs now.
+= Dặn mang nước vì trên đường không có cửa hàng → không mua đồ uống được.
+? What can listeners do in the afternoon? | listening.detail |
+* Take a boat ride
+- Go shopping
+- Visit a museum
+- Ride a horse
+= "you can take a boat ride or walk the trail around the lake".
+~ trail, book a table, along the way
 
 @f9_p4_04 p=4 d=3 t=hr u=TEST
 > M US: Good morning, everyone. I'd like to announce that Jessica Brown has been promoted to head of our customer service department. Jessica joined us five years ago and has consistently received excellent feedback from customers. She'll take over her new role on the first of next month. Please join me in congratulating her.
@@ -692,26 +693,27 @@ g| Line D | 5,050 | 5,000
 - Next year
 = Ngày đầu tháng sau.
 
-@f9_p4_05 p=4 d=4 t=media u=TEST
-> W CA: You're listening to Weekend Gardening on Radio 5. Today we're talking about growing vegetables on balconies. Even with limited space, you can grow tomatoes, herbs, and lettuce in containers. Our expert, Paul Green, will share his top tips. And later, we'll be giving away a gardening kit to one lucky caller.
-? What is the program mainly about? | listening.main_idea | word_repeat
-* Growing food where space is limited
-- Choosing containers for houseplants
-- Cooking with fresh herbs
-- Designing a balcony
-= Trồng rau trong chậu trên ban công.
-? Who is Paul Green? | listening.detail | word_repeat
-* A person with expert knowledge of gardening
-- The host of Weekend Gardening
-- A caller who won a prize
-- The owner of a garden shop
-= "Our expert, Paul Green".
+@f9_p4_05r p=4 d=3 t=media u=TEST
+> M US: Welcome back to Business Today. Our next story is about Brightway Foods, the snack company that announced plans this week to stop using plastic packaging by the end of next year. The company says customers have been asking for it for years. Its new paper packaging will cost about fifteen percent more to produce. But Brightway says prices in stores won't change. Some analysts doubt that. Later in the program, we'll speak with Brightway's chief executive about the plan.
+? What has Brightway Foods announced? | listening.main_idea |
+* A change in packaging
+- A new snack product
+- A merger with another company
+- A price increase
+= "plans... to stop using plastic packaging".
+? What does the speaker imply when he says, "Some analysts doubt that"? | listening.implied_meaning | d=5
+* Prices may increase after all.
+- The packaging may not be paper.
+- Customers do not want the change.
+- The company is losing money.
+= Công ty nói giá không đổi nhưng chi phí bao bì tăng 15% → một số chuyên gia cho rằng giá vẫn có thể tăng.
 ? What will happen later in the program? | listening.next_action |
-* A listener will win a prize.
-- Paul Green will answer questions.
-- A recipe will be shared.
-- A garden will be visited.
-= Tặng bộ dụng cụ cho một người gọi điện.
+* An interview with a company leader
+- A report on the weather
+- A discussion about plastic recycling
+- A review of new snacks
+= "we'll speak with Brightway's chief executive".
+~ packaging, analyst, chief executive
 
 @f9_p4_06 p=4 d=3 t=finance u=TEST
 > M AU: Hi, Ms. Patel. This is Ryan from Summit Insurance. I'm calling because your car insurance policy will expire at the end of this month. We'd like to offer you a renewal at the same rate as last year. To accept, simply reply to the e-mail we sent you this morning. If you have any questions, call me at 555-0170.
@@ -734,32 +736,27 @@ g| Line D | 5,050 | 5,000
 - By calling a manager
 = Trả lời e-mail.
 
-@f9_p4_07 p=4 d=4 t=events u=TEST
-g: Tour Schedule — Saturday
-g| Time | Activity
-g| 9:00 | Vineyard Tour
-g| 11:00 | Wine Tasting
-g| 1:00 | Lunch
-g| 3:00 | Cheese Workshop
-> M UK: Good morning, everyone, and welcome to Valley Vineyards. Because of the rain this morning, we'll switch the order of our first two activities. We'll start indoors, and once the weather clears, we'll head outside. Lunch will be served in the main hall as planned. Please let our staff know if you have any food allergies.
-? Why is the schedule changing? | listening.reason |
-* The weather is bad.
-- A guide is absent.
-- A room is unavailable.
-- The group arrived late.
-= Trời mưa.
-? Look at the graphic. What will the group do at 9:00? | listening.graphic | d=4
-* Wine Tasting
-- Vineyard Tour
-- Lunch
-- Cheese Workshop
-= Đổi thứ tự hai hoạt động đầu → nếm rượu lúc 9:00.
-? What are listeners asked to do? | listening.request |
-* Report any allergies
-- Bring umbrellas
-- Buy tickets
-- Sign a form
-= Báo dị ứng thực phẩm.
+@f9_p4_07r p=4 d=4 t=events u=TEST
+> W CA: Hello, Mr. Ford. This is Nina from the Westgate Conference Center. I'm calling about your company's sales meeting on the fifteenth. You asked for a room for sixty people. The room you booked holds fifty. We have a larger room on the ground floor, but it costs two hundred dollars more for the day. It also has a better sound system. Please let me know by Friday if you'd like to switch. Otherwise, we'll keep your original booking.
+? Why is the speaker calling? | listening.purpose |
+* To discuss a room booking
+- To confirm a payment
+- To invite Mr. Ford to a meeting
+- To report a broken sound system
+= Gọi về đặt phòng cho cuộc họp ngày 15.
+? What does the speaker imply when she says, "The room you booked holds fifty"? | listening.implied_meaning | d=5
+* The booked room is too small.
+- The booking was cancelled.
+- The room is very popular.
+- The price has been reduced.
+= Cần cho 60 người mà phòng chỉ chứa 50 → phòng đã đặt quá nhỏ.
+? What should the listener do by Friday? | listening.request |
+* Tell the speaker his decision
+- Pay a deposit
+- Send a list of attendees
+- Visit the conference center
+= "Please let me know by Friday if you'd like to switch".
+~ booking, ground floor, switch
 
 @f9_p4_08 p=4 d=4 t=office u=TEST
 > W US: Hi, everyone. I want to talk about our new hybrid work schedule. Starting next month, each team will work in the office on Tuesdays, Wednesdays, and Thursdays. Mondays and Fridays will be optional remote days. To make this work, we'll be introducing a desk booking system. You'll need to reserve a desk at least one day in advance using the new app.
@@ -782,26 +779,33 @@ g| 3:00 | Cheese Workshop
 - Reserve a desk on the same day
 = Đặt bàn "at least one day in advance". D ngược thời gian.
 
-@f9_p4_09 p=4 d=4 t=technology u=TEST
-> M CA: Thank you for attending this product demonstration. Today, I'm going to show you the SmartScan 3000, our newest document scanner. It can scan up to sixty pages per minute and automatically sends files to your cloud storage. Many of our customers say it has saved them hours every week. After the demonstration, you'll have a chance to try it yourselves.
-? What is being demonstrated? | listening.main_idea |
-* A scanner
-- A printer
-- A laptop
-- A camera
-= Máy quét tài liệu.
-? According to the speaker, what have customers said? | listening.detail |
-* It saves time.
-- It is too expensive.
-- It is hard to use.
-- It breaks easily.
-= Tiết kiệm nhiều giờ.
-? What will listeners be able to do after the demonstration? | listening.next_action |
-* Try the product
-- Buy the product at a discount
-- Watch a video
-- Fill out a survey
-= Dùng thử.
+@f9_p4_09r p=4 d=4 t=technology u=TEST
+g: Customer Support Requests — June
+g| Issue | Number of requests
+g| Login problems | 420
+g| Payment errors | 310
+g| Slow loading | 180
+g| Missing orders | 90
+> M AU: Here are last month's numbers from the customer support team. As you can see, the most common problem was with logging in. We've already fixed that. It was caused by our last software update. Now I'd like the development team to focus on the second most common issue. Customers who can't pay are customers we're losing. Can someone from development give me a time estimate by tomorrow?
+? Who most likely are the listeners? | listening.audience |
+* Company staff
+- New customers
+- Software reviewers
+- Bank employees
+= Trình bày số liệu hỗ trợ khách hàng và giao việc cho nhóm phát triển → nhân viên công ty.
+? Look at the graphic. How many requests involved the problem the speaker wants fixed next? | listening.graphic | d=4
+* 310
+- 420
+- 180
+- 90
+= Vấn đề phổ biến thứ hai là lỗi thanh toán → 310 yêu cầu.
+? What does the speaker ask for? | listening.request |
+* A time estimate
+- A software update
+- A list of customers
+- A new login system
+= "Can someone from development give me a time estimate by tomorrow?"
+~ customer support, estimate, login
 
 @f9_p4_10 p=4 d=4 t=transportation u=TEST
 g: Parking Areas — Stadium

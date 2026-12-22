@@ -652,27 +652,27 @@ g| Lamps | 25% off
 = "I can process your reimbursement".
 ~ reimbursement, submit
 
-@f1_p4_03 p=4 d=3 t=retail u=TEST
-> M AU: Looking for a new sofa? Comfort Home Furniture is having its biggest sale of the year this weekend only. All sofas and armchairs are thirty percent off, and dining tables are twenty percent off. Plus, if you spend more than five hundred dollars, we'll deliver your furniture for free. Visit our store on Maple Avenue, open Saturday and Sunday from nine to eight.
-? What is being advertised? | listening.main_idea |
-* A furniture sale
-- A store opening
-- A delivery service
-- A design class
-= Chương trình giảm giá nội thất.
-? What discount is offered on dining tables? | listening.detail |
-* Twenty percent
-- Ten percent
-- Thirty percent
-- Fifty percent
-= "dining tables are twenty percent off".
-? How can customers get free delivery? | listening.detail |
-* By spending over a certain amount
-- By ordering online
-- By visiting on Saturday
-- By becoming a member
-= "if you spend more than five hundred dollars".
-~ armchair, delivery
+@f1_p4_03r p=4 d=3 t=retail u=TEST
+> W UK: Good morning, shoppers, and welcome to Greenway Market. Today only, all fresh fruit in our produce section is thirty percent off. We've also just added a new range of locally made cheeses to our deli counter, and our staff are offering free samples until noon. And if you're wondering about the long line at the bakery, that's for our famous cinnamon rolls. Trust me, they're worth the wait. Finally, don't forget that members of our rewards program can pick up a free reusable bag at the customer service desk.
+? Where is the announcement being made? | listening.location |
+* In a supermarket
+- In a restaurant
+- On a farm
+- In a bakery school
+= "welcome to Greenway Market... produce section... deli counter" → siêu thị.
+? What does the speaker mean when she says, "Trust me, they're worth the wait"? | listening.implied_meaning | d=4
+* She recommends staying in a line.
+- She apologizes for slow service.
+- She asks shoppers to be patient at the checkout.
+- She explains why prices have increased.
+= Nói về hàng dài ở quầy bánh → khuyên khách cứ xếp hàng vì bánh rất ngon.
+? What can rewards program members receive? | listening.detail |
+* A free bag
+- A discount on cheese
+- A box of cinnamon rolls
+- Priority at the checkout
+= "members of our rewards program can pick up a free reusable bag".
+~ produce, deli counter, reusable
 
 @f1_p4_04 p=4 d=3 t=management u=TEST
 > W US: Good morning, everyone. Before we start, I have some good news. Our team's customer satisfaction scores increased by fifteen percent this quarter, the highest in the company. I want to especially thank Leo, who designed the new follow-up e-mail system. To celebrate, lunch will be provided in the break room on Friday. Now, let's look at the agenda for today's meeting.
@@ -696,27 +696,27 @@ g| Lamps | 25% off
 = "lunch will be provided in the break room on Friday".
 ~ satisfaction, agenda
 
-@f1_p4_05 p=4 d=3 t=health u=TEST
-> M CA: You've reached the Greenway Medical Clinic. Our office is currently closed. Our regular hours are Monday through Friday, eight A.M. to six P.M., and Saturday from nine to noon. If you would like to schedule an appointment, you can also do so through our Web site. If this is a medical emergency, please hang up and call your local emergency number.
-? What kind of business recorded the message? | listening.speaker_identity |
-* A medical clinic
-- A pharmacy
-- A fitness center
-- An insurance company
-= "Greenway Medical Clinic".
-? When is the business open on Saturday? | listening.detail |
-* In the morning
-- All day
-- In the afternoon
-- In the evening
-= "Saturday from nine to noon".
-? According to the message, what can listeners do online? | listening.detail |
-* Make an appointment
-- Pay a bill
-- Order medicine
-- Speak with a doctor
-= "schedule an appointment… through our Web site".
-~ appointment, emergency
+@f1_p4_05r p=4 d=3 t=health u=TEST
+> M US: Hello, this message is for Ms. Alvarez. This is Victor from Northside Dental Clinic, calling to remind you about your appointment with Dr. Kim tomorrow at ten A.M. I should mention that our parking lot is being repaved this week. There's a public garage on Fifth Street, though, and we'll stamp your ticket. Also, please remember to bring your new insurance card, since our records still show your old one. If you need to reschedule, call us at 555-0148. See you tomorrow.
+? What is the purpose of the call? | listening.purpose |
+* To remind a patient about an appointment
+- To announce a new dentist
+- To request a payment
+- To cancel a visit
+= "calling to remind you about your appointment with Dr. Kim tomorrow".
+? Why does the speaker say, "There's a public garage on Fifth Street, though"? | listening.implied_meaning | d=4
+* To suggest another place to park
+- To give directions to the clinic
+- To warn about traffic on Fifth Street
+- To explain why the clinic is moving
+= Bãi đậu xe của phòng khám đang sửa → gợi ý gửi xe ở bãi công cộng (có đóng dấu vé).
+? What does the speaker ask the listener to bring? | listening.request |
+* An updated insurance card
+- A parking ticket
+- A list of medicines
+- A completed form
+= "bring your new insurance card, since our records still show your old one".
+~ appointment, repave, insurance card
 
 @f1_p4_06 p=4 d=3 t=travel u=TEST
 > W AU: Welcome aboard this afternoon's tour of the historic harbor district. My name is Grace, and I'll be your guide. Our walk will take about ninety minutes. We'll start at the old lighthouse, then visit the maritime museum, and finish at the fish market, where you can try some local seafood. Please stay with the group, and feel free to ask questions at any time.
@@ -762,74 +762,80 @@ g| Lamps | 25% off
 = "concerns about increased traffic".
 ~ electric vehicle, economy
 
-@f1_p4_08 p=4 d=4 t=events u=TEST
-g: Workshop Schedule
-g| Time | Session
-g| 9:00 | Writing Effective E-mails
-g| 10:30 | Time Management
-g| 1:00 | Public Speaking
-g| 2:30 | Negotiation Skills
-> W CA: Good morning and welcome to the Professional Skills Workshop. Before we begin, one quick update. Unfortunately, the trainer for the session right after lunch is stuck at the airport due to a flight delay. So we will switch that session with the last one of the day. Everything else remains the same. Coffee and snacks are available at the back of the room throughout the day.
-? What is the purpose of the announcement? | listening.purpose |
-* To explain a schedule change
-- To introduce a speaker
-- To describe a lunch menu
-- To ask for volunteers
-= Thông báo thay đổi lịch.
-? Look at the graphic. Which session will now begin at 2:30? | listening.graphic | d=5
-* Public Speaking
-- Writing Effective E-mails
-- Time Management
-- Negotiation Skills
-= Phiên ngay sau bữa trưa (1:00, Public Speaking) đổi chỗ với phiên cuối (2:30) → Public Speaking chuyển sang 2:30.
-? What does the speaker say about refreshments? | listening.detail |
-* They are available all day.
-- They will be served at noon.
-- They cost extra.
-- They are in another room.
-= "Coffee and snacks are available… throughout the day".
-~ trainer, refreshments
+@f1_p4_08r p=4 d=4 t=events u=TEST
+> W AU: Welcome back, everyone. Before our next speaker, a few updates. Lunch will be served in the main hall at twelve thirty, not twelve as printed in your program. Also, many of you have asked about the afternoon workshop on data security. It's limited to forty people, and we already have sixty names on the list. So if you haven't signed up yet... well, you know what that means. Finally, a reminder that all presentation slides will be available on the conference website tonight.
+? Who most likely is the speaker? | listening.speaker_identity |
+* A conference organizer
+- A data security expert
+- A restaurant manager
+- A website designer
+= Thông báo giờ ăn trưa, workshop, slide trên website hội nghị → người tổ chức hội nghị.
+? What has changed? | listening.detail |
+* The time of a meal
+- The location of a workshop
+- The name of a speaker
+- The price of a ticket
+= "Lunch will be served... at twelve thirty, not twelve as printed".
+? What does the speaker imply when she says, "well, you know what that means"? | listening.implied_meaning | d=5
+* Listeners will probably not get a place in the workshop.
+- The workshop will be moved to a larger room.
+- Listeners should register online tonight.
+- The workshop has been cancelled.
+= Giới hạn 40 người mà đã có 60 người đăng ký → ai chưa đăng ký gần như không còn chỗ.
+~ program, workshop, sign up
 
-@f1_p4_09 p=4 d=4 t=hr u=TEST
-> M US: Hello, everyone, and welcome to your first day at Brightwater Insurance. I'm Sam from Human Resources. This morning, you'll complete some paperwork and receive your employee ID cards. After lunch, your managers will take you to your departments and introduce you to your teams. Please note that your ID card is needed to enter the building, so keep it with you at all times.
-? Who is the audience for this talk? | listening.audience |
+@f1_p4_09r p=4 d=4 t=hr u=TEST
+g: New Employee Training — Day 1
+g| Time | Session | Presenter
+g| 9:00 | Welcome and company history | Ms. Grant
+g| 10:00 | Benefits and payroll | Mr. Osei
+g| 11:00 | Safety procedures | Ms. Lund
+g| 1:00 | Computer systems | Mr. Petrov
+> M CA: Good morning, and welcome to Corbel Manufacturing. Before we begin, I have one change to the schedule in your folder. Mr. Osei is attending a meeting at our head office this morning, so he'll lead his session in the afternoon instead, and the computer systems session will move to ten. Now, please take a moment to fill out the emergency contact form in your folder, and pass it to the front when you're finished. We'll collect them before the first session.
+? Who are the listeners? | listening.audience |
 * New employees
-- Insurance customers
-- Department managers
-- Job applicants
-= "welcome to your first day".
-? What will the listeners do in the afternoon? | listening.detail |
-* Meet their coworkers
-- Complete paperwork
-- Get their ID cards
-- Take a tour of the city
-= Sau bữa trưa quản lý sẽ giới thiệu họ với nhóm.
-? Why should listeners keep their ID cards with them? | listening.reason |
-* They are needed to enter the building.
-- They are used to pay for lunch.
-- They show their department.
-- They will be checked by managers.
-= "your ID card is needed to enter the building".
-~ paperwork, department
+- Company presenters
+- Head office managers
+- Safety inspectors
+= "welcome to Corbel Manufacturing... New Employee Training".
+? Look at the graphic. Which session will now take place in the afternoon? | listening.graphic | d=4
+* Benefits and payroll
+- Welcome and company history
+- Safety procedures
+- Computer systems
+= Ông Osei dời phần của mình sang buổi chiều → "Benefits and payroll".
+? What are the listeners asked to do? | listening.request |
+* Complete a form
+- Read the company history
+- Sign a contract
+- Choose a session
+= "fill out the emergency contact form in your folder".
+~ head office, payroll, emergency contact
 
-@f1_p4_10 p=4 d=5 t=technology u=TEST
-> W UK: Hi, Raymond, it's Olivia. I've just finished testing the new version of our mobile app. Most of the features work well, but the payment page still loads very slowly on older phones. I know the launch is scheduled for next Monday. Well, our biggest customers mostly use newer devices. Still, I'd like to discuss this with the developers tomorrow before we make a final decision. Let me know when you're free.
-? What has the speaker just finished doing? | listening.detail |
-* Testing an application
-- Buying a new phone
-- Meeting with customers
-- Writing a report
-= "I've just finished testing the new version of our mobile app".
-? What problem does the speaker mention? | listening.problem |
-* A page loads slowly.
-- A launch was cancelled.
-- A payment was rejected.
-- Some customers complained.
-= "the payment page still loads very slowly on older phones".
-? Why does the speaker say, "our biggest customers mostly use newer devices"? | listening.implied_meaning | d=5
-* To suggest the problem may not be serious
-- To recommend buying new phones
-- To explain why sales have increased
-- To propose delaying the launch
-= Khách hàng lớn dùng máy mới → lỗi trên máy cũ có thể không quá nghiêm trọng.
-~ launch, developer
+@f1_p4_10r p=4 d=5 t=technology u=TEST
+g: Project Tasks
+g| Task | Owner | Due
+g| Update the app design | Lena | June 3
+g| Test payment system | Raj | June 10
+g| Write user guide | Carla | June 14
+g| Launch marketing e-mails | Tom | June 20
+> W US: Okay, team, a quick update on the new mobile app. The design work is done, so thanks, Lena. However, we've just learned that the bank we're partnering with is upgrading its system next week. That means the payment testing can't start until the upgrade is finished, so that task will be a week late. Everything after it will move back by a week as well. I'll let our client know this afternoon. In the meantime, Raj, please prepare the test cases so you're ready to go.
+? What is the talk mainly about? | listening.main_idea |
+* A change in a project timeline
+- A new bank account
+- A client complaint
+- A marketing campaign
+= Thông báo lịch dự án ứng dụng bị lùi một tuần.
+? Look at the graphic. What is the new due date for the payment system task? | listening.graphic | d=5
+* June 17
+- June 10
+- June 14
+- June 20
+= "Test payment system" hạn June 10, trễ một tuần → June 17.
+? What does the speaker say she will do this afternoon? | listening.next_action |
+* Contact a client
+- Test the payment system
+- Call the bank
+- Approve a design
+= "I'll let our client know this afternoon".
+~ partner, upgrade, test case

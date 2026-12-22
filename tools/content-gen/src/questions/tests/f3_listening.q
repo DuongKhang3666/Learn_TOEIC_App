@@ -626,26 +626,27 @@ g| Sticky notes (pack) | 15 | $3
 - For a staff meeting
 = "for inventory" → kiểm kê hàng.
 
-@f3_p4_02 p=4 d=3 t=office u=TEST
-> M UK: Hi, Melissa, it's Ken from the IT department. I'm calling about the new laptop you requested. It arrived this morning, and I've installed all the software you need. I can bring it to your desk at around three, but I'll need about twenty minutes to transfer your files from the old computer. If three o'clock isn't convenient, please call me back at extension 245.
-? Why is the speaker calling? | listening.purpose | word_repeat
-* To arrange the handover of some equipment
-- To report a problem with some software
-- To ask the listener to return an old computer
-- To request a new extension number
-= Laptop mới đã sẵn sàng, sẽ mang tới lúc ba giờ. B lặp "software", D lặp "extension".
-? Why will the speaker need twenty minutes? | listening.reason | word_repeat
-* To copy data from another device
-- To install some programs
-- To set up a new desk
-- To test a printer
-= "transfer your files from the old computer". B: phần mềm đã cài xong ("I've installed").
-? What should the listener do if three o'clock is not convenient? | listening.request |
-* Telephone the speaker
-- Come to the IT department
-- Pick up the laptop herself
-- Reply by e-mail
-= "please call me back at extension 245".
+@f3_p4_02r p=4 d=2 t=office u=TEST
+> W US: Hi, everyone. Just a quick announcement before we start work. The heating system on our floor is being repaired today, so it might get a little cold in here this morning. The technicians said they'd be finished by lunchtime. If you'd prefer, you can work in the third-floor lounge until then. It's quiet and there are plenty of outlets for laptops. Please remember to take your access cards, because that floor is locked.
+? What problem does the speaker mention? | listening.problem |
+* The heating is being repaired.
+- The lounge is closed.
+- Some laptops are missing.
+- The elevator is broken.
+= "The heating system on our floor is being repaired today".
+? Why does the speaker say, "there are plenty of outlets for laptops"? | listening.implied_meaning | d=4
+* To point out that the lounge is suitable for working
+- To ask listeners to charge their laptops
+- To complain about the electricity bill
+- To explain where new equipment is stored
+= Gợi ý làm việc ở phòng chờ tầng 3: yên tĩnh, nhiều ổ cắm → chỗ đó làm việc được.
+? What are listeners reminded to bring? | listening.request |
+* Access cards
+- Warm clothes
+- Their laptops
+- Lunch
+= "remember to take your access cards, because that floor is locked".
+~ heating, lounge, access card
 
 @f3_p4_03 p=4 d=3 t=transportation u=TEST
 > W AU: Good morning, passengers. This is your captain speaking. We're currently flying at thirty-five thousand feet, and we expect to land in Toronto about ten minutes ahead of schedule. The weather there is cloudy with a temperature of twelve degrees. In a few minutes, our cabin crew will come through the cabin with a selection of drinks and snacks. Please keep your seat belt fastened while you're seated.
@@ -668,26 +669,27 @@ g| Sticky notes (pack) | 15 | $3
 - Forms will be handed out.
 = Phục vụ đồ uống và đồ ăn nhẹ.
 
-@f3_p4_04 p=4 d=3 t=hr u=TEST
-> M CA: Welcome to your first day at Northfield Engineering. I'm Robert, and I manage the human resources team. This morning, you'll complete some paperwork and receive your ID badges. After lunch, your supervisors will take you on a tour of your departments. Before we start, I'd like each of you to introduce yourself and tell us which team you've joined.
-? Who most likely are the listeners? | listening.audience |
-* New employees
-- Visiting clients
-- Job applicants
-- Department supervisors
-= Ngày đầu đi làm.
-? What will the listeners do after lunch? | listening.detail |
-* Tour their departments
-- Receive ID badges
-- Complete some forms
-- Attend a safety class
-= Giám sát dẫn đi tham quan phòng ban.
-? What are the listeners asked to do now? | listening.request |
-* Introduce themselves
-- Sign a contract
-- Watch a video
-- Choose a team
-= Tự giới thiệu.
+@f3_p4_04r p=4 d=3 t=hr u=TEST
+> M CA: Good morning. As many of you know, Diane Ross is retiring at the end of this month after twenty-two years with the company. Diane started as a receptionist and became our director of operations. We'll hold a farewell lunch for her next Friday. I know some of you are thinking about the gift. Don't worry. Lucas from accounting has already collected money from most departments. If you'd like to add a message to her card, it's on the front desk until Wednesday.
+? What is the main topic of the announcement? | listening.main_idea |
+* An employee's retirement
+- A promotion
+- A new receptionist
+- A department merger
+= "Diane Ross is retiring at the end of this month".
+? Why does the speaker say, "Lucas from accounting has already collected money from most departments"? | listening.implied_meaning | d=5
+* To indicate that a task has been handled
+- To thank Lucas for a donation
+- To explain a budget problem
+- To ask listeners to pay a fee
+= Sau "Đừng lo về quà": Lucas đã gom tiền rồi → việc quà đã được lo xong.
+? Where can listeners find the card? | listening.location |
+* At the front desk
+- In the accounting office
+- In the lunchroom
+- On Diane's desk
+= "it's on the front desk until Wednesday".
+~ retire, farewell, director of operations
 
 @f3_p4_05 p=4 d=4 t=media u=TEST
 > W UK: You're listening to Business Today on Radio 88. Our guest this afternoon is Dr. Henry Cole, an economist who has just published a book on small businesses in rural areas. In it, he explains how online tools have helped village shops reach customers around the world. After the interview, Dr. Cole will take questions from listeners, so call us at 555-0188.
@@ -731,32 +733,27 @@ g| Sticky notes (pack) | 15 | $3
 - If they lose their key
 = Báo lễ tân nếu có hàng giao.
 
-@f3_p4_07 p=4 d=4 t=events u=TEST
-g: Festival Stages
-g| Stage | Location
-g| Stage A | North Gate
-g| Stage B | Lakeside
-g| Stage C | Food Court
-g| Stage D | Main Square
-> W CA: Welcome to the Riverside Music Festival! Just a quick change to today's program. Because of the strong wind near the lake, the four o'clock jazz performance has been moved from the lakeside stage to the stage in the main square. All other performances will go ahead as planned. Remember that free water is available at the information tent near the north gate.
-? What has caused a change? | listening.reason |
-* The weather
-- A late performer
-- A sound problem
-- A large crowd
-= Gió mạnh gần hồ.
-? Look at the graphic. Where will the jazz performance take place? | listening.graphic | d=4
-* Stage D
-- Stage A
-- Stage B
-- Stage C
-= Chuyển sang sân khấu quảng trường chính → Stage D.
-? What does the speaker say is available near the north gate? | listening.detail |
-* Free water
-- Festival T-shirts
-- Discount tickets
-- A first-aid station
-= Nước miễn phí tại lều thông tin.
+@f3_p4_07r p=4 d=4 t=events u=TEST
+> W AU: Good evening, and welcome to the Westfield Book Festival. Tonight's guest, Martin Cole, has written eleven novels, and his newest one has been on the best-seller list for ten weeks. After his reading, Mr. Cole will answer questions from the audience. Please keep your questions short. We've got two hundred people here tonight. Books are on sale in the lobby, and Mr. Cole will sign copies after the event. Now, please welcome Martin Cole.
+? Who is Martin Cole? | listening.speaker_identity |
+* An author
+- A festival organizer
+- A bookstore owner
+- A film director
+= "has written eleven novels".
+? What does the speaker imply when she says, "We've got two hundred people here tonight"? | listening.implied_meaning | d=5
+* Not everyone will get a chance to ask a question.
+- The event has sold out quickly.
+- The room is too small for the event.
+- More chairs need to be brought in.
+= Nhắc hỏi ngắn gọn vì có 200 người → thời gian hỏi đáp có hạn, không phải ai cũng được hỏi.
+? What will happen after the event? | listening.next_action |
+* Books will be signed.
+- A film will be shown.
+- Refreshments will be served.
+- A prize will be awarded.
+= "Mr. Cole will sign copies after the event".
+~ best-seller, reading, lobby
 
 @f3_p4_08 p=4 d=4 t=manufacturing u=TEST
 > M US: Okay, team, before the shift begins, I want to share some good news. Last month, our factory went thirty days without a single safety incident. That's a new record for us. To celebrate, the company will provide lunch for everyone on Friday. I also want to remind you that the new safety glasses have arrived. Please pick up a pair from the supply room before you start work today.
@@ -779,26 +776,33 @@ g| Stage D | Main Square
 - Sign up for Friday's lunch
 = Lấy kính bảo hộ ở phòng vật tư. C, D lặp "supply room", "Friday".
 
-@f3_p4_09 p=4 d=4 t=finance u=TEST
-> W US: Thanks for joining this quarterly meeting. I'm happy to report that our sales rose eight percent compared to last quarter, mainly because of strong demand for our home fitness equipment. However, shipping costs have also increased. So, starting next month, we'll be working with a new delivery company that offers better rates. I'll pass out a handout with the details now.
-? According to the speaker, why did sales increase? | listening.reason |
-* A product line was popular.
-- Prices were lowered.
-- A new store opened.
-- Advertising was expanded.
-= Nhu cầu thiết bị tập thể dục tại nhà.
-? What problem does the speaker mention? | listening.problem |
-* Higher shipping costs
-- Fewer customers
-- A shortage of staff
-- Late payments
-= Chi phí vận chuyển tăng.
-? What will the speaker do next? | listening.next_action |
-* Distribute a document
-- Show a video
-- Introduce a guest
-- Answer questions
-= Phát tài liệu.
+@f3_p4_09r p=4 d=4 t=finance u=TEST
+g: Monthly Expenses — Marketing Department
+g| Category | Budget | Actual
+g| Advertising | $8,000 | $7,600
+g| Travel | $3,000 | $4,200
+g| Software | $1,500 | $1,500
+g| Events | $5,000 | $4,700
+> M UK: I've been reviewing last month's expenses for the marketing department. Overall, we did well. Most categories came in at or under budget. But one category went over by more than a thousand dollars. That was mainly because of the trade show in Singapore, when flights were booked at the last minute. From now on, all trips must be approved at least three weeks in advance. I'll send everyone the new policy by e-mail today.
+? What has the speaker been doing? | listening.detail |
+* Reviewing expenses
+- Planning a trade show
+- Booking flights
+- Preparing a budget
+= "I've been reviewing last month's expenses".
+? Look at the graphic. Which category went over budget? | listening.graphic | d=4
+* Travel
+- Advertising
+- Software
+- Events
+= Vượt hơn 1.000 đô do vé máy bay đặt muộn → Travel ($4,200 / $3,000).
+? What will the speaker send to the listeners? | listening.next_action |
+* A new policy
+- A trade show schedule
+- Flight tickets
+- A revised budget
+= "I'll send everyone the new policy by e-mail today".
+~ expense, approve, in advance
 
 @f3_p4_10 p=4 d=4 t=travel u=TEST
 g: Tour Schedule

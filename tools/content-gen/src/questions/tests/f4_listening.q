@@ -648,26 +648,27 @@ g| 2:30 | Personal Finance | 305
 - Visit the store's Web site
 = Gọi lại để báo ngày phù hợp.
 
-@f4_p4_03 p=4 d=3 t=media u=TEST
-> M AU: Good morning, and welcome to City Morning News. Traffic is heavy on Highway 9 this morning because of a lane closure near the Westgate exit. Drivers heading downtown should consider using River Road instead. In weather news, expect sunshine this morning, with rain arriving in the late afternoon, so don't forget your umbrella.
-? What is causing traffic problems? | listening.reason |
-* A closed lane
-- An accident
-- A parade
-- Snow on the road
-= Đóng một làn đường.
-? What does the speaker suggest drivers do? | listening.suggestion |
-* Take a different road
-- Leave work early
-- Use public transportation
-- Drive slowly
-= Đi River Road.
-? What is expected later in the day? | listening.detail |
-* Rain
-- Strong winds
-- Snow
-- High temperatures
-= Mưa vào cuối buổi chiều.
+@f4_p4_03r p=4 d=3 t=media u=TEST
+> M US: You're listening to Morning Business on Radio 88. Our top story: Fenwick Motors announced yesterday that it will build a new factory outside Dayton. The plant is expected to employ about eight hundred people when it opens in two years. Local officials welcomed the news. The mayor said, and I quote, "This is the best thing to happen to our city in a decade." Construction is set to begin in the spring. After the break, we'll talk to a Fenwick spokesperson about the hiring plan.
+? What is the news report mainly about? | listening.main_idea |
+* A new factory
+- An election
+- A car sale
+- A construction delay
+= "will build a new factory outside Dayton".
+? Why does the speaker quote the mayor? | listening.implied_meaning | d=4
+* To show that local leaders are pleased
+- To criticize a decision
+- To introduce a new mayor
+- To explain a construction schedule
+= Trích lời thị trưởng "điều tốt nhất trong mười năm" → lãnh đạo địa phương rất vui với tin này.
+? What will the listeners hear after the break? | listening.next_action |
+* An interview with a company representative
+- A weather report
+- A traffic update
+- An advertisement for cars
+= "we'll talk to a Fenwick spokesperson about the hiring plan".
+~ plant, spokesperson, employ
 
 @f4_p4_04 p=4 d=3 t=office u=TEST
 > W CA: Hi everyone, I'd like to begin today's staff meeting with an announcement. Our company has been named one of the top ten places to work in the region by Business Monthly magazine. This is because of your hard work and positive attitude. To thank you, management has decided to give everyone an extra day off this year. Details will be in an e-mail from human resources.
@@ -732,32 +733,27 @@ g| 2:30 | Personal Finance | 305
 - Revise a contract
 = Gửi mức lương.
 
-@f4_p4_07 p=4 d=4 t=manufacturing u=TEST
-g: Production Report — Week 22
-g| Line | Units produced
-g| Line 1 | 4,800
-g| Line 2 | 5,200
-g| Line 3 | 3,100
-g| Line 4 | 5,000
-> M US: Good morning, everyone. I've posted last week's production report. As you can see, most lines reached their target of about five thousand units. However, one line produced far less than the others because its conveyor belt broke down on Tuesday. The belt has been replaced, so we expect normal output this week. Also, please remember that the annual safety inspection is on Thursday.
-? Look at the graphic. Which line had a problem? | listening.graphic | d=4
-* Line 3
-- Line 1
-- Line 2
-- Line 4
-= Dây chuyền sản xuất ít nhất → Line 3.
-? What happened on Tuesday? | listening.detail |
-* A piece of equipment broke.
-- An inspection took place.
-- A new line was opened.
-- A shipment was delayed.
-= Băng chuyền hỏng.
-? What will take place on Thursday? | listening.detail |
-* A safety inspection
-- A staff meeting
-- A product launch
-- A training session
-= Kiểm tra an toàn thường niên.
+@f4_p4_07r p=4 d=4 t=manufacturing u=TEST
+> W CA: Good morning. Before the first shift begins, I want to talk about the new labeling machine on Line Two. It can label twice as many bottles per hour as the old one. Some of you have asked if that means we'll need fewer people on the line. Absolutely not. With the extra speed, we're taking on two new clients next month. Over the next three days, the manufacturer's trainer will show each team how to operate the machine. Please check the schedule on the notice board.
+? What is the topic of the talk? | listening.main_idea |
+* A new machine
+- A safety inspection
+- A change in shifts
+- A product recall
+= "the new labeling machine on Line Two".
+? Why does the speaker say, "Absolutely not"? | listening.implied_meaning | d=5
+* To reassure workers about their jobs
+- To refuse a request for new equipment
+- To reject a client's order
+- To deny that the machine is faster
+= Trả lời lo lắng "có cần ít người hơn không" → khẳng định không ai mất việc.
+? What should the listeners check? | listening.request |
+* A training schedule
+- A list of clients
+- A machine manual
+- A delivery date
+= "the manufacturer's trainer will show each team... Please check the schedule on the notice board".
+~ labeling machine, shift, notice board
 
 @f4_p4_08 p=4 d=4 t=finance u=TEST
 > W US: Thank you all for attending this workshop on personal finance. Today, we'll focus on creating a monthly budget. Many people think budgeting means cutting out everything fun, but that's not true. It's really about knowing where your money goes. In a moment, I'll hand out a worksheet. Please write down everything you spent money on last week, even small things like coffee.
@@ -780,26 +776,33 @@ g| Line 4 | 5,000
 - Open a savings account
 = Ghi mọi khoản đã chi "last week". B đổi thời gian thành tuần tới.
 
-@f4_p4_09 p=4 d=4 t=technology u=TEST
-> M CA: Thanks for calling Nexa Electronics customer support. Due to a high number of calls, wait times are currently longer than usual. You can also find answers to common questions on our website, or chat with an agent online, which is often faster. If you're calling about the recent software update for the Nexa X5 phone, please press 3 to hear instructions.
-? Why are wait times long? | listening.reason |
-* Many people are calling.
-- The office is closed.
-- A system is being repaired.
-- Staff are in training.
-= Số cuộc gọi nhiều.
-? What does the speaker say about online chat? | listening.detail |
-* It is often quicker.
-- It is only for new customers.
-- It is available on weekends.
-- It requires a password.
-= "which is often faster".
-? Why would a caller press 3? | listening.detail |
-* To get help with a software update
-- To order a new phone
-- To speak to a manager
-- To return a product
-= Hướng dẫn cập nhật phần mềm.
+@f4_p4_09r p=4 d=4 t=technology u=TEST
+g: Software Update Schedule
+g| Department | Update date
+g| Sales | March 3
+g| Accounting | March 5
+g| Human Resources | March 8
+g| Customer Service | March 10
+> M AU: Hi, this is Ethan from IT. I'm calling to let your department know about the security update next week. Normally, your team would be updated first, on the third. However, many of you are at the sales conference that week, so we've switched dates with Customer Service. On your update day, please leave your computers turned on when you go home. The update runs overnight, and it should be ready when you arrive in the morning.
+? What is the purpose of the call? | listening.purpose |
+* To give information about a software update
+- To report a security problem
+- To invite listeners to a conference
+- To schedule a computer repair
+= "to let your department know about the security update next week".
+? Look at the graphic. When will the listener's department be updated? | listening.graphic | d=4
+* March 10
+- March 3
+- March 5
+- March 8
+= Phòng của người nghe vốn được cập nhật ngày 3 (Sales), đã đổi ngày với Customer Service → March 10.
+? What are the listeners asked to do? | listening.request |
+* Leave their computers on
+- Change their passwords
+- Attend a training session
+- Back up their files
+= "please leave your computers turned on when you go home".
+~ security update, switch, overnight
 
 @f4_p4_10 p=4 d=4 t=events u=TEST
 g: Conference Rooms

@@ -645,26 +645,27 @@ g| Diamond | 5,000 | Personal shopping service
 - Meet with Janet on Wednesday
 = "process your reimbursement this week". D lặp "Wednesday".
 
-@f7_p4_03 p=4 d=3 t=transportation u=TEST
-> W UK: Good afternoon, passengers. This is your captain. We'll be landing in Dublin in about twenty minutes. The weather there is rainy, with a temperature of nine degrees. Flight attendants will now be collecting any remaining trash. Please make sure your seat belt is fastened and your tray table is in the upright position.
-? Who is the speaker? | listening.speaker |
-* A pilot
-- A flight attendant
-- A tour guide
-- An airport employee
-= Cơ trưởng.
-? What is the weather in Dublin? | listening.detail |
-* Rainy
-- Sunny
-- Snowy
-- Windy
-= Mưa, 9 độ.
-? What will flight attendants do now? | listening.next_action |
-* Collect trash
-- Serve drinks
-- Hand out forms
-- Check tickets
-= Thu gom rác.
+@f7_p4_03r p=4 d=3 t=transportation u=TEST
+> W AU: Attention, passengers waiting for the nine fifteen express train to Brighton. Because of a signal problem near Hayward Station, this train will depart from Platform Four instead of Platform Two. We expect a delay of about twenty minutes. If you have a connection at Brighton, please speak to a staff member at the information desk. The café on Platform Four is open until ten, by the way. We apologize for the inconvenience.
+? What has caused a delay? | listening.reason |
+* A signal problem
+- Bad weather
+- A staff shortage
+- Track repairs
+= "Because of a signal problem near Hayward Station".
+? What change does the speaker announce? | listening.detail |
+* A different platform will be used.
+- A train has been cancelled.
+- Tickets will be refunded.
+- The train will make extra stops.
+= "this train will depart from Platform Four instead of Platform Two".
+? Why does the speaker say, "The café on Platform Four is open until ten, by the way"? | listening.implied_meaning | d=4
+* To suggest a place to wait
+- To announce a new café
+- To advertise a discount
+- To explain why the train is late
+= Tàu trễ 20 phút, đổi sang sân ga 4 → gợi ý ngồi đợi ở quán cà phê.
+~ signal, platform, inconvenience
 
 @f7_p4_04 p=4 d=3 t=hr u=TEST
 > M AU: Good morning, everyone. As part of our wellness program, we're offering free yoga classes every Wednesday at lunchtime, starting next week. The classes will take place in the large conference room on the third floor. Mats will be provided, but please bring a water bottle. Space is limited to twenty people, so sign up early on the intranet.
@@ -687,26 +688,27 @@ g| Diamond | 5,000 | Personal shopping service
 - The room is small.
 = Giới hạn 20 người.
 
-@f7_p4_05 p=4 d=4 t=media u=TEST
-> W US: Welcome back to Tech Talk. Today's guest is Raj Malhotra, founder of SmartHome Solutions. His company makes devices that let people control their lights, heating, and security systems with their phones. Last year, the company's sales grew by forty percent. Raj will tell us about his latest product and give advice for new entrepreneurs.
-? Who is Raj Malhotra? | listening.detail | word_repeat
-* A person who started a business
-- The host of Tech Talk
-- A home security expert
-- A phone designer
-= "founder of SmartHome Solutions".
-? What do the company's products allow people to do? | listening.detail | word_repeat
-* Operate household systems remotely
-- Make cheaper phone calls
-- Install their own lights
-- Monitor their energy bills
-= Điều khiển đèn, sưởi, an ninh bằng điện thoại.
-? What will Mr. Malhotra do on the program? | listening.next_action |
-* Offer advice to people starting businesses
-- Announce an increase in sales
-- Demonstrate a security system
-- Take calls from listeners
-= "give advice for new entrepreneurs" và giới thiệu sản phẩm mới.
+@f7_p4_05r p=4 d=3 t=media u=TEST
+> M CA: You're listening to Book Talk on KRB Radio. My guest today is chef Elena Russo, whose new cookbook, Simple Seasons, came out on Tuesday. Elena's restaurant has been fully booked every night for three years. Three years! So I'm sure many listeners will want to try her recipes at home. In the second half of the show, Elena will answer questions from callers. If you'd like to ask her something, call us at 555-0190. And don't go anywhere, because we'll be giving away five signed copies of her book.
+? Who is Elena Russo? | listening.speaker_identity |
+* A chef
+- A radio host
+- A book editor
+- A food critic
+= "chef Elena Russo".
+? What does the speaker imply when he says, "Three years!"? | listening.implied_meaning | d=5
+* He is impressed by the restaurant's popularity.
+- He thinks the book took too long to write.
+- He has been waiting for a reservation.
+- The restaurant will close soon.
+= Nhấn mạnh nhà hàng kín chỗ suốt ba năm → ấn tượng về độ nổi tiếng.
+? What will some listeners receive? | listening.detail |
+* Signed books
+- Restaurant vouchers
+- Cooking lessons
+- Concert tickets
+= "we'll be giving away five signed copies of her book".
+~ cookbook, fully booked, give away
 
 @f7_p4_06 p=4 d=3 t=finance u=TEST
 > M CA: Hello, Ms. Davis. This is Andrew from First City Bank. I'm calling about your mortgage application. We've reviewed your documents, and I'm happy to tell you it's been approved. We'd like to schedule a meeting to sign the final paperwork. Please call me back at 555-0198 to choose a time that works for you.
@@ -729,32 +731,27 @@ g| Diamond | 5,000 | Personal shopping service
 - Mail a form
 = Gọi lại.
 
-@f7_p4_07 p=4 d=4 t=events u=TEST
-g: Conference Schedule — Day 2
-g| Time | Session
-g| 9:00 | Keynote: The Future of Retail
-g| 10:30 | Workshop: Online Sales
-g| 1:00 | Panel: Customer Loyalty
-g| 3:00 | Networking Reception
-> W AU: Good morning, everyone, and welcome to day two of the Retail Leaders Conference. One change to today's schedule: the workshop on online sales will now take place in the afternoon, in place of the panel discussion. The panel will move to the morning. Also, please remember to fill out the feedback form in your folder before you leave today.
-? Look at the graphic. What time will the panel discussion begin? | listening.graphic | d=4
-* 10:30
-- 9:00
-- 1:00
-- 3:00
-= Panel và workshop đổi chỗ → panel 10:30.
-? What does the speaker remind listeners to do? | listening.request |
-* Complete a form
-- Wear a name tag
-- Visit an exhibit
-- Register for tomorrow
-= Điền phiếu phản hồi.
-? Who most likely are the listeners? | listening.audience |
-* Retail professionals
-- Restaurant owners
-- University students
-- Software engineers
-= Hội nghị lãnh đạo bán lẻ.
+@f7_p4_07r p=4 d=4 t=events u=TEST
+> W UK: Hi, everyone. I want to update you on the company picnic next Saturday. We were planning to hold it at Lakeside Park, but the weather forecast now shows heavy rain all weekend. Luckily, the community center next to the park has a large hall, and they've agreed to let us use it. The kids' activities will still go ahead. The center has a gym. Lunch will be served at noon as planned. If you haven't told Hiro how many family members you're bringing, please do so by Wednesday.
+? What is the speaker mainly discussing? | listening.main_idea |
+* A change to a company event
+- A new community center
+- A weather report
+- A sports competition
+= Thông báo thay đổi buổi picnic công ty do trời mưa.
+? Why does the speaker say, "The center has a gym"? | listening.implied_meaning | d=5
+* To explain how an activity can still happen
+- To invite listeners to exercise
+- To recommend joining the center
+- To describe a new building
+= Hoạt động cho trẻ em vẫn diễn ra → vì trung tâm có phòng tập để tổ chức trong nhà.
+? What should listeners tell Hiro by Wednesday? | listening.request |
+* How many family members will attend
+- What food they would like
+- Whether they can drive
+- Which activities they will lead
+= "If you haven't told Hiro how many family members you're bringing, please do so by Wednesday".
+~ forecast, go ahead, as planned
 
 @f7_p4_08 p=4 d=4 t=manufacturing u=TEST
 > M UK: Good afternoon, team. I have an update on the new production line. The installation is almost complete, and testing will begin on Monday. During testing, the line will run at half speed. We'll need volunteers to work overtime on Saturday to help with the final setup. If you're interested, please let your supervisor know by Thursday.
@@ -777,26 +774,33 @@ g| 3:00 | Networking Reception
 - Start testing the line
 = "let your supervisor know by Thursday".
 
-@f7_p4_09 p=4 d=4 t=travel u=TEST
-> W CA: Thank you for calling Horizon Travel. Our offices are currently closed. Our business hours are Monday through Friday, nine A.M. to six P.M. If you're calling about a booking for travel within the next forty-eight hours, please press 1 to reach our emergency line. For all other questions, please visit our website or leave a message after the tone.
-? What kind of business is Horizon Travel? | listening.detail |
-* A travel agency
-- An airline
-- A hotel
-- A car rental company
-= Công ty du lịch.
-? Why would a caller press 1? | listening.detail |
-* For help with travel very soon
-- To make a new booking
-- To speak with a manager
-- To request a refund
-= Chuyến đi trong 48 giờ.
-? What can callers do on the website? | listening.detail |
-* Get answers to other questions
-- Book a hotel only
-- Check flight prices only
-- Speak with an agent
-= Câu hỏi khác thì xem website.
+@f7_p4_09r p=4 d=4 t=travel u=TEST
+g: City Walking Tours
+g| Tour | Start time | Length
+g| Old Town | 9:00 A.M. | 2 hours
+g| Market Streets | 11:00 A.M. | 1.5 hours
+g| River and Bridges | 2:00 P.M. | 2 hours
+g| City at Night | 7:30 P.M. | 1.5 hours
+> M US: Good morning, and thanks for booking with Green Step Tours. Unfortunately, our guide for the first tour of the day called in sick. So that tour will now start at the same time as the afternoon river tour, and the two groups will be combined. If that time doesn't work for you, we'll happily give you a full refund. Please remember to wear comfortable shoes. Some of the streets in the Old Town are quite steep.
+? Who most likely is the speaker? | listening.speaker_identity |
+* A tour company employee
+- A hotel receptionist
+- A city official
+- A bus driver
+= "thanks for booking with Green Step Tours".
+? Look at the graphic. When will the Old Town tour now begin? | listening.graphic | d=4
+* At 2:00 P.M.
+- At 9:00 A.M.
+- At 11:00 A.M.
+- At 7:30 P.M.
+= Tour đầu tiên trong ngày (Old Town) dời sang cùng giờ với tour sông buổi chiều → 2:00 P.M.
+? What does the speaker remind the listeners to do? | listening.request |
+* Wear suitable shoes
+- Bring a map
+- Arrive early
+- Pay in cash
+= "Please remember to wear comfortable shoes".
+~ call in sick, combine, steep
 
 @f7_p4_10 p=4 d=4 t=dining u=TEST
 g: Today's Specials

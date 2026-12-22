@@ -649,26 +649,27 @@ g| Sale items | No returns
 - Her eye prescription
 = Biên lai.
 
-@f8_p4_03 p=4 d=3 t=events u=TEST
-> M CA: Good evening, everyone, and welcome to the opening of our new art exhibit, "Colors of the Coast." This collection features over forty paintings by local artists, all inspired by our beautiful coastline. Many of the artists are here tonight, so please feel free to talk with them. All paintings are for sale, and part of the proceeds will support our art education program.
-? What is the event? | listening.main_idea |
-* An art exhibit opening
-- A beach cleanup
-- An art class
-- An auction
-= Khai mạc triển lãm.
-? What are listeners encouraged to do? | listening.request |
-* Speak with the artists
-- Paint a picture
-- Make a donation
-- Take photos
-= Trò chuyện với họa sĩ.
-? What will some of the money from sales support? | listening.detail |
-* An education program
-- A new museum
-- Beach conservation
-- The artists' travel
-= Chương trình giáo dục nghệ thuật.
+@f8_p4_03r p=4 d=3 t=events u=TEST
+> W CA: Welcome to the Northfield Science Museum. Our new space exhibit opened this morning, and it's already very popular. If you'd like to see the planetarium show, tickets for the eleven o'clock show are gone. The next show is at two. Also, the museum café on the third floor is offering a lunch special today, a sandwich and a drink for eight dollars. Finally, for safety reasons, large bags must be left in the lockers next to the entrance.
+? Where is the announcement being made? | listening.location |
+* At a museum
+- At a train station
+- At a theater
+- At a library
+= "Welcome to the Northfield Science Museum".
+? What does the speaker imply when she says, "The next show is at two"? | listening.implied_meaning | d=4
+* Listeners can still see the show later.
+- The show has been rescheduled.
+- The morning show was cancelled.
+- The museum will close early.
+= Suất 11 giờ đã hết vé → vẫn có thể xem suất 2 giờ chiều.
+? What are listeners with large bags asked to do? | listening.request |
+* Leave them in lockers
+- Check them at the café
+- Show them to a guard
+- Take them to the third floor
+= "large bags must be left in the lockers next to the entrance".
+~ exhibit, planetarium, locker
 
 @f8_p4_04 p=4 d=3 t=office u=TEST
 > W AU: Good morning, everyone. I'd like to remind you that our office will be closed next Monday for the national holiday. If you have any urgent deadlines, please complete your work by Friday. Also, the IT team will use the long weekend to upgrade our servers, so you won't be able to access your e-mail remotely from Saturday to Monday.
@@ -691,26 +692,27 @@ g| Sale items | No returns
 - Print documents
 = Không truy cập e-mail từ xa.
 
-@f8_p4_05 p=4 d=4 t=media u=TEST
-> M US: This is Morning Business Report. Today's top story: Greenfield Motors has announced plans to build its first electric vehicle factory in our state. The factory will create about two thousand jobs over the next three years. Construction will begin in the spring. Later in the program, we'll speak with the governor about what this means for the local economy.
-? What is the news story mainly about? | listening.main_idea |
-* A company's plan to manufacture in the state
-- The governor's plan for new roads
-- The opening of an electric car dealership
-- A decline in the local economy
-= Greenfield Motors xây nhà máy xe điện đầu tiên ở bang.
-? According to the speaker, what will happen over the next three years? | listening.detail | time_shift
-* Thousands of people will be hired.
-- Construction will be completed.
-- The governor will visit the factory.
-- New car models will be sold.
-= Khoảng 2.000 việc làm trong ba năm. B: xây dựng mới bắt đầu mùa xuân.
-? What will happen later in the program? | listening.next_action |
-* A state leader will discuss the news.
-- A traffic report will be given.
-- A car will be reviewed.
-- Listeners will share their opinions.
-= Nói chuyện với thống đốc.
+@f8_p4_05r p=4 d=3 t=media u=TEST
+> M AU: Good morning, this is Traffic Watch on City FM. If you're driving downtown, Main Street is closed between Fourth and Sixth Avenue for the marathon until two this afternoon. Drivers are being sent along Park Road. I'd give yourself an extra half an hour. Meanwhile, the subway is running on a normal schedule, and the city has added extra trains on the Green Line for marathon fans. We'll have another update in fifteen minutes.
+? What is the cause of the road closure? | listening.reason |
+* A running race
+- A parade
+- Road repairs
+- An accident
+= "closed... for the marathon".
+? Why does the speaker say, "I'd give yourself an extra half an hour"? | listening.implied_meaning | d=5
+* To warn that trips will take longer
+- To recommend leaving work early
+- To suggest watching the marathon
+- To announce a schedule change
+= Đường bị đóng, xe phải đi vòng Park Road → khuyên dự trù thêm thời gian vì sẽ chậm.
+? What does the speaker say about the subway? | listening.detail |
+* More trains are running on one line.
+- It is closed until two.
+- Fares have been reduced.
+- A station has been moved.
+= "the city has added extra trains on the Green Line".
+~ marathon, detour, schedule
 
 @f8_p4_06 p=4 d=3 t=hr u=TEST
 > W CA: Hi, Mr. Lopez. This is Sandra from Bright Staffing Agency. I'm calling about the temporary receptionist position you asked us to fill. I've found two excellent candidates who can start next week. I'd like to send you their résumés today. Could you let me know which e-mail address I should use?
@@ -733,32 +735,27 @@ g| Sale items | No returns
 - An interview time
 = Địa chỉ e-mail.
 
-@f8_p4_07 p=4 d=4 t=retail u=TEST
-g: Customer Satisfaction Survey
-g| Category | Score (out of 10)
-g| Product quality | 9.1
-g| Prices | 7.4
-g| Staff helpfulness | 8.6
-g| Checkout speed | 5.8
-> M AU: Good morning, team. I've got the results of our latest customer survey. Overall, customers are happy, especially with the quality of our products. But one area scored much lower than the others, and we need to improve it. Starting next week, we'll open two additional registers during busy hours. I'd also like each of you to suggest other ideas by Friday.
-? Look at the graphic. Which area does the speaker want to improve? | listening.graphic | d=4
-* Checkout speed
-- Product quality
-- Prices
-- Staff helpfulness
-= Điểm thấp nhất 5.8.
-? What will happen next week? | listening.detail |
-* More registers will be opened.
-- Prices will be lowered.
-- New staff will be hired.
-- A new product will be launched.
-= Mở thêm hai quầy.
-? What are the listeners asked to do? | listening.request |
-* Suggest ideas
-- Complete a survey
-- Work extra hours
-- Attend a training
-= Đề xuất ý tưởng.
+@f8_p4_07r p=4 d=4 t=retail u=TEST
+> W US: Okay, everyone, before the store opens, let's talk about the new self-checkout machines. Starting today, four of our eight registers will be self-service. Some of you might be wondering what this means for your hours. I've spoken with the regional manager, and no one's hours are being cut. Instead, we'll need more of you on the floor helping customers find products and use the new machines. Kevin will show you how they work at nine fifteen, so please meet him at Register Five.
+? What change is the speaker announcing? | listening.main_idea |
+* The store is introducing self-checkout.
+- The store will open later.
+- New employees have been hired.
+- Prices are being lowered.
+= "four of our eight registers will be self-service".
+? Why does the speaker say, "I've spoken with the regional manager"? | listening.implied_meaning | d=5
+* To show that her information is reliable
+- To complain about a decision
+- To explain why she was late
+- To introduce a visitor
+= Đã nói chuyện với quản lý khu vực → khẳng định chắc chắn không ai bị cắt giờ làm.
+? What will Kevin do at nine fifteen? | listening.next_action |
+* Show staff how to use machines
+- Open the store
+- Meet the regional manager
+- Help customers find products
+= "Kevin will show you how they work at nine fifteen".
+~ self-checkout, register, regional manager
 
 @f8_p4_08 p=4 d=4 t=construction u=TEST
 > W UK: Good morning, residents of Oak Street. This is a message from the city's public works department. Starting Monday, we will be replacing the water pipes under your street. The work is expected to take three weeks. During this time, street parking will not be allowed between eight A.M. and five P.M. Water service may be interrupted for short periods, and we will notify you at least one day in advance.
@@ -781,26 +778,33 @@ g| Checkout speed | 5.8
 - Pay for bottled water
 = Báo trước ít nhất một ngày.
 
-@f8_p4_09 p=4 d=4 t=finance u=TEST
-> M CA: Welcome to today's seminar on starting a small business. Many new business owners make the mistake of not keeping enough cash for unexpected expenses. I recommend saving at least six months of operating costs before you open. In the next part of the seminar, my colleague, Rachel Kim, will explain how to apply for a small business loan.
-? Who most likely are the listeners? | listening.audience |
-* People planning to start businesses
-- Bank employees
-- Accountants
-- University professors
-= Người muốn mở doanh nghiệp nhỏ.
-? What does the speaker recommend? | listening.suggestion |
-* Saving money in advance
-- Hiring an accountant
-- Borrowing from family
-- Starting online
-= Tiết kiệm sáu tháng chi phí.
-? What will Rachel Kim talk about? | listening.next_action |
-* Applying for a loan
-- Marketing a business
-- Hiring employees
-- Choosing a location
-= Cách vay vốn.
+@f8_p4_09r p=4 d=4 t=finance u=TEST
+g: Quarterly Sales by Region
+g| Region | Q1 | Q2
+g| North | $1.2 million | $1.4 million
+g| South | $0.9 million | $1.3 million
+g| East | $1.5 million | $1.4 million
+g| West | $1.1 million | $1.0 million
+> M UK: Let's look at the second-quarter results. Overall sales went up by ten percent, which is great news. I'd especially like to congratulate the team in the region with the biggest increase. They grew by over forty percent after opening two new stores in March. We're going to send their manager to visit the other regional offices and share what worked. I'll send the full report to everyone after this meeting.
+? What is the speaker mainly discussing? | listening.main_idea |
+* Sales results
+- Opening hours
+- Hiring plans
+- A store renovation
+= "Let's look at the second-quarter results".
+? Look at the graphic. Which region does the speaker congratulate? | listening.graphic | d=4
+* South
+- North
+- East
+- West
+= Tăng mạnh nhất (hơn 40%) → South: từ $0.9 lên $1.3 triệu.
+? What will the speaker send after the meeting? | listening.next_action |
+* A report
+- An invitation
+- A store map
+- A schedule
+= "I'll send the full report to everyone after this meeting".
+~ quarter, increase, region
 
 @f8_p4_10 p=4 d=4 t=office u=TEST
 g: Office Floor Plan

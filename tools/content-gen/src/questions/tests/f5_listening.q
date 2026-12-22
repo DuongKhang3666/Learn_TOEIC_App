@@ -645,26 +645,27 @@ g| Customer service | 12%
 - Take the package to Anthony's office
 = "the maintenance staff can bring a cart".
 
-@f5_p4_03 p=4 d=3 t=travel u=TEST
-> M UK: Welcome aboard the Coastal Express. This train will make stops at Brighton, Hove, and Worthing before arriving in Portsmouth at 11:20. The café car is located in the middle of the train and offers hot drinks and sandwiches. Please note that the quiet car is coach C. Phone calls are not permitted in that coach.
-? What is the final destination of the train? | listening.detail |
-* Portsmouth
-- Brighton
-- Hove
-- Worthing
-= Đến Portsmouth lúc 11:20.
-? What is available in the café car? | listening.detail |
-* Food and drinks
-- Newspapers
-- Wi-Fi passwords
-- Tickets
-= Đồ uống nóng và bánh mì.
-? What is NOT allowed in coach C? | listening.detail |
-* Making phone calls
-- Eating food
-- Using laptops
-- Bringing luggage
-= Không gọi điện.
+@f5_p4_03r p=4 d=3 t=travel u=TEST
+> W UK: Welcome aboard the Harbor Lights evening cruise. Over the next ninety minutes, we'll sail past the city's most famous landmarks, including the old lighthouse and the new concert hall. Drinks and light snacks are available at the bar on the lower deck. If you'd like to take photos, the best spot is the upper deck. Just be careful, the wind can be strong up there. And keep an eye out for dolphins. Last night, we saw six of them.
+? Where is the talk taking place? | listening.location |
+* On a boat
+- In a concert hall
+- At a lighthouse
+- At a restaurant
+= "Welcome aboard the Harbor Lights evening cruise".
+? Where can listeners buy food? | listening.location |
+* On the lower deck
+- On the upper deck
+- At the lighthouse
+- At the harbor
+= "at the bar on the lower deck".
+? Why does the speaker say, "Last night, we saw six of them"? | listening.implied_meaning | d=4
+* To encourage listeners to watch for animals
+- To explain why the trip was delayed
+- To warn listeners about the weather
+- To advertise another tour
+= "để ý cá heo... tối qua thấy sáu con" → khuyến khích khách quan sát vì có khả năng thấy.
+~ cruise, landmark, deck
 
 @f5_p4_04 p=4 d=3 t=hr u=TEST
 > W US: Good morning, everyone. Before we start, I want to introduce Tyler Grant, who joins us today as our new customer service manager. Tyler has over ten years of experience in the hospitality industry, most recently at the Royal Bay Hotel. He'll be leading our team of fifteen customer service agents. Tyler, would you like to say a few words?
@@ -729,32 +730,27 @@ g| Customer service | 12%
 - In person
 = Tải lên cổng khách hàng.
 
-@f5_p4_07 p=4 d=4 t=events u=TEST
-g: Award Categories
-g| Category | Presenter
-g| Best New Product | Lisa Chen
-g| Customer Service | Omar Haddad
-g| Innovation | Sarah Patel
-g| Team of the Year | David Moore
-> M US: Good evening and welcome to the annual Marshall Industries awards dinner. Before we begin, a small change to tonight's program. Lisa Chen, who was going to present the award for best new product, is unable to join us because of a flight delay. Instead, the presenter of the innovation award will present both. Dinner will be served right after the awards.
-? Why is a change being made? | listening.reason |
-* A presenter has a travel problem.
-- An award was canceled.
-- The dinner is delayed.
-- A winner is absent.
-= Lisa Chen bị trễ chuyến bay.
-? Look at the graphic. Who will present the Best New Product award? | listening.graphic | d=4
-* Sarah Patel
-- Lisa Chen
-- Omar Haddad
-- David Moore
-= Người trao giải Innovation là Sarah Patel.
-? What will happen after the awards? | listening.next_action |
-* A meal will be served.
-- A band will perform.
-- Photos will be taken.
-- A video will be shown.
-= Phục vụ bữa tối.
+@f5_p4_07r p=4 d=4 t=events u=TEST
+> M US: Thanks for calling, Ms. Park. This is Henry from Grandview Gardens, returning your call about the wedding reception in September. I checked the calendar, and the twentieth is available. You asked whether we could hold the ceremony outdoors. September is usually dry. But we also have a covered terrace that seats one hundred and fifty, just in case. I'd suggest coming by to see the grounds this week. I'm here every day except Monday.
+? Why is the speaker calling? | listening.purpose |
+* To reply to an inquiry about an event
+- To confirm a payment
+- To cancel a booking
+- To recommend a caterer
+= "returning your call about the wedding reception in September".
+? What does the speaker imply when he says, "September is usually dry"? | listening.implied_meaning | d=5
+* An outdoor ceremony should be possible.
+- The garden needs more water.
+- The price is lower in September.
+- He prefers a different month.
+= Trả lời câu hỏi có làm lễ ngoài trời được không → tháng 9 thường khô ráo nên được.
+? What does the speaker suggest? | listening.suggestion |
+* Visiting the location
+- Changing the date
+- Inviting fewer guests
+- Booking the terrace now
+= "I'd suggest coming by to see the grounds this week".
+~ reception, ceremony, terrace
 
 @f5_p4_08 p=4 d=4 t=manufacturing u=TEST
 > W AU: Attention, all warehouse staff. The forklift in loading area B is out of service until further notice. A technician has been called and will arrive this afternoon. In the meantime, please use the forklift in area C for all heavy loads. Do not attempt to move large pallets by hand. Your safety is our top priority.
@@ -777,26 +773,33 @@ g| Team of the Year | David Moore
 - To introduce the technician
 = Nhấn mạnh lý do không được bê pallet bằng tay.
 
-@f5_p4_09 p=4 d=4 t=marketing u=TEST
-> M UK: Thanks for joining today's webinar on social media marketing for small businesses. Many owners think they need to be on every platform, but that's not necessary. It's better to choose one or two that your customers actually use and post regularly. Later, I'll share a short checklist you can download. But first, let's look at some examples from businesses like yours.
-? Who is the webinar intended for? | listening.audience |
-* Small business owners
-- Professional designers
-- Social media companies
-- College students
-= Chủ doanh nghiệp nhỏ.
-? What does the speaker recommend? | listening.suggestion |
-* Focusing on a few platforms
-- Posting on every platform
-- Hiring an agency
-- Spending more on ads
-= Chọn một hai nền tảng.
-? What will the speaker do next? | listening.next_action |
-* Show some examples
-- Share a checklist
-- Answer questions
-- Introduce a guest
-= "first, let's look at some examples".
+@f5_p4_09r p=4 d=4 t=marketing u=TEST
+g: Social Media Followers
+g| Platform | Followers
+g| PhotoShare | 18,000
+g| ChatLine | 9,500
+g| VideoNow | 25,000
+g| Linkly | 4,200
+> W US: Let's look at our social media numbers. Our cooking videos have made one platform our biggest by far. But I'd like to talk about the second-largest. Its audience is mostly young professionals, exactly the customers we want for our new meal kits. Starting next month, we'll post a recipe there every day. Also, I'm happy to announce that we've hired a full-time photographer, who will join us on Monday.
+? What does the speaker's company sell? | listening.detail |
+* Meal kits
+- Cameras
+- Kitchen equipment
+- Cooking classes
+= "the customers we want for our new meal kits".
+? Look at the graphic. Which platform will the company post recipes on? | listening.graphic | d=4
+* PhotoShare
+- ChatLine
+- VideoNow
+- Linkly
+= Nền tảng lớn thứ hai → PhotoShare (18,000).
+? What does the speaker announce? | listening.detail |
+* A new employee will start soon.
+- A product launch was delayed.
+- A video won an award.
+- The company is moving.
+= "we've hired a full-time photographer, who will join us on Monday".
+~ platform, meal kit, recipe
 
 @f5_p4_10 p=4 d=4 t=travel u=TEST
 g: Museum Floor Guide

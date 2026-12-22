@@ -653,27 +653,27 @@ g| D | Beef noodle salad | $11
 = "confirm that someone will be there to receive them".
 ~ receive, confirm
 
-@f2_p4_03 p=4 d=3 t=travel u=TEST
-> W UK: Good afternoon, passengers. This is your captain speaking. We are currently flying at thirty-five thousand feet, and we expect to land in Madrid about fifteen minutes ahead of schedule. The weather in Madrid is sunny with a temperature of twenty-four degrees. Our flight attendants will be coming through the cabin shortly to collect any trash.
-? Who is the speaker? | listening.speaker_identity |
+@f2_p4_03r p=4 d=3 t=travel u=TEST
+> M UK: Good afternoon, passengers. This is your captain speaking. We've now reached our cruising altitude, and we expect to land in Lisbon about fifteen minutes ahead of schedule. The weather there is sunny, with a temperature of twenty-four degrees. You may notice some light turbulence over the mountains in about an hour. Nothing unusual for this route. Our cabin crew will begin serving drinks and snacks shortly. Please sit back, relax, and enjoy the flight.
+? Who most likely is the speaker? | listening.speaker_identity |
 * A pilot
-- A flight attendant
 - A tour guide
+- A flight attendant
 - A weather reporter
 = "This is your captain speaking".
 ? What does the speaker say about the flight? | listening.detail |
 * It will arrive early.
-- It has been delayed.
-- It will make a stop.
-- It is very crowded.
-= "about fifteen minutes ahead of schedule".
-? What will the flight attendants do soon? | listening.next_action |
-* Collect garbage
-- Serve meals
-- Sell duty-free items
-- Hand out forms
-= "collect any trash".
-~ ahead of schedule, cabin
+- It is full.
+- It will stop in another city.
+- It left late.
+= "land in Lisbon about fifteen minutes ahead of schedule".
+? Why does the speaker say, "Nothing unusual for this route"? | listening.implied_meaning | d=4
+* To reassure the passengers
+- To explain a change in the route
+- To apologize for a delay
+- To describe the view from the plane
+= Báo trước có nhiễu động nhẹ rồi nói "bình thường với tuyến này" → trấn an hành khách.
+~ cruising altitude, turbulence, cabin crew
 
 @f2_p4_04 p=4 d=3 t=hr u=TEST
 > M US: Good morning, everyone. As you know, our company will be moving to a new building on Grant Street at the end of next month. The new office is bigger and closer to the subway station. Next week, each department will receive moving boxes. Please pack your personal items and label each box with your name and department. The moving company will handle all furniture and equipment.
@@ -697,27 +697,27 @@ g| D | Beef noodle salad | $11
 = "label each box with your name and department".
 ~ relocation, label
 
-@f2_p4_05 p=4 d=3 t=marketing u=TEST
-> W CA: Are you tired of spending hours cleaning your home? Try SparkleBot, the robot vacuum that cleans your floors while you relax. SparkleBot works on carpets and hard floors, and you can control it with your smartphone. Order this week on our Web site and receive a free set of replacement brushes. SparkleBot — let the robot do the work!
-? What is being advertised? | listening.main_idea |
-* A cleaning device
-- A cleaning service
-- A smartphone
-- A carpet store
-= Robot hút bụi.
-? What feature of the product is mentioned? | listening.detail |
-* It can be operated by phone.
-- It is very quiet.
-- It has a long battery life.
-- It comes in several colors.
-= "you can control it with your smartphone".
-? What will customers receive if they order this week? | listening.detail |
-* Extra parts
-- Free shipping
-- A discount
-- A second robot
-= "a free set of replacement brushes".
-~ vacuum, replacement
+@f2_p4_05r p=4 d=3 t=marketing u=TEST
+> W CA: Thanks for coming, everyone. As you know, our new energy drink goes on sale in three weeks. The focus group results came in yesterday, and people loved the taste. The name, on the other hand... well, let's just say it didn't make the same impression. Several people said it sounded like a cleaning product. So, we need new ideas by Friday. Please work in your teams this afternoon, and each team should suggest three names. I'll share the focus group report with you now.
+? What product is being discussed? | listening.detail |
+* A drink
+- A cleaning product
+- A snack bar
+- A sports shoe
+= "our new energy drink goes on sale in three weeks".
+? What does the speaker imply when she says, "let's just say it didn't make the same impression"? | listening.implied_meaning | d=5
+* People did not like the product name.
+- The product tasted bad.
+- The focus group was too small.
+- The launch date must change.
+= Vị được khen, còn cái tên thì không → người tham gia không thích tên sản phẩm.
+? What are the listeners asked to do? | listening.request |
+* Suggest new names
+- Test a product
+- Organize a focus group
+- Design a package
+= "each team should suggest three names".
+~ focus group, impression, go on sale
 
 @f2_p4_06 p=4 d=3 t=news u=TEST
 > M UK: Good evening. This is the Metro Traffic Report. Drivers on Highway 9 should expect heavy delays this evening due to road construction near the Elm Street exit. Two lanes are closed, and traffic is moving slowly. We recommend using Route 15 as an alternative. The construction is expected to continue until Friday.
@@ -763,74 +763,80 @@ g| D | Beef noodle salad | $11
 = "taking group photos in the lobby after the ceremony".
 ~ sponsor, generous
 
-@f2_p4_08 p=4 d=4 t=office u=TEST
-g: Conference Room Bookings — Tuesday
-g| Room | Floor | Capacity
-g| Room A | 2 | 6
-g| Room B | 2 | 12
-g| Room C | 3 | 20
-g| Room D | 5 | 40
-> M CA: Hi, Jenny, it's Paul. I'm organizing the training session for the new sales staff on Tuesday. There will be fifteen people, including me. I wanted to book a room on the second floor, but neither of those rooms is big enough. Could you please reserve the smallest room that will fit all of us? Thanks.
+@f2_p4_08r p=4 d=4 t=office u=TEST
+> M AU: Hi, Grace, it's Paul from the facilities office. I'm calling about the request you sent this morning for a larger meeting room on Thursday. Room 6B is available, and it seats thirty. You mentioned you'd be showing a video. That room has the new projector we installed last month. I've booked it for you from two to five. If you need anything else, like extra chairs or refreshments, just reply to my e-mail and I'll take care of it.
 ? Why is the speaker calling? | listening.purpose |
-* To reserve a room
-- To cancel a training session
-- To hire sales staff
-- To ask for directions
-= Đặt phòng cho buổi đào tạo.
-? How many people will attend the session? | listening.detail |
-* Fifteen
-- Twelve
-- Twenty
-- Forty
-= "fifteen people, including me".
-? Look at the graphic. Which room will most likely be booked? | listening.graphic | d=5
-* Room C
-- Room A
-- Room B
-- Room D
-= 15 người; phòng nhỏ nhất đủ chỗ là Room C (20 người).
-~ capacity, organize
+* To respond to a room request
+- To report a broken projector
+- To invite Grace to a meeting
+- To order refreshments
+= "calling about the request you sent this morning for a larger meeting room".
+? Why does the speaker say, "That room has the new projector we installed last month"? | listening.implied_meaning | d=5
+* To show that the room suits the listener's needs
+- To ask the listener to test some equipment
+- To explain why the room is expensive
+- To apologize for a technical problem
+= Grace sẽ chiếu video → phòng 6B có máy chiếu mới, phù hợp nhu cầu.
+? How can the listener request extra items? | listening.detail |
+* By replying to an e-mail
+- By calling the front desk
+- By filling out a form
+- By visiting the facilities office
+= "just reply to my e-mail and I'll take care of it".
+~ facilities, seat, refreshments
 
-@f2_p4_09 p=4 d=4 t=technology u=TEST
-> W US: Welcome to today's webinar on online security for small businesses. My name is Hannah Lee, and I've worked in cybersecurity for over ten years. Today, I'll explain three simple steps you can take to protect your company's data. At the end of the webinar, there will be time for questions, so please type them in the chat box at any time. A recording of today's session will be e-mailed to all participants.
-? What is the topic of the webinar? | listening.main_idea |
-* Protecting business data
-- Starting a small business
-- Online marketing
-- Hiring IT staff
-= "online security for small businesses".
-? How can listeners ask questions? | listening.detail |
-* By typing them in a chat box
-- By calling a phone number
-- By sending an e-mail
-- By raising their hands
-= "please type them in the chat box".
-? What will participants receive? | listening.detail |
-* A recording of the session
-- A certificate
-- A software discount
-- A printed guide
-= "A recording of today's session will be e-mailed".
-~ webinar, cybersecurity
+@f2_p4_09r p=4 d=4 t=technology u=TEST
+g: Phone Repair Prices
+g| Repair | Price
+g| Screen replacement | $120
+g| Battery replacement | $60
+g| Charging port repair | $45
+g| Camera repair | $85
+> W UK: Thank you for calling Quickfix Phone Repair. Our shop is open Monday to Saturday, nine to seven. We repair all major phone brands, and most repairs take less than an hour. This month, we're offering a special deal. If your phone won't hold a charge for a full day, we'll replace the part at half our regular price. To book a repair, press one. To check the status of a repair, press two.
+? What is the purpose of the message? | listening.purpose |
+* To give information about a business
+- To confirm a repair booking
+- To advertise a new phone
+- To announce a change in hours
+= Lời chào tự động của tiệm sửa điện thoại: giờ mở cửa, dịch vụ, ưu đãi.
+? Look at the graphic. How much does the special deal cost this month? | listening.graphic | d=4
+* $30
+- $60
+- $45
+- $120
+= Điện thoại không giữ pin cả ngày → thay pin ($60) được giảm một nửa → $30.
+? According to the message, why should a listener press two? | listening.detail |
+* To check on a repair
+- To book a repair
+- To speak to a manager
+- To hear the shop's address
+= "To check the status of a repair, press two".
+~ hold a charge, regular price, status
 
-@f2_p4_10 p=4 d=5 t=management u=TEST
-> M AU: Hi, Grace. It's Leo. I've looked over the proposal for the new customer loyalty program. Overall, I think it's excellent. But the budget seems a little high. You've included the cost of printing membership cards, but most of our customers use our mobile app. Anyway, I'd like to discuss this with you before Thursday's meeting with the director. Could you stop by my office tomorrow morning?
-? What has the speaker reviewed? | listening.detail |
-* A proposal
-- A budget report
-- A mobile app
-- A job application
-= "I've looked over the proposal".
-? What does the speaker imply when he says, "most of our customers use our mobile app"? | listening.implied_meaning | d=5
-* The printing cost may be unnecessary.
-- The app should be redesigned.
-- Customers prefer printed cards.
-- The program should be cancelled.
-= Khách dùng app → chi phí in thẻ có thể không cần.
-? What does the speaker ask Grace to do? | listening.request |
-* Come to his office
-- Call the director
-- Revise the app
-- Print some cards
-= "Could you stop by my office tomorrow morning?"
-~ loyalty program, proposal
+@f2_p4_10r p=4 d=5 t=management u=TEST
+g: Customer Satisfaction Scores
+g| Branch | Score (out of 10)
+g| Northgate | 8.6
+g| Lakeview | 7.1
+g| Hillcrest | 9.2
+g| Bayside | 6.4
+> M US: Let's look at this year's customer satisfaction scores. I'm very pleased with our branch on the hill. It has the highest score again. The branch with the lowest score opened only six months ago, and its staff are still new, so I'm not too worried. But Lakeview has dropped two points since last year, and that does concern me. I'd like the Lakeview manager to visit Hillcrest next month to learn how their team handles customers.
+? What is the speaker mainly discussing? | listening.main_idea |
+* Customer survey results
+- A new branch opening
+- Staff training costs
+- A change in management
+= "this year's customer satisfaction scores".
+? Look at the graphic. Which branch opened six months ago? | listening.graphic | d=5
+* Bayside
+- Northgate
+- Lakeview
+- Hillcrest
+= Chi nhánh điểm thấp nhất mở cách đây 6 tháng → Bayside (6.4).
+? What does the speaker want the Lakeview manager to do? | listening.request |
+* Visit another branch
+- Hire more staff
+- Conduct a survey
+- Lower prices
+= "visit Hillcrest next month to learn how their team handles customers".
+~ satisfaction, branch, concern

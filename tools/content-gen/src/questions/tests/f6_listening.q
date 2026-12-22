@@ -645,26 +645,27 @@ g| Trail Mark | Outdoor clothing
 - Mix two colors of paint
 = Màu Sky Mist có sẵn, tương tự.
 
-@f6_p4_03 p=4 d=3 t=events u=TEST
-> W US: Good evening, everyone, and welcome to the Westside Film Festival. Tonight's opening film is a documentary about ocean conservation. After the screening, the director, Maya Lopez, will answer questions from the audience. Please remember to turn off your mobile phones. Snacks and drinks are available in the lobby.
-? What kind of film will be shown? | listening.detail |
-* A documentary
-- A comedy
-- An animated film
-- A thriller
-= Phim tài liệu.
-? What will happen after the screening? | listening.next_action |
-* A director will take questions.
-- Awards will be presented.
-- A second film will be shown.
-- A dinner will be served.
-= Đạo diễn trả lời câu hỏi.
+@f6_p4_03r p=4 d=3 t=events u=TEST
+> M US: Good evening, and thank you for coming to the opening night of the Riverside Jazz Series. Before the music starts, a few quick notes. Tonight's concert will run for about two hours, with a short break at eight thirty. Drinks are available in the lobby during the break. And to those of you sitting in the back rows, don't worry. The sound system in this hall was replaced last summer. Finally, please switch off your phones. Recording is not allowed during the performance.
+? What is being introduced? | listening.main_idea |
+* A music series
+- A sound equipment sale
+- A theater renovation
+- A recording studio
+= "the opening night of the Riverside Jazz Series".
+? Why does the speaker say, "The sound system in this hall was replaced last summer"? | listening.implied_meaning | d=4
+* To assure listeners that they will hear well
+- To explain why tickets are expensive
+- To apologize for a technical problem
+- To ask listeners to move forward
+= Nói với người ngồi hàng sau "đừng lo" → hệ thống âm thanh mới nên ở đâu cũng nghe rõ.
 ? What are listeners asked to do? | listening.request |
 * Turn off their phones
-- Take their seats
-- Buy snacks
-- Vote for a film
-= Tắt điện thoại.
+- Buy drinks before the concert
+- Sit in the front rows
+- Record the performance
+= "please switch off your phones".
+~ lobby, performance, switch off
 
 @f6_p4_04 p=4 d=3 t=office u=TEST
 > M UK: Hi, everyone. I want to update you on the new time-tracking system. Starting Monday, all employees will record their working hours using a mobile app instead of paper timesheets. The app is easy to use, but we'll hold a short training session on Friday at two o'clock. Please download the app before the session so you can practice.
@@ -687,26 +688,27 @@ g| Trail Mark | Outdoor clothing
 - Bring a laptop
 = Tải ứng dụng.
 
-@f6_p4_05 p=4 d=4 t=media u=TEST
-> W AU: You're listening to Health Matters on WKRP. Today we're talking about the importance of sleep. Our guest is Dr. Samuel Price, a sleep specialist at City Hospital. According to Dr. Price, most adults need seven to nine hours of sleep each night. He'll share some simple tips for sleeping better. Stay with us after this short commercial break.
-? Who most likely is the speaker? | listening.speaker_identity | word_repeat
-* A radio host
-- A sleep specialist
-- A hospital nurse
-- An advertiser
-= Giới thiệu chương trình Health Matters. B là khách mời.
-? What does the speaker say about most adults? | listening.detail |
-* They need at least seven hours of sleep.
-- They sleep less than seven hours.
-- They visit doctors too rarely.
-- They have trouble sleeping.
-= "seven to nine hours of sleep each night".
-? What will listeners most likely hear next? | listening.next_action | time_shift
-* Some commercials
-- Tips from Dr. Price
-- A report about City Hospital
-- A new episode of the program
-= "Stay with us after this short commercial break." Lời khuyên của Dr. Price đến sau quảng cáo.
+@f6_p4_05r p=4 d=3 t=media u=TEST
+> W CA: And now for the local news. The city's new bike-sharing program has been a big success since it launched in April. More than twelve thousand people have signed up, nearly double the number the city expected. Some residents have complained that it's hard to find a bike near the train station in the morning. Well, the city has heard them. Starting next week, fifty more bikes will be placed at the station. Members can also now reserve a bike up to thirty minutes in advance using the app.
+? What is the report mainly about? | listening.main_idea |
+* A bike-sharing program
+- A new train station
+- A road repair project
+- A cycling competition
+= "The city's new bike-sharing program has been a big success".
+? What does the speaker imply when she says, "Well, the city has heard them"? | listening.implied_meaning | d=5
+* The city is responding to complaints.
+- The city has received too many calls.
+- Residents should speak more quietly.
+- The program will be stopped.
+= Sau lời than phiền khó tìm xe ở ga → thành phố đã lắng nghe và thêm 50 xe.
+? What can members now do with the app? | listening.detail |
+* Reserve a bike in advance
+- Pay for train tickets
+- Report a damaged bike
+- Find bike repair shops
+= "Members can also now reserve a bike up to thirty minutes in advance using the app".
+~ launch, sign up, reserve
 
 @f6_p4_06 p=4 d=3 t=hr u=TEST
 > M AU: Hello, Ms. Turner. This is Brian Lee from Apex Consulting. Thank you for interviewing with us last week. We were very impressed, and we'd like to invite you back for a second interview with our company director. Are you available next Tuesday or Wednesday morning? Please call me at 555-0145 to arrange a time.
@@ -729,32 +731,27 @@ g| Trail Mark | Outdoor clothing
 - Visit the website
 = Gọi lại hẹn giờ.
 
-@f6_p4_07 p=4 d=4 t=retail u=TEST
-g: Store Hours
-g| Day | Hours
-g| Monday–Thursday | 9 A.M.–8 P.M.
-g| Friday | 9 A.M.–9 P.M.
-g| Saturday | 10 A.M.–9 P.M.
-g| Sunday | 11 A.M.–6 P.M.
-> W CA: Attention, Greenway shoppers. We're excited to announce that starting next week, we'll stay open later on Sundays. Instead of closing at six, we'll close at eight P.M. This change is in response to customer feedback. Also, don't miss our weekend special: buy any two items from our bakery and get a third one free.
-? According to the speaker, why is the store changing its hours? | listening.reason |
-* Customers requested it.
-- A new manager was hired.
-- Sales have dropped.
-- The store is being renovated.
-= Theo phản hồi khách hàng.
-? Look at the graphic. Which day's hours will change? | listening.graphic | d=4
-* Sunday
-- Friday
-- Saturday
-- Monday
-= Chủ nhật đóng cửa 6 giờ → 8 giờ.
-? What is being offered this weekend? | listening.detail |
-* A free bakery item
-- A discount on coffee
-- Free parking
-- A gift card
-= Mua hai tặng một.
+@f6_p4_07r p=4 d=4 t=retail u=TEST
+> M UK: Hi, Ms. Tanaka. This is Alan from Burke Furniture. I'm calling about the sofa you ordered last month. The manufacturer has told us that the green fabric you chose is no longer available. I know that's disappointing. However, they're offering the same sofa in dark blue at no extra cost, or we can give you a full refund. Actually, we have the blue one on display in our store right now, so you're welcome to come and see it. Please call me back at 555-0172 to let me know what you'd like to do.
+? Why is the speaker calling? | listening.purpose |
+* To report a problem with an order
+- To confirm a delivery time
+- To advertise a sale
+- To request a payment
+= Vải xanh lá khách chọn không còn → vấn đề với đơn hàng sofa.
+? Why does the speaker say, "we have the blue one on display in our store right now"? | listening.implied_meaning | d=5
+* To encourage the listener to look at an alternative
+- To explain why the store is busy
+- To announce a new product line
+- To apologize for a late delivery
+= Mời khách ghé xem mẫu màu xanh dương đang trưng bày → khuyến khích cân nhắc phương án thay thế.
+? What does the speaker ask the listener to do? | listening.request |
+* Return his call
+- Visit the factory
+- Choose another store
+- Send a photo of her living room
+= "Please call me back at 555-0172".
+~ fabric, at no extra cost, on display
 
 @f6_p4_08 p=4 d=4 t=construction u=TEST
 > M US: Good morning, everyone. Before we start work today, a quick reminder. The concrete for the second floor will be delivered at ten o'clock. We need all workers in that area to wear helmets and safety boots at all times. Also, the city inspector will visit at two o'clock this afternoon, so please keep the site clean and organized.
@@ -777,26 +774,33 @@ g| Sunday | 11 A.M.–6 P.M.
 - A photographer will take pictures.
 = Thanh tra thành phố đến lúc 2 giờ.
 
-@f6_p4_09 p=4 d=4 t=finance u=TEST
-> W UK: Welcome, everyone, to this information session on our new employee savings plan. Under this plan, the company will match up to five percent of your salary that you put into your retirement account. Joining is completely optional. If you're interested, please fill out the enrollment form in your packet and return it to human resources by the end of the month.
-? What is the topic of the session? | listening.main_idea |
-* A savings plan
-- A health insurance policy
-- A salary increase
-- A new bank account
-= Chương trình tiết kiệm cho nhân viên.
-? What does the speaker say about joining? | listening.detail |
-* It is not required.
-- It is free for managers only.
-- It requires a meeting.
-- It must be done online.
-= "completely optional".
-? What should interested listeners do? | listening.request |
-* Submit a form
-- Call a bank
-- Attend another session
-- Speak with a manager
-= Nộp đơn đăng ký cho phòng nhân sự.
+@f6_p4_09r p=4 d=4 t=finance u=TEST
+g: Savings Accounts
+g| Account | Interest rate | Minimum balance
+g| Starter | 1.5% | $0
+g| Growth | 2.8% | $1,000
+g| Select | 3.6% | $10,000
+g| Elite | 4.2% | $50,000
+> W US: Welcome to this week's episode of Money Matters. A listener named Paul wrote to us with a question. He's saving to buy a car and has about five thousand dollars in his savings account. He wants to know whether he's getting a good rate. Paul, based on your balance, you should be in the second account on this list from Coast Bank. If you can save another five thousand, though, you'd move up to the next level. Next, we'll look at ways to cut your monthly expenses.
+? Why did the listener contact the show? | listening.reason |
+* To ask about a savings account
+- To complain about a bank
+- To sell a car
+- To apply for a loan
+= Paul hỏi lãi suất tài khoản tiết kiệm của mình có tốt không.
+? Look at the graphic. What interest rate is the listener most likely receiving? | listening.graphic | d=4
+* 2.8%
+- 1.5%
+- 3.6%
+- 4.2%
+= Có khoảng $5,000 → tài khoản thứ hai, Growth → 2.8%.
+? What will the speaker discuss next? | listening.next_action |
+* Reducing monthly costs
+- Buying a car
+- Choosing a bank
+- Paying taxes
+= "Next, we'll look at ways to cut your monthly expenses".
+~ balance, interest rate, expense
 
 @f6_p4_10 p=4 d=4 t=travel u=TEST
 g: City Walking Tour
