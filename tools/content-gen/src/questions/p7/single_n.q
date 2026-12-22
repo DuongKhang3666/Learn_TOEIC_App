@@ -94,12 +94,12 @@ tr: Ben: Tàu đi Boston của tôi bị trễ một tiếng. — Nina: Ôi. Cu�
 - He lost his ticket.
 - His presentation is unfinished.
 = Tàu trễ.
-? What will Ms. Shah present first? | reading.detail |
-* The budget
-- The design
-- A client survey
-- A schedule
-= Ngân sách.
+? At 7:45 A.M., what does Ms. Shah mean when she writes, "Sure"? | reading.implied_meaning | | d=4 | r=1
+* She will begin the meeting without Mr. Carter.
+- She will move the meeting to a later time.
+- She will meet Mr. Carter at the station.
+- She will present the design part herself.
+= Trả lời "Can you start without me?" → đồng ý bắt đầu trước; phần thiết kế để dành cho Ben.
 ? What will Mr. Carter do when he reaches the station? | reading.next_action | d=4
 * Send Ms. Shah a message
 - Call the client

@@ -45,23 +45,23 @@ tr: Swift Grocers tuyển tài xế giao hàng thân thiện, đáng tin cậy. 
 - Paid vacation
 - Health insurance
 = "a monthly performance bonus".
-? How can people apply for the position? | reading.detail | 
-* By visiting a Web site
-- By calling the store
-- By sending a letter
-- By going to an interview
-= "Apply online at swiftgrocers.com/jobs".
+? The word "flexible" in paragraph 4 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* adjustable
+- bendable
+- relaxed
+- part-time
+= "We offer flexible schedules" → lịch làm việc linh hoạt, điều chỉnh được → adjustable.
 ~ reliable, accuracy, availability
 
 @p7_b_003 p=7 d=3 t=travel
 # email | To: Helen Park | From: Coastline Tours | Date: July 2 | Subject: Your booking confirmation
 Dear Ms. Park,
 
-Thank you for booking the Coastal Lighthouse Tour for Saturday, July 19. Your booking number is CT-8842.
+Thank you for booking the Coastal Lighthouse Tour for Saturday, July 19. Your booking number is CT-8842. — [1] —
 
-The tour departs at 9:00 A.M. from Pier 3. Please arrive at least 15 minutes early to check in. The tour lasts about four hours and includes a stop at Gull Island, where lunch will be served.
+The tour departs at 9:00 A.M. from Pier 3. Please arrive at least 15 minutes early to check in. The tour lasts about four hours and includes a stop at Gull Island, where lunch will be served. — [2] —
 
-Please wear comfortable shoes, as there is a short climb to the top of the lighthouse. In the event of bad weather, the tour may be canceled. If this happens, we will contact you by 7:00 A.M. on the day of the tour and offer a full refund or another date.
+Please wear comfortable shoes, as there is a short climb to the top of the lighthouse. — [3] — In the event of bad weather, the tour may be canceled. If this happens, we will contact you by 7:00 A.M. on the day of the tour and offer a full refund or another date. — [4] —
 
 We look forward to seeing you!
 Coastline Tours
@@ -72,12 +72,12 @@ tr: Cảm ơn chị đã đặt tour Ngọn hải đăng ven biển thứ Bảy 
 - Hotel pickup
 - A souvenir photo
 = "lunch will be served".
-? Why should Ms. Park wear comfortable shoes? | reading.detail | 
-* She will need to climb some stairs.
-- The tour includes a long hike.
-- The beach is rocky.
-- The boat deck is slippery.
-= "there is a short climb to the top of the lighthouse".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Vegetarian meals are available if requested in advance." | reading.sentence_insertion | sentence_insert | d=4 | r=1
+* [2]
+- [1]
+- [3]
+- [4]
+= Câu về món chay nối tiếp câu "lunch will be served" trước [2].
 ? What will happen if the weather is bad? | reading.detail | 
 * Ms. Park will be contacted early that day.
 - The tour will start later.
@@ -118,13 +118,13 @@ tr: Nadia: Có ai khác mất kết nối ổ đĩa chung không? — Owen: Có,
 
 @p7_b_005 p=7 d=3 t=finance
 # letter | Dear Mr. Haddad,
-Thank you for opening a savings account with Riverstone Bank. Your account number is 4402-7781.
+Thank you for opening a savings account with Riverstone Bank. Your account number is 4402-7781. — [1] —
 
-As a welcome gift, we will add a $50 bonus to your account once you have deposited at least $1,000 within the first 60 days. The bonus will appear in your account within two weeks after this requirement is met.
+As a welcome gift, we will add a $50 bonus to your account once you have deposited at least $1,000 within the first 60 days. The bonus will appear in your account within two weeks after this requirement is met. — [2] —
 
-You can manage your account online or through our mobile app. To set up online access, visit riverstone.com/register and enter your account number and the temporary password included in the enclosed card.
+You can manage your account online or through our mobile app. To set up online access, visit riverstone.com/register and enter your account number and the temporary password included in the enclosed card. — [3] —
 
-If you have any questions, please visit any of our branches or call us at 1-800-555-0140.
+If you have any questions, please visit any of our branches or call us at 1-800-555-0140. — [4] —
 
 Sincerely,
 Teresa Lin
@@ -142,12 +142,12 @@ tr: Cảm ơn ông đã mở tài khoản tiết kiệm tại Riverstone Bank, s
 - By visiting a branch
 - By referring a friend
 = "once you have deposited at least $1,000 within the first 60 days".
-? What was sent with the letter? | reading.detail | 
-* A card with a temporary password
-- A bank statement
-- A check for $50
-- A mobile phone
-= "the temporary password included in the enclosed card".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "For your security, please change this password after you log in for the first time." | reading.sentence_insertion | sentence_insert | d=5 | r=1
+* [3]
+- [1]
+- [2]
+- [4]
+= "this password" chỉ "the temporary password" ở câu ngay trước [3].
 ~ deposit, enclosed, temporary
 
 @p7_b_006 p=7 d=4 t=events
@@ -176,12 +176,12 @@ tr: Lễ hội diễn ra 8–10/8 tại công viên Lakeside, cổng mở lúc t
 - It must be reserved online.
 - It is located at Central Station.
 = "costs $15 per day".
-? What can ticket holders do if they cannot attend? | reading.detail | 
-* Give their ticket to someone else
-- Exchange it for a different date
-- Request a partial refund
-- Use it at next year's festival
-= "you may transfer your ticket to another person".
+? The word "limited" in paragraph 3 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* small in amount
+- forbidden
+- private
+- reserved
+= "Parking at the park is limited" → chỗ đỗ có hạn → small in amount.
 ~ non-refundable, transfer, shuttle
 
 @p7_b_007 p=7 d=3 t=retail
@@ -277,11 +277,11 @@ tr: Café Lumière — Món trưa đặc biệt (thứ Hai–thứ Sáu, 11:00�
 # email | To: Residents of Willow Court | From: Greenway Property Management | Date: April 4 | Subject: Parking lot repaving
 Dear Residents,
 
-The parking lot at Willow Court will be repaved on April 15 and 16. Work will be done in two stages so that some parking remains available.
+The parking lot at Willow Court will be repaved on April 15 and 16. — [1] — Work will be done in two stages so that some parking remains available. — [2] —
 
-On April 15, the north side of the lot (spaces 1–40) will be closed. On April 16, the south side (spaces 41–80) will be closed. Residents who normally park in a closed section may use the other side of the lot or the visitor spaces on Elm Street.
+On April 15, the north side of the lot (spaces 1–40) will be closed. On April 16, the south side (spaces 41–80) will be closed. Residents who normally park in a closed section may use the other side of the lot or the visitor spaces on Elm Street. — [3] —
 
-Please note that any vehicles left in a closed section will be towed at the owner's expense. We recommend checking the signs posted at the lot entrance each morning.
+Please note that any vehicles left in a closed section will be towed at the owner's expense. — [4] — We recommend checking the signs posted at the lot entrance each morning.
 
 We appreciate your patience while we improve our facilities.
 
@@ -299,10 +299,10 @@ tr: Bãi đỗ xe Willow Court sẽ được trải nhựa lại vào 15 và 16/
 - In a nearby garage
 - On the north side of the lot
 = Chỗ 25 thuộc phía bắc (1–40), đóng ngày 15/4 → đỗ phía nam hoặc chỗ khách trên phố Elm.
-? What will happen to vehicles left in a closed section? | reading.detail | 
-* They will be removed.
-- Their owners will be called.
-- They will receive a warning.
-- They will be moved to Elm Street.
-= "will be towed at the owner's expense" → bị kéo đi.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Each stage is expected to take one full day." | reading.sentence_insertion | sentence_insert | d=5 | r=1
+* [2]
+- [1]
+- [3]
+- [4]
+= "Each stage" chỉ "two stages" vừa được nhắc ở câu trước [2]; [1] đứng trước khi hai giai đoạn được giới thiệu.
 ~ repave, towed, expense

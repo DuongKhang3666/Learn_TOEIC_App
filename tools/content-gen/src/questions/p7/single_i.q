@@ -146,12 +146,12 @@ tr: Lisa: Chào Tom. Ngân hàng gọi. Họ cần thêm một giấy tờ cho k
 - Mr. Reyes
 - A bank employee
 = Kế toán e-mail thẳng.
-? At 4:11 P.M., what does Ms. Park ask Mr. Reyes to do? | reading.request | d=4
-* Include her on an e-mail
-- Call the bank
-- Visit the accountant
-- Send the document by mail
-= CC cho cô ấy.
+? At 4:12 P.M., what does Mr. Reyes mean when he writes, "Of course"? | reading.implied_meaning | | d=4 | r=1
+* He will make sure Ms. Park receives a copy of the e-mail.
+- He will deliver the document to the bank in person.
+- He has already sent the tax return.
+- He will call the accountant immediately.
+= Trả lời yêu cầu "Please copy me on the e-mail" → sẽ CC cho Lisa.
 ~ tax return, loan
 
 @p7_i_006 p=7 d=4 t=technology

@@ -21,11 +21,11 @@ tr: Để giảm lãng phí, mọi máy in đã được cài mặc định in h
 # email | To: Marketing Team | From: Joanna Price | Date: November 3 | Subject: Holiday campaign
 Hi team,
 
-Great news: our holiday campaign has been approved by the board, and the budget is 15 percent higher than last year's. This means we can add the video advertisements we discussed for social media.
+Great news: our holiday campaign has been approved by the board, and the budget is 15 percent higher than last year's. — [1] — This means we can add the video advertisements we discussed for social media. — [2] —
 
-Our first planning meeting will be on Thursday at 10 A.M. in Room 301. Before then, please review last year's campaign report, which I've attached, and come prepared with at least two new ideas.
+Our first planning meeting will be on Thursday at 10 A.M. in Room 301. — [3] — Before then, please review last year's campaign report, which I've attached, and come prepared with at least two new ideas.
 
-Kevin, could you also bring the sales figures from last December? It would be useful to compare them with this year's targets.
+Kevin, could you also bring the sales figures from last December? It would be useful to compare them with this year's targets. — [4] —
 
 Thanks,
 Joanna
@@ -42,12 +42,12 @@ tr: Tin vui: chiến dịch mùa lễ đã được hội đồng duyệt, ngân
 - Contact the board
 - Book a meeting room
 = "please review last year's campaign report".
-? Why does Ms. Price ask Kevin to bring sales figures? | reading.reason | 
-* To compare them with new goals
-- To prepare a presentation for the board
-- To correct an error in a report
-- To calculate a bonus
-= "useful to compare them with this year's targets".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Ads of this kind have performed especially well with younger customers." | reading.sentence_insertion | sentence_insert | d=5 | r=1
+* [2]
+- [1]
+- [3]
+- [4]
+= "Ads of this kind" chỉ "the video advertisements ... for social media" ngay trước [2].
 ~ approve, target
 
 @p7_c_003 p=7 d=3 t=health
@@ -109,11 +109,11 @@ tr: Leo: Chào Ana, xe tải chở ghế văn phòng mới vừa đến, nhưng 
 
 @p7_c_005 p=7 d=3 t=events
 # notice | Westbrook Public Library — Author Talk
-Westbrook Public Library is pleased to welcome novelist Clara Bennett, who will discuss her new book, The Silent Harbor, on Thursday, October 9, at 7 P.M. in the Community Room.
+Westbrook Public Library is pleased to welcome novelist Clara Bennett, who will discuss her new book, The Silent Harbor, on Thursday, October 9, at 7 P.M. in the Community Room. — [1] —
 
-Ms. Bennett grew up in Westbrook and worked as a reporter for the Westbrook Times before becoming a full-time writer. The Silent Harbor, her fourth novel, is set in a fishing village much like the one where she spent her childhood summers.
+Ms. Bennett grew up in Westbrook and worked as a reporter for the Westbrook Times before becoming a full-time writer. — [2] — The Silent Harbor, her fourth novel, is set in a fishing village much like the one where she spent her childhood summers. — [3] —
 
-The event is free, but seating is limited to 80 people. Copies of the book will be available for purchase, and Ms. Bennett will sign books after her talk. To reserve a seat, call the library at 555-0166.
+The event is free, but seating is limited to 80 people. Copies of the book will be available for purchase, and Ms. Bennett will sign books after her talk. To reserve a seat, call the library at 555-0166. — [4] —
 tr: Thư viện Westbrook chào đón nhà văn Clara Bennett nói về cuốn sách mới The Silent Harbor vào thứ Năm 9/10 lúc 7 giờ tối tại phòng Cộng đồng. Bà lớn lên ở Westbrook và từng là phóng viên báo Westbrook Times trước khi viết văn toàn thời gian. Đây là tiểu thuyết thứ tư, lấy bối cảnh một làng chài giống nơi bà trải qua những mùa hè thời thơ ấu. Sự kiện miễn phí nhưng chỉ 80 chỗ; có bán sách và ký tặng sau buổi nói chuyện. Gọi thư viện để giữ chỗ.
 ? What is NOT mentioned about Ms. Bennett? | reading.not_true | 
 * She teaches writing classes.
@@ -121,12 +121,12 @@ tr: Thư viện Westbrook chào đón nhà văn Clara Bennett nói về cuốn s
 - She used to work for a newspaper.
 - She has written other novels.
 = Không có thông tin bà dạy viết; các ý còn lại đều được nêu.
-? What can attendees do after the talk? | reading.detail | 
-* Have their books signed
-- Join a writing workshop
-- Visit a fishing village
-- Meet the newspaper editor
-= "Ms. Bennett will sign books after her talk".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Those summers also inspired the book's main character, a young boat builder." | reading.sentence_insertion | sentence_insert | d=5 | r=1
+* [3]
+- [1]
+- [2]
+- [4]
+= "Those summers" chỉ "her childhood summers" ở câu trước [3].
 ? How can people reserve a seat? | reading.detail | 
 * By telephoning the library
 - By buying the book
@@ -195,9 +195,9 @@ tr: Phiếu phản hồi buổi đào tạo "Quản lý thời gian cho người
 
 @p7_c_008 p=7 d=4 t=travel
 # letter | Dear Mr. Novak,
-We are sorry to hear that your suitcase did not arrive with you on Flight 417 from Frankfurt to Toronto on August 21. We have located your bag, which was mistakenly sent to Montreal. It will be delivered to the address you provided, the Lakeview Hotel, by 6 P.M. tomorrow.
+We are sorry to hear that your suitcase did not arrive with you on Flight 417 from Frankfurt to Toronto on August 21. — [1] — We have located your bag, which was mistakenly sent to Montreal. It will be delivered to the address you provided, the Lakeview Hotel, by 6 P.M. tomorrow. — [2] —
 
-In the meantime, you may purchase necessary items such as toiletries and clothing, up to a total of $150. Please keep your receipts and submit them through our Web site with your file number, TOR-55821, within 30 days. You will be reimbursed within two weeks.
+In the meantime, you may purchase necessary items such as toiletries and clothing, up to a total of $150. — [3] — Please keep your receipts and submit them through our Web site with your file number, TOR-55821, within 30 days. You will be reimbursed within two weeks. — [4] —
 
 We apologize for the inconvenience and thank you for flying with Northstar Airlines.
 
@@ -216,12 +216,12 @@ tr: Chúng tôi rất tiếc va li của ông không đến cùng chuyến bay 4
 - Stay at the hotel for free
 - Pick up his bag in Montreal
 = "you may purchase necessary items… up to a total of $150".
-? What must Mr. Novak do to be reimbursed? | reading.detail | 
-* Submit receipts online
-- Call the airline
-- Visit the airport
-- Fill out a paper form
-= "submit them through our Web site with your file number".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Please note that electronic devices are not covered." | reading.sentence_insertion | sentence_insert | d=5 | r=1
+* [3]
+- [1]
+- [2]
+- [4]
+= Câu giới hạn loại đồ được chi trả, nối tiếp câu cho phép mua đồ cần thiết tối đa 150 đô trước [3].
 ~ mistakenly, toiletries, reimburse
 
 @p7_c_009 p=7 d=3 t=technology
@@ -272,10 +272,10 @@ tr: Văn phòng cho thuê tại Trung tâm Thương mại Harbor Point: văn ph�
 - Six months
 - Twelve months
 = "Flexible leases from three months".
-? How can a business get one month free? | reading.detail | 
-* By signing a one-year lease early
-- By renting the largest office
-- By scheduling a tour
-- By paying in advance
-= "Sign a 12-month lease before July 1 and receive your first month rent-free".
+? The word "Ideal" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* perfectly suited
+- imaginary
+- expensive
+- popular
+= "Ideal for small businesses" → rất phù hợp → perfectly suited.
 ~ fully furnished, tenant, lease

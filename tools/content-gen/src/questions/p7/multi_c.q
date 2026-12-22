@@ -320,12 +320,12 @@ tr: Tin nhắn: Mia gửi laptop ở TechFix sáng nay, máy bị virus. Họ s�
 - She has an online exam.
 - She needs to send a report tonight.
 = Bài thuyết trình sáng mai.
-? What does Mr. Ellis offer to do? | reading.detail |
-* Lend his laptop
-- Pick up her laptop
-- Pay for the repair
-- Help with her presentation
-= Cho mượn laptop.
+? At 9:19 A.M., what does Mr. Ellis mean when he writes, "Smart"? | reading.implied_meaning | | d=5 | r=1
+* He approves of Ms. Torres's request for same-day service.
+- He thinks TechFix has skilled technicians.
+- He believes the virus was easy to find.
+- He likes Ms. Torres's presentation.
+= Mia xin lấy máy trong ngày (dịch vụ gấp) vì mai thuyết trình; Jake khen quyết định đó.
 ? How long is the warranty for Ms. Torres's repair? | reading.cross_reference | d=4
 * 90 days
 - 48 hours

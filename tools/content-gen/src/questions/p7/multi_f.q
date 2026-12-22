@@ -306,12 +306,12 @@ tr: Tin nhắn: Kim, bệnh nhân mới, có hẹn 9:00 sáng mai nhưng cần h
 - At 9:00 A.M.
 - At 8:00 A.M.
 = Đến trước 10 phút.
-? When is the clinic closed? | reading.detail |
-* On weekends
-- On Friday afternoons
-- On Mondays
-- After 3 P.M.
-= Chỉ mở T2–T6.
+? At 3:05 P.M., why does the clinic write, "Sorry to hear that"? | reading.implied_meaning | | d=4 | r=1
+* To show sympathy about Ms. Nguyen's son
+- To apologize for a scheduling mistake
+- To explain that a fee will be charged
+- To refuse Ms. Nguyen's request
+= Đáp lại việc con của Kim bị ốm — bày tỏ sự cảm thông.
 ~ reschedule, medication
 
 @p7_m_137 p=7 d=4 t=manufacturing

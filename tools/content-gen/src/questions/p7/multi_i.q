@@ -659,7 +659,6 @@ Date: April 7
 Subject: Safety training
 
 All production staff must complete the new machine safety training by May 31. Training sessions will be held in Room 12:
-
 Session A: April 15, 7 A.M.–9 A.M.
 Session B: April 22, 3 P.M.–5 P.M.
 Session C: May 6, 11 P.M.–1 A.M.

@@ -266,12 +266,12 @@ tr: Tin nhắn: Kevin hỏi Dana đã thử máy mới ở tầng chưa; Dana n�
 - The third floor
 - The fifth floor
 = Họ nói về "the new coffee machine on our floor"; máy mới chỉ đặt ở tầng hai và tầng bốn.
-? What problem does Ms. Price mention? | reading.problem | 
-* Her ID card did not work.
-- The coffee machine was broken.
-- The café was closed.
-- She forgot her ID card.
-= "My card didn't work this morning".
+? At 9:14 A.M., what does Ms. Price mean when she writes, "That makes sense"? | reading.implied_meaning | | d=5 | r=1
+* She thinks Mr. Moss's explanation is probably correct.
+- She understands how to use the new machine.
+- She agrees that the café is a better choice.
+- She knows why the old machines were removed.
+= Kevin đoán thẻ của người mới vào năm nay chưa được kích hoạt; Dana vào làm tháng 1 nên thấy lời giải thích hợp lý.
 ? What does Mr. Moss offer to do? | reading.offer | 
 * Buy a drink for Ms. Price
 - Activate her card

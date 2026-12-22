@@ -551,12 +551,12 @@ tr: Tin nhắn: Rita thử lớp miễn phí thứ Bảy, rất tuyệt. Pam h�
 - $14
 - $9.50
 = 120 ÷ 10 = 12 đô (không thuê thảm).
-? Why will Ms. Gomez buy a mat? | reading.inference | d=4
-* To avoid paying a rental fee each class
-- Because the studio has none
-- Because the pass requires it
-- To sell it later
-= Thuê 2 đô mỗi buổi.
+? At 12:15 P.M., what does Ms. Gomez mean when she writes, "True"? | reading.implied_meaning | | d=4 | r=1
+* She agrees that the 10-class pass is a better choice for her.
+- She confirms that the free class was on Saturday.
+- She believes the monthly pass is cheaper.
+- She admits that she did not enjoy the class.
+= Đồng ý với Pam rằng đi mỗi tuần một lần thì vé 10 buổi hợp lý hơn vé tháng.
 ~ pass, valid
 
 @p7_m_152 p=7 d=5 t=shipping

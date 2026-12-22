@@ -193,12 +193,12 @@ tr: Tin nhắn: Nora cần làm xong báo cáo tháng cuối tuần này, hỏi 
 - In an e-mail
 - At a workshop
 = Mạng nội bộ.
-? What does Ms. Hill need to finish? | reading.detail | d=2
-* A monthly report
-- A training course
-- A budget proposal
-- A software test
-= Báo cáo tháng.
+? At 4:54 P.M., what does Mr. Lee mean when he writes, "Good idea"? | reading.implied_meaning | | d=4 | r=1
+* He agrees with Ms. Hill's plan to work after the update.
+- He wants Ms. Hill to finish the report on Friday.
+- He thinks the update should be postponed.
+- He will help Ms. Hill with the report.
+= Nora định làm vào tối thứ Bảy, sau khi cập nhật xong (8h–16h); Sam đồng ý.
 ~ update, intranet
 
 @p7_m_125 p=7 d=5 t=travel

@@ -52,9 +52,9 @@ tr: Greenleaf Garden Center — Giảm giá mùa xuân, 5–20/4: cây có hoa g
 # email | To: All Staff | From: Grace Kim, HR | Date: March 3 | Subject: Employee of the Year
 Dear colleagues,
 
-I am pleased to announce that Daniel Reyes from our customer support team has been named Employee of the Year. Over the past twelve months, Daniel has received more positive customer comments than any other employee in the company's history.
+I am pleased to announce that Daniel Reyes from our customer support team has been named Employee of the Year. — [1] — Over the past twelve months, Daniel has received more positive customer comments than any other employee in the company's history. — [2] —
 
-Daniel joined us four years ago as a part-time assistant. He was promoted to team leader last spring and has since trained more than fifteen new staff members. He also developed the online help guide that many of our customers now use.
+Daniel joined us four years ago as a part-time assistant. — [3] — He was promoted to team leader last spring and has since trained more than fifteen new staff members. He also developed the online help guide that many of our customers now use. — [4] —
 
 Daniel will receive his award at the company dinner on March 21. Please join me in congratulating him.
 
@@ -73,12 +73,12 @@ tr: Tôi vui mừng thông báo Daniel Reyes từ nhóm hỗ trợ khách hàng 
 - He has trained new employees.
 - He created a help guide.
 = Daniel làm ở nhóm hỗ trợ khách hàng, không quản lý phòng kinh doanh; các ý còn lại đều được nêu.
-? When will Mr. Reyes receive his award? | reading.detail | 
-* On March 21
-- On March 3
-- Next spring
-- In four years
-= "Daniel will receive his award at the company dinner on March 21".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "This guide has reduced the number of support calls by nearly a third." | reading.sentence_insertion | sentence_insert | d=5 | r=1
+* [4]
+- [1]
+- [2]
+- [3]
+= "This guide" chỉ "the online help guide" ở câu ngay trước [4].
 ~ named, promoted
 
 @p7_a_004 p=7 d=3 t=travel
@@ -100,12 +100,12 @@ tr: Phòng tập của khách sạn Harborview sẽ đóng cửa từ thứ Hai 
 - It is being moved to another floor.
 - A private event is being held.
 = "while new exercise equipment is installed".
-? What must guests do to use Peak Fitness? | reading.detail | 
-* Show their room key
-- Pay a small fee
-- Make a reservation
-- Fill out a form
-= "Simply show your room key at the front desk there".
+? The word "remain" in paragraph 3 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* stay
+- be left over
+- wait
+- continue to live
+= "will remain open as usual" → vẫn mở cửa → stay.
 ? What is suggested about the pool? | reading.inference | 
 * It will not be affected by the closure.
 - It will close at 6 P.M.
@@ -178,11 +178,11 @@ tr: Quên mật khẩu? Làm theo các bước: (1) Bấm "Forgot password?" tr�
 
 @p7_a_007 p=7 d=3 t=events
 # article | Local Bakery Wins National Award
-WESTON — Sweet Crumbs Bakery, a small family-run business on Main Street, has won first prize in the National Bread Competition held in Chicago last weekend. The bakery's sourdough loaf was chosen from more than 300 entries.
+WESTON — Sweet Crumbs Bakery, a small family-run business on Main Street, has won first prize in the National Bread Competition held in Chicago last weekend. The bakery's sourdough loaf was chosen from more than 300 entries. — [1] —
 
-Owner Lucia Bianchi opened the bakery eight years ago with her brother, Marco. "We use my grandmother's recipe," she said. "It takes almost two days to make each loaf." Since the award was announced, the bakery has seen a sharp rise in customers, and lines often form outside before it opens at 7 A.M.
+Owner Lucia Bianchi opened the bakery eight years ago with her brother, Marco. — [2] — "We use my grandmother's recipe," she said. "It takes almost two days to make each loaf." Since the award was announced, the bakery has seen a sharp rise in customers, and lines often form outside before it opens at 7 A.M. — [3] —
 
-To meet demand, the Bianchis plan to hire two additional bakers and extend their opening hours on weekends.
+To meet demand, the Bianchis plan to hire two additional bakers and extend their opening hours on weekends. — [4] —
 tr: Tiệm bánh Sweet Crumbs, doanh nghiệp gia đình nhỏ trên phố Main, đoạt giải nhất Cuộc thi Bánh mì Quốc gia ở Chicago cuối tuần trước; ổ bánh mì chua được chọn từ hơn 300 bài dự thi. Chủ tiệm Lucia Bianchi mở tiệm cùng anh trai Marco tám năm trước, dùng công thức của bà; mỗi ổ mất gần hai ngày. Từ khi có giải, khách tăng mạnh, thường xếp hàng trước giờ mở cửa 7 giờ. Để đáp ứng nhu cầu, họ sẽ tuyển thêm hai thợ làm bánh và kéo dài giờ mở cửa cuối tuần.
 ? What is the article mainly about? | reading.main_idea | 
 * A business that received a prize
@@ -190,12 +190,12 @@ tr: Tiệm bánh Sweet Crumbs, doanh nghiệp gia đình nhỏ trên phố Main,
 - A cooking class
 - A food festival in Chicago
 = Tiệm bánh đoạt giải nhất cuộc thi quốc gia.
-? What is mentioned about the sourdough loaf? | reading.detail | 
-* It takes a long time to prepare.
-- It is sold only on weekends.
-- It was created by Marco Bianchi.
-- It is the bakery's cheapest product.
-= "It takes almost two days to make each loaf".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Some customers have driven more than an hour to buy a loaf." | reading.sentence_insertion | sentence_insert | d=5 | r=1
+* [3]
+- [1]
+- [2]
+- [4]
+= Câu nói về lượng khách tăng mạnh, nối tiếp "lines often form outside before it opens" ở trước [3].
 ? What does the bakery plan to do? | reading.detail | 
 * Hire more staff
 - Open a second location
@@ -237,18 +237,18 @@ tr: Cảm ơn ông đã đặt hàng. Rất tiếc bộ nồi inox ông đặt t
 # review | Online Review — The Olive Tree ★★★★☆
 Posted by Sam W.
 
-I went to The Olive Tree with three colleagues for a business lunch last Thursday. The restaurant is just a short walk from our office, and the dining room is bright and quiet, which made it easy to talk.
+I went to The Olive Tree with three colleagues for a business lunch last Thursday. The restaurant is just a short walk from our office, and the dining room is bright and quiet, which made it easy to talk. — [1] —
 
-The food was excellent. I had the grilled fish special, and my colleagues all enjoyed their pasta dishes. Portions were generous, and prices were reasonable for the quality.
+The food was excellent. I had the grilled fish special, and my colleagues all enjoyed their pasta dishes. — [2] — Portions were generous, and prices were reasonable for the quality.
 
-My only complaint is that the service was slow. It took nearly 25 minutes for our drinks to arrive, and we had to ask for the bill twice. I would still recommend The Olive Tree, but if you are in a hurry, it might not be the best choice.
+My only complaint is that the service was slow. It took nearly 25 minutes for our drinks to arrive, and we had to ask for the bill twice. — [3] — I would still recommend The Olive Tree, but if you are in a hurry, it might not be the best choice. — [4] —
 tr: Tôi đến The Olive Tree cùng ba đồng nghiệp ăn trưa công việc thứ Năm tuần trước. Nhà hàng cách văn phòng một đoạn đi bộ ngắn, phòng ăn sáng sủa và yên tĩnh, dễ nói chuyện. Đồ ăn tuyệt vời; khẩu phần nhiều, giá hợp lý so với chất lượng. Điểm trừ duy nhất là phục vụ chậm: gần 25 phút mới có đồ uống và phải gọi tính tiền hai lần. Vẫn đáng giới thiệu, nhưng nếu vội thì có lẽ không phải lựa chọn tốt.
-? What does Sam W. say about the restaurant's location? | reading.detail | 
-* It is close to his workplace.
-- It is difficult to find.
-- It has a large parking lot.
-- It is next to a park.
-= "just a short walk from our office".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Our server apologized, explaining that two staff members had called in sick." | reading.sentence_insertion | sentence_insert | d=5 | r=1
+* [3]
+- [1]
+- [2]
+- [4]
+= Lời xin lỗi về phục vụ chậm phải đứng ngay sau đoạn kể việc chờ đồ uống và gọi tính tiền hai lần.
 ? What does Sam W. criticize? | reading.detail | 
 * The speed of the service
 - The size of the portions

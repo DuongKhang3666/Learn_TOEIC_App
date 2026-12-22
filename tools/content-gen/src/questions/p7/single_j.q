@@ -444,12 +444,12 @@ tr: Sam: Có kết quả khảo sát rồi. Khách rất thích thiết kế ứ
 - The app is too slow.
 - Few people use the app.
 = Khách rất thích thiết kế mới.
-? What problem did users mention? | reading.detail |
-* A button is hard to find.
-- The app crashes often.
-- Prices are unclear.
-- Logging in is difficult.
-= Nút thanh toán khó tìm.
+? At 3:07 P.M., what does Ms. Patel mean when she writes, "Good idea"? | reading.implied_meaning | | d=4 | r=1
+* She supports making the checkout button more visible.
+- She wants to conduct another survey.
+- She thinks the app design should be changed completely.
+- She agrees to delay the next update.
+= Đồng ý đề xuất làm nút thanh toán to hơn và đổi màu, vì người dùng khó tìm.
 ? What will Mr. Grant most likely do next? | reading.next_action | d=4
 * Talk to the developers
 - Run another survey

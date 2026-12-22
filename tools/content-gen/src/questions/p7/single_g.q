@@ -42,12 +42,12 @@ tr: Chào mọi người, để ăn mừng chiến dịch mùa xuân thành côn
 - To schedule a client call
 - To request a budget
 = Mời cả nhóm ăn trưa.
-? What are team members asked to share by Wednesday? | reading.detail |
-* Dietary information
-- Campaign results
-- Payment details
-- Menu choices
-= Dị ứng hoặc chế độ ăn.
+? The word "update" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* change
+- modernize
+- report
+- confirm
+= "so I can update the reservation" → điều chỉnh đặt bàn → change.
 ? What is indicated about Ms. Reed? | reading.inference | d=4
 * She has a commitment after lunch.
 - She will pay for the meal herself.
@@ -72,12 +72,12 @@ Yes. Our free shuttle runs every hour from 6 A.M. to 10 P.M. Please reserve a se
 Is parking available?
 Parking is available in our underground garage for $20 per night.
 tr: Câu hỏi thường gặp — khách sạn Lakeshore. Nhận phòng từ 15:00, trả phòng 11:00; trả phòng muộn đến 13:00 giá 25 đô nếu còn phòng. Bữa sáng buffet miễn phí cho phòng đặt trực tiếp qua trang web; khách đặt qua trang khác mua với giá 15 đô/người. Xe đưa đón sân bay miễn phí mỗi giờ từ 6:00 đến 22:00, đặt chỗ ở lễ tân. Bãi đỗ xe ngầm 20 đô/đêm.
-? What is true about late checkout? | reading.detail | d=3
-* It costs extra.
-- It is free for all guests.
-- It lasts until 3 P.M.
-- It must be booked online.
-= 25 đô.
+? The word "runs" in paragraph 3 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* operates
+- hurries
+- manages
+- flows
+= "Our free shuttle runs every hour" → xe chạy (hoạt động) mỗi giờ → operates.
 ? Who receives free breakfast? | reading.detail |
 * Guests who booked on the hotel's Web site
 - All hotel guests
@@ -119,12 +119,12 @@ tr: Tuyển nhân viên chăm sóc khách hàng — Nova Telecom, văn phòng Ri
 - Paid training
 - Competitive pay
 = Không nhắc nghỉ phép có lương.
-? What is indicated about the application process? | reading.inference |
-* Not every applicant will receive a reply.
-- Applicants must apply in person.
-- Interviews will be held on March 15.
-- A test is required.
-= Chỉ liên hệ ứng viên được chọn.
+? The word "competitive" in paragraph 3 is closest in meaning to | reading.vocab_in_context | | d=5 | r=1
+* as good as others offer
+- aggressive
+- difficult to win
+- changing
+= "We offer competitive pay" → lương cạnh tranh, không thua nơi khác → as good as others offer.
 ~ requirement, cover letter
 
 @p7_g_005 p=7 d=4 t=finance
@@ -214,12 +214,12 @@ tr: Bản ghi nhớ gửi nhân viên sản xuất từ quản lý nhà máy Lin
 - To report an accident
 - To hire new workers
 = Giới thiệu găng tay bắt buộc.
-? What is said about the new gloves? | reading.detail |
-* They are more flexible than the old ones.
-- They are cheaper than the old ones.
-- They must be bought by employees.
-- They are made at the plant.
-= Linh hoạt hơn găng cũ.
+? The word "meet" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* satisfy
+- greet
+- gather
+- join
+= "may not meet our safety standards" → không đạt tiêu chuẩn → satisfy.
 ? Why should employees not bring gloves from home? | reading.reason | d=4
 * They may not be safe enough.
 - They will be lost easily.
@@ -287,12 +287,12 @@ tr: Gửi quý khách: Sau 15 năm ở số 12 phố Harbor, Mama Lu's Kitchen s
 - To advertise a catering service
 - To apologize for a closure
 = Thông báo chuyển địa điểm.
-? What is NOT mentioned about the new location? | reading.not_true | d=4
-* It has outdoor seating.
-- It is larger.
-- It has a private room.
-- It has parking.
-= Không nhắc chỗ ngồi ngoài trời.
+? The word "stay" in paragraph 3 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* remain
+- visit
+- live
+- stop
+= "Our menu will stay the same" → giữ nguyên → remain.
 ? How long will the restaurant be closed between locations? | reading.inference | d=5
 * About a week and a half
 - One day
@@ -319,12 +319,12 @@ tr: Phòng tiêm phòng cúm miễn phí cho nhân viên: thứ Tư 15/10, 9:00�
 - Employees' own doctors
 - A pharmacy
 = Y tá của City Health Services.
-? What should employees bring? | reading.detail |
-* An employee ID
-- A receipt
-- An appointment card
-- A health form
-= Thẻ nhân viên.
+? The word "necessary" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* required
+- useful
+- urgent
+- possible
+= "No appointment is necessary" → không cần hẹn → required.
 ? What can employees who miss the clinic do? | reading.inference | d=4
 * Get reimbursed for a shot elsewhere
 - Attend a second clinic in November

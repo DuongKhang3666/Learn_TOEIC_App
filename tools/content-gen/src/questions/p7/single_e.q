@@ -45,11 +45,11 @@ tr: Hóa đơn điện tháng 5 của chị đã có: 84,20 đô, thấp hơn th
 
 @p7_e_003 p=7 d=3 t=hr
 # article | Company Volunteers Plant 500 Trees
-More than 80 employees of Delta Engineering spent last Saturday planting trees at Hillside Park as part of the company's annual volunteer day. Working with the city's parks department, the volunteers planted 500 young trees in an area that was damaged by a storm last year.
+More than 80 employees of Delta Engineering spent last Saturday planting trees at Hillside Park as part of the company's annual volunteer day. — [1] — Working with the city's parks department, the volunteers planted 500 young trees in an area that was damaged by a storm last year. — [2] —
 
-"Our employees asked for a project that would help the local environment," said Delta's community relations manager, Fiona Hart. "It was wonderful to see so many people take part." Each volunteer received a T-shirt and lunch provided by a local restaurant.
+"Our employees asked for a project that would help the local environment," said Delta's community relations manager, Fiona Hart. "It was wonderful to see so many people take part." Each volunteer received a T-shirt and lunch provided by a local restaurant. — [3] —
 
-Delta Engineering gives every employee one paid day off each year for volunteer work. Next year's project has not yet been chosen.
+Delta Engineering gives every employee one paid day off each year for volunteer work. Next year's project has not yet been chosen. — [4] —
 tr: Hơn 80 nhân viên Delta Engineering đã trồng cây tại công viên Hillside thứ Bảy vừa qua trong ngày tình nguyện thường niên của công ty. Phối hợp với sở công viên thành phố, họ trồng 500 cây non ở khu vực bị bão tàn phá năm ngoái. Quản lý quan hệ cộng đồng Fiona Hart nói nhân viên muốn một dự án giúp môi trường địa phương. Mỗi tình nguyện viên nhận áo thun và bữa trưa do một nhà hàng địa phương cung cấp. Công ty cho mỗi nhân viên một ngày nghỉ có lương mỗi năm để làm tình nguyện. Dự án năm sau chưa được chọn.
 ? What is the article mainly about? | reading.main_idea | 
 * A company's community project
@@ -63,12 +63,12 @@ tr: Hơn 80 nhân viên Delta Engineering đã trồng cây tại công viên Hi
 - It is the city's largest park.
 - It needed a new playground.
 = "an area that was damaged by a storm last year".
-? What is mentioned about Delta Engineering? | reading.detail | 
-* It pays employees for one day of volunteering.
-- It has selected next year's project.
-- It owns a local restaurant.
-- It designed Hillside Park.
-= "gives every employee one paid day off each year for volunteer work".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Many of the trees lost in that storm had been more than 50 years old." | reading.sentence_insertion | sentence_insert | d=4 | r=1
+* [2]
+- [1]
+- [3]
+- [4]
+= "that storm" chỉ "a storm last year" ở câu ngay trước [2].
 ~ volunteer, community relations
 
 @p7_e_004 p=7 d=4 t=shipping
@@ -164,9 +164,9 @@ tr: Chloe: Chào Raj, mình vẫn ăn trưa ở Basil Garden lúc 12:30 chứ? �
 # review | Product Review: Novatek X3 Wireless Earbuds ★★★☆☆
 Reviewed by D. Fischer
 
-I bought the Novatek X3 earbuds mainly for my daily commute and for running. The sound quality is excellent for the price, and they connected to my phone quickly. The noise-canceling feature works well on the train.
+I bought the Novatek X3 earbuds mainly for my daily commute and for running. — [1] — The sound quality is excellent for the price, and they connected to my phone quickly. The noise-canceling feature works well on the train. — [2] —
 
-However, the battery life is disappointing. Novatek says the earbuds last eight hours, but mine usually need recharging after about five. Also, the earbuds are a little too large for my ears and sometimes fall out when I run.
+However, the battery life is disappointing. Novatek says the earbuds last eight hours, but mine usually need recharging after about five. — [3] — Also, the earbuds are a little too large for my ears and sometimes fall out when I run. — [4] —
 
 Overall, the X3 is a good choice if you need earbuds for listening at home or on public transportation, but I would not recommend it for exercise.
 tr: Tôi mua tai nghe Novatek X3 chủ yếu để nghe khi đi làm và chạy bộ. Chất lượng âm thanh rất tốt so với giá, kết nối điện thoại nhanh, chống ồn hiệu quả trên tàu. Tuy nhiên pin đáng thất vọng: hãng nói dùng 8 giờ nhưng của tôi thường phải sạc sau khoảng 5 giờ. Tai nghe hơi to so với tai tôi và đôi khi rơi ra khi chạy. Nhìn chung, X3 phù hợp để nghe ở nhà hoặc trên phương tiện công cộng, nhưng không nên dùng khi tập thể dục.
@@ -182,12 +182,12 @@ tr: Tôi mua tai nghe Novatek X3 chủ yếu để nghe khi đi làm và chạy 
 - It can be replaced.
 - It lasts longer than eight hours.
 = Hãng nói 8 giờ nhưng thực tế khoảng 5 giờ.
-? For what activity does the reviewer NOT recommend the earbuds? | reading.detail | 
-* Running
-- Traveling by train
-- Listening at home
-- Making phone calls
-= "I would not recommend it for exercise" và tai nghe rơi khi chạy.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "The charging case, however, provides about two extra charges." | reading.sentence_insertion | sentence_insert | d=5 | r=1
+* [3]
+- [1]
+- [2]
+- [4]
+= Câu bù lại nhược điểm pin ("need recharging after about five") nên đứng sau [3].
 ~ commute, noise-canceling
 
 @p7_e_008 p=7 d=3 t=events
@@ -349,20 +349,20 @@ tr: Từ tháng sau, mọi báo cáo chi phí phải nộp qua ứng dụng Expe
 # email | To: Conference Attendees | From: Global Tech Summit | Date: September 5 | Subject: Hotel and transportation information
 Dear Attendee,
 
-We are looking forward to welcoming you to the Global Tech Summit in Singapore on October 14–16.
+We are looking forward to welcoming you to the Global Tech Summit in Singapore on October 14–16. — [1] —
 
-We have reserved a block of rooms at the Marina View Hotel at a special rate of $165 per night, including breakfast. To receive this rate, please book by September 20 using the code GTS2025. After that date, rooms will be offered at the regular price, subject to availability.
+We have reserved a block of rooms at the Marina View Hotel at a special rate of $165 per night, including breakfast. — [2] — To receive this rate, please book by September 20 using the code GTS2025. After that date, rooms will be offered at the regular price, subject to availability. — [3] —
 
-Free shuttle buses will run between the hotel and the convention center every 15 minutes from 7:30 A.M. to 9:30 A.M. and from 5:00 P.M. to 7:00 P.M. Attendees staying at other hotels can use the shuttle by showing their conference badge.
+Free shuttle buses will run between the hotel and the convention center every 15 minutes from 7:30 A.M. to 9:30 A.M. and from 5:00 P.M. to 7:00 P.M. Attendees staying at other hotels can use the shuttle by showing their conference badge. — [4] —
 
 We look forward to seeing you in Singapore!
 tr: Hội nghị Global Tech Summit tại Singapore 14–16/10. Chúng tôi giữ một số phòng tại khách sạn Marina View giá ưu đãi 165 đô/đêm gồm bữa sáng; đặt trước 20/9 với mã GTS2025 để được giá này, sau đó tính giá thường nếu còn phòng. Xe đưa đón miễn phí giữa khách sạn và trung tâm hội nghị 15 phút một chuyến, 7:30–9:30 và 17:00–19:00. Khách ở khách sạn khác có thể đi xe bằng cách xuất trình thẻ hội nghị.
-? What is included in the special hotel rate? | reading.detail | 
-* A morning meal
-- Airport transportation
-- A conference ticket
-- Free Internet
-= "$165 per night, including breakfast".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "It is served in the hotel's Garden Restaurant from 6:30 A.M. daily." | reading.sentence_insertion | sentence_insert | d=5 | r=1
+* [2]
+- [1]
+- [3]
+- [4]
+= "It" chỉ "breakfast" ở cuối câu ngay trước [2].
 ? What must attendees do to get the special rate? | reading.detail | 
 * Book before a certain date
 - Stay for three nights
@@ -431,9 +431,9 @@ tr: Khảo sát mới của Retail Insights Group cho thấy 68% người mua mu
 # email | To: Jenna Ward | From: Paul Simmons | Date: March 18 | Subject: Thursday's workshop
 Hi Jenna,
 
-Thanks again for agreeing to lead Thursday's workshop on presentation skills. I've reserved the large training room on the second floor from 1 to 4 P.M. Twenty-two people have signed up so far.
+Thanks again for agreeing to lead Thursday's workshop on presentation skills. — [1] — I've reserved the large training room on the second floor from 1 to 4 P.M. Twenty-two people have signed up so far. — [2] —
 
-The room has a projector and a microphone, but please bring your own laptop, as the room computer is being replaced. I'll also arrange coffee and snacks for the break.
+The room has a projector and a microphone, but please bring your own laptop, as the room computer is being replaced. — [3] — I'll also arrange coffee and snacks for the break. — [4] —
 
 Could you send me your slides by Wednesday so I can print handouts? Let me know if you need anything else.
 
@@ -446,12 +446,12 @@ tr: Cảm ơn Jenna đã đồng ý dẫn buổi hội thảo kỹ năng thuyế
 - To request a room reservation
 - To sign up for a training session
 = Cung cấp chi tiết phòng, số người, thiết bị cho buổi hội thảo.
-? Why should Ms. Ward bring a laptop? | reading.reason | 
-* The room's computer is unavailable.
-- She will need it during the break.
-- The projector requires it.
-- Participants will use it.
-= "the room computer is being replaced".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "That's almost twice as many as at your last workshop." | reading.sentence_insertion | sentence_insert | d=4 | r=1
+* [2]
+- [1]
+- [3]
+- [4]
+= "That" chỉ số người đăng ký ("Twenty-two people have signed up") ngay trước [2].
 ? What does Mr. Simmons ask Ms. Ward to do? | reading.request | 
 * Send her presentation materials
 - Print the handouts

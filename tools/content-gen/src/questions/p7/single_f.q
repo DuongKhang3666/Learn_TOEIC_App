@@ -52,12 +52,12 @@ tr: Gửi chị Fischer: Đèn bàn màu xanh (mã 772) tạm hết hàng, dự 
 - Waiting for the item
 - Canceling the item
 = Không có lựa chọn giảm giá.
-? What is indicated about Ms. Fischer's order? | reading.inference |
-* Part of it has already been sent.
-- It was placed by phone.
-- It contained four items.
-- It will arrive on June 16.
-= Đồng hồ và gối đã gửi sáng nay.
+? The word "selected" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* chose
+- promoted
+- printed
+- delivered
+= "the blue table lamp you selected" → món đã chọn → chose.
 ~ out of stock, refund
 
 @p7_f_003 p=7 d=3 t=events
@@ -84,12 +84,12 @@ tr: Đêm Jazz Harborview — mỗi thứ Sáu tháng Bảy, 19:00–22:00 tại
 - The concert will start later.
 - Tickets will be refunded.
 = Chuyển vào trung tâm cộng đồng.
-? How can people find out about changes? | reading.detail |
-* By checking a Web site
-- By calling the park office
-- By reading a newspaper
-- By asking food truck staff
-= Xem trang web trước 15:00.
+? The word "permitted" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* allowed
+- sold
+- required
+- recommended
+= "glass containers are not permitted" → không được phép → allowed.
 ~ admission, permit
 
 @p7_f_004 p=7 d=3 t=hr
@@ -178,12 +178,12 @@ tr: Chính sách hành lý Coastline Rail: Mỗi hành khách mang tối đa hai
 - $25
 - Nothing
 = Đặt trước 10 đô.
-? What is true about pets? | reading.detail |
-* Small pets can travel free in a carrier.
-- All pets require a reservation.
-- Pets are not allowed on trains.
-- Pets cost $15.
-= Dưới 10 kg đi miễn phí trong lồng.
+? The word "limit" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* maximum
+- border
+- speed
+- deadline
+= "Bags over this limit" → vượt mức tối đa 25 kg → maximum.
 ? What is suggested about a passenger with a 30 kg suitcase? | reading.inference | d=4
 * The passenger will pay an extra fee.
 - The suitcase cannot be taken.
@@ -257,12 +257,12 @@ tr: Đánh giá nhà hàng Olive & Thyme (4 sao) — Marco Silva. Tôi đến nh
 - He visited on a weekend.
 - He knows Hannah personally.
 = Đi cùng hai đồng nghiệp.
-? What does Mr. Silva recommend? | reading.detail |
-* Making a reservation
-- Ordering the fish soup
-- Visiting for dinner only
-- Sitting outside
-= Nên đặt trước.
+? The word "generous" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* large
+- kind
+- expensive
+- sweet
+= "The desserts, however, were generous" → phần tráng miệng nhiều → large.
 ~ portion, generous
 
 @p7_f_009 p=7 d=4 t=contracts
@@ -295,12 +295,12 @@ tr: Thư từ Parkway Properties gửi ông Alan Chu, Chu Design Studio: Hợp �
 - To announce repairs
 - To offer a new property
 = Nhắc hợp đồng thuê sắp hết hạn.
-? What must Mr. Chu do by May 15 if he wants to stay? | reading.detail |
-* Notify the company in writing
-- Pay a security deposit
-- Sign a new agreement in person
-- Schedule an inspection
-= Báo bằng văn bản.
+? The word "terms" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* conditions
+- periods
+- words
+- relationships
+= "All other terms will remain the same" → các điều khoản khác giữ nguyên → conditions.
 ? What is indicated about the rent increase? | reading.inference | d=5
 * It follows a limit in the current contract.
 - It applies to all tenants in the city.
@@ -349,13 +349,13 @@ tr: Trung tâm Thể dục Riverside — Đăng ký lớp. Tên: Emily Watson, m
 # article | Fenwick Tools to Build New Plant
 Fenwick Tools to Build New Plant
 
-DAYTON — Fenwick Tools announced on Monday that it will build a new manufacturing plant on the east side of Dayton. The $40 million facility is expected to open in early 2028 and create about 350 jobs.
+DAYTON — Fenwick Tools announced on Monday that it will build a new manufacturing plant on the east side of Dayton. The $40 million facility is expected to open in early 2028 and create about 350 jobs. — [1] —
 
-The company, which makes hand tools for home and professional use, has seen strong demand in recent years. "Our current factory is running at full capacity," said CEO Brian Hale. "This new plant will allow us to double our production."
+The company, which makes hand tools for home and professional use, has seen strong demand in recent years. "Our current factory is running at full capacity," said CEO Brian Hale. "This new plant will allow us to double our production." — [2] —
 
-City officials welcomed the news. The site was chosen partly because of its location near the interstate highway, which will make shipping easier.
+City officials welcomed the news. The site was chosen partly because of its location near the interstate highway, which will make shipping easier. — [3] —
 
-Hiring is expected to begin next autumn. Fenwick will hold a job fair at the Dayton Convention Center in October.
+Hiring is expected to begin next autumn. Fenwick will hold a job fair at the Dayton Convention Center in October. — [4] —
 tr: Fenwick Tools thông báo sẽ xây nhà máy mới ở phía đông Dayton, trị giá 40 triệu đô, dự kiến mở đầu năm 2028 và tạo khoảng 350 việc làm. Công ty sản xuất dụng cụ cầm tay, nhu cầu tăng mạnh mấy năm gần đây. CEO Brian Hale: "Nhà máy hiện tại chạy hết công suất; nhà máy mới giúp tăng gấp đôi sản lượng." Địa điểm được chọn một phần vì gần đường cao tốc liên bang, giúp vận chuyển dễ hơn. Tuyển dụng bắt đầu mùa thu tới; hội chợ việc làm ở Trung tâm Hội nghị Dayton vào tháng Mười.
 ? Why is Fenwick Tools building a new plant? | reading.reason | d=3
 * Its current factory cannot produce more.
@@ -363,12 +363,12 @@ tr: Fenwick Tools thông báo sẽ xây nhà máy mới ở phía đông Dayton,
 - It is entering a new market.
 - The city offered free land.
 = Nhà máy hiện tại chạy hết công suất.
-? Why was the site chosen? | reading.detail |
-* It is close to a major highway.
-- It is near the company's headquarters.
-- It is inexpensive.
-- It has an existing building.
-= Gần đường cao tốc liên bang.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Most of these positions will be on the production line." | reading.sentence_insertion | sentence_insert | d=5 | r=1
+* [1]
+- [2]
+- [3]
+- [4]
+= "these positions" chỉ "about 350 jobs" ở câu ngay trước [1].
 ? What will happen in October? | reading.detail |
 * A job fair will be held.
 - The plant will open.
@@ -445,11 +445,11 @@ tr: Cho thuê căn hộ — đại lộ Westfield. Căn hai phòng ngủ sáng s
 # email | To: Customer Service, Speedline Logistics | From: Hiro Tanaka | Date: November 3 | Subject: Damaged shipment
 To whom it may concern,
 
-I am writing about shipment SL-55902, which arrived at our warehouse yesterday. Of the 40 boxes of ceramic tiles we ordered, six were damaged, and many of the tiles inside were broken.
+I am writing about shipment SL-55902, which arrived at our warehouse yesterday. — [1] — Of the 40 boxes of ceramic tiles we ordered, six were damaged, and many of the tiles inside were broken. — [2] —
 
-The delivery driver noted the damage on the delivery receipt, and I have attached photos of the boxes. As we need these tiles for a project that begins on November 12, I would appreciate it if replacements could be sent as soon as possible.
+The delivery driver noted the damage on the delivery receipt, and I have attached photos of the boxes. — [3] — As we need these tiles for a project that begins on November 12, I would appreciate it if replacements could be sent as soon as possible.
 
-Please let me know how you would like us to handle the damaged boxes. We can keep them at our warehouse until they are collected.
+Please let me know how you would like us to handle the damaged boxes. We can keep them at our warehouse until they are collected. — [4] —
 
 Sincerely,
 Hiro Tanaka
@@ -461,12 +461,12 @@ tr: Gửi bộ phận khách hàng Speedline: Lô hàng SL-55902 đến kho hôm
 - To cancel a project
 - To complain about a late delivery
 = Báo hàng bị hư.
-? What did Mr. Tanaka include with the e-mail? | reading.detail |
-* Photographs
-- A delivery receipt
-- An invoice
-- A product sample
-= Đính kèm ảnh.
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "The remaining 34 boxes were in good condition." | reading.sentence_insertion | sentence_insert | d=5 | r=1
+* [2]
+- [1]
+- [3]
+- [4]
+= "The remaining 34 boxes" là phần còn lại sau "six were damaged" trong 40 thùng, ngay trước [2].
 ? What is suggested about the replacement tiles? | reading.inference | d=4
 * They are needed before November 12.
 - They will be paid for by Tanaka Interiors.

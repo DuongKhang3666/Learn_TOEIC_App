@@ -319,12 +319,12 @@ tr: Tin nhắn: Tom hỏi Grace đã xem e-mail chưa; Grace định làm ca sá
 - $5.99
 - $60.00
 = Cả tháng 3 giao miễn phí.
-? What is indicated about the order picker positions? | reading.detail | 
-* They pay more than regular shifts.
-- They are full-time jobs.
-- They are only available on weekends.
-- They require a driver's license.
-= "will receive an extra $1.50 per hour".
+? At 5:16 P.M., what does Ms. Liu imply when she writes, "The deadline isn't until the 25th"? | reading.implied_meaning | | d=5 | r=1
+* She still has time to tell her manager.
+- She has already been accepted for the job.
+- She thinks the training date is wrong.
+- She will not apply for the position.
+= Hạn báo quản lý là 25/2 nên ngày mai báo vẫn kịp.
 ? Who most likely is Mr. Shah? | reading.cross_reference | d=4
 * A store manager
 - A delivery driver

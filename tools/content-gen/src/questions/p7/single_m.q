@@ -135,12 +135,12 @@ tr: Rita: Chào Alan, khách hàng muốn thanh toán hóa đơn làm hai lần.
 - Receive a discount
 - Change suppliers
 = Thanh toán hai lần.
-? Why does Mr. Brooks agree? | reading.reason | d=4
-* The client has a good payment history.
-- The amount is small.
-- The company needs cash quickly.
-- The contract requires it.
-= Luôn trả đúng hạn.
+? At 2:15 P.M., what does Mr. Brooks mean when he writes, "That should be OK"? | reading.implied_meaning | | d=4 | r=1
+* He approves the client's payment plan.
+- He thinks the invoice amount is correct.
+- He will contact the client himself.
+- He expects the client to pay late.
+= Đồng ý cho khách trả làm hai lần vì khách luôn trả đúng hạn.
 ? What will Ms. Gomez most likely do next? | reading.next_action |
 * Prepare two invoices
 - Call the client

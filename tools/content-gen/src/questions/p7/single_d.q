@@ -22,12 +22,12 @@ tr: Tôi đã đăng ký khóa học ngoại ngữ trực tuyến của quý cô
 - She wants to change her course level.
 - She lost her confirmation e-mail.
 = "I sent an e-mail on December 20 asking to cancel… before it renewed".
-? What did Ms. Ross include with her e-mail? | reading.detail | 
-* Proof of a cancellation
-- A credit card statement
-- A course certificate
-- A new payment form
-= "I have attached a copy of that confirmation e-mail".
+? The word "charged" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4 | r=1
+* billed
+- accused
+- filled with power
+- attacked
+= "my credit card was charged $120" → bị tính tiền → billed.
 ~ subscriber, renewal, attach
 
 @p7_d_002 p=7 d=3 t=manufacturing
@@ -170,23 +170,23 @@ tr: Giao hàng: tiêu chuẩn (5–7 ngày làm việc) miễn phí cho đơn tr
 - They can return sale items.
 - They have 90 days to return items.
 = "Return shipping is free for members of our Trail Club".
-? What items cannot be returned? | reading.detail | 
-* Items labeled "Final Sale"
-- Items shipped by express
-- Items bought online
-- Items without a receipt
-= "sale items marked 'Final Sale' cannot be returned".
+? The word "flat" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=5 | r=1
+* fixed
+- level
+- dull
+- empty
+= "a flat fee of $6.95" → phí cố định → fixed.
 ~ flat fee, deduct
 
 @p7_d_007 p=7 d=4 t=events
 # letter | Dear Ms. Alvarez,
-Thank you for your interest in exhibiting at the Northwest Home and Garden Show, which will be held at the Portland Expo Center from April 24 to 27.
+Thank you for your interest in exhibiting at the Northwest Home and Garden Show, which will be held at the Portland Expo Center from April 24 to 27. — [1] —
 
-I am pleased to confirm that your company, Alvarez Landscaping, has been assigned Booth 214, near the main entrance. This is one of our most visited areas, and we expect over 15,000 visitors this year.
+I am pleased to confirm that your company, Alvarez Landscaping, has been assigned Booth 214, near the main entrance. This is one of our most visited areas, and we expect over 15,000 visitors this year. — [2] —
 
-Your booth fee of $950 includes a table, two chairs, electricity, and a listing in the show program. Exhibitors may begin setting up on April 23 from 1 P.M. to 8 P.M.
+Your booth fee of $950 includes a table, two chairs, electricity, and a listing in the show program. — [3] — Exhibitors may begin setting up on April 23 from 1 P.M. to 8 P.M.
 
-The remaining balance of $475 is due by March 15. Please contact me if you need additional equipment, such as extra lighting or a display screen.
+The remaining balance of $475 is due by March 15. — [4] — Please contact me if you need additional equipment, such as extra lighting or a display screen.
 
 Sincerely,
 Owen Clarke
@@ -198,12 +198,12 @@ tr: Cảm ơn chị đã quan tâm tham gia triển lãm Nhà và Vườn Tây B
 - It has a display screen.
 - It is outdoors.
 = Gần lối vào chính, "one of our most visited areas".
-? What is included in the booth fee? | reading.detail | 
-* A listing in a program
-- Extra lighting
-- A display screen
-- Hotel accommodation
-= "includes a table, two chairs, electricity, and a listing in the show program".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "This amount is half of the total booth fee." | reading.sentence_insertion | sentence_insert | d=5 | r=1
+* [4]
+- [1]
+- [2]
+- [3]
+= "This amount" chỉ "The remaining balance of $475" (một nửa của 950 đô) ngay trước [4].
 ? What is indicated about Ms. Alvarez's company? | reading.inference | d=4
 * It has already paid part of the fee.
 - It exhibited at last year's show.
