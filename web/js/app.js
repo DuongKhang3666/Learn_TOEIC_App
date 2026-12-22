@@ -1,5 +1,5 @@
 import { C, S, save, esc, loadContent, loadStore, replaceStore, resetStore, shuffle, isPractice, dueMistakes, openMistakes, currentEstimate,
-  firstAttempts, dueCards, newCard, review, fmtDate, fmtDateTime, todayKey, speak, stopSpeech, DAY, uid } from './core.js';
+  firstAttempts, dueCards, newCard, review, leeches, LEECH_LAPSES, fmtDate, fmtDateTime, todayKey, speak, stopSpeech, DAY, uid } from './core.js';
 import { ui, go, md, wordCard, bindLookup } from './ui.js';
 import { startAttempt, inProgress, renderSession, renderResult, renderReview } from './session.js';
 import { renderSwHub, renderSwTask } from './speakwrite.js';
@@ -39,7 +39,18 @@ function home() {
   const days = S.profile.examDate ? Math.ceil((new Date(S.profile.examDate) - Date.now()) / DAY) : null;
   const t = S.days[todayKey()] || { q: 0, c: 0, ms: 0 };
   const plan = todayPlan(days, due, cards);
+  const goal = S.profile.minutes || 30; const mins = Math.round(t.ms / 60000);
+  const pct = Math.min(1, mins / goal);
+  const week = [6, 5, 4, 3, 2, 1, 0].map((b) => { const k = todayKey(Date.now() - b * DAY); const d = new Date(Date.now() - b * DAY);
+    return { on: (S.days[k]?.ms || 0) >= 600000, today: b === 0, label: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][d.getDay()] }; });
+  // "Học tiếp": the open test, else due mistakes / cards, else the first plan item, else the placement test.
+  const next = cur ? `#/session/${cur.id}` : !firstAttempts().length ? null : cards ? '#/vocab/study' : due ? '#/mistakes' : plan[0].href;
   V().innerHTML = `
+    <div class="card hero home-hero"><div class="row">
+      <div class="ring" style="--p:${pct}"><div><b>${mins}</b><span>/ ${goal} phút</span></div></div>
+      <div class="grow"><b>${mins >= goal ? 'Đã đạt mục tiêu hôm nay' : `Còn ${goal - mins} phút để đạt mục tiêu hôm nay`}</b>
+        <div class="week">${week.map((w) => `<span class="${w.on ? 'on' : ''} ${w.today ? 'today' : ''}"><i></i>${w.label}</span>`).join('')}</div></div></div>
+      ${next ? `<a class="btn primary block big-btn" href="${next}">Học tiếp</a>` : '<button class="btn primary block big-btn" id="placement2">Học tiếp</button>'}</div>
     ${cur ? `<a class="card link hero" href="#/session/${cur.id}"><b>Tiếp tục bài đang làm</b><div class="small">${esc(cur.title)} · ${Object.keys(cur.answers).length}/${cur.qids.length} câu</div></a>` : ''}
     <div class="card"><div class="row"><div class="grow"><div class="small muted">Điểm ước tính hiện tại</div>
       <div class="big">${est.total ? '≈ ' + est.total : '—'}</div><div class="small muted">${est.total ? `L ${est.L.score} · R ${est.R.score}` : 'Làm bài test đầu vào để có điểm'} · mục tiêu ${S.profile.target}</div></div>
@@ -51,6 +62,7 @@ function home() {
     <div class="grid2"><a class="card link" href="#/mistakes"><div class="big">${due}</div><div class="small muted">câu sai đến hạn ôn (${open} đang mở)</div></a>
     <a class="card link" href="#/vocab/study"><div class="big">${cards}</div><div class="small muted">thẻ từ đến hạn</div></a></div>`;
   document.getElementById('placement')?.addEventListener('click', startPlacement);
+  document.getElementById('placement2')?.addEventListener('click', startPlacement);
 }
 function todayPlan(daysLeft, dueM, dueC) {
   const out = [];
@@ -161,7 +173,9 @@ function vocabHub() {
   const known = Object.values(S.cards).filter((c) => c.ivl >= 21).length;
   const topics = [...new Set(C.vocab.map((v) => v.topic))];
   V().innerHTML = `<div class="card hero"><div class="row"><div class="grow"><b>${due}</b> thẻ đến hạn · ${total} từ trong sổ · ${known} đã thuộc</div></div>
-      <a class="btn primary block" href="#/vocab/study">Học ngay</a></div>
+      <a class="btn primary block" href="#/vocab/study">Học ngay</a>
+      <a class="btn block" href="#/vocab/study/type">Ôn kiểu nhìn nghĩa, gõ từ</a></div>
+    ${leeches().length ? `<a class="card link warn" href="#/vocab/leeches"><b>Từ hay quên</b><div class="small">${leeches().length} từ đã quên từ ${LEECH_LAPSES} lần trở lên. Xem lại ví dụ và tự đặt câu với chúng.</div></a>` : ''}
     <input type="search" id="q" placeholder="Tìm từ (tiếng Anh hoặc tiếng Việt)"><div id="res"></div>
     <h2>Chủ đề</h2>${topics.map((t) => `<a class="card link" href="#/vocab/topic/${t}"><div class="row"><span class="grow"><b>${esc(topicName(t))}</b></span><span class="small muted">${C.vocab.filter((v) => v.topic === t).length} từ</span></div></a>`).join('')}`;
   document.getElementById('q').oninput = (e) => {
@@ -187,35 +201,77 @@ function wordDetail(id) {
   document.getElementById('add')?.addEventListener('click', () => { S.cards[id] = newCard(); save(); wordDetail(id); });
   document.getElementById('rm')?.addEventListener('click', () => { if (confirm('Xóa từ này khỏi flashcard?')) { delete S.cards[id]; save(); wordDetail(id); } });
 }
-function study() {
-  ui({ title: 'Học flashcard', back: true, tabs: false });
+function vocabLeeches() {
+  ui({ title: 'Từ hay quên', back: true, tab: 'vocab' });
+  const ids = leeches();
+  V().innerHTML = ids.length ? ids.map((id) => C.vocabById.get(id)).filter(Boolean).map((v) => wordRow(v).replace('</a>', `<span class="tag bad">quên ${S.cards[v.id].lapses} lần</span></a>`)).join('')
+    : '<p class="muted center pad">Chưa có từ nào bị quên nhiều lần.</p>';
+}
+const hint = (w) => [...w].map((ch, i) => (i === 0 || !/[a-z]/i.test(ch) ? ch : '_')).join(' ');
+const norm = (x) => x.trim().toLowerCase().replace(/\s+/g, ' ');
+/** Flashcards. mode 'type' = see the meaning, type the word (review cards only; new words are always shown first). */
+function study(mode) {
+  const typing = mode === 'type';
+  ui({ title: typing ? 'Nhìn nghĩa, gõ từ' : 'Học flashcard', back: true, tabs: false });
   const today = todayKey(); S.newToday = S.newToday?.day === today ? S.newToday : { day: today, n: 0 };
   let queue = shuffle(dueCards());
-  const newLeft = Math.max(0, S.settings.newPerDay - S.newToday.n);
+  const newLeft = typing ? 0 : Math.max(0, S.settings.newPerDay - S.newToday.n);
   let fresh = Object.entries(S.cards).filter(([, c]) => c.state === 'NEW').sort((a, b) => a[1].addedAt - b[1].addedAt).map(([id]) => id);
   if (fresh.length < newLeft) { // fill from the easiest words not in the notebook yet
     for (const v of C.vocab.slice().sort((a, b) => (a.level || 0) - (b.level || 0))) { if (fresh.length >= newLeft) break; if (!S.cards[v.id]) { S.cards[v.id] = newCard(); fresh.push(v.id); } }
   }
   queue = [...queue, ...fresh.slice(0, newLeft)];
-  let flipped = false, done = 0;
+  let flipped = false, done = 0, typed = null; let last = null; // last = what Undo puts back
+  const rate = (id, c, r) => {
+    last = { id, prev: { ...c }, queue: queue.slice(), newInc: c.state === 'NEW', done };
+    if (c.state === 'NEW') S.newToday.n++;
+    S.cards[id] = review(c, r); save(); done++; queue.shift(); flipped = false; typed = null;
+    navigator.vibrate?.(r === 1 ? [30, 40, 30] : 15);
+    draw();
+  };
+  const undo = () => {
+    if (!last) return;
+    S.cards[last.id] = last.prev; if (last.newInc) S.newToday.n--; queue = last.queue; done = last.done; last = null; flipped = false; typed = null; save(); draw();
+  };
+  const undoBtn = () => (last ? '<button class="btn block ghost" id="undo">Hoàn tác thẻ vừa chấm</button>' : '');
   const draw = () => {
     const now = Date.now();
     const learning = Object.entries(S.cards).filter(([id, c]) => (c.state === 'LEARNING' || c.state === 'RELEARNING') && c.due <= now + 60000 && !queue.includes(id)).map(([id]) => id);
     queue.push(...learning);
-    if (!queue.length) { V().innerHTML = `<div class="card center pad"><h3>Xong phần hôm nay</h3><p class="muted">${done} lượt ôn.</p><a class="btn primary" href="#/vocab">Về Từ vựng</a></div>`; return; }
+    if (!queue.length) {
+      V().innerHTML = `<div class="card center pad"><h3>Xong phần hôm nay</h3><p class="muted">${done} lượt ôn.</p><a class="btn primary" href="#/vocab">Về Từ vựng</a></div>${undoBtn()}`;
+      document.getElementById('undo')?.addEventListener('click', undo);
+      return;
+    }
     const id = queue[0]; const v = C.vocabById.get(id); const c = S.cards[id];
     if (!v) { queue.shift(); delete S.cards[id]; return draw(); }
-    V().innerHTML = `<p class="small muted center">Còn ${queue.length} thẻ ${c.state === 'NEW' ? '· từ mới' : ''}</p>
-      <div class="card flash">${flipped ? wordCard(v) : `<div class="w">${esc(v.word)}</div><div class="muted">${esc(v.ipaUs || '')}</div>`}</div>
-      ${flipped ? `<div class="rate">${['Quên', 'Khó', 'Được', 'Dễ'].map((l, i) => `<button class="btn ${i === 2 ? 'primary' : ''}" data-r="${i + 1}">${l}</button>`).join('')}</div>`
-        : '<button class="btn primary block" id="flip">Xem nghĩa</button>'}`;
-    speakIfFront(v, flipped);
+    const asType = typing && c.state !== 'NEW';
+    let front;
+    if (asType) {
+      front = `<div class="w2">${esc(v.meaningVi)}</div><div class="muted">(${esc(v.pos || '')}) ${esc(hint(v.word))}</div>
+        <input id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh" ${typed !== null ? 'disabled' : ''} value="${esc(typed ?? '')}">`;
+      if (typed !== null) {
+        const ok = norm(typed) === norm(v.word);
+        front += `<p class="${ok ? 'ok' : 'bad'}"><b>${ok ? 'Đúng' : 'Chưa đúng'}: ${esc(v.word)}</b></p>${wordCard(v)}`;
+      }
+    } else front = flipped ? wordCard(v) : `<div class="w">${esc(v.word)}</div><div class="muted">${esc(v.ipaUs || '')}</div>`;
+    const answered = asType ? typed !== null : flipped;
+    V().innerHTML = `<div class="progress"><i style="width:${Math.round(100 * done / (done + queue.length))}%"></i></div>
+      <p class="small muted center">Còn ${queue.length} thẻ ${c.state === 'NEW' ? '· từ mới' : ''}</p>
+      <div class="card flash ${answered ? 'turn' : ''}">${front}</div>
+      ${asType ? (typed === null ? '<button class="btn primary block" id="check">Kiểm tra</button>' : '<button class="btn primary block" id="next">Tiếp</button>')
+        : flipped ? `<div class="rate">${['Quên', 'Khó', 'Được', 'Dễ'].map((l, i) => `<button class="btn ${i === 2 ? 'primary' : ''}" data-r="${i + 1}">${l}</button>`).join('')}</div>`
+          : '<button class="btn primary block" id="flip">Xem nghĩa</button>'}${undoBtn()}`;
+    if (!asType) speakIfFront(v, flipped);
     V().querySelectorAll('[data-say]').forEach((b) => b.onclick = () => speak([{ text: v.word }]));
     document.getElementById('flip')?.addEventListener('click', () => { flipped = true; draw(); });
-    V().querySelectorAll('[data-r]').forEach((b) => b.onclick = () => {
-      if (c.state === 'NEW') S.newToday.n++;
-      S.cards[id] = review(c, +b.dataset.r); save(); done++; queue.shift(); flipped = false; draw();
-    });
+    document.getElementById('undo')?.addEventListener('click', undo);
+    const input = document.getElementById('typed');
+    const check = () => { if (!input.value.trim()) return; typed = input.value; navigator.vibrate?.(norm(typed) === norm(v.word) ? 15 : [30, 40, 30]); draw(); try { speak([{ text: v.word }]); } catch { /* iOS */ } };
+    if (input && typed === null) { input.focus(); input.onkeydown = (e) => { if (e.key === 'Enter') check(); }; }
+    document.getElementById('check')?.addEventListener('click', check);
+    document.getElementById('next')?.addEventListener('click', () => rate(id, c, norm(typed) === norm(v.word) ? 3 : 1));
+    V().querySelectorAll('[data-r]').forEach((b) => b.onclick = () => rate(id, c, +b.dataset.r));
   };
   draw();
 }
@@ -313,7 +369,7 @@ function settings() {
 const routes = [
   [/^\/$/, home], [/^\/practice$/, practiceHub], [/^\/practice\/(\d)$/, (p) => practiceSetup(+p)], [/^\/mistakes$/, mistakes],
   [/^\/tests$/, tests], [/^\/session\/(\w+)$/, renderSession], [/^\/result\/(\w+)$/, renderResult], [/^\/review\/(\w+)$/, (id) => renderReview(id)],
-  [/^\/review\/(\w+)\/wrong$/, (id) => renderReview(id, true)], [/^\/vocab$/, vocabHub], [/^\/vocab\/study$/, study], [/^\/vocab\/topic\/(\w+)$/, vocabTopic],
+  [/^\/review\/(\w+)\/wrong$/, (id) => renderReview(id, true)], [/^\/vocab$/, vocabHub], [/^\/vocab\/study$/, () => study()], [/^\/vocab\/study\/type$/, () => study('type')], [/^\/vocab\/leeches$/, vocabLeeches], [/^\/vocab\/topic\/(\w+)$/, vocabTopic],
   [/^\/word\/([\w-]+)$/, wordDetail], [/^\/grammar$/, grammar], [/^\/grammar\/(\w+)$/, grammarTopic], [/^\/stats$/, stats], [/^\/more$/, more],
   [/^\/roadmap$/, roadmap], [/^\/settings$/, settings], [/^\/sw\/(SPEAKING|WRITING)$/, renderSwHub], [/^\/sw\/task\/([\w-]+)$/, renderSwTask],
 ];

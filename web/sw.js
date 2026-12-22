@@ -2,7 +2,7 @@
 const VERSION = '__VERSION__';
 const CACHE = 'toeic-' + VERSION;
 const SHELL = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'js/app.js', 'js/core.js', 'js/ui.js', 'js/session.js', 'js/speakwrite.js',
-  'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'content/manifest.json', 'content/q_part1.json', 'content/q_part2.json',
+  'fonts/lexend.woff2', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'content/manifest.json', 'content/q_part1.json', 'content/q_part2.json',
   'content/q_part3.json', 'content/q_part4.json', 'content/q_part5.json', 'content/q_part6.json', 'content/q_part7.json', 'content/vocab.json',
   'content/grammar.json', 'content/sw.json', 'content/tests.json', 'content/roadmap.json'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });

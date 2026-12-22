@@ -100,32 +100,57 @@ export function currentEstimate() {
   return { L, R, total: L && R ? L.score + R.score : null };
 }
 
-// ------------------------------------------------------------ SM-2 flashcards (Anki flavour)
-const MIN = 60000; const STEPS = [1, 10];
-export function newCard(now = Date.now()) { return { state: 'NEW', ease: 2.5, ivl: 0, step: 0, reps: 0, lapses: 0, due: now, addedAt: now }; }
-const fuzz = (d) => (d >= 3 ? d * (0.95 + Math.random() * 0.1) : d);
+// ------------------------------------------------------------ FSRS-6 flashcards (same as the Android app)
+// Default FSRS-6 weights (Anki 25.07 / py-fsrs 6). Memory state: s = stability (days), d = difficulty 1-10.
+const MIN = 60000; const STEPS = [1, 10]; const RELEARN = [10];
+const W = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796,
+  1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542];
+const DECAY = -W[20]; const FACTOR = 0.9 ** (1 / DECAY) - 1; const RETENTION = 0.9;
+export const LEECH_LAPSES = 3;
+export function newCard(now = Date.now()) { return { state: 'NEW', ease: 2.5, ivl: 0, step: 0, reps: 0, lapses: 0, due: now, addedAt: now, s: 0, d: 0 }; }
+const clampD = (x) => Math.min(10, Math.max(1, x));
+const initS = (g) => Math.max(W[g - 1], 0.001);
+const initD = (g, clamp = true) => { const x = W[4] - Math.exp(W[5] * (g - 1)) + 1; return clamp ? clampD(x) : x; };
+const nextD = (d, g) => { const damped = d + (-W[6] * (g - 3)) * (10 - d) / 9; return clampD(W[7] * initD(4, false) + (1 - W[7]) * damped); };
+const retr = (t, s) => (s <= 0 ? 0 : (1 + FACTOR * t / s) ** DECAY);
+const recallS = (d, s, r, g) => s * (1 + Math.exp(W[8]) * (11 - d) * s ** -W[9] * (Math.exp((1 - r) * W[10]) - 1) * (g === 2 ? W[15] : 1) * (g === 4 ? W[16] : 1));
+const forgetS = (d, s, r) => Math.min(W[11] * d ** -W[12] * ((s + 1) ** W[13] - 1) * Math.exp((1 - r) * W[14]), s / Math.exp(W[17] * W[18]));
+const shortS = (s, g) => { let inc = Math.exp(W[17] * (g - 3 + W[18])) * s ** -W[19]; if (g >= 3) inc = Math.max(inc, 1); return s * inc; };
+const interval = (s) => Math.min(36500, Math.max(1, s / FACTOR * (RETENTION ** (1 / DECAY) - 1)));
+function fuzz(days) {
+  if (days < 2.5) return days;
+  let delta = 1; for (const [a, b, f] of [[2.5, 7, 0.15], [7, 20, 0.1], [20, Infinity, 0.05]]) delta += f * Math.max(Math.min(days, b) - a, 0);
+  const lo = Math.max(2, Math.round(days - delta)); const hi = Math.round(days + delta);
+  return Math.floor(lo + Math.random() * (hi - lo + 1));
+}
+/** A card last scheduled by SM-2: stability from its interval, difficulty from its ease. */
+function seed(c) {
+  if (c.s > 0 || c.state === 'NEW') return c;
+  return { ...c, s: Math.max(c.ivl || 0, c.state === 'REVIEW' ? 1 : 0.5), d: clampD(5 + (2.5 - (c.ease || 2.5)) * 4) };
+}
 export function review(card, rating, now = Date.now()) {
-  let c = { ...card };
-  if (c.state === 'NEW' || c.state === 'LEARNING') {
-    c.state = 'LEARNING';
-    if (rating === 1) { c.step = 0; c.due = now + STEPS[0] * MIN; }
-    else if (rating === 2) c.due = now + STEPS[Math.min(c.step, 1)] * MIN;
-    else if (rating === 3 && c.step + 1 < STEPS.length) { c.step++; c.due = now + STEPS[c.step] * MIN; }
-    else { const d = rating === 4 ? 4 : 1; c = { ...c, state: 'REVIEW', step: 0, ivl: d, due: now + d * DAY }; }
-  } else if (c.state === 'RELEARNING') {
-    if (rating === 1) c.due = now + 10 * MIN;
-    else { if (rating === 4) c.ivl += 1; c.state = 'REVIEW'; c.due = now + c.ivl * DAY; }
-  } else {
-    const ivl = Math.max(c.ivl, 1);
-    if (rating === 1) c = { ...c, state: 'RELEARNING', lapses: c.lapses + 1, ease: Math.max(1.3, c.ease - 0.2), ivl: Math.max(1, ivl * 0.5), due: now + 10 * MIN };
-    else {
-      const next = rating === 2 ? ivl * 1.2 : rating === 3 ? Math.max(ivl * c.ease, ivl + 1) : Math.max(ivl * c.ease * 1.3, ivl + 2);
-      c.ease = Math.max(1.3, c.ease + (rating === 2 ? -0.15 : rating === 4 ? 0.15 : 0));
-      c.ivl = fuzz(next); c.due = now + c.ivl * DAY;
-    }
+  let c = seed({ ...card }); const g = rating;
+  const t = c.last ? Math.max(0, now - c.last) / DAY : 0;
+  if (c.state === 'NEW' || !(c.s > 0)) { c.s = initS(g); c.d = initD(g); }
+  else {
+    const r = retr(t, c.s); const d0 = c.d; c.d = nextD(d0, g);
+    c.s = t < 1 ? shortS(c.s, g) : g === 1 ? forgetS(d0, c.s, r) : recallS(d0, c.s, r, g);
   }
+  c.s = Math.min(36500, Math.max(0.001, c.s));
+  const toReview = () => { const days = fuzz(Math.max(1, Math.round(interval(c.s)))); c = { ...c, state: 'REVIEW', step: 0, ivl: days, due: now + days * DAY }; };
+  const steps = (list) => {
+    if (g === 1) { c.step = 0; c.due = now + list[0] * MIN; }
+    else if (g === 2) { const cur = list[Math.min(c.step, list.length - 1)]; const nx = list[c.step + 1] ?? cur * 1.5; c.due = now + ((cur + nx) / 2) * MIN; }
+    else if (g === 3 && c.step + 1 < list.length) { c.step++; c.due = now + list[c.step] * MIN; }
+    else toReview();
+  };
+  if (c.state === 'NEW' || c.state === 'LEARNING') { c.state = 'LEARNING'; steps(STEPS); }
+  else if (c.state === 'RELEARNING') steps(RELEARN);
+  else if (g === 1) c = { ...c, state: 'RELEARNING', step: 0, lapses: c.lapses + 1, ivl: Math.max(1, interval(c.s)), due: now + RELEARN[0] * MIN };
+  else toReview();
   c.reps++; c.last = now; return c;
 }
+export const leeches = () => Object.entries(S.cards).filter(([, c]) => (c.lapses || 0) >= LEECH_LAPSES).sort((a, b) => b[1].lapses - a[1].lapses).map(([id]) => id);
 export const dueCards = (now = Date.now()) => Object.entries(S.cards).filter(([, c]) => c.state !== 'NEW' && c.due <= now).map(([id]) => id);
 
 // ------------------------------------------------------------ word lookup
