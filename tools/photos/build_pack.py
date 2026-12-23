@@ -1,7 +1,7 @@
 """Build the Part 1 photo pack (weakness #2).
 
 photos.json lists {"group", "file", "source", "author", "license"}; "file" is a path under
-originals/. Each photo is resized to at most 1280 px, saved as images/<group>.jpg (the name the
+originals/. Each photo is resized to at most 1024 px, saved as images/<group>.jpg (the name the
 group's img= header points to) and zipped with an empty manifest and CREDITS.txt.
 Import build/toeic-photos.zip in the app: Cài đặt → Nhập gói nội dung.
 """
@@ -37,9 +37,9 @@ def main() -> int:
             if not src.exists():
                 print(f"missing {src}"); errors += 1; continue
             img = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
-            img.thumbnail((1280, 1280))
+            img.thumbnail((1024, 1024))
             buf = io.BytesIO()
-            img.save(buf, "JPEG", quality=80, optimize=True)
+            img.save(buf, "JPEG", quality=75, optimize=True)
             z.writestr(f"images/{p['group']}.jpg", buf.getvalue())
             credits.append(f"{p['group']}: {p['author']} — {p['source']} ({p['license']})")
         z.writestr("CREDITS.txt", "\n".join(credits) + "\n")

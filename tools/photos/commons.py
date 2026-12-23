@@ -44,7 +44,11 @@ def search(query: str, n: int) -> list[dict]:
         "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": "1280",
         "iiextmetadatafilter": "Artist|LicenseShortName",
     }
-    d = json.loads(get(API + "?" + urllib.parse.urlencode(params)))
+    for attempt in range(5):
+        d = json.loads(get(API + "?" + urllib.parse.urlencode(params)))
+        if "error" not in d:
+            break
+        time.sleep(30 * (attempt + 1))  # rate-limited: the API answers with an error object
     pages = sorted(d.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
     out = []
     for p in pages:
@@ -63,7 +67,7 @@ def cmd_search(tsv: str) -> None:
         if not line.strip() or line.startswith("#"):
             continue
         group, query = line.split("\t", 1)
-        hits = search(query, 14)[:6]
+        hits = search(query, 30)[:6]; time.sleep(6)
         (CAND / f"{group}.json").write_text(json.dumps(hits, indent=1), encoding="utf-8")
         tiles = []
         for h in hits:
