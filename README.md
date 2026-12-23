@@ -1,21 +1,47 @@
-# Learn TOEIC — ứng dụng Android tự học TOEIC 4 kỹ năng
+# Learn TOEIC — tự học TOEIC 4 kỹ năng trên Android và iPhone
 
-Ứng dụng Android cá nhân để tự học **TOEIC Listening & Reading** và **Speaking & Writing**.
+Ứng dụng cá nhân để tự học **TOEIC Listening & Reading** và **Speaking & Writing**: app Android và bản web (PWA) cho iPhone, máy tính.
 Chạy hoàn toàn **offline**, **không AI**, **không quảng cáo**, **không tài khoản**, không dịch vụ trả phí.
 Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho app; không chứa nội dung có bản quyền của ETS.
 
 - **Bản web cho iPhone / máy tính:** <https://duongkhang3666.github.io/Learn_TOEIC_App/app/>
-- **Tải APK:** [Releases](https://github.com/DuongKhang3666/Learn_TOEIC_App/releases/latest)
+- **Tải APK Android:** [Releases](https://github.com/DuongKhang3666/Learn_TOEIC_App/releases/latest)
 - **Trang giới thiệu:** <https://duongkhang3666.github.io/Learn_TOEIC_App/>
 - **Thiết kế chi tiết và nhật ký tiến độ:** [TOEIC_APP_SPEC.md](TOEIC_APP_SPEC.md)
 
 | | |
 |---|---|
-| Phiên bản | 1.0.0 |
+| Phiên bản | 1.1.0 |
 | Android | 8.0 trở lên (minSdk 26, targetSdk 37) |
-| Dung lượng APK | ≈ 4 MB, kèm toàn bộ nội dung chữ |
+| Dung lượng APK | ≈ 290 MB, kèm toàn bộ nội dung, ảnh Part 1 và giọng đọc neural |
+| iPhone, iPad, máy tính | Bản web, thêm vào màn hình chính là dùng như app |
 | Ngôn ngữ giao diện | Tiếng Việt |
 | Dữ liệu | Chỉ lưu trên máy; sao lưu ra file JSON |
+
+## Giao diện
+
+Ảnh chụp bản web ở kích thước iPhone, với dữ liệu học mẫu của khoảng một tháng.
+
+<table>
+<tr>
+<td align="center"><img src="docs/screenshots/home.jpg" width="200" alt="Trang chủ"><br><sub>Trang chủ: mục tiêu ngày, điểm ước tính, việc hôm nay</sub></td>
+<td align="center"><img src="docs/screenshots/practice.jpg" width="200" alt="Luyện tập"><br><sub>Luyện theo Part, kèm tỉ lệ đúng</sub></td>
+<td align="center"><img src="docs/screenshots/part1.jpg" width="200" alt="Part 1"><br><sub>Part 1 có ảnh thật, giải thích tiếng Việt</sub></td>
+<td align="center"><img src="docs/screenshots/part3.jpg" width="200" alt="Part 3"><br><sub>Part 3: đáp án, câu trích dẫn, transcript</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/tests.jpg" width="200" alt="Thi thử"><br><sub>Thi thử chia theo loại đề, lưới số đề</sub></td>
+<td align="center"><img src="docs/screenshots/result.jpg" width="200" alt="Kết quả"><br><sub>Kết quả: điểm quy đổi L/R, theo Part</sub></td>
+<td align="center"><img src="docs/screenshots/vocab.jpg" width="200" alt="Từ vựng"><br><sub>Từ vựng: 19 chủ đề, thẻ đến hạn</sub></td>
+<td align="center"><img src="docs/screenshots/flashcard.jpg" width="200" alt="Flashcard"><br><sub>Flashcard FSRS-6</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/stats.jpg" width="200" alt="Thống kê"><br><sub>Thống kê: điểm các bài thi, tỉ lệ theo Part</sub></td>
+<td align="center"><img src="docs/screenshots/roadmap.jpg" width="200" alt="Lộ trình"><br><sub>Lộ trình theo cấp, unit và Part cần luyện</sub></td>
+<td align="center"><img src="docs/screenshots/speaking.jpg" width="200" alt="Speaking"><br><sub>Speaking: 20 bộ đề, chia theo bộ</sub></td>
+<td align="center"><img src="docs/screenshots/home-dark.jpg" width="200" alt="Giao diện tối"><br><sub>Giao diện tối</sub></td>
+</tr>
+</table>
 
 ---
 
@@ -99,6 +125,7 @@ Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho ap
 
 ### Cài đặt và tiện ích
 - **Giao diện:** sáng, tối hoặc theo hệ thống; chỉnh cỡ chữ.
+- **Chuyển động:** chuyển màn trượt/mờ dần, thanh tiến độ và số điểm chạy lên, câu sai rung nhẹ; tự tắt khi máy bật chế độ giảm chuyển động.
 - **Audio:** chọn giọng và tốc độ đọc.
 - **Sao lưu và khôi phục:**
   - Sao lưu thủ công ra một file JSON.
@@ -118,7 +145,7 @@ Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho ap
 | Ngữ pháp | 30 chủ đề |
 | Speaking / Writing | 20 + 20 bộ đề |
 
-Ảnh Part 1 (≈ 47 MB) và giọng đọc neural **nằm sẵn trong APK**, cài xong là dùng, không cần nhập gì thêm.
+Ảnh Part 1 (≈ 47 MB, 334 ảnh) và giọng đọc neural (≈ 18.600 câu, ≈ 216 MB) **nằm sẵn trong APK**, cài xong là dùng, không cần nhập gì thêm.
 Ảnh được commit trong `app/src/main/assets/images`. Giọng đọc quá lớn để commit nên nằm trong `app/packs/tts`
 (không commit): bản build từ mã nguồn cần chạy `tools/tts-gen` trước, nếu không app đọc bằng TTS của máy.
 
@@ -143,6 +170,7 @@ Bản web dùng **cùng bộ nội dung** với app Android (đọc trực tiế
 - Speaking (ghi âm bằng micro, nghe lại) và Writing (đếm từ), câu mẫu, tự chấm, lịch sử điểm.
 - Thống kê: điểm ước tính, tỉ lệ đúng theo Part, điểm yếu kèm nút "Luyện", số câu và phút học mỗi ngày.
 - Sao lưu/khôi phục ra file JSON.
+- Giao diện gọn cho điện thoại: icon Material cùng bộ với app Android, các trang dài (thi thử, từ vựng, ngữ pháp, lộ trình, Speaking/Writing, sổ câu sai, xem lại đáp án) chia theo loại bằng thanh chọn phía trên; giao diện sáng/tối theo máy.
 
 Khác với app Android: đọc bằng giọng có sẵn của máy (không có giọng neural), chưa có dictation/shadowing, chưa có nhận dạng giọng nói và nhận xét tự động S/W,
 bản ghi Speaking không được lưu lại, tiến độ lưu trong trình duyệt (Safari có thể xóa dữ liệu của trang lâu không mở — nên sao lưu định kỳ)
@@ -211,7 +239,7 @@ app/src/main/java/com/khang/toeic/
 tools/content-gen/   nguồn nội dung, validator, script build
 tools/tts-gen/       sinh giọng đọc Piper, chép vào app/packs/tts
 tools/photos/        tìm ảnh CC0, thu nhỏ vào app/src/main/assets/images
-docs/                trang giới thiệu (GitHub Pages)
+docs/                trang giới thiệu (GitHub Pages), docs/screenshots: ảnh giao diện
 web/                 bản web PWA cho iPhone (deploy tại /app/)
 tools/web/           script ghép site cho GitHub Pages
 ```
