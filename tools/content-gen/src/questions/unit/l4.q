@@ -1,6 +1,6 @@
 // End-of-unit tests, Level 4. TEST usage: only used by the unit tests.
 
-// ---- u_l4_01 Single passages (Part 7: 3 + 3 + 4)
+// ---- u_l4_01 Single passages (Part 7 (10) = 10 questions)
 @ut_l4_01_01 p=7 d=3 t=finance u=TEST
 # notice | Notice
 Westbrook Savings Bank
@@ -89,14 +89,7 @@ Clara Novak
 = Ngay sau hướng dẫn tải lên trang web → câu về sự cố đăng nhập liền mạch nhất.
 ~ tax return, refund, upload
 
-// ---- u_l4_02 Vocabulary by meaning: nouns and verbs (10 Part 5)
-@ut_l4_02_01 p=5 d=3 t=marketing u=TEST
-? The marketing team will ___ the results of the survey at Friday's meeting. | vocab.verb |
-* present
-- attend
-- arrive
-- remain
-= "present the results" = trình bày kết quả.
+// ---- u_l4_02 Vocabulary by meaning: nouns and verbs (Part 5 (4) + Part 7 (7) = 11 questions)
 
 @ut_l4_02_02 p=5 d=3 t=marketing u=TEST
 ? The company hopes to ___ its share of the European market. | vocab.verb |
@@ -106,14 +99,6 @@ Clara Novak
 - belong
 = "expand its share" = mở rộng thị phần (ngoại động từ, có tân ngữ).
 
-@ut_l4_02_03 p=5 d=4 t=marketing u=TEST
-? Please ___ from using your phone during the presentation. | vocab.verb |
-* refrain
-- prevent
-- avoid
-- prohibit
-= "refrain from + V-ing" = kiềm chế. "avoid" không đi với "from".
-
 @ut_l4_02_04 p=5 d=4 t=marketing u=TEST
 ? The new advertisement is designed to ___ younger customers. | vocab.verb |
 * attract
@@ -121,14 +106,6 @@ Clara Novak
 - depend
 - respond
 = "attract customers" = thu hút khách hàng.
-
-@ut_l4_02_05 p=5 d=5 t=finance u=TEST
-? The board voted to ___ the merger after months of discussion. | vocab.verb |
-* approve
-- agree
-- consent
-- object
-= "approve the merger" (ngoại động từ). "agree/consent" cần giới từ, "object" nghĩa ngược và cần "to".
 
 @ut_l4_02_06 p=5 d=3 t=marketing u=TEST
 ? Customer ___ has been very positive since the product launch. | vocab.noun |
@@ -138,22 +115,6 @@ Clara Novak
 - invoice
 = "customer feedback" = phản hồi của khách hàng.
 
-@ut_l4_02_07 p=5 d=3 t=marketing u=TEST
-? The company's new logo received a lot of ___ in the press. | vocab.noun |
-* attention
-- intention
-- extension
-- tension
-= "receive attention" = được chú ý.
-
-@ut_l4_02_08 p=5 d=4 t=finance u=TEST
-? Please keep your ___ as proof of purchase. | vocab.noun |
-* receipt
-- recipe
-- reception
-- recipient
-= "receipt" = hóa đơn, biên lai.
-
 @ut_l4_02_09 p=5 d=4 t=marketing u=TEST
 ? Our main ___ in the region has just lowered its prices. | vocab.noun |
 * competitor
@@ -162,15 +123,72 @@ Clara Novak
 - complement
 = Đối thủ "has lowered its prices" → chỉ một công ty: "competitor".
 
-@ut_l4_02_10 p=5 d=5 t=hr u=TEST
-? Ms. Lin was promoted in ___ of her excellent sales record. | vocab.noun |
-* recognition
-- realization
-- reputation
-- registration
-= "in recognition of" = để ghi nhận.
+@ut_l4_02_11 p=7 d=3 t=marketing u=TEST
+# advertisement | Advertisement
+Brightway Marketing Workshop
+Learn how to reach new customers through social media, e-mail, and online advertising.
+Saturday, May 10, 9 A.M.–4 P.M., Harbor Business Center
+Fee: $120 (includes lunch and a printed guide)
+Register by May 1 and save 20%.
+? What is the workshop about? | reading.main_idea |
+* Promoting a business
+- Managing staff
+- Writing reports
+- Designing websites
+= Tiếp thị qua mạng xã hội, e-mail, quảng cáo.
+? What is included in the fee? | reading.detail | d=3
+* A meal
+- A free laptop
+- A hotel room
+- Parking
+= Bao gồm bữa trưa.
+? How can participants pay less? | reading.detail | d=4
+* By registering early
+- By bringing a friend
+- By attending online
+- By paying in cash
+= Đăng ký trước 1/5 giảm 20%.
 
-// ---- u_l4_03 Vocabulary by meaning: adjectives and adverbs (10 Part 5)
+@ut_l4_02_12 p=7 d=4 t=retail u=TEST
+# letter | Letter
+Dear Ms. Grant,
+
+Thank you for contacting us about the coffee machine you purchased from our online store. We are sorry that it arrived with a cracked lid.
+
+We will send you a replacement lid at no cost. It should reach you within five business days. There is no need to return the damaged part.
+
+As a gesture of goodwill, we have also added a $15 credit to your account, which you can use on your next purchase.
+
+Sincerely,
+Marta Ruiz
+Customer Relations, HomeBrew Supplies
+? Why did Ms. Ruiz write the letter? | reading.purpose |
+* To respond to a complaint
+- To confirm an order
+- To advertise a product
+- To request a payment
+= Trả lời phàn nàn về nắp bị nứt.
+? What will Ms. Grant receive? | reading.detail | d=3
+* A new part
+- A new machine
+- A cash refund
+- A repair visit
+= Nắp thay thế.
+? What is Ms. Grant NOT required to do? | reading.not_true | d=4
+* Send back the damaged lid
+- Wait for a delivery
+- Use the credit on a future order
+- Check her account
+= "There is no need to return the damaged part".
+? The word "credit" in paragraph 3 is closest in meaning to | reading.vocab_in_context | | d=4
+* amount of money
+- trust
+- praise
+- loan
+= "a $15 credit to your account" → khoản tiền.
+
+// ---- u_l4_03 Vocabulary by meaning: adjectives and adverbs (Part 5 (6) + Part 6 (4) = 10 questions)
+
 @ut_l4_03_01 p=5 d=3 t=contracts u=TEST
 ? The contract is ___ for two years and can be renewed. | vocab.adjective |
 * valid
@@ -178,14 +196,6 @@ Clara Novak
 - various
 - vacant
 = "valid for two years" = có hiệu lực.
-
-@ut_l4_03_02 p=5 d=3 t=contracts u=TEST
-? Both parties must give ___ notice before ending the agreement. | vocab.adjective |
-* written
-- writing
-- wrote
-- writer
-= "written notice" = thông báo bằng văn bản.
 
 @ut_l4_03_03 p=5 d=4 t=contracts u=TEST
 ? The supplier is ___ for any damage that occurs during shipping. | vocab.adjective |
@@ -195,14 +205,6 @@ Clara Novak
 - sensible
 = "be responsible for" = chịu trách nhiệm.
 
-@ut_l4_03_04 p=5 d=4 t=office u=TEST
-? The new manager is ___ to suggestions from her team. | vocab.adjective |
-* open
-- clear
-- free
-- wide
-= "be open to suggestions" = sẵn sàng tiếp nhận góp ý.
-
 @ut_l4_03_05 p=5 d=5 t=contracts u=TEST
 ? The terms of the lease are ___ to those of our previous contract. | vocab.adjective |
 * comparable
@@ -210,14 +212,6 @@ Clara Novak
 - competent
 - complete
 = "comparable to" = tương đương với.
-
-@ut_l4_03_06 p=5 d=3 t=office u=TEST
-? The meeting ended ___ after the main issue was resolved. | vocab.adverb |
-* shortly
-- shortage
-- short of
-- shorten
-= "shortly after" = ngay sau đó.
 
 @ut_l4_03_07 p=5 d=3 t=contracts u=TEST
 ? Please read the agreement ___ before you sign it. | vocab.adverb |
@@ -235,14 +229,6 @@ Clara Novak
 - recently
 = Đứng trước con số → "approximately" (khoảng).
 
-@ut_l4_03_09 p=5 d=4 t=office u=TEST
-? The office is ___ located near the central train station. | vocab.adverb |
-* conveniently
-- comfortably
-- considerably
-- consistently
-= "conveniently located" = nằm ở vị trí thuận tiện.
-
 @ut_l4_03_10 p=5 d=5 t=hr u=TEST
 ? Ms. Ortiz is ___ regarded as one of the best designers in the industry. | vocab.adverb |
 * widely
@@ -251,7 +237,46 @@ Clara Novak
 - vastly
 = Cụm cố định "widely regarded as" = được nhiều người coi là.
 
-// ---- u_l4_04 Double and triple passages (Part 7: 5 + 5)
+@ut_l4_03_11 p=6 d=4 t=contracts u=TEST
+# letter | Letter
+Dear Mr. Patel,
+
+Thank you for renewing your service agreement with CleanAir Systems. Your new contract is valid [[1]] for one year, starting on March 1.
+
+Under this agreement, our technicians will inspect your heating system twice a year. [[2]] Any repairs will be charged at a [[3]] reduced rate.
+
+Please keep this letter with your records. We look forward to serving you again and are [[4]] grateful for your continued business.
+
+Sincerely,
+CleanAir Systems
+? _ | vocab.adverb |
+* initially
+- initial
+- initiate
+- initiation
+= Bổ nghĩa cho động từ/tính từ → trạng từ.
+? _ | reading.sentence_insertion | d=4
+* We will contact you to arrange each visit in advance.
+- Heating systems should be replaced every year.
+- Our office will move to a new location.
+- The price of the contract has doubled.
+= Câu nối với lịch kiểm tra.
+? _ | vocab.adverb |
+* significantly
+- significant
+- signify
+- significance
+= Trước tính từ "reduced" → trạng từ.
+? _ | vocab.adverb |
+* truly
+- true
+- truth
+- truthful
+= Trước tính từ "grateful" → trạng từ.
+~ renew, inspect
+
+// ---- u_l4_04 Double and triple passages (Part 7 (10) = 10 questions)
+
 @ut_l4_04_01 p=7 d=4 t=shipping u=TEST
 # email | To: Orders, Lakeside Office Supply | From: Paul Brennan | Date: April 2 | Subject: Order 4471
 Hello,

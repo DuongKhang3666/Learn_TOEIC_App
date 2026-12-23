@@ -80,8 +80,8 @@ class ContentDatabaseTest {
         assertEquals("Airport Shuttle Departures", p3.graphic?.title)
         assertTrue(p3.transcript.size >= 2)
 
-        val ordered = repo.getGroups(listOf("p7_g0004", "p1_g0001", "missing"))
-        assertEquals(listOf("p7_g0004", "p1_g0001"), ordered.map { it.id })
+        val ordered = repo.getGroups(listOf("p7_g0004", "p1_ph_001", "missing"))
+        assertEquals(listOf("p7_g0004", "p1_ph_001"), ordered.map { it.id })
         assertEquals(2, ordered.first().passages.size)
     }
 
@@ -91,8 +91,8 @@ class ContentDatabaseTest {
         val placement = db.testDao().getTestWithItems("placement_1")?.toModel()
         assertNotNull(placement)
         assertEquals(TestType.PLACEMENT, placement!!.type)
-        assertEquals("pl1_p1_01", placement.items.first())
-        assertEquals("pl1_p7_03", placement.items.last())
+        assertEquals("pl1_p1_04", placement.items.first())
+        assertEquals("pl1_p7_04", placement.items.last())
     }
 
     @Test

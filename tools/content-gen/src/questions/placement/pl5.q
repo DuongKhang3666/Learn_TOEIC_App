@@ -1,38 +1,28 @@
-// Placement form E — 50 questions (L 25 + R 25). PLACEMENT usage: never shown in practice,
+// Placement form E — 52 questions (L 26 + R 26), about a quarter of each Part of the real test. PLACEMENT usage: never shown in practice,
 // dictation or other tests. Difficulty is spread 1-5 inside every Part for the Rasch estimate.
 
-// Part 1 — 3 photographs
-@pl5_p1_01 p=1 d=1 t=retail u=PLACEMENT
-img: A man is paying for groceries with a credit card at a checkout counter.
-? _ | listening.photo_action |
-* He's paying at a counter.
-- He's stocking some shelves.
-- He's pushing a cart outside.
-- He's weighing some fruit.
-= Anh ấy thanh toán tại quầy.
-~ checkout, counter
+// Part 1 — 2 photographs
+@pl5_p1_04 p=1 d=4 t=outdoors u=PLACEMENT img=pl5_p1_04.jpg
+img: A man in a hat and a blue shirt is at the far end of a long green picnic table in a park. The table has benches attached on both sides, and a map is lying on one bench.
+? _ | listening.photo_state | wrong_action
+* A long table has benches on both sides.
+- A man is painting a bench.
+- A man is lying on the grass.
+- Some people are eating at a table.
+= Bàn dài có ghế băng hai bên. Màu xanh của ghế là bẫy "painting".
+~ bench, attached
 
-@pl5_p1_02 p=1 d=3 t=outdoors u=PLACEMENT
-img: Several umbrellas are open over the tables of an outdoor café. No customers are seated.
+@pl5_p1_05 p=1 d=2 t=facilities u=PLACEMENT img=pl5_p1_05.jpg
+img: A long hallway has a blue carpet running down the middle. Windows with square panes are on the left, and wooden doors are on the right. No people are visible.
 ? _ | listening.photo_state | person_absent
-* Some umbrellas are shading the tables.
-- Customers are eating outdoors.
-- A waiter is closing an umbrella.
-- Tables are being carried inside.
-= Ô che bàn, không có khách.
-~ shade, outdoor café
+* A carpet runs along a hallway.
+- Some doors are being repaired.
+- A cleaner is vacuuming the carpet.
+- Curtains have been closed over the windows.
+= Thảm trải dọc hành lang. Không có người, không có rèm.
+~ hallway, carpet
 
-@pl5_p1_03 p=1 d=5 t=construction u=PLACEMENT
-img: Stacks of bricks are piled on wooden pallets next to a partly built wall. A wheelbarrow is parked beside them.
-? _ | listening.photo_state | related_object
-* Some bricks have been stacked on pallets.
-- A worker is pushing a wheelbarrow.
-- A wall is being knocked down.
-- Some pallets are being loaded onto a truck.
-= Không có người; gạch đã được chất trên pallet.
-~ pallet, pile
-
-// Part 2 — 7 question-response
+// Part 2 — 6 question-response
 @pl5_p2_01 p=2 d=1 t=office u=PLACEMENT
 > W CA: Who's in charge of the new project?
 ? _ | listening.wh_question | wrong_wh
@@ -48,14 +38,6 @@ img: Stacks of bricks are piled on wooden pallets next to a partly built wall. A
 - From the hotel lobby.
 - It's free.
 = Hỏi How often.
-
-@pl5_p2_03 p=2 d=2 t=dining u=PLACEMENT
-> W US: Would you like your coffee with milk or sugar?
-? _ | listening.choice |
-* Just milk, thanks.
-- Yes, it's hot.
-- In a large cup.
-= Chọn một.
 
 @pl5_p2_04 p=2 d=3 t=events u=PLACEMENT
 > M AU: The caterer hasn't confirmed the lunch order.
@@ -169,7 +151,7 @@ g| 3:00 | Team Leadership
 - She is changing jobs.
 = Sắp dẫn dắt dự án mới.
 
-// Part 4 — 2 talks
+// Part 4 — 3 talks (the last one with a graphic)
 @pl5_p4_01 p=4 d=3 t=travel u=PLACEMENT
 > W US: Good afternoon, passengers. This is your captain speaking. We'll be landing in Seattle in about twenty-five minutes, a little earlier than scheduled. The weather in Seattle is cloudy, with a temperature of fourteen degrees. Our flight attendants will now pass through the cabin to collect any trash.
 ? Who is the speaker? | listening.speaker | d=2
@@ -212,7 +194,35 @@ g| 3:00 | Team Leadership
 - By fax
 = Tải lên website.
 
-// Part 5 — 12 incomplete sentences
+@pl5_p4_03 p=4 d=5 t=office u=PLACEMENT
+g: Training Sessions — June
+g| Date | Topic
+g| June 3 | Customer Service
+g| June 10 | Spreadsheets
+g| June 17 | Presentation Skills
+g| June 24 | Time Management
+> W UK: Hi, team. I've just received the schedule for next month's training. All of you are required to attend at least one session. Since several of you will be presenting to clients in July, I strongly recommend the session that will help you prepare for that. You can sign up on the company website. Places are limited to fifteen people per session, so please register early.
+? What are all listeners required to do? | listening.detail | d=3
+* Attend a training session
+- Present to a client
+- Update the website
+- Prepare a schedule
+= Dự ít nhất một buổi.
+? Look at the graphic. When is the session the speaker recommends? | listening.graphic | d=5
+* June 17
+- June 3
+- June 10
+- June 24
+= Chuẩn bị thuyết trình → Presentation Skills, 17/6.
+? Why should listeners register early? | listening.reason | d=4
+* Each session has a limited number of places.
+- The website will close soon.
+- The trainer needs a list of questions.
+- The sessions may be canceled.
+= Mỗi buổi tối đa 15 người.
+~ sign up, register
+
+// Part 5 — 8 incomplete sentences
 @pl5_p5_01 p=5 d=1 t=office u=PLACEMENT
 ? Please send the report to ___ by Friday. | grammar.pronoun |
 * me
@@ -220,14 +230,6 @@ g| 3:00 | Team Leadership
 - I
 - mine
 = Tân ngữ.
-
-@pl5_p5_02 p=5 d=1 t=retail u=PLACEMENT
-? The new shop on Main Street sells ___ shoes and bags. | grammar.conjunction |
-* both
-- either
-- neither
-- whether
-= "both … and".
 
 @pl5_p5_03 p=5 d=2 t=travel u=PLACEMENT
 ? The flight was delayed ___ bad weather. | grammar.preposition |
@@ -237,14 +239,6 @@ g| 3:00 | Team Leadership
 - although
 = Cụm danh từ.
 
-@pl5_p5_04 p=5 d=2 t=hr u=PLACEMENT
-? All employees are required ___ the safety training. | grammar.infinitive |
-* to complete
-- completing
-- complete
-- completed
-= "be required to V".
-
 @pl5_p5_05 p=5 d=3 t=finance u=PLACEMENT
 ? The company reported a ___ increase in profits this year. | vocab.adjective |
 * substantial
@@ -252,14 +246,6 @@ g| 3:00 | Team Leadership
 - substance
 - substantiate
 = Tính từ trước danh từ.
-
-@pl5_p5_06 p=5 d=3 t=events u=PLACEMENT
-? The festival will take place ___ the weather is good. | grammar.conjunction |
-* as long as
-- in spite of
-- because of
-- instead of
-= "as long as" = miễn là.
 
 @pl5_p5_07 p=5 d=3 t=technology u=PLACEMENT
 ? Our technicians will ___ the new system next week. | vocab.verb |
@@ -276,14 +262,6 @@ g| 3:00 | Team Leadership
 - as
 - then
 = "so … that".
-
-@pl5_p5_09 p=5 d=4 t=office u=PLACEMENT
-? Ms. Patel has been working here ___ more than ten years. | grammar.preposition |
-* for
-- since
-- during
-- while
-= "for + khoảng thời gian".
 
 @pl5_p5_10 p=5 d=4 t=manufacturing u=PLACEMENT
 ? The defective parts ___ to the supplier last week. | grammar.passive |
@@ -309,7 +287,7 @@ g| 3:00 | Team Leadership
 - toward
 = "pending" = trong khi chờ.
 
-// Part 6 — 1 passage
+// Part 6 — 1 text (4 blanks, one sentence insertion)
 @pl5_p6_01 p=6 d=3 t=events u=PLACEMENT
 # email | To: All Members | From: Riverside Book Club | Subject: Next meeting
 Dear Members,
@@ -346,7 +324,7 @@ We look forward to [[4]] you there.
 - seen
 = "look forward to + V-ing".
 
-// Part 7 — 3 passages (2 + 3 + 4)
+// Part 7 — 3 single passages (2/3/4 questions) + 1 multiple-passage set (5 questions)
 @pl5_p7_01 p=7 d=2 t=facilities u=PLACEMENT
 # notice | Notice
 Elevator Out of Service
@@ -426,3 +404,52 @@ Finance Manager
 - [3]
 - [4]
 = Sau câu về các buổi đào tạo.
+
+@pl5_p7_04 p=7 d=5 t=retail u=PLACEMENT
+# letter | Letter
+Dear Valued Customer,
+
+Thank you for buying the AeroFresh 300 air purifier. To keep it working well, the filter should be replaced every six months. Replacement filters can be ordered from our website for $35.
+
+Your purchase includes a two-year warranty. If the purifier stops working during this period, we will repair or replace it free of charge.
+
+AeroFresh Customer Care
+# email | To: support@aerofresh.com | From: Mei Tanaka | Date: May 20 | Subject: Purifier problem
+Hello,
+
+I bought an AeroFresh 300 fourteen months ago. Last week it started making a loud noise and then stopped working. I replaced the filter in March, so I don't think the filter is the problem.
+
+Could you tell me how to send it in for repair? I would also like to order two filters at the same time.
+
+Mei Tanaka
+? What is the purpose of the letter? | reading.purpose | d=3
+* To give information about a product
+- To advertise a new purifier
+- To apologize for a late delivery
+- To request a payment
+= Thông tin bảo dưỡng và bảo hành.
+? What is indicated about Ms. Tanaka's purifier? | reading.cross_reference | d=5
+* It is still covered by the warranty.
+- It was bought six months ago.
+- It has never had its filter changed.
+- It was damaged during delivery.
+= 14 tháng < 2 năm → còn bảo hành.
+? How much will Ms. Tanaka most likely pay for her filter order? | reading.cross_reference | d=4
+* $70
+- $35
+- $105
+- Nothing
+= 2 × 35 = 70.
+? What problem does Ms. Tanaka describe? | reading.problem | d=3
+* The device stopped working.
+- The filter does not fit.
+- The website was not working.
+- The device is too heavy.
+= Kêu to rồi ngừng chạy.
+? In the letter, the word "keep" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4
+* help
+- store
+- hold
+- save
+= "keep it working well" → giúp nó chạy tốt.
+~ warranty, replacement

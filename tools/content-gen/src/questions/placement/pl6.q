@@ -1,38 +1,28 @@
-// Placement form F — 50 questions (L 25 + R 25). PLACEMENT usage: never shown in practice,
+// Placement form F — 52 questions (L 26 + R 26), about a quarter of each Part of the real test. PLACEMENT usage: never shown in practice,
 // dictation or other tests. Difficulty is spread 1-5 inside every Part for the Rasch estimate.
 
-// Part 1 — 3 photographs
-@pl6_p1_01 p=1 d=1 t=office u=PLACEMENT
-img: A woman is putting papers into a folder at her desk.
-? _ | listening.photo_action |
-* She's organizing some papers.
-- She's throwing away a folder.
-- She's printing a document.
-- She's cleaning a window.
-= Cô ấy sắp xếp giấy tờ vào tập.
-~ folder, organize
+// Part 1 — 2 photographs
+@pl6_p1_04 p=1 d=4 t=transportation u=PLACEMENT img=pl6_p1_04.jpg
+img: A fuel truck is driving across a wet airport apron. The tip of an airplane wing is visible on the right, and mountains are in the distance.
+? _ | listening.photo_action | related_object
+* A truck is crossing a wide paved area.
+- An airplane is taking off over the mountains.
+- Workers are directing a plane to a gate.
+- Snow is being cleared from the ground.
+= Xe bồn chạy qua sân đỗ. Mặt đất ướt, không có tuyết; máy bay không cất cánh.
+~ apron, fuel truck
 
-@pl6_p1_02 p=1 d=3 t=transportation u=PLACEMENT
-img: Motorcycles are parked in a row along a narrow street. Shops line the street, but no one is visible.
+@pl6_p1_05 p=1 d=2 t=retail u=PLACEMENT img=pl6_p1_05.jpg
+img: The produce section of a grocery store is full of fresh fruits and vegetables. Tomatoes are piled in wooden crates at the front, and signs hang above the shelves. No people are visible.
 ? _ | listening.photo_state | person_absent
-* Some motorcycles are parked side by side.
-- Riders are putting on helmets.
-- A street is being repaired.
-- Motorcycles are moving through traffic.
-= Xe máy đỗ thành hàng, không ai.
-~ side by side, narrow
+* Fruits and vegetables are on display.
+- A customer is weighing some tomatoes.
+- Some crates are being stacked by a worker.
+- Signs are being hung from the ceiling.
+= Rau quả được bày bán. Không có người.
+~ produce, crate
 
-@pl6_p1_03 p=1 d=5 t=retail u=PLACEMENT
-img: Shelves of books reach up to the ceiling in a bookstore. A rolling ladder is attached to one of the shelves.
-? _ | listening.photo_state | related_object
-* A ladder has been attached to some shelves.
-- A clerk is climbing a ladder.
-- Books are being unpacked from boxes.
-- Some shelves are being assembled.
-= Thang trượt gắn vào kệ, không ai đang leo.
-~ rolling ladder, ceiling
-
-// Part 2 — 7 question-response
+// Part 2 — 6 question-response
 @pl6_p2_01 p=2 d=1 t=dining u=PLACEMENT
 > M AU: What time does the restaurant open for dinner?
 ? _ | listening.wh_question | wrong_wh
@@ -48,14 +38,6 @@ img: Shelves of books reach up to the ceiling in a bookstore. A rolling ladder i
 - Ten boxes.
 - They arrived today.
 = Hỏi Where.
-
-@pl6_p2_03 p=2 d=2 t=retail u=PLACEMENT
-> M US: Do you sell phone chargers here?
-? _ | listening.yes_no |
-* Yes, in aisle three.
-- I'll call you later.
-- The phone is new.
-= Yes + vị trí.
 
 @pl6_p2_04 p=2 d=3 t=hr u=PLACEMENT
 > W CA: Why was the Friday negotiation workshop called off?
@@ -169,7 +151,7 @@ g| Events | $4,700
 - Calling the director now
 = Ghi vào báo cáo.
 
-// Part 4 — 2 talks
+// Part 4 — 3 talks (the last one with a graphic)
 @pl6_p4_01 p=4 d=3 t=events u=PLACEMENT
 > M CA: Welcome to the Oakwood Art Museum. Today's guided tour will last about one hour. We'll begin with our collection of modern paintings on the first floor, then move to the sculpture garden. Please note that photography is not permitted inside the galleries. At the end of the tour, you'll receive a ten percent discount coupon for our gift shop.
 ? Where is the talk taking place? | listening.location | d=2
@@ -212,7 +194,35 @@ g| Events | $4,700
 - Fill out a survey
 = Dự buổi đào tạo thứ Sáu.
 
-// Part 5 — 12 incomplete sentences
+@pl6_p4_03 p=4 d=5 t=retail u=PLACEMENT
+g: Weekly Sales — Paint Department
+g| Week | Cans sold
+g| Week 1 | 320
+g| Week 2 | 410
+g| Week 3 | 180
+g| Week 4 | 390
+> M US: Let's look at last month's paint sales. As you can see, one week was much lower than the others. That was the week our main supplier had a delivery problem and several colors were out of stock. To make sure that doesn't happen again, we've signed a contract with a second supplier. Starting next month, they'll deliver every Tuesday.
+? What is the speaker mainly discussing? | listening.main_idea | d=3
+* Sales results
+- A new paint color
+- Staff schedules
+- A store opening
+= Doanh số sơn tháng trước.
+? Look at the graphic. Which week had a delivery problem? | listening.graphic | d=5
+* Week 3
+- Week 1
+- Week 2
+- Week 4
+= Tuần thấp hẳn → Week 3 (180).
+? What has the business done? | listening.detail | d=4
+* Signed a contract with another supplier
+- Lowered its prices
+- Hired more staff
+- Changed its delivery day to Monday
+= Ký hợp đồng với nhà cung cấp thứ hai.
+~ supplier, out of stock
+
+// Part 5 — 8 incomplete sentences
 @pl6_p5_01 p=5 d=1 t=dining u=PLACEMENT
 ? The café is located ___ the bank and the post office. | grammar.preposition |
 * between
@@ -220,14 +230,6 @@ g| Events | $4,700
 - through
 - beside
 = "between … and".
-
-@pl6_p5_02 p=5 d=1 t=office u=PLACEMENT
-? Mr. Grant ___ his e-mail every morning. | grammar.subject_verb |
-* checks
-- check
-- checking
-- are checked
-= Chủ ngữ số ít.
 
 @pl6_p5_03 p=5 d=2 t=retail u=PLACEMENT
 ? The store offers a ___ discount to students. | vocab.adjective |
@@ -237,14 +239,6 @@ g| Events | $4,700
 - specialty
 = Tính từ.
 
-@pl6_p5_04 p=5 d=2 t=travel u=PLACEMENT
-? Visitors should arrive ___ to avoid long lines. | vocab.adverb |
-* early
-- earliest
-- earlier than
-- earliness
-= Trạng từ "early".
-
 @pl6_p5_05 p=5 d=3 t=hr u=PLACEMENT
 ? The training program is designed for employees ___ want to improve their skills. | grammar.relative_clause |
 * who
@@ -252,14 +246,6 @@ g| Events | $4,700
 - whose
 - what
 = Chủ ngữ chỉ người.
-
-@pl6_p5_06 p=5 d=3 t=finance u=PLACEMENT
-? The company will ___ its prices next month due to rising costs. | vocab.verb |
-* raise
-- rise
-- arise
-- rose
-= Ngoại động từ "raise".
 
 @pl6_p5_07 p=5 d=3 t=technology u=PLACEMENT
 ? Please make sure the files are saved ___ before closing the program. | vocab.adverb |
@@ -276,14 +262,6 @@ g| Events | $4,700
 - along
 - above
 = "within + thời gian".
-
-@pl6_p5_09 p=5 d=4 t=marketing u=PLACEMENT
-? The marketing team is ___ new ways to reach younger customers. | vocab.verb |
-* exploring
-- expiring
-- exporting
-- expecting
-= Tìm kiếm cách mới.
 
 @pl6_p5_10 p=5 d=4 t=office u=PLACEMENT
 ? If I ___ more time, I would help you with the report. | grammar.conditional |
@@ -309,7 +287,7 @@ g| Events | $4,700
 - revising
 = Giả định.
 
-// Part 6 — 1 passage
+// Part 6 — 1 text (4 blanks, one sentence insertion)
 @pl6_p6_01 p=6 d=3 t=travel u=PLACEMENT
 # letter | To: Mr. James Holt | From: Grand Harbor Hotel | Subject: Your reservation
 Dear Mr. Holt,
@@ -346,7 +324,7 @@ We look forward to [[4]] you.
 - welcomes
 = "look forward to + V-ing".
 
-// Part 7 — 3 passages (2 + 3 + 4)
+// Part 7 — 3 single passages (2/3/4 questions) + 1 multiple-passage set (5 questions)
 @pl6_p7_01 p=7 d=2 t=events u=PLACEMENT
 # advertisement | Advertisement
 Spring Plant Sale
@@ -424,3 +402,59 @@ The company is currently hiring for several positions. — [3] — A job fair wi
 - [2]
 - [3]
 = Sau câu về hội chợ việc làm.
+
+@pl6_p7_04 p=7 d=5 t=housing u=PLACEMENT
+# advertisement | Advertisement
+Apartments for Rent — Maple Court
+• Studio: $950/month
+• One-bedroom: $1,200/month
+• Two-bedroom: $1,550/month
+• Three-bedroom: $1,900/month
+All apartments include heating and water. Parking: $60/month. Pets allowed in one- and two-bedroom units only.
+# email | To: leasing@maplecourt.com | From: Jonas Berg | Date: July 3 | Subject: Apartment inquiry
+Hello,
+
+My wife and I are moving to the city in September for my new job. We need two bedrooms, as I often work from home, and we have a small dog.
+
+We will also need a parking space for one car. Could we see an apartment on a weekend?
+
+Jonas Berg
+# email | To: Jonas Berg | From: Maple Court Leasing | Date: July 4 | Subject: RE: Apartment inquiry
+Dear Mr. Berg,
+
+A unit of the size you need will be available from September 1. Your dog is welcome.
+
+We show apartments on Saturdays from 10 A.M. to 2 P.M. Please reply with the time that suits you best.
+
+Maple Court Leasing
+? What is included in the rent of all apartments? | reading.detail | d=3
+* Heating
+- Parking
+- Electricity
+- Internet
+= Sưởi và nước.
+? How much will Mr. Berg most likely pay per month in total? | reading.cross_reference | d=5
+* $1,610
+- $1,550
+- $1,260
+- $1,960
+= 1.550 + 60 = 1.610.
+? Why does Mr. Berg need two bedrooms? | reading.reason | d=3
+* He often works at home.
+- His children will live with him.
+- He has many guests.
+- His wife works from home.
+= Thường làm việc tại nhà.
+? What is suggested about Mr. Berg's dog? | reading.cross_reference | d=4
+* It is allowed in the unit he wants.
+- It must stay in a three-bedroom unit.
+- It needs a separate parking space.
+- It is not allowed in the building.
+= Căn 2 phòng ngủ cho phép thú cưng.
+? In the second e-mail, the word "suits" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4
+* is convenient for
+- is dressed for
+- is similar to
+- is good at
+= "the time that suits you" → thời gian thuận tiện.
+~ unit, available

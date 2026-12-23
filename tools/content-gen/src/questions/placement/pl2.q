@@ -1,37 +1,27 @@
 // Placement form B — 50 questions (L 25 + R 25), same blueprint as form A. PLACEMENT usage.
 
-// Part 1 — 3 photographs
-@pl2_p1_01 p=1 d=1 t=dining u=PLACEMENT
-img: A waiter is pouring water into a glass for a woman sitting at a restaurant table.
-? _ | listening.photo_action |
-* A waiter is filling a glass.
-- A waiter is clearing a table.
-- A woman is reading a menu.
-- A woman is paying a bill.
-= Người phục vụ đang rót nước vào ly.
-~ pour, fill
+// Part 1 — 2 photographs
+@pl2_p1_04 p=1 d=2 t=general u=PLACEMENT img=pl2_p1_04.jpg
+img: A woman is sitting at a table and sewing with an old sewing machine. Another woman wearing a purple jacket is standing at the table beside her.
+? _ | listening.photo_action | wrong_action
+* One of the women is using a sewing machine.
+- Both women are sitting at a table.
+- A woman is folding some clothes.
+- A woman is taking off her jacket.
+= Một người đang dùng máy may; người kia đứng, đang mặc áo khoác.
+~ sewing machine
 
-@pl2_p1_02 p=1 d=2 t=transportation u=PLACEMENT
-img: Several cars are parked in a row along a quiet street lined with trees. Nobody is in the picture.
+@pl2_p1_05 p=1 d=4 t=outdoors u=PLACEMENT img=pl2_p1_05.jpg
+img: Several picnic tables are set out on the ground in a park, shaded by large trees. The roof of a small shelter is visible on the right. No people are visible.
 ? _ | listening.photo_state | person_absent
-* Some vehicles are parked along a street.
-- Some drivers are getting out of their cars.
-- Some trees are being cut down.
-- A street is being repaved.
-= Không có người → loại hành động. Xe "are parked" là trạng thái.
-~ vehicle, lined with
+* Some tables have been set up in the shade.
+- Some people are having a picnic.
+- Leaves are being swept from the ground.
+- Umbrellas have been opened over the tables.
+= Bàn đặt dưới bóng cây. Không có người, không có ô.
+~ shade, picnic table
 
-@pl2_p1_03 p=1 d=3 t=office u=PLACEMENT
-img: Two women are standing at a whiteboard. One is pointing at a chart while the other is taking notes on a tablet.
-? _ | listening.photo_action | related_object
-* One of the women is gesturing toward a chart.
-- One of the women is erasing a whiteboard.
-- They're hanging a chart on a wall.
-- They're plugging in a tablet.
-= Một người đang chỉ vào biểu đồ ("gesturing toward a chart"). Không ai xóa bảng hay treo biểu đồ.
-~ gesture, whiteboard
-
-// Part 2 — 7 question-response
+// Part 2 — 6 question-response
 @pl2_p2_01 p=2 d=1 t=office u=PLACEMENT
 > W US: When will the new manager start?
 ? _ | listening.wh_question | wrong_wh
@@ -39,14 +29,6 @@ img: Two women are standing at a whiteboard. One is pointing at a chart while th
 - In the sales department.
 - She's very experienced.
 = Hỏi When → cần thời gian.
-
-@pl2_p2_02 p=2 d=1 t=retail u=PLACEMENT
-> M UK: How much is this jacket?
-? _ | listening.wh_question |
-* It's on sale for forty dollars.
-- It's made of wool.
-- Yes, it's a nice color.
-= Hỏi How much → cần giá tiền.
 
 @pl2_p2_03 p=2 d=2 t=office u=PLACEMENT
 > W CA: Would you mind watering the plants while I'm away?
@@ -166,7 +148,7 @@ img: Two women are standing at a whiteboard. One is pointing at a chart while th
 = "I'll check with Human Resources about bringing in temporary staff".
 ~ sensor, fall behind, temporary staff
 
-// Part 4 — 2 talks
+// Part 4 — 3 talks (the last one with a graphic)
 @pl2_p4_01 p=4 d=3 t=office u=PLACEMENT
 > M US: Before we finish today's staff meeting, I have an update about our office kitchen. Starting next week, the old coffee machine will be replaced with a new one that also makes tea and hot chocolate. During the installation on Monday morning, the kitchen will be closed until eleven. Also, a reminder: please don't leave food in the refrigerator over the weekend. It gets cleaned out every Friday afternoon.
 ? Where most likely are the listeners? | listening.audience | d=2
@@ -211,7 +193,35 @@ img: Two women are standing at a whiteboard. One is pointing at a chart while th
 = Nhấn 1 khi có cấp cứu nha khoa để gặp bác sĩ trực.
 ~ on call, emergency
 
-// Part 5 — 12 incomplete sentences
+@pl2_p4_03 p=4 d=5 t=shipping u=PLACEMENT
+g: Delivery Options
+g| Service | Days | Price
+g| Economy | 7 | $8
+g| Standard | 4 | $12
+g| Express | 2 | $20
+g| Overnight | 1 | $35
+> W US: Hi, Mr. Okafor. This is Hana from Brightline Office Supply about your order of printer paper. You asked for it to arrive within five days, but you also said you'd like to keep the cost as low as possible. So I've chosen the cheapest service that meets your deadline. If that's not OK, please call me back before three o'clock today, when the order will be shipped.
+? Why is the speaker calling? | listening.purpose | d=3
+* To explain a delivery choice
+- To report a missing item
+- To offer a discount
+- To ask for a payment
+= Giải thích cách giao hàng đã chọn.
+? Look at the graphic. How much will the delivery cost? | listening.graphic | d=5
+* $12
+- $8
+- $20
+- $35
+= Rẻ nhất mà ≤ 5 ngày → Standard $12.
+? What will happen at three o'clock? | listening.next_action | d=4
+* The order will be sent.
+- The office will close.
+- A price will change.
+- The man will call back.
+= Đơn hàng được gửi đi lúc 3 giờ.
+~ deadline, ship
+
+// Part 5 — 8 incomplete sentences
 @pl2_p5_01 p=5 d=1 t=office u=PLACEMENT
 ? The conference room ___ cleaned every evening by the night staff. | grammar.passive |
 * is
@@ -219,14 +229,6 @@ img: Two women are standing at a whiteboard. One is pointing at a chart while th
 - has
 - does
 = Bị động "is cleaned"; chủ ngữ số ít "The conference room".
-
-@pl2_p5_02 p=5 d=1 t=travel u=PLACEMENT
-? Mr. Patel will arrive in Tokyo ___ Thursday morning. | grammar.preposition |
-* on
-- at
-- in
-- by
-= "on + ngày (trong tuần)".
 
 @pl2_p5_03 p=5 d=2 t=retail u=PLACEMENT
 ? Customers can return items ___ thirty days of purchase. | grammar.preposition |
@@ -236,14 +238,6 @@ img: Two women are standing at a whiteboard. One is pointing at a chart while th
 - along
 = "within + khoảng thời gian" (trong vòng 30 ngày).
 
-@pl2_p5_04 p=5 d=2 t=hr u=PLACEMENT
-? Ms. Ford is the ___ candidate for the position because of her experience. | grammar.comparison |
-* strongest
-- strong
-- stronger
-- strongly
-= "the + so sánh nhất" → "strongest".
-
 @pl2_p5_05 p=5 d=3 t=marketing u=PLACEMENT
 ? The survey results were ___ than the marketing team had expected. | grammar.comparison |
 * more positive
@@ -251,14 +245,6 @@ img: Two women are standing at a whiteboard. One is pointing at a chart while th
 - positively
 - positive
 = Có "than" → so sánh hơn "more positive".
-
-@pl2_p5_06 p=5 d=3 t=office u=PLACEMENT
-? Neither the manager ___ her assistant was available to sign the form. | grammar.correlative |
-* nor
-- or
-- and
-- but
-= Cặp liên từ "neither ... nor".
 
 @pl2_p5_07 p=5 d=3 t=facilities u=PLACEMENT
 ? The building manager had the broken windows ___ last week. | grammar.causative |
@@ -275,14 +261,6 @@ img: Two women are standing at a whiteboard. One is pointing at a chart while th
 - steadiness
 - steadier
 = Trạng từ bổ nghĩa cho động từ "has grown".
-
-@pl2_p5_09 p=5 d=4 t=events u=PLACEMENT
-? ___ the heavy rain, the outdoor concert will take place as planned. | grammar.prep_conj |
-* Despite
-- Although
-- Even though
-- However
-= Phía sau là cụm danh từ ("the heavy rain") → giới từ "Despite". "Although/Even though" cần mệnh đề; "However" là trạng từ nối câu.
 
 @pl2_p5_10 p=5 d=4 t=manufacturing u=PLACEMENT
 ? The inspector reported that ___ of the new equipment met the safety standards. | grammar.quantifier |
@@ -308,7 +286,7 @@ img: Two women are standing at a whiteboard. One is pointing at a chart while th
 - where
 = Mệnh đề quan hệ không xác định (có dấu phẩy) → "which"; không dùng "that" sau dấu phẩy.
 
-// Part 6 — 1 text
+// Part 6 — 1 text (4 blanks, one sentence insertion)
 @pl2_p6_01 p=6 d=3 t=retail u=PLACEMENT
 # email | To: Valued Customers | From: Greenway Books | Subject: Loyalty program update
 Dear Valued Customer,
@@ -348,7 +326,7 @@ Greenway Books
 = "look forward to + V-ing".
 ~ loyalty program, expire, checkout
 
-// Part 7 — 3 single texts
+// Part 7 — 3 single passages (2/3/4 questions) + 1 multiple-passage set (5 questions)
 @pl2_p7_01 p=7 d=2 t=transportation u=PLACEMENT
 # notice | Notice
 Harbor Line Ferry Service
@@ -437,3 +415,54 @@ Coastal Credit Union
 - [4]
 = Ngay sau câu nói tiền sẽ được chuyển vào tài khoản trong 5 ngày làm việc.
 ~ approve, penalty, pay off
+
+@pl2_p7_04 p=7 d=5 t=hr u=PLACEMENT
+# notice | Notice
+Harlow Public Library — Volunteer Program
+Volunteers help with children's reading hours, shelving books, and our weekly computer class for seniors.
+Requirements: volunteers must be 16 or older and commit to at least four hours a month. Volunteers for the computer class must also complete a one-hour training session.
+To apply, fill out the form at the front desk.
+# form | Volunteer Application
+Name: Daniel Szabo | Age: 17
+Available: Saturday mornings (about 3 hours each week)
+Interests: Helping older adults use computers and smartphones
+Experience: I taught my grandparents to make video calls and helped at my school's technology fair.
+# email | To: Daniel Szabo | From: Maria Lopez, Volunteer Coordinator | Date: September 9 | Subject: Your application
+Dear Daniel,
+
+Thank you for applying. We would be happy to have you in the area you chose. Before your first Saturday, please attend the short training on September 20 at 10 A.M. in Meeting Room B.
+
+You will work with our staff member Mr. Choi, who leads the class.
+
+Maria Lopez
+? What is the purpose of the notice? | reading.purpose | d=3
+* To ask people to volunteer
+- To announce new opening hours
+- To advertise a computer sale
+- To invite children to a reading hour
+= Tuyển tình nguyện viên.
+? What is suggested about Mr. Szabo? | reading.cross_reference | d=4
+* He meets the minimum time requirement.
+- He is too young to volunteer.
+- He works at the library.
+- He has taught computer classes before.
+= 3 giờ/tuần > 4 giờ/tháng.
+? Why must Mr. Szabo attend a training session? | reading.cross_reference | d=5
+* He will help with the computer class.
+- He has no experience with children.
+- He will work at the front desk.
+- He is under 18 years old.
+= Lớp máy tính yêu cầu đào tạo 1 giờ.
+? Who is Mr. Choi? | reading.detail | d=3
+* The leader of a class
+- The library director
+- A volunteer coordinator
+- A school teacher
+= Người dạy lớp máy tính.
+? In the notice, the word "commit" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4
+* promise
+- perform
+- report
+- reduce
+= "commit to four hours" → cam kết.
+~ volunteer, commit

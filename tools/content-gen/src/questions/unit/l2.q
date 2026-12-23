@@ -1,6 +1,6 @@
 // End-of-unit tests, Level 2. TEST usage: only used by the unit tests.
 
-// ---- u_l2_01 Prepositions vs conjunctions (6 Part 5) + Part 6 (4)
+// ---- u_l2_01 Prepositions vs conjunctions and Part 6 (Part 5 (6) + Part 6 (4) = 10 questions)
 @ut_l2_01_01 p=5 d=2 t=contracts u=TEST
 ? ___ the contract was signed, work on the project began. | grammar.prep_conj |
 * Once
@@ -87,7 +87,8 @@ Leo Grant
 = Phía sau là cụm danh từ "the terms" → giới từ "regarding" (liên quan đến).
 ~ renew, take effect, valid
 
-// ---- u_l2_02 Relative clauses, gerunds/infinitives (10 Part 5)
+// ---- u_l2_02 Relative clauses, gerunds/infinitives (Part 3 (6) + Part 5 (5) = 11 questions)
+
 @ut_l2_02_01 p=5 d=2 t=events u=TEST
 ? The speaker ___ gave the opening talk is a famous economist. | grammar.relative_clause |
 * who
@@ -95,14 +96,6 @@ Leo Grant
 - whose
 - where
 = Chỉ người, làm chủ ngữ → "who".
-
-@ut_l2_02_02 p=5 d=2 t=events u=TEST
-? The hall ___ the concert will be held seats 2,000 people. | grammar.relative_clause |
-* where
-- which
-- who
-- whose
-= Chỉ nơi chốn, sau là mệnh đề đầy đủ → "where".
 
 @ut_l2_02_03 p=5 d=3 t=office u=TEST
 ? The report, ___ was completed last night, will be sent to the board. | grammar.relative_clause |
@@ -120,30 +113,6 @@ Leo Grant
 - whom
 = "whose + danh từ" (hợp đồng của nhân viên).
 
-@ut_l2_02_05 p=5 d=4 t=events u=TEST
-? This is the day on ___ the new branch officially opened. | grammar.relative_clause |
-* which
-- that
-- when
-- where
-= Sau giới từ "on" dùng "which"; không dùng "that/when" sau giới từ.
-
-@ut_l2_02_06 p=5 d=1 t=events u=TEST
-? We look forward to ___ you at the annual banquet. | grammar.gerund_infinitive |
-* seeing
-- see
-- to see
-- seen
-= "look forward to + V-ing".
-
-@ut_l2_02_07 p=5 d=2 t=office u=TEST
-? The manager agreed ___ the deadline by one week. | grammar.gerund_infinitive |
-* to extend
-- extending
-- extend
-- extended
-= "agree + to V".
-
 @ut_l2_02_08 p=5 d=3 t=events u=TEST
 ? Would you mind ___ the chairs before the guests arrive? | grammar.gerund_infinitive |
 * arranging
@@ -151,14 +120,6 @@ Leo Grant
 - arrange
 - arranged
 = "mind + V-ing".
-
-@ut_l2_02_09 p=5 d=3 t=hr u=TEST
-? The company plans ___ twenty new engineers next year. | grammar.gerund_infinitive |
-* to hire
-- hiring
-- hire
-- hired
-= "plan + to V".
 
 @ut_l2_02_10 p=5 d=4 t=office u=TEST
 ? Mr. Grant is used to ___ long hours during the busy season. | grammar.gerund_infinitive |
@@ -168,7 +129,58 @@ Leo Grant
 - be worked
 = "be used to + V-ing" = quen với việc gì.
 
-// ---- u_l2_03 Connectors and passive (6 Part 5) + Part 6 (4)
+@ut_l2_02_11 p=3 d=3 t=hr u=TEST
+> W CA: Kevin, the candidate who interviewed yesterday called. She'd like to know when we'll make a decision.
+> M US: Tell her that we'll contact everyone who applied by Friday.
+> W CA: OK. Also, the manager who will supervise the new position wants to meet her again.
+> M US: Good idea. Can you set up a meeting for Thursday morning?
+? What are the speakers mainly discussing? | listening.main_idea |
+* A job candidate
+- A new product
+- A sales meeting
+- A training course
+= Ứng viên phỏng vấn hôm qua.
+? According to the man, what will happen by Friday? | listening.detail | d=3
+* Applicants will be contacted.
+- A new manager will start.
+- An office will be moved.
+- A contract will be signed.
+= "we'll contact everyone who applied by Friday".
+? What does the man ask the woman to do? | listening.request |
+* Arrange a meeting
+- Write a job advertisement
+- Call the manager
+- Prepare some questions
+= "set up a meeting for Thursday morning".
+~ candidate, supervise
+
+@ut_l2_02_12 p=3 d=4 t=events u=TEST
+> M AU: Hi, I'm calling about the banquet hall that you rent out. I'm organizing a dinner for about a hundred people.
+> W UK: Our main hall, which seats up to one hundred and twenty, would be perfect. When is the event?
+> M AU: On June 12. I'd also like to avoid hiring a separate caterer, if possible.
+> W UK: That won't be a problem. Our chef offers several set menus. I'll e-mail you a list of the dishes we serve.
+? What is the man planning? | listening.detail |
+* A dinner
+- A wedding
+- A concert
+- A conference
+= Bữa tối cho khoảng 100 người.
+? What does the man want to avoid doing? | listening.detail | d=4
+* Hiring an outside caterer
+- Paying a deposit
+- Changing the date
+- Reducing the number of guests
+= "avoid hiring a separate caterer".
+? What will the woman send the man? | listening.next_action |
+* A list of menu options
+- A floor plan
+- A contract
+- A price discount
+= Gửi danh sách món ăn.
+~ banquet hall, caterer
+
+// ---- u_l2_03 Connectors and passive, Part 6 (Part 5 (6) + Part 6 (4) = 10 questions)
+
 @ut_l2_03_01 p=5 d=2 t=shipping u=TEST
 ? The package was damaged; ___, the customer asked for a refund. | grammar.connector |
 * therefore
@@ -250,22 +262,7 @@ We believe these changes will make our service more [[4]] for everyone.
 = Sau "more" + trước "for" cần tính từ → "convenient".
 ~ parcel, tracking number
 
-// ---- u_l2_04 Participles and conditionals (10 Part 5)
-@ut_l2_04_01 p=5 d=2 t=manufacturing u=TEST
-? The results of the test were very ___. | grammar.participle |
-* encouraging
-- encouraged
-- encourage
-- encouragement
-= Kết quả "gây khích lệ" (tính chất của vật) → V-ing "encouraging".
-
-@ut_l2_04_02 p=5 d=2 t=office u=TEST
-? The staff were ___ to hear about the new bonus system. | grammar.participle |
-* excited
-- exciting
-- excite
-- excitement
-= Cảm xúc của người → V3 "excited".
+// ---- u_l2_04 Participles and conditionals (Part 4 (6) + Part 5 (5) = 11 questions)
 
 @ut_l2_04_03 p=5 d=3 t=manufacturing u=TEST
 ? Products ___ in this factory are exported to over 30 countries. | grammar.participle |
@@ -275,14 +272,6 @@ We believe these changes will make our service more [[4]] for everyone.
 - makes
 = Rút gọn mệnh đề bị động (which are made) → "made".
 
-@ut_l2_04_04 p=5 d=3 t=office u=TEST
-? Visitors ___ the building must sign in at the front desk. | grammar.participle |
-* entering
-- entered
-- enter
-- to entering
-= Rút gọn mệnh đề chủ động (who enter) → "entering".
-
 @ut_l2_04_05 p=5 d=4 t=manufacturing u=TEST
 ? ___ the safety training, the new workers were allowed to use the machines. | grammar.participle |
 * Having completed
@@ -290,14 +279,6 @@ We believe these changes will make our service more [[4]] for everyone.
 - Being completed
 - To have completing
 = Hành động xong trước, chủ ngữ là người làm → phân từ hoàn thành "Having completed".
-
-@ut_l2_04_06 p=5 d=1 t=manufacturing u=TEST
-? If the machine stops, ___ the red button. | grammar.conditional |
-* press
-- pressed
-- will pressed
-- pressing
-= Điều kiện loại 0/mệnh lệnh: "If ..., + V nguyên thể".
 
 @ut_l2_04_07 p=5 d=2 t=office u=TEST
 ? If we receive the parts today, we ___ the order tomorrow. | grammar.conditional |
@@ -323,15 +304,52 @@ We believe these changes will make our service more [[4]] for everyone.
 - had met
 = Điều kiện loại 3: "If + had V3, would have + V3".
 
-@ut_l2_04_10 p=5 d=4 t=office u=TEST
-? ___ any of the items arrive damaged, the store will replace them free of charge. | grammar.conditional |
-* Should
-- Would
-- Had
-- Were
-= Đảo ngữ điều kiện loại 1 trang trọng: "Should + S + V".
+@ut_l2_04_11 p=4 d=3 t=manufacturing u=TEST
+> W US: Good morning, everyone. As you know, the new packaging machine was installed last week. If it works as well as expected, we'll be able to double our daily output. Workers trained on the old machine will need a short course. If you haven't signed up for the course yet, please speak to your supervisor today. Sessions start on Monday.
+? What is the talk mainly about? | listening.main_idea |
+* A new machine
+- A safety inspection
+- A product recall
+- A change in working hours
+= Máy đóng gói mới.
+? What will happen if the machine works well? | listening.detail | d=3
+* Production will increase.
+- More staff will be hired.
+- The old machine will be sold.
+- Prices will be lowered.
+= "double our daily output".
+? What should some listeners do today? | listening.request |
+* Speak to a supervisor
+- Read a manual
+- Clean the machine
+- Work an extra shift
+= Chưa đăng ký khóa học → báo giám sát.
+~ output, packaging
 
-// ---- u_l2_05 Adverb clauses, correlatives, phrasal verbs (10 Part 5)
+@ut_l2_04_12 p=4 d=4 t=travel u=TEST
+> M UK: Attention, passengers on Flight 208 to Toronto. The aircraft arriving from Chicago has been delayed by a storm. If the weather improves, we expect to begin boarding at six fifteen. Passengers with connecting flights in Toronto should speak to an agent at the counter, who will help you rebook if necessary. Meal vouchers are available at the same counter.
+? Why has the flight been delayed? | listening.reason | d=3
+* Because of bad weather
+- Because of a technical problem
+- Because the crew is late
+- Because the airport is busy
+= Bão.
+? Who should speak to an agent? | listening.detail | d=4
+* Passengers with connecting flights
+- Passengers traveling with children
+- Passengers who have lost luggage
+- Passengers flying to Chicago
+= "Passengers with connecting flights in Toronto".
+? What is available at the counter? | listening.detail |
+* Meal vouchers
+- Hotel rooms
+- Free newspapers
+- Seat upgrades
+= Phiếu ăn.
+~ connecting flight, rebook
+
+// ---- u_l2_05 Adverb clauses, correlatives, phrasal verbs (Part 5 (4) + Part 7 (7) = 11 questions)
+
 @ut_l2_05_01 p=5 d=2 t=technology u=TEST
 ? Please save your work ___ you close the program. | grammar.adverb_clause |
 * before
@@ -339,22 +357,6 @@ We believe these changes will make our service more [[4]] for everyone.
 - unless
 - whether
 = Lưu bài "trước khi" đóng chương trình → "before".
-
-@ut_l2_05_02 p=5 d=3 t=technology u=TEST
-? The update will not be installed ___ you restart the computer. | grammar.adverb_clause |
-* unless
-- because
-- so that
-- even if
-= "sẽ không ... trừ khi" → "unless".
-
-@ut_l2_05_03 p=5 d=3 t=office u=TEST
-? Ms. Ford left early ___ she could catch the last train. | grammar.adverb_clause |
-* so that
-- although
-- unless
-- as if
-= Chỉ mục đích + "could" → "so that".
 
 @ut_l2_05_04 p=5 d=4 t=technology u=TEST
 ? ___ the network is being repaired, employees should save files locally. | grammar.adverb_clause |
@@ -364,22 +366,6 @@ We believe these changes will make our service more [[4]] for everyone.
 - Because of
 = Phía sau là mệnh đề → liên từ "While" (trong khi).
 
-@ut_l2_05_05 p=5 d=2 t=technology u=TEST
-? The device is both light ___ easy to use. | grammar.correlative |
-* and
-- or
-- nor
-- but
-= "both ... and".
-
-@ut_l2_05_06 p=5 d=3 t=office u=TEST
-? You can contact us either by phone ___ by e-mail. | grammar.correlative |
-* or
-- and
-- nor
-- also
-= "either ... or".
-
 @ut_l2_05_07 p=5 d=4 t=technology u=TEST
 ? The new tablet is not only faster ___ cheaper than the previous model. | grammar.correlative |
 * but also
@@ -388,22 +374,6 @@ We believe these changes will make our service more [[4]] for everyone.
 - as well
 = "not only ... but also".
 
-@ut_l2_05_08 p=5 d=2 t=office u=TEST
-? Please fill ___ the form and return it to the front desk. | grammar.phrasal_verb |
-* out
-- off
-- away
-- over
-= "fill out a form" = điền vào mẫu đơn.
-
-@ut_l2_05_09 p=5 d=3 t=technology u=TEST
-? The IT team will set ___ the new computers on Monday. | grammar.phrasal_verb |
-* up
-- off
-- down
-- back
-= "set up" = lắp đặt, cài đặt.
-
 @ut_l2_05_10 p=5 d=4 t=events u=TEST
 ? Due to the storm, the outdoor festival was called ___. | grammar.phrasal_verb |
 * off
@@ -411,3 +381,65 @@ We believe these changes will make our service more [[4]] for everyone.
 - out
 - on
 = "call off" = hủy bỏ.
+
+@ut_l2_05_11 p=7 d=2 t=technology u=TEST
+# notice | Notice
+Computer Lab Rules
+• Please log out when you finish so that the next person can use the computer.
+• Food and drinks are not allowed in the lab.
+• If a printer runs out of paper, ask the staff at the front desk. Do not open the printer yourself.
+The lab is open from 8 A.M. to 9 P.M., Monday through Saturday.
+? What are users asked to do when they finish? | reading.detail |
+* Log out of the computer
+- Turn off the printer
+- Sign a form
+- Clean the desk
+= "log out when you finish".
+? What is NOT allowed in the lab? | reading.not_true | d=3
+* Eating
+- Printing
+- Asking staff for help
+- Using the computers on Saturday
+= "Food and drinks are not allowed".
+? What should users do if a printer has no paper? | reading.detail | d=3
+* Ask the front desk staff
+- Open the printer
+- Use another lab
+- Call a technician
+= Hỏi nhân viên quầy lễ tân.
+
+@ut_l2_05_12 p=7 d=3 t=office u=TEST
+# email | To: All Staff | From: Office Manager | Date: March 3 | Subject: Parking lot repairs
+Dear all,
+
+The parking lot behind our building will be repaved next week. — [1] — Until the work is finished, please park either on Grant Street or in the public garage on Lake Avenue.
+
+The company will pay for garage parking as long as you keep your receipts. — [2] — Please hand them in to the front desk at the end of the week.
+
+The work should take about four days, unless it rains. — [3] — We will send an update when the lot reopens. — [4] —
+
+Thank you for your patience.
+? What is the purpose of the e-mail? | reading.purpose |
+* To announce a temporary change
+- To introduce a new employee
+- To request a payment
+- To advertise a parking garage
+= Bãi đỗ sửa → đỗ chỗ khác tạm thời.
+? What must employees do to be paid back for parking? | reading.detail | d=3
+* Keep their receipts
+- Park on Grant Street
+- Arrive before 8 A.M.
+- Fill out an online form
+= "as long as you keep your receipts".
+? What may delay the work? | reading.detail | d=3
+* Rain
+- A shortage of workers
+- A holiday
+- Heavy traffic
+= "unless it rains".
+? In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "The lot will be closed during this time." | reading.sentence_insertion | sentence_insert | d=3
+* [1]
+- [2]
+- [3]
+- [4]
+= Sau câu thông báo sửa bãi đỗ → [1].

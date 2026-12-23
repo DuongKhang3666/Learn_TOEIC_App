@@ -1,38 +1,28 @@
-// Placement form D — 50 questions (L 25 + R 25). PLACEMENT usage: never shown in practice,
+// Placement form D — 52 questions (L 26 + R 26), about a quarter of each Part of the real test. PLACEMENT usage: never shown in practice,
 // dictation or other tests. Difficulty is spread 1-5 inside every Part for the Rasch estimate.
 
-// Part 1 — 3 photographs
-@pl4_p1_01 p=1 d=1 t=dining u=PLACEMENT
-img: A man is cutting bread on a wooden board in a kitchen.
-? _ | listening.photo_action |
-* He's slicing some bread.
-- He's washing a board.
-- He's opening an oven.
-- He's buying some bread.
-= Anh ấy đang cắt bánh mì.
-~ slice, board
+// Part 1 — 2 photographs
+@pl4_p1_04 p=1 d=2 t=retail u=PLACEMENT img=pl4_p1_04.jpg
+img: A man in a red jacket is walking down an aisle in a large supermarket. Tall shelves full of products line both sides, and a display stand is in the middle of the floor.
+? _ | listening.photo_action | wrong_action
+* A man is walking in a store.
+- A man is pushing a shopping cart.
+- A cashier is scanning some items.
+- Some boxes are being unpacked.
+= Người đàn ông đang đi trong cửa hàng; không có xe đẩy hay thu ngân.
+~ aisle, display stand
 
-@pl4_p1_02 p=1 d=3 t=office u=PLACEMENT
-img: Chairs are pushed under a long table in an empty meeting room. A screen is pulled down at the front.
-? _ | listening.photo_state | person_absent
-* Some chairs have been tucked under a table.
-- People are sitting around a table.
-- A screen is being installed.
-- Chairs are being carried out.
-= Ghế đã được đẩy vào gầm bàn, không ai.
-~ tuck, screen
+@pl4_p1_05 p=1 d=4 t=transportation u=PLACEMENT img=pl4_p1_05.jpg
+img: A truck with a red cab and a large white cargo box is on a street next to the curb. Bare trees and an old building are behind it.
+? _ | listening.photo_state | related_object
+* A truck is next to a sidewalk.
+- Some goods are being unloaded from a truck.
+- A driver is washing a truck.
+- Cars are parked in a row along the road.
+= Xe tải ở sát lề đường. Không ai bốc hàng hay rửa xe, chỉ có một chiếc xe.
+~ cab, cargo, curb
 
-@pl4_p1_03 p=1 d=5 t=outdoors u=PLACEMENT
-img: A woman is leaning on a railing, looking out over a harbor full of sailboats.
-? _ | listening.photo_action | related_object
-* She's resting her arms on a railing.
-- She's tying a boat to a dock.
-- She's climbing onto a sailboat.
-- She's painting a railing.
-= Cô ấy tựa tay vào lan can nhìn ra cảng.
-~ railing, harbor
-
-// Part 2 — 7 question-response
+// Part 2 — 6 question-response
 @pl4_p2_01 p=2 d=1 t=office u=PLACEMENT
 > M UK: Where do we keep the spare keys?
 ? _ | listening.wh_question | wrong_wh
@@ -48,14 +38,6 @@ img: A woman is leaning on a railing, looking out over a harbor full of sailboat
 - About forty dollars.
 - From terminal two.
 = Hỏi How long.
-
-@pl4_p2_03 p=2 d=2 t=dining u=PLACEMENT
-> M CA: Is the café on the corner open on weekends?
-? _ | listening.yes_no |
-* Only on Saturdays.
-- I'd like a coffee.
-- It's a corner office.
-= Trả lời có điều kiện.
 
 @pl4_p2_04 p=2 d=3 t=retail u=PLACEMENT
 > W US: Could you help me find a jacket in a larger size?
@@ -168,7 +150,7 @@ g| Same Day | Today | $40
 - It requires a signature.
 = 5–7 ngày quá muộn.
 
-// Part 4 — 2 talks
+// Part 4 — 3 talks (the last one with a graphic)
 @pl4_p4_01 p=4 d=3 t=retail u=PLACEMENT
 > M AU: Attention, shoppers. Our bakery department has just taken fresh bread out of the oven. All loaves are buy one, get one free for the next hour. Also, please remember that the store will close early today, at six P.M., because of the holiday. We'll be open at our regular time tomorrow.
 ? Where is the announcement being made? | listening.location | d=2
@@ -211,7 +193,35 @@ g| Same Day | Today | $40
 - Download new software
 = Lấy laptop.
 
-// Part 5 — 12 incomplete sentences
+@pl4_p4_03 p=4 d=5 t=travel u=PLACEMENT
+g: Tour Prices
+g| Tour | Length | Price per person
+g| Old Town Walk | 2 hours | $15
+g| Harbor Cruise | 3 hours | $40
+g| Mountain Trip | 6 hours | $65
+g| Night Market | 3 hours | $25
+> M UK: Hello, this is Tom at the Seaview Hotel front desk, returning your call about tours for Saturday. You mentioned that you'd prefer something on the water, and that you need to be back by early afternoon for a meeting. The tour you're interested in starts at nine and fits that perfectly. I can book it for you and add it to your room bill. Just let me know how many tickets you'd like.
+? Who most likely is the speaker? | listening.speaker_identity | d=3
+* A hotel employee
+- A tour guide
+- A boat captain
+- A travel agent
+= Nhân viên lễ tân khách sạn.
+? Look at the graphic. How much will one ticket cost? | listening.graphic | d=5
+* $40
+- $15
+- $65
+- $25
+= Tour trên nước → Harbor Cruise $40.
+? What does the speaker offer to do? | listening.offer | d=4
+* Charge the tickets to a room
+- Arrange a taxi
+- Change a meeting time
+- Send a brochure
+= Tính vào hóa đơn phòng.
+~ room bill, book
+
+// Part 5 — 8 incomplete sentences
 @pl4_p5_01 p=5 d=1 t=office u=PLACEMENT
 ? The meeting will start ___ ten o'clock. | grammar.preposition |
 * at
@@ -219,14 +229,6 @@ g| Same Day | Today | $40
 - in
 - for
 = "at + giờ".
-
-@pl4_p5_02 p=5 d=1 t=hr u=PLACEMENT
-? Mr. Cole ___ in the accounting department. | grammar.subject_verb |
-* works
-- work
-- working
-- are working
-= Chủ ngữ số ít.
 
 @pl4_p5_03 p=5 d=2 t=retail u=PLACEMENT
 ? The new folding bicycle is ___ than the model our shop carried before. | grammar.comparison |
@@ -236,14 +238,6 @@ g| Same Day | Today | $40
 - lightly
 = So sánh hơn.
 
-@pl4_p5_04 p=5 d=2 t=travel u=PLACEMENT
-? Passengers must keep ___ seat belts fastened during takeoff. | grammar.pronoun |
-* their
-- them
-- they
-- theirs
-= Tính từ sở hữu.
-
 @pl4_p5_05 p=5 d=3 t=events u=PLACEMENT
 ? The conference room can ___ up to eighty people. | vocab.verb |
 * hold
@@ -251,14 +245,6 @@ g| Same Day | Today | $40
 - fill
 - bring
 = "hold" = chứa.
-
-@pl4_p5_06 p=5 d=3 t=finance u=PLACEMENT
-? All invoices must be paid ___ thirty days of receipt. | grammar.preposition |
-* within
-- among
-- during
-- between
-= "within + khoảng thời gian".
 
 @pl4_p5_07 p=5 d=3 t=marketing u=PLACEMENT
 ? The new advertisement was ___ received by the public. | vocab.adverb |
@@ -275,14 +261,6 @@ g| Same Day | Today | $40
 - to change
 - changed
 = "recommend + V-ing".
-
-@pl4_p5_09 p=5 d=4 t=hr u=PLACEMENT
-? Applicants ___ résumés are incomplete will not be considered. | grammar.relative_clause |
-* whose
-- who
-- which
-- whom
-= Sở hữu → whose.
 
 @pl4_p5_10 p=5 d=4 t=manufacturing u=PLACEMENT
 ? The factory is running at full ___ to meet the holiday demand. | vocab.noun |
@@ -308,7 +286,7 @@ g| Same Day | Today | $40
 - the manager did notice
 = Đảo ngữ sau "Not until".
 
-// Part 6 — 1 passage
+// Part 6 — 1 text (4 blanks, one sentence insertion)
 @pl4_p6_01 p=6 d=3 t=retail u=PLACEMENT
 # notice | Customer Notice | Greenway Pharmacy
 Dear Customers,
@@ -345,7 +323,7 @@ Thank you for choosing Greenway Pharmacy.
 - to follow
 = Song song "visit … and follow".
 
-// Part 7 — 3 passages (2 + 3 + 4)
+// Part 7 — 3 single passages (2/3/4 questions) + 1 multiple-passage set (5 questions)
 @pl4_p7_01 p=7 d=2 t=office u=PLACEMENT
 # text_message | Text message chain
 Ella Park [3:05 P.M.]: Hi Ryan, are you still at the office supply store?
@@ -428,3 +406,57 @@ HR Manager
 - [2]
 - [3]
 = Sau câu chỗ có hạn.
+
+@pl4_p7_04 p=7 d=5 t=events u=PLACEMENT
+# web_page | Web page
+Northfield Business Conference — October 14–15
+Registration: Early (by September 15) $180 • Regular $240 • Student $90
+Day 1: talks on marketing and sales. Day 2: workshops on finance and leadership.
+Conference hotel: The Lakeview Hotel offers attendees a 15% discount on rooms booked before October 1.
+# email | To: info@northfieldconf.org | From: Priya Nair | Date: September 10 | Subject: Registration
+Hello,
+
+I have just registered for the conference. I am mainly interested in the finance workshops, so I may attend only the second day. Is there a one-day price?
+
+I have also booked two nights at the Lakeview Hotel.
+
+Priya Nair
+# email | To: Priya Nair | From: Northfield Conference Team | Date: September 11 | Subject: RE: Registration
+Dear Ms. Nair,
+
+Thank you for registering. We do not offer one-day tickets, but your registration includes recordings of every talk, so you can watch the Day 1 sessions later.
+
+Please remember to show your conference badge at the hotel to receive your discount.
+
+Northfield Conference Team
+? How much did Ms. Nair most likely pay to register? | reading.cross_reference | d=4
+* $180
+- $240
+- $90
+- $120
+= Đăng ký 10/9, trước 15/9 → giá sớm $180.
+? Which day is Ms. Nair most interested in? | reading.cross_reference | d=4
+* October 15
+- October 14
+- September 15
+- October 1
+= Hội thảo tài chính ở ngày 2 → 15/10.
+? What is suggested about Ms. Nair's hotel booking? | reading.cross_reference | d=5
+* It qualifies for a discount.
+- It was made after October 1.
+- It includes breakfast.
+- It must be canceled.
+= Đặt trước 1/10 → được giảm 15%.
+? What does the conference team tell Ms. Nair? | reading.detail | d=3
+* She can watch recordings of the talks.
+- She can buy a one-day ticket.
+- She must register again.
+- She will receive a refund.
+= Có bản ghi các buổi nói.
+? In the second e-mail, the word "show" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4
+* present
+- explain
+- prove
+- guide
+= "show your badge" → xuất trình.
+~ attendee, badge

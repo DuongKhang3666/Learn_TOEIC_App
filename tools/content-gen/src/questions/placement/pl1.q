@@ -1,38 +1,28 @@
-// Placement form A — 50 questions (L 25 + R 25). PLACEMENT usage: never shown in practice,
+// Placement form A — 52 questions (L 26 + R 26), about a quarter of each Part of the real test. PLACEMENT usage: never shown in practice,
 // dictation or other tests. Difficulty is spread 1-5 inside every Part for the Rasch estimate.
 
-// Part 1 — 3 photographs
-@pl1_p1_01 p=1 d=1 t=office u=PLACEMENT
-img: A man is talking on the phone while holding a pen over a notebook on his desk.
-? _ | listening.photo_action |
-* He's talking on the phone.
-- He's closing a notebook.
-- He's putting on his glasses.
-- He's leaving his office.
-= Người đàn ông đang nói chuyện điện thoại, tay cầm bút trên sổ.
-~ notebook
+// Part 1 — 2 photographs
+@pl1_p1_04 p=1 d=2 t=retail u=PLACEMENT img=pl1_p1_04.jpg
+img: A woman wearing a white hat is sitting behind an outdoor table at a small market stall. Woven baskets and colorful bags are displayed on the table in front of a brick wall.
+? _ | listening.photo_state | wrong_action
+* Some baskets have been placed on a table.
+- The woman is putting on a hat.
+- A table is being carried outside.
+- Some bags are hanging from a tree.
+= Giỏ đã được bày trên bàn. Cô ấy đang đội mũ (wearing), không phải đang đội vào (putting on).
+~ stall, woven
 
-@pl1_p1_02 p=1 d=2 t=retail u=PLACEMENT
-img: Fruit is arranged in wooden boxes outside a small shop. A price sign stands on top of the apples. No people are visible.
+@pl1_p1_05 p=1 d=4 t=shipping u=PLACEMENT img=pl1_p1_05.jpg
+img: Two large metal shipping containers, one gray and one beige, stand side by side on a paved lot. Bare trees and a fence are behind them. No people are visible.
 ? _ | listening.photo_state | person_absent
-* Some fruit has been displayed outside a store.
-- A shopper is choosing some apples.
-- Some boxes are being loaded onto a truck.
-- A price sign is being written.
-= Không có người → loại các câu có hành động. Trái cây "has been displayed" là trạng thái.
-~ display, price sign
+* Two containers are standing next to each other.
+- Some containers have been stacked on top of each other.
+- A container is being lifted by a crane.
+- Workers are painting a container.
+= Hai công-te-nơ đặt cạnh nhau, không chồng lên nhau, không có cần cẩu hay người.
+~ container, side by side
 
-@pl1_p1_03 p=1 d=3 t=facilities u=PLACEMENT
-img: A ladder is leaning against the wall of a hallway. Paint cans and brushes are on a cloth spread on the floor.
-? _ | listening.photo_state | related_object
-* A ladder has been propped against a wall.
-- A wall is being painted by a worker.
-- Some brushes are being washed in a sink.
-- A cloth is being folded on the floor.
-= Không có ai đang sơn hay giặt; chỉ có cái thang dựng vào tường ("has been propped").
-~ prop against, hallway
-
-// Part 2 — 7 question-response
+// Part 2 — 6 question-response
 @pl1_p2_01 p=2 d=1 t=office u=PLACEMENT
 > M US: Where is the printer paper?
 ? _ | listening.wh_question | wrong_wh
@@ -40,14 +30,6 @@ img: A ladder is leaning against the wall of a hallway. Paint cans and brushes a
 - About two hundred pages.
 - Yes, I printed it.
 = Hỏi Where → cần nơi chốn.
-
-@pl1_p2_02 p=2 d=1 t=dining u=PLACEMENT
-> W UK: Would you like some more coffee?
-? _ | listening.offer |
-* No, thanks. I've had enough.
-- It's a coffee shop.
-- At the front counter.
-= Lời mời → đáp nhận hoặc từ chối.
 
 @pl1_p2_03 p=2 d=2 t=travel u=PLACEMENT
 > M CA: Who's picking up the clients at the airport?
@@ -167,7 +149,7 @@ img: A ladder is leaning against the wall of a hallway. Paint cans and brushes a
 = "prepare some samples by next week".
 ~ survey, packaging, supplier
 
-// Part 4 — 2 talks
+// Part 4 — 3 talks (the last one with a graphic)
 @pl1_p4_01 p=4 d=3 t=travel u=PLACEMENT
 > W UK: Good morning, and welcome aboard this city tour. My name is Grace, and I'll be your guide today. We'll begin at the old harbor, where you'll have thirty minutes to take photos. After that, we'll drive to the history museum. Please note that the museum doesn't allow food or drinks inside, so you may want to finish your snacks on the bus. Lunch will be served at noon at a seafood restaurant near the park.
 ? Who most likely is the speaker? | listening.speaker_identity | d=2
@@ -212,7 +194,35 @@ img: A ladder is leaning against the wall of a hallway. Paint cans and brushes a
 = "I can send your application to our review committee".
 ~ loan, financial statement, committee
 
-// Part 5 — 12 incomplete sentences
+@pl1_p4_03 p=4 d=5 t=events u=PLACEMENT
+g: Riverside Food Festival — Saturday
+g| Time | Stage Event
+g| 11:00 | Cooking demonstration
+g| 12:30 | Children's baking class
+g| 2:00 | Local band
+g| 4:00 | Chef competition
+> M AU: Welcome to the Riverside Food Festival. Before you explore, a quick change to today's schedule. The local band is stuck in traffic, so they'll swap places with the event that was planned for right after them. Everything else stays the same. Also, remember that all food stalls accept cards, so there's no need to look for a cash machine.
+? Where is the announcement being made? | listening.location | d=3
+* At a festival
+- At a restaurant
+- At a cooking school
+- At a concert hall
+= Lễ hội ẩm thực.
+? Look at the graphic. When will the band perform? | listening.graphic | d=5
+* At 4:00
+- At 11:00
+- At 12:30
+- At 2:00
+= Ban nhạc đổi chỗ với sự kiện ngay sau họ (4:00).
+? What does the speaker say about the food stalls? | listening.detail | d=4
+* They accept card payments.
+- They close at four o'clock.
+- They are next to the stage.
+- They sell local products only.
+= Các quầy nhận thẻ.
+~ swap, stall
+
+// Part 5 — 8 incomplete sentences
 @pl1_p5_01 p=5 d=1 t=office u=PLACEMENT
 ? Ms. Chen ___ in the accounting department for five years. | grammar.verb_tense |
 * has worked
@@ -220,14 +230,6 @@ img: A ladder is leaning against the wall of a hallway. Paint cans and brushes a
 - work
 - to work
 = "for five years" → hiện tại hoàn thành "has worked".
-
-@pl1_p5_02 p=5 d=1 t=retail u=PLACEMENT
-? The store opens ___ 9 A.M. every day except Sunday. | grammar.preposition |
-* at
-- in
-- on
-- of
-= "at + giờ cụ thể".
 
 @pl1_p5_03 p=5 d=2 t=hr u=PLACEMENT
 ? All new employees must attend a ___ session on their first day. | grammar.word_form |
@@ -237,14 +239,6 @@ img: A ladder is leaning against the wall of a hallway. Paint cans and brushes a
 - trainer
 = Danh từ ghép "training session" (buổi đào tạo).
 
-@pl1_p5_04 p=5 d=2 t=office u=PLACEMENT
-? Please send ___ the updated schedule before the meeting. | grammar.pronoun |
-* me
-- my
-- mine
-- I
-= Tân ngữ sau động từ "send" → "me".
-
 @pl1_p5_05 p=5 d=3 t=manufacturing u=PLACEMENT
 ? The factory's new machines are ___ faster than the old ones. | grammar.comparison |
 * much
@@ -252,14 +246,6 @@ img: A ladder is leaning against the wall of a hallway. Paint cans and brushes a
 - most
 - more
 = Bổ nghĩa cho so sánh hơn "faster" dùng "much"; không dùng "very" trước so sánh hơn.
-
-@pl1_p5_06 p=5 d=3 t=travel u=PLACEMENT
-? Travelers ___ luggage exceeds the weight limit will be charged an extra fee. | grammar.relative_clause |
-* whose
-- who
-- which
-- whom
-= "whose + danh từ" (hành lý của những hành khách đó).
 
 @pl1_p5_07 p=5 d=3 t=marketing u=PLACEMENT
 ? The marketing team decided ___ the product launch until the spring. | grammar.gerund_infinitive |
@@ -276,14 +262,6 @@ img: A ladder is leaning against the wall of a hallway. Paint cans and brushes a
 - Despite
 - Unless
 = Hai vế tương phản (doanh số tăng nhưng lợi nhuận không đổi) + mệnh đề → "Although". "Despite" cần danh từ.
-
-@pl1_p5_09 p=5 d=4 t=office u=PLACEMENT
-? The new software allows staff to ___ track their working hours. | vocab.adverb |
-* accurately
-- accurate
-- accuracy
-- more accurate
-= Trạng từ bổ nghĩa cho động từ "track" → "accurately".
 
 @pl1_p5_10 p=5 d=4 t=facilities u=PLACEMENT
 ? The elevator in the east wing is currently ___ repair. | grammar.prep_collocation |
@@ -309,7 +287,7 @@ img: A ladder is leaning against the wall of a hallway. Paint cans and brushes a
 - being
 = "insist that + S + (should) V nguyên thể" → giả định "be reviewed".
 
-// Part 6 — 1 text
+// Part 6 — 1 text (4 blanks, one sentence insertion)
 @pl1_p6_01 p=6 d=3 t=housing u=PLACEMENT
 # notice | Notice to Residents | Maple Court Apartments
 Dear Residents,
@@ -348,7 +326,7 @@ Maple Court Management
 = Câu trước: bất tiện; câu sau: lợi ích lâu dài → tương phản "However".
 ~ shut off, water pressure
 
-// Part 7 — 3 single texts
+// Part 7 — 3 single passages (2/3/4 questions) + 1 multiple-passage set (5 questions)
 @pl1_p7_01 p=7 d=2 t=events u=PLACEMENT
 # advertisement | Advertisement
 Riverside Community Center
@@ -432,3 +410,51 @@ Hiring will begin in June. —[3]— Brightline will hold a job fair at the Harl
 - [4]
 = Sau "Hiring will begin in June" nói về các vị trí tuyển dụng là liền mạch nhất.
 ~ distribution center, job fair, on the spot
+
+@pl1_p7_04 p=7 d=5 t=travel u=PLACEMENT
+# web_page | Web page
+Greenway Car Rental — Weekend Rates (Friday noon to Monday noon)
+• Compact car (4 seats): $95
+• Midsize car (5 seats): $120
+• SUV (5 seats): $160
+• Minivan (7 seats): $185
+Child seats: $10 per seat. Drivers must be at least 21 years old.
+# email | To: reservations@greenwayrental.com | From: Ines Moreau | Date: April 2 | Subject: Weekend booking
+Hello,
+
+I would like to rent a vehicle for the weekend of April 18. There will be six of us, including my two young children, so I will also need two child seats.
+
+My husband and I will share the driving. Could you also tell me whether the car can be returned at your airport office instead of downtown?
+
+Ines Moreau
+? What is indicated about the rental rates? | reading.detail | d=3
+* They cover a three-day period.
+- They include insurance.
+- They are lower on Sundays.
+- They apply to drivers under 21.
+= Từ trưa thứ Sáu đến trưa thứ Hai.
+? Which vehicle will Ms. Moreau most likely rent? | reading.cross_reference | d=4
+* The minivan
+- The compact car
+- The midsize car
+- The SUV
+= Sáu người → minivan 7 chỗ.
+? How much will Ms. Moreau pay in total, before tax? | reading.cross_reference | d=5
+* $205
+- $185
+- $195
+- $180
+= 185 + 2 × 10 = 205.
+? What does Ms. Moreau ask about? | reading.request | d=3
+* Returning the car at a different location
+- Adding a third driver
+- Picking up the car early
+- Paying by bank transfer
+= Trả xe ở văn phòng sân bay.
+? In the e-mail, the word "share" in paragraph 2 is closest in meaning to | reading.vocab_in_context | | d=4
+* take turns at
+- divide the cost of
+- tell others about
+- own together
+= "share the driving" → thay phiên lái.
+~ minivan, child seat

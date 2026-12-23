@@ -80,7 +80,7 @@ function home() {
     <div class="card"><div class="row"><div class="grow"><div class="small muted">Điểm ước tính hiện tại</div>
       <div class="big">${est.total ? '≈ ' + est.total : '—'}</div><div class="small muted">${est.total ? `L ${est.L.score} · R ${est.R.score}` : 'Làm bài test đầu vào để có điểm'} · mục tiêu ${S.profile.target}</div></div>
       ${days != null ? `<div class="center"><div class="big">${Math.max(0, days)}</div><div class="small muted">ngày tới kỳ thi</div></div>` : ''}</div></div>
-    ${!firstAttempts().length ? `<button class="btn primary block" id="placement">Làm bài test đầu vào (50 câu)</button>` : ''}
+    ${!firstAttempts().length ? `<button class="btn primary block" id="placement">Làm bài test đầu vào (52 câu)</button>` : ''}
     <h2>Hôm nay</h2><p class="small muted">${t.q} câu · ${t.q ? Math.round(t.c * 100 / t.q) : 0}% đúng · ${Math.round(t.ms / 60000)} phút</p>
     ${plan.map((p) => `<a class="card link" href="${p.href}"><div class="row"><div class="grow"><b>${p.title}</b><div class="small muted">${p.sub}</div></div><span>›</span></div></a>`).join('')}
     <h2>Ôn tập</h2>

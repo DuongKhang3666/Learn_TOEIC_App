@@ -1,38 +1,28 @@
-// Placement form C — 50 questions (L 25 + R 25). PLACEMENT usage: never shown in practice,
+// Placement form C — 52 questions (L 26 + R 26), about a quarter of each Part of the real test. PLACEMENT usage: never shown in practice,
 // dictation or other tests. Difficulty is spread 1-5 inside every Part for the Rasch estimate.
 
-// Part 1 — 3 photographs
-@pl3_p1_01 p=1 d=1 t=office u=PLACEMENT
-img: A woman is typing on a laptop at a kitchen table. A coffee mug is next to her.
+// Part 1 — 2 photographs
+@pl3_p1_04 p=1 d=2 t=technology u=PLACEMENT img=pl3_p1_04.jpg
+img: Several people are standing around a long workbench, repairing electronic equipment. One man in a dark shirt is leaning over the table, and tools and a small white machine are on it.
 ? _ | listening.photo_action |
-* She's using a laptop.
-- She's washing a mug.
-- She's setting a table.
-- She's making some coffee.
-= Cô ấy đang dùng laptop.
-~ laptop, mug
+* Some people are working at a table.
+- Some people are seated in a waiting room.
+- Some boxes are being loaded into a car.
+- A man is putting on a pair of gloves.
+= Mấy người đứng quanh bàn sửa thiết bị.
+~ workbench, repair
 
-@pl3_p1_02 p=1 d=3 t=transportation u=PLACEMENT
-img: Several shopping carts have been pushed together near the entrance of a supermarket parking lot. No people are in the picture.
+@pl3_p1_05 p=1 d=4 t=retail u=PLACEMENT img=pl3_p1_05.jpg
+img: Many kinds of bread rolls and loaves are arranged in rows on trays and in baskets in a bakery display. No people are visible.
 ? _ | listening.photo_state | person_absent
-* Some carts have been lined up near an entrance.
-- Shoppers are pushing their carts.
-- Some carts are being repaired.
-- A parking lot is being cleaned.
-= Không có người → trạng thái: xe đẩy xếp gần lối vào.
-~ cart, entrance
+* Baked goods have been arranged in rows.
+- Bread is being taken out of an oven.
+- A baker is slicing a loaf.
+- Some trays are stacked on the floor.
+= Bánh mì được xếp thành hàng. Không có thợ làm bánh.
+~ baked goods, loaf
 
-@pl3_p1_03 p=1 d=5 t=facilities u=PLACEMENT
-img: A hose is coiled on the grass beside a flower bed. A watering can sits on a stone step.
-? _ | listening.photo_state | related_object
-* A hose has been rolled up on the lawn.
-- Some flowers are being watered.
-- A gardener is filling a watering can.
-- Some steps are being swept.
-= Không ai tưới hay quét; vòi đã được cuộn ("has been rolled up").
-~ coil, flower bed
-
-// Part 2 — 7 question-response
+// Part 2 — 6 question-response
 @pl3_p2_01 p=2 d=1 t=office u=PLACEMENT
 > W US: When is the next staff meeting?
 ? _ | listening.wh_question | wrong_wh
@@ -48,14 +38,6 @@ img: A hose is coiled on the grass beside a flower bed. A watering can sits on a
 - Twenty dollars.
 - I bought it yesterday.
 = Hỏi Who → nơi/người phụ trách.
-
-@pl3_p2_03 p=2 d=2 t=travel u=PLACEMENT
-> W UK: Would you like a morning or an afternoon flight?
-? _ | listening.choice |
-* Morning, if possible.
-- Yes, I'd like a flight.
-- At gate nine.
-= Chọn một.
 
 @pl3_p2_04 p=2 d=3 t=office u=PLACEMENT
 > M AU: The copier on the second floor is out of toner.
@@ -168,7 +150,7 @@ g| April | 12,400
 - A customer survey
 = Báo cáo bảo trì.
 
-// Part 4 — 2 talks
+// Part 4 — 3 talks (the last one with a graphic)
 @pl3_p4_01 p=4 d=3 t=transportation u=PLACEMENT
 > W UK: Good morning, passengers. The 9:20 train to Bristol will depart from platform 4 instead of platform 2 today because of track maintenance. The train is expected to leave on time. Passengers who need help with heavy luggage may ask any staff member in a yellow jacket.
 ? What is the announcement mainly about? | listening.main_idea | d=2
@@ -211,7 +193,35 @@ g| April | 12,400
 - A new title
 = Thêm hai ngày nghỉ có lương.
 
-// Part 5 — 12 incomplete sentences
+@pl3_p4_03 p=4 d=5 t=facilities u=PLACEMENT
+g: Building Directory
+g| Floor | Department
+g| 1 | Reception
+g| 2 | Accounting
+g| 3 | Marketing
+g| 4 | Human Resources
+> W CA: Good morning, everyone. As you know, the elevators will be serviced this week. Today, the work is on the elevator that serves the top two floors. So if you work in the department directly above Accounting, please use the stairs or the freight elevator at the back of the building. Tomorrow the work will move to the other elevator. Thank you for your patience.
+? What is the announcement mainly about? | listening.main_idea | d=3
+* Elevator maintenance
+- A department move
+- A fire drill
+- New office hours
+= Bảo trì thang máy.
+? Look at the graphic. Which department is the speaker addressing? | listening.graphic | d=5
+* Marketing
+- Accounting
+- Reception
+- Human Resources
+= Phòng ngay trên Accounting → Marketing (tầng 3).
+? What will happen tomorrow? | listening.next_action | d=4
+* Work will be done on another elevator.
+- The building will be closed.
+- The stairs will be repainted.
+- A new elevator will be installed.
+= Ngày mai làm thang máy còn lại.
+~ service, freight elevator
+
+// Part 5 — 8 incomplete sentences
 @pl3_p5_01 p=5 d=1 t=office u=PLACEMENT
 ? Please turn off the lights ___ you leave the office. | grammar.conjunction |
 * when
@@ -219,14 +229,6 @@ g| April | 12,400
 - which
 - who
 = "when" = khi.
-
-@pl3_p5_02 p=5 d=1 t=retail u=PLACEMENT
-? The store is open every day ___ Sunday. | grammar.preposition |
-* except
-- without
-- unless
-- beside
-= "except" = ngoại trừ.
 
 @pl3_p5_03 p=5 d=2 t=hr u=PLACEMENT
 ? Ms. Lin was ___ to department manager last year. | grammar.passive |
@@ -236,14 +238,6 @@ g| April | 12,400
 - promotion
 = Bị động.
 
-@pl3_p5_04 p=5 d=2 t=dining u=PLACEMENT
-? The restaurant offers a ___ selection of desserts. | vocab.adjective |
-* wide
-- widely
-- width
-- widen
-= "a wide selection".
-
 @pl3_p5_05 p=5 d=3 t=finance u=PLACEMENT
 ? The company's sales have increased ___ since the new store opened. | vocab.adverb |
 * significantly
@@ -251,14 +245,6 @@ g| April | 12,400
 - significance
 - signify
 = Trạng từ bổ nghĩa động từ.
-
-@pl3_p5_06 p=5 d=3 t=travel u=PLACEMENT
-? Guests ___ arrive after midnight should inform the front desk in advance. | grammar.relative_clause |
-* who
-- which
-- whose
-- what
-= Chủ ngữ chỉ người.
 
 @pl3_p5_07 p=5 d=3 t=technology u=PLACEMENT
 ? The new software will help employees work more ___. | grammar.word_form |
@@ -275,14 +261,6 @@ g| April | 12,400
 - Because
 - Unless
 = Cụm danh từ, nhượng bộ.
-
-@pl3_p5_09 p=5 d=4 t=marketing u=PLACEMENT
-? The survey asked customers to rate their overall ___ with the service. | vocab.noun |
-* satisfaction
-- satisfied
-- satisfying
-- satisfy
-= Danh từ sau "their overall".
 
 @pl3_p5_10 p=5 d=4 t=office u=PLACEMENT
 ? By the time the director arrived, the presentation ___ already. | grammar.tense |
@@ -308,7 +286,7 @@ g| April | 12,400
 - avoided
 = Điều kiện loại 3 (đảo ngữ).
 
-// Part 6 — 1 passage
+// Part 6 — 1 text (4 blanks, one sentence insertion)
 @pl3_p6_01 p=6 d=3 t=office u=PLACEMENT
 # email | To: All Staff | From: Office Manager | Subject: Parking update
 Dear Staff,
@@ -345,7 +323,7 @@ We hope this change makes your daily commute [[4]].
 - easiest
 = "make + O + adj (so sánh hơn)".
 
-// Part 7 — 3 passages (2 + 3 + 4)
+// Part 7 — 3 single passages (2/3/4 questions) + 1 multiple-passage set (5 questions)
 @pl3_p7_01 p=7 d=2 t=events u=PLACEMENT
 # notice | Notice
 Free Concert in the Park
@@ -426,3 +404,50 @@ If the branch is successful, Riverside plans to open three more by next year. �
 - [2]
 - [3]
 = Sau câu về thu thập phản hồi.
+
+@pl3_p7_04 p=7 d=5 t=office u=PLACEMENT
+# advertisement | Advertisement
+CleanDesk Office Cleaning
+Basic plan: vacuuming and trash removal, 3 evenings a week — $400/month
+Standard plan: Basic plan + kitchen and restroom cleaning, 5 evenings a week — $650/month
+Premium plan: Standard plan + window washing every month — $800/month
+Sign a 12-month contract and receive your first month free.
+# email | To: CleanDesk | From: Rafael Ortiz, Office Manager | Date: June 4 | Subject: Cleaning service
+Hello,
+
+Our office has about 30 employees and a shared kitchen. We need the kitchen and restrooms cleaned every weekday evening, but our windows are already washed by the building owner.
+
+We would like to start in July and plan to sign a one-year contract. Could someone visit to see the office first?
+
+Rafael Ortiz
+? What is NOT included in the Standard plan? | reading.not_true | d=4
+* Window washing
+- Vacuuming
+- Trash removal
+- Kitchen cleaning
+= Lau cửa sổ chỉ có ở gói Premium.
+? Which plan will Mr. Ortiz most likely choose? | reading.cross_reference | d=4
+* The Standard plan
+- The Basic plan
+- The Premium plan
+- A custom plan
+= Bếp + nhà vệ sinh 5 tối/tuần, không cần lau kính → Standard.
+? What will Mr. Ortiz most likely receive? | reading.cross_reference | d=5
+* A month of free service
+- A discount on window washing
+- Free cleaning supplies
+- A shorter contract
+= Hợp đồng 12 tháng → tháng đầu miễn phí.
+? What does Mr. Ortiz request? | reading.request | d=3
+* A visit to the office
+- A copy of the contract
+- A lower price
+- A list of employees
+= Đến xem văn phòng trước.
+? In the e-mail, the word "shared" in paragraph 1 is closest in meaning to | reading.vocab_in_context | | d=4
+* common
+- divided
+- small
+- public
+= "a shared kitchen" → bếp chung.
+~ contract, restroom

@@ -1,6 +1,6 @@
 // End-of-unit tests, Level 3. TEST usage: only used by the unit tests.
 
-// ---- u_l3_01 Conversations and talks with graphics (2 Part 3 + 2 Part 4 = 12 questions)
+// ---- u_l3_01 Conversations and talks with graphics (Part 3 (6) + Part 4 (6) = 12 questions)
 @ut_l3_01_01 p=3 d=3 t=travel u=TEST
 g: Riverside Hotel — Room Rates per Night
 g| Room type | Price
@@ -119,7 +119,8 @@ g| Garden | 30%
 = "Shoppers who sign up for our membership today will also receive free delivery".
 ~ sold out, membership
 
-// ---- u_l3_02 Noun clauses and inversion (10 Part 5)
+// ---- u_l3_02 Noun clauses and inversion (Part 3 (6) + Part 5 (5) = 11 questions)
+
 @ut_l3_02_01 p=5 d=3 t=hr u=TEST
 ? The manager hasn't decided ___ will lead the new team. | grammar.noun_clause |
 * who
@@ -127,14 +128,6 @@ g| Garden | 30%
 - whom
 - whose
 = Mệnh đề danh từ thiếu chủ ngữ chỉ người → "who".
-
-@ut_l3_02_02 p=5 d=3 t=office u=TEST
-? Please let us know ___ you will attend the training session. | grammar.noun_clause |
-* whether
-- what
-- which
-- unless
-= "có ... hay không" → "whether".
 
 @ut_l3_02_03 p=5 d=3 t=hr u=TEST
 ? ___ the company needs most right now is experienced engineers. | grammar.noun_clause |
@@ -144,14 +137,6 @@ g| Garden | 30%
 - It
 = Mệnh đề danh từ làm chủ ngữ, thiếu tân ngữ của "needs" → "What".
 
-@ut_l3_02_04 p=5 d=4 t=office u=TEST
-? It is important ___ all staff complete the safety course this month. | grammar.noun_clause |
-* that
-- what
-- which
-- whether to
-= "It is important that + mệnh đề".
-
 @ut_l3_02_05 p=5 d=4 t=office u=TEST
 ? Nobody has explained ___ the meeting was moved to Friday. | grammar.noun_clause |
 * why
@@ -159,14 +144,6 @@ g| Garden | 30%
 - which
 - whose
 = Mệnh đề danh từ đầy đủ thành phần (the meeting was moved), thiếu lý do → "why".
-
-@ut_l3_02_06 p=5 d=3 t=hr u=TEST
-? Never ___ such a strong group of applicants. | grammar.inversion |
-* have we seen
-- we have seen
-- we saw
-- seen we have
-= "Never" đứng đầu câu → đảo trợ động từ: "have we seen".
 
 @ut_l3_02_07 p=5 d=4 t=office u=TEST
 ? Rarely ___ the director leave the office before 7 P.M. | grammar.inversion |
@@ -176,14 +153,6 @@ g| Garden | 30%
 - has
 = "Rarely" đầu câu → đảo trợ động từ; chủ ngữ số ít, hiện tại đơn → "does".
 
-@ut_l3_02_08 p=5 d=4 t=finance u=TEST
-? Not until the audit was finished ___ the true size of the loss. | grammar.inversion |
-* did the board learn
-- the board learned
-- the board did learn
-- learned the board
-= "Not until ..." đầu câu → đảo ngữ ở mệnh đề chính: "did the board learn".
-
 @ut_l3_02_09 p=5 d=5 t=hr u=TEST
 ? Only by improving working conditions ___ keep its best employees. | grammar.inversion |
 * can the company
@@ -192,15 +161,58 @@ g| Garden | 30%
 - does the company can
 = "Only by + V-ing" đầu câu → đảo ngữ "can the company".
 
-@ut_l3_02_10 p=5 d=5 t=office u=TEST
-? So successful ___ that the company decided to repeat it next year. | grammar.inversion |
-* was the event
-- the event was
-- did the event
-- the event
-= "So + tính từ" đầu câu → đảo "be": "was the event".
+@ut_l3_02_11 p=3 d=3 t=marketing u=TEST
+> M CA: Have you heard whether the client approved our advertising design?
+> W US: Not yet. What they told me is that they want to see it on a website before deciding.
+> M CA: Then let's ask the web team whether they can make a sample page by tomorrow.
+> W US: Good idea. I'll call them now.
+? What are the speakers waiting for? | listening.detail |
+* A client's decision
+- A website update
+- A new designer
+- A budget report
+= Khách chưa duyệt thiết kế.
+? What does the client want to do? | listening.detail | d=4
+* See a design on a website
+- Change the colors
+- Meet the designers
+- Reduce the cost
+= "see it on a website before deciding".
+? What will the woman do next? | listening.next_action |
+* Contact the web team
+- Send an invoice
+- Visit the client
+- Revise a contract
+= "I'll call them now".
+~ approve, sample
 
-// ---- u_l3_03 Subjunctive and causative (10 Part 5)
+@ut_l3_02_12 p=3 d=4 t=office u=TEST
+> W UK: Daniel, Rosa, do you know who is giving the presentation at the board meeting?
+> M AU: I thought it was Jim, but he's on vacation until Wednesday.
+> W CA: Then whoever prepared the sales figures should present them. That was me.
+> W UK: Great, Rosa. Not only do you know the numbers best, but you've presented to the board before.
+? What are the speakers discussing? | listening.main_idea |
+* Who will give a presentation
+- When a board meeting will be held
+- How to improve sales
+- Where Jim is traveling
+= Ai sẽ thuyết trình.
+? Why can't Jim give the presentation? | listening.reason | d=3
+* He is on vacation.
+- He is ill.
+- He has another meeting.
+- He did not prepare the figures.
+= Đi nghỉ đến thứ Tư.
+? What is suggested about Rosa? | listening.inference | d=5
+* She has experience presenting to the board.
+- She will go on vacation next.
+- She is new to the company.
+- She disagrees with the sales figures.
+= "you've presented to the board before".
+~ board, figures
+
+// ---- u_l3_03 Subjunctive and causative (Part 4 (6) + Part 5 (5) = 11 questions)
+
 @ut_l3_03_01 p=5 d=3 t=health u=TEST
 ? The doctor recommended that Mr. Ito ___ more rest. | grammar.subjunctive |
 * get
@@ -208,14 +220,6 @@ g| Garden | 30%
 - got
 - getting
 = "recommend that + S + V nguyên thể" (giả định) → "get".
-
-@ut_l3_03_02 p=5 d=3 t=health u=TEST
-? It is essential that every patient ___ the form before the appointment. | grammar.subjunctive |
-* complete
-- completes
-- completed
-- will complete
-= "It is essential that + S + V nguyên thể" → "complete".
 
 @ut_l3_03_03 p=5 d=4 t=office u=TEST
 ? The manager requested that the report ___ by noon. | grammar.subjunctive |
@@ -225,14 +229,6 @@ g| Garden | 30%
 - submitting
 = Giả định + bị động: "be submitted".
 
-@ut_l3_03_04 p=5 d=4 t=health u=TEST
-? I wish the clinic ___ open on Sundays. | grammar.subjunctive |
-* were
-- is
-- be
-- will be
-= "wish + quá khứ" (giả định hiện tại, không có thật) → "were".
-
 @ut_l3_03_05 p=5 d=5 t=finance u=TEST
 ? It is time the company ___ its outdated accounting software. | grammar.subjunctive |
 * replaced
@@ -240,14 +236,6 @@ g| Garden | 30%
 - replace
 - will replace
 = "It is time + S + V quá khứ" → "replaced".
-
-@ut_l3_03_06 p=5 d=3 t=health u=TEST
-? The clinic had its waiting room ___ last month. | grammar.causative |
-* repainted
-- repaint
-- repainting
-- to repaint
-= "have + vật + V3" → "repainted".
 
 @ut_l3_03_07 p=5 d=3 t=office u=TEST
 ? Ms. Allen had her assistant ___ the meeting notes. | grammar.causative |
@@ -257,14 +245,6 @@ g| Garden | 30%
 - typing to
 = "have + người + V nguyên thể" → "type".
 
-@ut_l3_03_08 p=5 d=4 t=hr u=TEST
-? The manager got the new employees ___ the online training first. | grammar.causative |
-* to complete
-- complete
-- completed
-- completing to
-= "get + người + to V" → "to complete".
-
 @ut_l3_03_09 p=5 d=4 t=health u=TEST
 ? You should get your eyes ___ at least once a year. | grammar.causative |
 * checked
@@ -273,15 +253,58 @@ g| Garden | 30%
 - to check
 = "get + vật + V3" → "checked".
 
-@ut_l3_03_10 p=5 d=5 t=office u=TEST
-? The director made the team ___ the presentation twice. | grammar.causative |
-* rehearse
-- to rehearse
-- rehearsed
-- rehearsing
-= "make + người + V nguyên thể" → "rehearse".
+@ut_l3_03_11 p=4 d=4 t=health u=TEST
+> W CA: Good evening, and thank you for coming to tonight's health talk. Our speaker, Dr. Hugo Lam, insists that everyone have a basic check-up once a year. He'll explain why, and he'll also show you a few simple exercises you can do at your desk. Before we start, I'd like to have everyone silence their phones. Brochures are on the table by the door.
+? What is the purpose of the talk? | listening.purpose |
+* To introduce a speaker
+- To announce a schedule change
+- To advertise a clinic
+- To explain a new rule
+= Giới thiệu diễn giả.
+? According to the speaker, what does Dr. Lam recommend? | listening.detail | d=4
+* Having a yearly check-up
+- Joining a gym
+- Taking a short break every hour
+- Eating less sugar
+= "a basic check-up once a year".
+? What does the speaker ask listeners to do? | listening.request |
+* Silence their phones
+- Take a brochure
+- Sign a form
+- Stand up
+= "have everyone silence their phones".
+~ check-up, brochure
 
-// ---- u_l3_04 Compound nouns, preposition collocations, time adverbs (10 Part 5)
+@ut_l3_03_12 p=4 d=4 t=facilities u=TEST
+g: Repair Requests — This Week
+g| Day | Area
+g| Monday | Lobby lights
+g| Tuesday | Kitchen sink
+g| Wednesday | Conference room door
+g| Thursday | Parking gate
+> M US: Hi, it's Leo from building maintenance. I'm calling about the repair list for this week. The part we ordered for Tuesday's job hasn't arrived yet, so I'll have the plumber come on Friday instead. Everything else is on schedule. Also, I'd suggest that we get the parking gate checked every month. It's been breaking down quite often.
+? Who most likely is the speaker? | listening.speaker_identity |
+* A maintenance worker
+- A plumber
+- A parking attendant
+- A building owner
+= Bộ phận bảo trì tòa nhà.
+? Look at the graphic. Which repair will be done on Friday? | listening.graphic | d=4
+* Kitchen sink
+- Lobby lights
+- Conference room door
+- Parking gate
+= Việc thứ Ba dời sang thứ Sáu → bồn rửa bếp.
+? What does the speaker suggest? | listening.suggestion | d=4
+* Having the gate checked regularly
+- Replacing the lobby lights
+- Hiring another plumber
+- Ordering more parts
+= Kiểm tra cổng mỗi tháng.
+~ maintenance, plumber
+
+// ---- u_l3_04 Compound nouns, preposition collocations, time adverbs (Part 5 (6) + Part 6 (4) = 10 questions)
+
 @ut_l3_04_01 p=5 d=3 t=office u=TEST
 ? Please submit your expense ___ by the fifth of each month. | grammar.compound_noun |
 * reports
@@ -289,14 +312,6 @@ g| Garden | 30%
 - reported
 - reporters
 = Danh từ ghép "expense reports" (báo cáo chi phí).
-
-@ut_l3_04_02 p=5 d=3 t=hr u=TEST
-? All job ___ must include a cover letter. | grammar.compound_noun |
-* applications
-- applying
-- applied
-- applicable
-= Danh từ ghép "job applications" (đơn xin việc).
 
 @ut_l3_04_03 p=5 d=4 t=office u=TEST
 ? The company has strict safety ___ for all factory visitors. | grammar.compound_noun |
@@ -306,14 +321,6 @@ g| Garden | 30%
 - regulatory
 = Danh từ ghép "safety regulations" (quy định an toàn).
 
-@ut_l3_04_04 p=5 d=4 t=finance u=TEST
-? Our customer ___ team is available 24 hours a day. | grammar.compound_noun |
-* service
-- serve
-- served
-- serviceable
-= Danh từ ghép "customer service team".
-
 @ut_l3_04_05 p=5 d=3 t=office u=TEST
 ? Ms. Wu is in charge ___ the annual budget. | grammar.prep_collocation |
 * of
@@ -321,14 +328,6 @@ g| Garden | 30%
 - with
 - at
 = Cụm cố định "in charge of".
-
-@ut_l3_04_06 p=5 d=4 t=hr u=TEST
-? Applicants should be familiar ___ basic accounting software. | grammar.prep_collocation |
-* with
-- to
-- on
-- about
-= "be familiar with" = quen thuộc với.
 
 @ut_l3_04_07 p=5 d=4 t=office u=TEST
 ? The final decision is subject ___ approval by the board. | grammar.prep_collocation |
@@ -346,14 +345,6 @@ g| Garden | 30%
 - ever
 = Câu khẳng định, thì hoàn thành, nghĩa "đã ... rồi" → "already".
 
-@ut_l3_04_09 p=5 d=4 t=office u=TEST
-? The new printer has not been delivered ___. | grammar.time_adverb |
-* yet
-- already
-- soon
-- ago
-= Câu phủ định hoàn thành, cuối câu → "yet".
-
 @ut_l3_04_10 p=5 d=5 t=finance u=TEST
 ? Sales have increased steadily ___ the new manager joined the team. | grammar.time_adverb |
 * since
@@ -361,3 +352,38 @@ g| Garden | 30%
 - ago
 - during
 = "since + mệnh đề mốc thời gian" với thì hiện tại hoàn thành.
+
+@ut_l3_04_11 p=6 d=4 t=office u=TEST
+# email | To: All Staff | From: Office Services | Subject: Supply orders
+Dear colleagues,
+
+Starting next month, all office supply [[1]] must be placed through the new online system. Paper forms will no longer be accepted.
+
+The system is easy to use. [[2]] Simply choose the items you need, and your manager will approve the order. Orders approved by noon will be delivered [[3]] the next business day.
+
+If you have any questions, please contact the office services team. We are available [[4]] 9 A.M. and 5 P.M.
+? _ | vocab.noun |
+* requests
+- request
+- requested
+- requesting
+= Danh từ ghép "supply requests" (số nhiều với "all").
+? _ | reading.sentence_insertion | d=4
+* A short video guide is available on the company website.
+- The office will be closed next month.
+- Paper is the most common item ordered.
+- Managers must attend a training session.
+= Câu hướng dẫn sử dụng hệ thống.
+? _ | grammar.preposition |
+* on
+- in
+- at
+- by
+= "on the next business day".
+? _ | grammar.preposition |
+* between
+- from
+- during
+- among
+= "between 9 A.M. and 5 P.M.".
+~ supply, approve
