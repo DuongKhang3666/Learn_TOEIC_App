@@ -47,9 +47,9 @@ class ListeningPlayer @Inject constructor(
                 onSegment(i, segment)
                 when (segment) {
                     is AudioSegment.Speech -> {
-                        // A neural recording from the voice pack if there is one, else device TTS.
-                        val file = recordings.find(segment.text, segment.voice)
-                        val played = file != null && clips.playFile(file, baseRate * speed)
+                        // A neural recording (bundled or imported) if there is one, else device TTS.
+                        val uri = recordings.find(segment.text, segment.voice)
+                        val played = uri != null && clips.playUri(uri, baseRate * speed)
                         ok = (played || tts.speak(segment.text, segment.voice, baseRate * speed)) && ok
                     }
                     is AudioSegment.Pause -> delay(segment.ms)

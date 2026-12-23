@@ -54,6 +54,7 @@ a { color: var(--brand); }
 .passage { white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 10px 0; }
 .passage .ptitle { font-weight: 700; margin-bottom: 4px; }
 .photo { background: var(--warn-bg); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+.photo-img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--warn-bg); border-radius: 12px; margin: 10px 0; }
 table.graphic { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: .92rem; }
 table.graphic th, table.graphic td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; }
 .q { margin: 16px 0; }

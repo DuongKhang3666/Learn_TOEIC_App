@@ -17,7 +17,12 @@ const byId = (id) => S.attempts.find((a) => a.id === id);
 // ------------------------------------------------------------ rendering one group
 function material(g, firstNo, { reveal, exam }) {
   let h = '';
-  if (g.part === 1) h += `<div class="photo"><div class="small muted">Ảnh (bản web dùng mô tả thay ảnh)</div>${esc(g.imageDescription || '')}</div>`;
+  if (g.part === 1) {
+    // Real photo when the group has one; the written description stays as the fallback (and for screen readers).
+    h += g.imageRef
+      ? `<img class="photo-img" src="images/${encodeURIComponent(g.imageRef)}" alt="${esc(g.imageDescription || '')}" onerror="const d=document.createElement('div');d.className='photo';d.textContent=this.alt;this.replaceWith(d)">`
+      : `<div class="photo"><div class="small muted">Ảnh (mô tả)</div>${esc(g.imageDescription || '')}</div>`;
+  }
   if (g.graphic) {
     const t = g.graphic;
     h += `<div class="passage"><div class="ptitle">${esc(t.title || '')}</div><table class="graphic"><tr>${(t.columns || []).map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${(t.rows || []).map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;

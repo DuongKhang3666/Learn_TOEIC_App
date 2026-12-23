@@ -126,12 +126,15 @@ fun SettingsScreen(onBack: () -> Unit, onOpenCalibration: () -> Unit = {}, viewM
                 RateSlider(prefs.ttsRate, viewModel::setTtsRate)
                 HorizontalDivider()
                 Text(stringResource(R.string.settings_voice_pack), style = MaterialTheme.typography.titleSmall)
+                if (state.bundledVoiceClips > 0) {
+                    Hint(stringResource(R.string.settings_voice_pack_bundled, state.bundledVoiceClips))
+                }
                 if (state.voiceClips > 0) {
                     Hint(stringResource(R.string.settings_voice_pack_installed, state.voiceClips))
                     TextButton(onClick = viewModel::deleteVoicePack, enabled = !state.busy) {
                         Text(stringResource(R.string.settings_voice_pack_delete))
                     }
-                } else {
+                } else if (state.bundledVoiceClips == 0) {
                     Hint(stringResource(R.string.settings_voice_pack_none))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

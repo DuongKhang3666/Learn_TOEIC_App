@@ -1,10 +1,13 @@
-"""Offline neural voice pack for the TOEIC app (weakness #1).
+"""Offline neural voices for the TOEIC app (weakness #1), bundled in the APK.
 
 1. Export the lines the app speaks (from the repo root):
        TTS_LINES_OUT=$PWD/tools/tts-gen/build/lines.tsv ./gradlew testDebugUnitTest --tests '*SpeechLinesExportTest*'
-2. Generate mp3 files and zip packs:
+2. Generate the mp3 files and copy them into the app:
        python tools/tts-gen/generate.py
-3. Import each build/toeic-voice-N.zip in the app: Cài đặt → Nhập gói nội dung.
+   Recordings of every exported line are copied to app/packs/tts/<key>.mp3 (an extra assets
+   folder, not committed); recordings of lines that no longer exist are removed there.
+3. Build the APK as usual: the recordings ship inside it. --zip also writes importable
+   build/toeic-voice-N.zip packs (Cài đặt → Nhập gói nội dung), which win over the bundled files.
 
 Each line is synthesised with the Piper voice mapped to its label in voices.json and saved as
 build/tts/<key>.mp3 (key = SpeechClipKey in the app). Existing files are kept, so the run can be
@@ -14,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import array
+import shutil
 import io
 import json
 import sys
@@ -127,6 +131,29 @@ def pack(lines: list[list[str]], out: Path, pack_mb: int) -> None:
     print(f"{len(files)}/{len(lines)} lines packed")
 
 
+BUNDLE = HERE.parents[1] / "app" / "packs" / "tts"
+
+
+def bundle(lines: list[list[str]], out: Path) -> None:
+    """Mirrors the recordings of the current lines into app/packs/tts/."""
+    BUNDLE.mkdir(parents=True, exist_ok=True)
+    wanted = {f"{l[0]}.mp3" for l in lines}
+    for old in BUNDLE.iterdir():
+        if old.name not in wanted:
+            old.unlink()
+    copied = size = missing = 0
+    for name in wanted:
+        src, dst = out / "tts" / name, BUNDLE / name
+        if not src.exists():
+            missing += 1
+            continue
+        if not dst.exists() or dst.stat().st_size != src.stat().st_size:
+            shutil.copyfile(src, dst)
+            copied += 1
+        size += src.stat().st_size
+    print(f"{BUNDLE}: {len(wanted) - missing}/{len(wanted)} lines, {size / 1e6:.1f} MB ({copied} copied, {missing} missing)")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--lines", type=Path, default=HERE / "build" / "lines.tsv")
@@ -135,7 +162,8 @@ def main() -> int:
     ap.add_argument("--kbps", type=int, default=32)
     ap.add_argument("--pack-mb", type=int, default=90, help="max size of one zip (the app reads a pack into memory)")
     ap.add_argument("--limit", type=int, help="synthesise at most N new lines (for a trial)")
-    ap.add_argument("--pack-only", action="store_true")
+    ap.add_argument("--pack-only", action="store_true", help="skip synthesis, only bundle (and --zip)")
+    ap.add_argument("--zip", action="store_true", help="also write importable zip packs")
     args = ap.parse_args()
 
     if not args.lines.exists():
@@ -145,7 +173,9 @@ def main() -> int:
     cfg = json.loads(args.voices.read_text(encoding="utf-8"))
     if not args.pack_only:
         generate(lines, cfg, args.out, args.kbps, args.limit)
-    pack(lines, args.out, args.pack_mb)
+    bundle(lines, args.out)
+    if args.zip:
+        pack(lines, args.out, args.pack_mb)
     return 0
 
 

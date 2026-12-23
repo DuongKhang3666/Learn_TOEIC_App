@@ -31,6 +31,14 @@ android {
         execution = "ANDROIDX_TEST_ORCHESTRATOR"
     }
 
+    sourceSets {
+        getByName("main") {
+            // Neural voice recordings copied by tools/tts-gen (packs/tts/<key>.mp3, ~300 MB, not
+            // committed). A build without them falls back to the device's TTS.
+            assets.srcDir("packs")
+        }
+    }
+
     buildTypes {
         release {
             // Personal app, never published: the release build is signed with this computer's debug

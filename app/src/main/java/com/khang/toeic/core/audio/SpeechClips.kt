@@ -1,6 +1,7 @@
 package com.khang.toeic.core.audio
 
 import android.content.Context
+import android.net.Uri
 import com.khang.toeic.core.content.ContentFiles
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
@@ -29,18 +30,35 @@ object SpeechClipKey {
     private const val KEY_BYTES = 10
 }
 
-/** Finds the recording of a line in the imported voice pack, if any. */
+/**
+ * Finds the recording of a line: an imported voice pack (files/content/tts/) wins, else the
+ * recordings bundled in the APK (assets/tts/, copied by tools/tts-gen before the build).
+ */
 @Singleton
 class SpeechClips @Inject constructor(@ApplicationContext private val context: Context) {
     private val dir: File get() = File(ContentFiles.root(context), SpeechClipKey.DIR)
 
-    fun find(text: String, voice: VoiceSpec): File? {
-        val key = SpeechClipKey.of(text, voice)
-        return SpeechClipKey.EXTENSIONS.asSequence().map { File(dir, "$key.$it") }.firstOrNull { it.isFile }
+    /** File names under assets/tts/, listed once (a few thousand names, no file is opened). */
+    private val bundled: Set<String> by lazy {
+        runCatching { context.assets.list(SpeechClipKey.DIR)?.toHashSet() }.getOrNull() ?: emptySet()
     }
 
-    /** Number of recordings installed (shown in Settings). */
+    /** Media3 URI of the line's recording, or null when the device TTS has to read it. */
+    fun find(text: String, voice: VoiceSpec): String? {
+        val key = SpeechClipKey.of(text, voice)
+        for (ext in SpeechClipKey.EXTENSIONS) {
+            val file = File(dir, "$key.$ext")
+            if (file.isFile) return Uri.fromFile(file).toString()
+        }
+        return SpeechClipKey.EXTENSIONS.asSequence().map { "$key.$it" }.firstOrNull { it in bundled }
+            ?.let { "asset:///${SpeechClipKey.DIR}/$it" }
+    }
+
+    /** Number of imported recordings (shown in Settings). */
     fun count(): Int = dir.listFiles()?.size ?: 0
+
+    /** Number of recordings that ship with the app. */
+    fun bundledCount(): Int = bundled.size
 
     fun deleteAll(): Boolean = dir.deleteRecursively()
 }

@@ -55,6 +55,7 @@ data class SettingsUiState(
     val message: SettingsMessage? = null,
     /** Neural recordings installed from a voice pack (weakness #1). */
     val voiceClips: Int = 0,
+    val bundledVoiceClips: Int = 0,
 )
 
 @HiltViewModel
@@ -70,10 +71,10 @@ class SettingsViewModel @Inject constructor(
 
     private val local = MutableStateFlow(LocalState())
 
-    private data class LocalState(val lastAutoBackup: Long? = null, val busy: Boolean = false, val message: SettingsMessage? = null, val voiceClips: Int = 0)
+    private data class LocalState(val lastAutoBackup: Long? = null, val busy: Boolean = false, val message: SettingsMessage? = null, val voiceClips: Int = 0, val bundledVoiceClips: Int = 0)
 
     val uiState: StateFlow<SettingsUiState> = combine(preferences.userPreferences, tts.state, local) { prefs, ttsState, l ->
-        SettingsUiState(false, prefs, ttsState, l.lastAutoBackup, l.busy, l.message, l.voiceClips)
+        SettingsUiState(false, prefs, ttsState, l.lastAutoBackup, l.busy, l.message, l.voiceClips, l.bundledVoiceClips)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState())
 
     private var speakJob: Job? = null
@@ -85,8 +86,8 @@ class SettingsViewModel @Inject constructor(
     }
 
     private fun refreshVoiceClips() = launch {
-        val n = withContext(Dispatchers.IO) { speechClips.count() }
-        local.update { it.copy(voiceClips = n) }
+        val (n, bundled) = withContext(Dispatchers.IO) { speechClips.count() to speechClips.bundledCount() }
+        local.update { it.copy(voiceClips = n, bundledVoiceClips = bundled) }
     }
 
     fun deleteVoicePack() = launch {

@@ -27,7 +27,8 @@ class AudioClipPlayer @Inject constructor(
     /** Plays a local file (e.g. the learner's own recording) to the end. */
     suspend fun playFile(file: java.io.File, speed: Float = 1f): Boolean = playUri(android.net.Uri.fromFile(file).toString(), speed)
 
-    private suspend fun playUri(uri: String, speed: Float): Boolean = withContext(Dispatchers.Main) {
+    /** Plays a Media3 URI (file://, asset:///) to the end. */
+    suspend fun playUri(uri: String, speed: Float): Boolean = withContext(Dispatchers.Main) {
         val exo = player ?: ExoPlayer.Builder(context).build().also { player = it }
         suspendCancellableCoroutine { cont ->
             val listener = object : Player.Listener {
