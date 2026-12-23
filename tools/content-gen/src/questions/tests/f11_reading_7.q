@@ -493,3 +493,58 @@ Theo Marsh
 - prove
 = "Could you please correct this?" → sửa lỗi → fix.
 ~ keynote, registration
+
+@f11_p7_15 p=7 d=5 t=travel u=TEST
+# web_page | Web page
+Northern Rail Pass — Prices
+3-day pass: $120 (adults), $60 (children under 12)
+7-day pass: $210 (adults), $105 (children under 12)
+15-day pass: $350 (adults), $175 (children under 12)
+Passes are valid on all Northern Rail trains. Seat reservations on express trains cost $8 per trip.
+# email | To: info@northernrail.com | From: Laura Kent | Date: May 2 | Subject: Rail passes
+Hello,
+
+My husband and I are planning a trip with our two children, ages 8 and 14, from June 10 to June 16. We will travel by train almost every day.
+
+Could you tell me which pass would be best for us? We would also like to reserve seats on the express train from Lindon to Port Avery on June 10.
+
+Laura Kent
+# email | To: Laura Kent | From: Northern Rail Customer Service | Date: May 3 | Subject: RE: Rail passes
+Dear Ms. Kent,
+
+Thank you for contacting Northern Rail. For your trip, the 7-day pass is the best choice. Please note that children aged 12 and over pay the adult price.
+
+Seats on the June 10 express are filling up quickly, so we recommend reserving them soon. You can do this on our website once you have purchased your passes.
+
+Northern Rail Customer Service
+? What is indicated about Northern Rail passes? | reading.detail |
+* They can be used on all of the company's trains.
+- They include free seat reservations.
+- They are sold only at stations.
+- They are valid for one month.
+= Dùng trên mọi chuyến tàu.
+? Why does the agent recommend the 7-day pass? | reading.cross_reference |
+* Ms. Kent's trip lasts seven days.
+- It is the cheapest pass.
+- It includes express trains.
+- The 3-day pass is sold out.
+= 10–16 tháng 6 = 7 ngày.
+? How many adult passes will the Kent family most likely need? | reading.cross_reference |
+* Three
+- Two
+- Four
+- One
+= Hai vợ chồng + con 14 tuổi trả giá người lớn.
+? How much will the family pay for its passes? | reading.cross_reference |
+* $735
+- $630
+- $420
+- $840
+= 3 × 210 + 1 × 105 = 735 đô.
+? What does the agent advise Ms. Kent to do? | reading.suggestion |
+* Reserve seats soon
+- Buy passes at the station
+- Change her travel dates
+- Take a different train
+= Đặt chỗ sớm vì sắp hết.
+~ pass, reservation
