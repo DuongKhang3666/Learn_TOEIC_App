@@ -38,11 +38,6 @@ object SpeechClipKey {
 class SpeechClips @Inject constructor(@ApplicationContext private val context: Context) {
     private val dir: File get() = File(ContentFiles.root(context), SpeechClipKey.DIR)
 
-    /** File names under assets/tts/, listed once (a few thousand names, no file is opened). */
-    private val bundled: Set<String> by lazy {
-        runCatching { context.assets.list(SpeechClipKey.DIR)?.toHashSet() }.getOrNull() ?: emptySet()
-    }
-
     /** Media3 URI of the line's recording, or null when the device TTS has to read it. */
     fun find(text: String, voice: VoiceSpec): String? {
         val key = SpeechClipKey.of(text, voice)
@@ -50,15 +45,21 @@ class SpeechClips @Inject constructor(@ApplicationContext private val context: C
             val file = File(dir, "$key.$ext")
             if (file.isFile) return Uri.fromFile(file).toString()
         }
-        return SpeechClipKey.EXTENSIONS.asSequence().map { "$key.$it" }.firstOrNull { it in bundled }
-            ?.let { "asset:///${SpeechClipKey.DIR}/$it" }
+        // Bundled recordings are stored uncompressed, so openFd is a cheap existence check
+        // (no listing of thousands of names on the playback path).
+        for (ext in SpeechClipKey.EXTENSIONS) {
+            val path = "${SpeechClipKey.DIR}/$key.$ext"
+            val exists = runCatching { context.assets.openFd(path).close() }.isSuccess
+            if (exists) return "asset:///$path"
+        }
+        return null
     }
 
     /** Number of imported recordings (shown in Settings). */
     fun count(): Int = dir.listFiles()?.size ?: 0
 
-    /** Number of recordings that ship with the app. */
-    fun bundledCount(): Int = bundled.size
+    /** Number of recordings that ship with the app (lists assets/tts: call off the main thread). */
+    fun bundledCount(): Int = runCatching { context.assets.list(SpeechClipKey.DIR)?.size }.getOrNull() ?: 0
 
     fun deleteAll(): Boolean = dir.deleteRecursively()
 }
