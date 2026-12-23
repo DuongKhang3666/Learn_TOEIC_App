@@ -1,6 +1,6 @@
 // Speaking & Writing practice: timers, recording (Speaking), word count (Writing), self-scoring, history.
 import { C, S, save, esc, fmtClock, fmtDateTime, speak, stopSpeech } from './core.js';
-import { ui } from './ui.js';
+import { ui, ic, monoTile } from './ui.js';
 
 export const maxScore = (t) => t.skill === 'SPEAKING' ? (t.taskNo === 11 ? 5 : 3) : (t.taskNo <= 5 ? 3 : t.taskNo <= 7 ? 4 : 5);
 const V = () => document.getElementById('view');
@@ -13,7 +13,7 @@ export function renderSwHub(skill) {
   const last = (id) => S.sw.filter((r) => r.taskId === id).sort((a, b) => b.at - a.at)[0];
   V().innerHTML = `<p class="small muted">Mỗi bộ có ${skill === 'SPEAKING' ? 11 : 8} câu theo đúng dạng đề thật. Làm xong tự chấm theo thang điểm của câu.</p>` +
     sets.map((s, i) => `<h2>Bộ ${i + 1}</h2>` + tasks.filter((t) => t.setId === s).sort((a, b) => a.taskNo - b.taskNo).map((t) => { const l = last(t.id);
-      return `<a class="list-item" href="#/sw/task/${t.id}"><div class="grow"><b>Câu ${t.taskNo}</b><div class="small muted">${esc(t.prompt.slice(0, 80))}…</div></div>${l ? `<span class="tag">${l.score}/${maxScore(t)}</span>` : ''}</a>`; }).join('')).join('');
+      return `<a class="list-item" href="#/sw/task/${t.id}">${monoTile(t.taskNo, skill === 'SPEAKING' ? 'orange' : 'teal')}<div class="grow"><b>Câu ${t.taskNo}</b><div class="small muted">${esc(t.prompt.slice(0, 80))}…</div></div>${l ? `<span class="tag">${l.score}/${maxScore(t)}</span>` : ''}</a>`; }).join('')).join('');
 }
 
 let rec = null, timerId = null;
@@ -51,19 +51,19 @@ export function renderSwTask(id) {
         ${t.infoText ? `<div class="passage">${esc(t.infoText)}</div>` : ''}
         ${t.imageDescription ? `<div class="photo"><div class="small muted">Ảnh (mô tả)</div>${esc(t.imageDescription)}</div>` : ''}
         ${(t.requiredWords || []).length ? `<p><b>Từ bắt buộc:</b> ${t.requiredWords.map(esc).join(' / ')}</p>` : ''}
-        ${speaking && t.taskNo >= 5 ? '<button class="btn sm" id="hear">Nghe đề</button>' : ''}</div>
-      ${st.phase === 'ready' ? `<button class="btn primary block" id="start">Bắt đầu (${t.prepSec ? `chuẩn bị ${t.prepSec}s, ` : ''}${speaking ? 'trả lời' : 'viết'} ${fmtClock(t.responseSec * 1000)})</button>` : ''}
+        ${speaking && t.taskNo >= 5 ? `<button class="btn sm" id="hear">${ic('volume')}Nghe đề</button>` : ''}</div>
+      ${st.phase === 'ready' ? `<button class="btn primary block" id="start">${ic(speaking ? 'mic' : 'keyboard')}Bắt đầu (${t.prepSec ? `chuẩn bị ${t.prepSec}s, ` : ''}${speaking ? 'trả lời' : 'viết'} ${fmtClock(t.responseSec * 1000)})</button>` : ''}
       ${st.phase === 'prep' ? `<p class="center muted">Chuẩn bị</p><div class="timer" id="clock">${fmtClock(st.left * 1000)}</div><button class="btn block" id="skip">Bắt đầu trả lời ngay</button>` : ''}
       ${st.phase === 'answer' ? `<p class="center muted">${speaking ? (st.noMic ? 'Không dùng được micro — vẫn nói để luyện' : 'Đang ghi âm') : 'Đang viết'}</p><div class="timer" id="clock">${fmtClock(st.left * 1000)}</div>` : ''}
       ${!speaking && st.phase !== 'ready' ? `<textarea id="txt" ${st.phase === 'done' ? 'readonly' : ''} placeholder="Viết câu trả lời…">${esc(st.text)}</textarea><p class="small muted" id="wc">${words(st.text)} từ</p>` : ''}
-      ${st.phase === 'answer' ? `<button class="btn primary block" id="end">${speaking ? 'Dừng' : 'Nộp'}</button>` : ''}
+      ${st.phase === 'answer' ? `<button class="btn primary block" id="end">${ic(speaking ? 'stop' : 'check')}${speaking ? 'Dừng' : 'Nộp'}</button>` : ''}
       ${st.phase === 'done' ? `
         ${st.audioUrl ? `<audio controls src="${st.audioUrl}" style="width:100%"></audio><p class="small muted">Bản ghi chỉ giữ tới khi rời màn này.</p>` : ''}
-        <div class="card"><h3>Câu mẫu</h3><p>${esc(t.sampleAnswer)}</p>${speaking ? '<button class="btn sm" id="sample">Nghe câu mẫu</button>' : ''}
+        <div class="card"><h3>Câu mẫu</h3><p>${esc(t.sampleAnswer)}</p>${speaking ? `<button class="btn sm" id="sample">${ic('volume')}Nghe câu mẫu</button>` : ''}
           <h3 style="margin-top:10px">Cách làm</h3><p class="small">${esc(t.template)}</p>
           ${(t.usefulPhrases || []).length ? `<h3 style="margin-top:10px">Cụm từ hữu ích</h3><p class="small">${t.usefulPhrases.map(esc).join(' · ')}</p>` : ''}</div>
         <h2>Tự chấm (0–${max})</h2><div class="chips">${Array.from({ length: max + 1 }, (_, i) => `<button class="chip" data-s="${i}" ${st.saved ? 'disabled' : ''}>${i}</button>`).join('')}</div>
-        ${st.saved ? '<p class="ok">Đã lưu điểm.</p>' : ''}<button class="btn block" id="again">Làm lại</button>` : ''}
+        ${st.saved ? '<p class="ok">Đã lưu điểm.</p>' : ''}<button class="btn block" id="again">${ic('replay')}Làm lại</button>` : ''}
       ${h.length ? `<h2>Lịch sử</h2>${h.slice(0, 20).map((r, i) => { const prev = h[i + 1]; const d = prev ? r.score - prev.score : null;
         return `<div class="list-item"><span class="grow small">${fmtDateTime(r.at)}${r.text ? ` · ${words(r.text)} từ` : ''}</span>${d != null ? `<span class="small ${d >= 0 ? 'ok' : 'bad'}">${d > 0 ? '+' : ''}${d} so với lần trước</span>` : ''}<b>${r.score}/${max}</b></div>`; }).join('')}` : ''}</div>`;
     const $ = (s) => document.getElementById(s);

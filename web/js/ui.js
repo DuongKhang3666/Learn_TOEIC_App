@@ -1,5 +1,19 @@
 // Shell helpers: top bar, navigation, tap-to-lookup sheet, tiny Markdown renderer.
 import { esc, lookup, inAppExamples, S, save, newCard, speak, C } from './core.js';
+import { ic, tile } from './icons.js';
+
+// Icons in the shell (tabs, back button), same as the Android app.
+const TAB_ICONS = { home: 'home', practice: 'practice', tests: 'exam', vocab: 'vocab', more: 'more' };
+document.querySelectorAll('#tabs a').forEach((a) => a.insertAdjacentHTML('afterbegin', ic(TAB_ICONS[a.dataset.tab])));
+document.getElementById('back').innerHTML = ic('arrow_back');
+
+/** A tappable card: icon tile, title, optional subtitle, chevron. */
+export const linkCard = (href, icon, tone, title, sub = '', extra = '') => `<a class="card link" href="${href}"><div class="row">${icon ? tile(icon, tone) : ''}
+  <div class="grow"><b>${title}</b>${sub ? `<div class="small muted">${sub}</div>` : ''}</div>${extra}${ic('chevron_right', 'chev')}</div></a>`;
+/** Tile with one or two characters instead of an icon (levels, topics). */
+export const monoTile = (text, tone) => `<span class="tile mono t-${tone}">${esc(text)}</span>`;
+export const TONES = ['blue', 'green', 'orange', 'purple', 'teal', 'red'];
+export { ic, tile };
 
 export function go(path, replace = false) {
   const url = '#' + path;
@@ -38,7 +52,7 @@ export function closeSheet() { const s = document.getElementById('sheet'); s.hid
 export function wordCard(v, full = false) {
   const ex = full ? inAppExamples(v.word) : [];
   return `<div class="row"><div class="grow"><span style="font-size:1.5rem;font-weight:700">${esc(v.word)}</span> <i class="muted">${esc(v.pos || '')}</i>
-    <div class="muted small">${esc(v.ipaUs || v.ipaUk || '')}</div></div><button class="btn sm" data-say>Nghe</button></div>
+    <div class="muted small">${esc(v.ipaUs || v.ipaUk || '')}</div></div><button class="btn sm" data-say>${ic('volume')}Nghe</button></div>
     <p style="font-size:1.1rem;color:var(--brand)">${esc(v.meaningVi)}</p>
     ${v.definitionEn ? `<p><i>${esc(v.definitionEn)}</i></p>` : ''}
     ${v.exampleEn ? `<p>“${esc(v.exampleEn)}”</p>${v.exampleVi ? `<p class="small muted">${esc(v.exampleVi)}</p>` : ''}` : ''}

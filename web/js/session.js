@@ -1,6 +1,8 @@
 // Practice and test sessions, result and review.
 import { C, S, save, esc, LETTERS, uid, fmtClock, recordAnswer, logDay, scoreAttempt, speak, stopSpeech, scriptFor, audioSupported, firstAttempts, SCORED } from './core.js';
-import { ui, go, wordsHtml, bindLookup } from './ui.js';
+import { ui, go, wordsHtml, bindLookup, ic, tile } from './ui.js';
+
+const PART_ICON = { 1: 'image', 2: 'forum', 3: 'headphones', 4: 'volume', 5: 'edit', 6: 'subject', 7: 'article' };
 
 // ------------------------------------------------------------ start
 export function startAttempt({ kind, testId = null, title, mode, groupIds, limitMs = null }) {
@@ -40,14 +42,14 @@ function audioBar(g, a, exam) {
   if (g.part > 4) return '';
   if (!audioSupported()) return `<div class="audio small muted">Trình duyệt không hỗ trợ đọc tiếng Anh.</div>`;
   const used = exam && a.heard[g.id];
-  return `<div class="audio"><button class="btn primary sm" data-act="play" ${used ? 'disabled' : ''}>${used ? 'Đã nghe' : exam ? 'Nghe (1 lần)' : 'Nghe'}</button>
-    ${exam ? '' : '<button class="btn sm" data-act="stop">Dừng</button>'}
+  return `<div class="audio">${ic('headphones', 'lead')}<button class="btn primary sm" data-act="play" ${used ? 'disabled' : ''}>${ic(used ? 'check' : 'play')}${used ? 'Đã nghe' : exam ? 'Nghe (1 lần)' : 'Nghe'}</button>
+    ${exam ? '' : `<button class="btn sm" data-act="stop">${ic('stop')}Dừng</button>`}
     ${exam ? '' : `<select data-act="rate" style="width:auto">${[0.75, 0.9, 1, 1.1, 1.25].map((r) => `<option value="${r}" ${S.settings.rate == r ? 'selected' : ''}>${r}×</option>`).join('')}</select>`}</div>`;
 }
 function transcript(g) {
   if (!(g.transcript || []).length) return '';
   return `<div class="card"><h3>Transcript</h3>${g.transcript.map((l, i) => `<div class="line" data-line="${i}"><div class="grow"><b>${esc(l.speaker)}${l.accent ? ` (${esc(l.accent)})` : ''}:</b> ${wordsHtml(l.text)}</div>
-    ${g.part >= 3 ? `<button class="btn sm" data-act="line" data-i="${i}">Nghe lại</button>` : ''}</div>`).join('')}
+    ${g.part >= 3 ? `<button class="btn sm icon-only" data-act="line" data-i="${i}" aria-label="Nghe lại câu này">${ic('replay')}</button>` : ''}</div>`).join('')}
     ${g.translationVi ? `<p class="small muted" style="white-space:pre-wrap;margin-top:8px">${esc(g.translationVi)}</p>` : ''}</div>`;
 }
 function question(q, no, g, ans, { reveal, exam }) {
@@ -89,16 +91,16 @@ export function renderSession(id) {
     const reveal = (q) => !exam && a.answers[q.id];
     const view = document.getElementById('view');
     view.innerHTML = `<div id="session">
-      <div class="row small muted"><span class="grow">Part ${g.part} · nhóm ${a.page + 1}/${a.groupIds.length}</span><span>${Object.keys(a.answers).length}/${a.qids.length} câu</span></div>
+      <div class="row small muted"><span class="grow"><span class="tag">Part ${g.part}</span> nhóm ${a.page + 1}/${a.groupIds.length}</span><span>${Object.keys(a.answers).length}/${a.qids.length} câu</span></div>
       ${audioBar(g, a, exam)}
       ${material(g, nums[g.id], { exam })}
       ${g.questions.map((q, i) => question(q, nums[g.id] + i, g, a.answers[q.id], { reveal: reveal(q), exam })).join('')}
       ${!exam && allAnswered ? transcript(g) : ''}
       ${!exam && g.part >= 5 && allAnswered && g.translationVi ? `<div class="card small" style="white-space:pre-wrap"><h3>Bản dịch</h3>${esc(g.translationVi)}</div>` : ''}
-      <div class="pager"><button class="btn" data-act="prev" ${a.page === 0 ? 'disabled' : ''}>Trước</button>
-        ${a.page < a.groupIds.length - 1 ? '<button class="btn primary" data-act="next">Tiếp</button>' : '<button class="btn primary" data-act="submit">Nộp bài</button>'}</div>
+      <div class="pager"><button class="btn" data-act="prev" ${a.page === 0 ? 'disabled' : ''}>${ic('chevron_left')}Trước</button>
+        ${a.page < a.groupIds.length - 1 ? `<button class="btn primary" data-act="next">Tiếp${ic('chevron_right', 'after')}</button>` : `<button class="btn primary" data-act="submit">${ic('check')}Nộp bài</button>`}</div>
       ${exam ? `<h2>Danh sách nhóm câu</h2><div class="navgrid">${a.groupIds.map((gid, i) => `<button data-go="${i}" class="${C.groupById.get(gid).questions.every((q) => a.answers[q.id]) ? 'done' : ''} ${i === a.page ? 'cur' : ''}">${nums[gid]}</button>`).join('')}</div>` : ''}
-      <button class="btn block" data-act="submit" style="margin-top:20px">${exam ? 'Nộp bài' : 'Kết thúc'}</button></div>`;
+      <button class="btn block" data-act="submit" style="margin-top:20px">${ic(exam ? 'check' : 'flag')}${exam ? 'Nộp bài' : 'Kết thúc'}</button></div>`;
     window.scrollTo(0, 0);
     view.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
       const q = C.qById.get(b.dataset.q); const sel = +b.dataset.i;
@@ -150,14 +152,14 @@ export function renderResult(id) {
   for (const qid of a.qids) { const p = C.groupOfQ.get(qid).part; const t = parts[p] || (parts[p] = [0, 0]); t[1]++; if (a.answers[qid]?.correct) t[0]++; }
   const scoredKind = SCORED.includes(a.kind);
   const retake = scoredKind && firstAttempts().find((x) => x.testId === a.testId)?.id !== a.id;
-  const est = (x, label) => x ? `<div class="card center"><div class="small muted">${label}</div><div class="big">${x.score}</div>${x.low !== x.high ? `<div class="small muted">${x.low}–${x.high}</div>` : ''}</div>` : '';
+  const est = (x, label) => x ? `<div class="card center">${tile(label === 'Listening' ? 'headphones' : 'article', label === 'Listening' ? 'blue' : 'green')}<div class="small muted">${label}</div><div class="big">${x.score}</div>${x.low !== x.high ? `<div class="small muted">${x.low}–${x.high}</div>` : ''}</div>` : '';
   document.getElementById('view').innerHTML = `
-    <div class="card hero"><h3>${esc(a.title)}</h3><p>${correct}/${a.qids.length} câu đúng · ${fmtClock(a.elapsedMs)}</p>
+    <div class="card hero"><div class="row">${tile('chart', 'blue')}<h3 class="grow" style="margin:0">${esc(a.title)}</h3></div><p>${ic('check', 'inl')}${correct}/${a.qids.length} câu đúng · ${ic('timer', 'inl')}${fmtClock(a.elapsedMs)}</p>
       ${scoredKind && s.total ? `<p class="big">≈ ${s.total}</p><p class="small muted">Điểm ước tính (bảng quy đổi xấp xỉ, không phải điểm chính thức).</p>` : ''}
       ${retake ? '<p class="small">Đây là lần làm lại: không tính vào điểm ước tính.</p>' : ''}</div>
     ${scoredKind ? `<div class="grid2">${est(s.L, 'Listening')}${est(s.R, 'Reading')}</div>` : ''}
-    <h2>Theo Part</h2>${Object.entries(parts).map(([p, [c, t]]) => `<div class="card"><div class="row"><span class="grow">Part ${p}</span><b>${c}/${t}</b></div><div class="bar"><i style="width:${Math.round(c * 100 / t)}%"></i></div></div>`).join('')}
-    <a class="btn primary block" href="#/review/${a.id}">Xem lại đáp án</a><a class="btn block" href="#/">Về trang chủ</a>`;
+    <h2>Theo Part</h2>${Object.entries(parts).map(([p, [c, t]]) => `<div class="card"><div class="row">${tile(PART_ICON[p], p <= 4 ? 'blue' : 'green')}<span class="grow">Part ${p}</span><b>${c}/${t}</b></div><div class="bar"><i style="width:${Math.round(c * 100 / t)}%"></i></div></div>`).join('')}
+    <a class="btn primary block" href="#/review/${a.id}">${ic('note')}Xem lại đáp án</a><a class="btn block" href="#/">${ic('home')}Về trang chủ</a>`;
 }
 
 export function renderReview(id, onlyWrong = false) {
