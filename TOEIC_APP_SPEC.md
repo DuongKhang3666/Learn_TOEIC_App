@@ -191,7 +191,7 @@ Ký hiệu ưu tiên: **P0** = bắt buộc cho bản dùng được đầu tiê
 ### 5.1 Onboarding & Placement test (P0)
 
 - [ ] Màn chào: nhập tên hiển thị, **điểm mục tiêu** (chọn mốc: 450/550/650/750/850/900+ hoặc nhập số), **ngày thi dự kiến** (tùy chọn), **số phút học/ngày** (15/30/45/60/90).
-- [x] **Placement test L&R** (~35 phút, 50 câu, đủ 7 Part): *(2 đề A/B × 50 câu PLACEMENT-only: L 25 = P1 3, P2 7, P3 9, P4 6; R 25 = P5 12, P6 4, P7 9 — 3 đoạn đơn 2/3/4 câu. Làm lại thì luân phiên đề lâu chưa làm nhất thay cho rút ngẫu nhiên)*
+- [x] **Placement test L&R** (31 phút, 52 câu, đủ 7 Part): *(6 đề A–F × 52 câu PLACEMENT-only, mỗi Part ≈ 1/4 đề thật: L 26 = P1 2 ảnh, P2 6, P3 9, P4 9; R 26 = P5 8, P6 4, P7 14 — 3 đoạn đơn 2/3/4 câu + 1 bộ đa đoạn 5 câu (2026-12-23). Làm lại thì luân phiên đề lâu chưa làm nhất thay cho rút ngẫu nhiên)*
   - Listening 22 câu: P1 ×3, P2 ×7, P3 ×6 (2 hội thoại), P4 ×6 (2 bài nói).
   - Reading 28 câu: P5 ×12, P6 ×4 (1 đoạn), P7 ×12 (3 đoạn đơn ×2–3 câu + 1 bộ đoạn kép ×5 câu).
   - Câu hỏi phân bố độ khó 1–5 (xem 6.2), rút ngẫu nhiên từ ngân hàng placement, không trùng với lần làm trước nếu đủ câu.
@@ -474,7 +474,7 @@ DataStore: display_name, target_score, exam_date, daily_minutes, onboarding_done
 | Part 5         | 300 câu                               | 1.000         |
 | Part 6         | 30 đoạn (120 câu)                     | 100 đoạn      |
 | Part 7         | 60 đoạn đơn + 15 bộ đoạn kép/ba       | 200 + 60      |
-| Placement pool | 120 câu (dư để random) — hiện 300 (6 đề × 50) | 300           |
+| Placement pool | 120 câu (dư để random) — hiện 312 (6 đề × 52) | 300           |
 | Full test      | 2 đề (200 câu, không trùng luyện tập) | 10 đề         |
 | Từ vựng        | 600                                   | 2.000+        |
 | Ngữ pháp       | 30 chủ đề × 10 câu                    | 30 × 20       |
@@ -688,6 +688,8 @@ Thứ tự đã thống nhất với chủ dự án (2026-12-06): #4 → #1 → 
 - [x] **#2 Số lượng:** 20 đề full (+ 20 Listening, 20 Reading, 20 mini test), từ vựng 3.008 từ / 19 chủ đề, Part 1 luyện tập 200 nhóm ảnh thật (310 ảnh CC0 gồm cả đề), tổng 8.997 câu hỏi.
 - [x] **#3 Giao diện:** Trang chủ một nút "Học tiếp", vòng mục tiêu ngày, dải 7 ngày; chuyển cảnh, rung phản hồi (tắt theo "giảm chuyển động"); font Lexend (OFL).
 - [x] **#4 Cách học:** FSRS-6 thay SM-2 (DB v7), hoàn tác lần chấm, danh sách "từ hay quên", bài gõ từ theo nghĩa; bản web cùng thay đổi.
+- [x] **#5 Không cần nhập gói:** ảnh Part 1 (334 ảnh, ≈ 47 MB) nằm trong `assets/images` (commit); giọng neural nằm trong `app/packs/tts` (thư mục assets phụ, không commit) và được đóng vào APK. Gói `.zip` nhập thêm vẫn dùng được và được ưu tiên.
+- [x] **#6 Placement và đề cuối unit theo đề thật:** placement 6 đề × 52 câu, mỗi Part ≈ 1/4 đề thật (P1 2 ảnh, P2 6, P3 3 hội thoại, P4 3 bài nói có biểu đồ ở bài cuối, P5 8, P6 1 đoạn có chèn câu, P7 2/3/4 câu + 1 bộ đa đoạn 5 câu), 31 phút. Đề cuối unit gồm đúng các Part unit luyện, chia theo tỉ lệ đề thật. Mọi nhóm Part 1 có ảnh (thay 10 nhóm mẫu chỉ có mô tả bằng `p1_ph_211–220`).
 - **Xong khi:** validator 0 lỗi / 0 cảnh báo, unit test pass, instrumented test pass trên emulator.
 
 **Thứ tự MVP dùng được sớm nhất:** GĐ0 → 1 → 2 → 3 → 4 (+ nội dung MVP từ GĐ9). Sau đó GĐ5 → 6 → 7 → 8 → 10.
@@ -850,6 +852,9 @@ Thứ tự đã thống nhất với chủ dự án (2026-12-06): #4 → #1 → 
 | 2026-12-22 | Flashcard chuyển sang FSRS-6 (trọng số mặc định), thẻ cũ suy ra stability/difficulty từ interval/ease (DB v7, AutoMigration) | FSRS là thuật toán mặc định của Anki hiện nay, ít lượt ôn hơn cho cùng mức nhớ |
 | 2026-12-23 | Đề 11–20 viết mới, mỗi câu kiểm tra trùng với kho luyện và đề khác bằng validator trước khi commit; Part 1 dùng ảnh CC0 có sẵn trong kho ứng viên đã tìm (API tìm kiếm Commons báo bận), chỉ tải ảnh đã chọn | Không lặp câu; không phụ thuộc API tìm kiếm |
 | 2026-12-23 | Gói ảnh Part 1 thu nhỏ còn tối đa 1024 px, JPEG chất lượng 75: 310 ảnh ≈ 43 MB (1280 px / 80 là 85 MB) | Vẫn nét trên màn hình điện thoại, tải và nhập nhanh hơn |
+| 2026-12-23 | Ảnh Part 1 và giọng neural đóng sẵn trong APK: ảnh commit vào `assets/images` (≈ 47 MB); giọng (≈ 18.000 câu, vài trăm MB) để trong `app/packs/tts`, thêm làm `assets.srcDir` và gitignore, `tools/tts-gen/generate.py` đồng bộ thư mục này. `SpeechClips` tìm gói nhập trước, rồi `assets/tts` (danh sách tên đọc một lần); `ContentFiles` đã sẵn fallback ảnh trong assets | Chủ dự án muốn cài xong là dùng, không phải nhập gói. Giọng không commit để repo không phình; bản build từ mã nguồn không có giọng thì đọc bằng TTS máy. Bản web cũng hiện ảnh (copy vào site, service worker cache khi xem) |
+| 2026-12-23 | Placement 52 câu (L 26 + R 26) theo tỉ lệ đề thật thay cho 50 câu bố cục riêng; bỏ 1 câu P2, 4 câu P5, 3 nhóm P1 cũ (không ảnh) mỗi đề, thêm 2 nhóm P1 có ảnh, 1 bài nói có biểu đồ, 1 bộ P7 đa đoạn. Ước tính Rasch không phụ thuộc số câu nên giữ nguyên | Bài đầu vào phản ánh đúng đề thật, có đủ dạng biểu đồ và đọc nhiều đoạn |
+| 2026-12-23 | Đề cuối unit: chỉ gồm các Part mà unit luyện (`practice` trong roadmap), số câu chia theo tỉ lệ đề thật (P2+P5 5+5, P3+P5 6+5, P4+P5 6+5, P5+P6 6+4, P5+P7 4+7, P1+P5 2+8, P3+P7 6+9); 10–15 câu, 10–15 phút | Trước đó hầu hết là 10 câu Part 5 dù unit luyện cả nghe/đọc |
 
 ### 14.3 Tiến độ
 
@@ -869,4 +874,4 @@ Thứ tự đã thống nhất với chủ dự án (2026-12-06): #4 → #1 → 
 | Nội dung mức "Đầy đủ" (8.2) | ✅ Xong (2026-12-06) | Đợt bổ sung viết tay, không AI: kho luyện P1 120 / P2 500 / P3 200 / P4 150 / P5 1.000 / P6 100 / P7 200 + 60; từ vựng 2.003; S/W 20 + 20 bộ; full test 10 (+ Listening/Reading test 10 + 10); placement 6 đề × 50. Validator 0 lỗi / 0 cảnh báo, manifest v122, unit test pass sau mỗi đợt. Mini test 3–10 = nửa mỗi Part của full test 3–10 (cùng cách chọn như mini 1–2). Emulator: 40 instrumented test pass (gồm BundledContentTest), app mở và seed gói mới không lỗi. Còn: thử trên điện thoại thật |
 | GĐ11 Khắc phục 5 điểm yếu | ✅ Xong (2026-12-07) | #4 hiệu chỉnh điểm, #5 nhận xét S/W, #3 soát độ khó (88 nhóm viết lại, manifest v130) xong. #1 gói giọng Piper 12.357 câu (2 zip, 142 MB) nhập và phát được trên emulator. #2: 170 ảnh CC0 (Wikimedia Commons), 170 nhóm Part 1 viết lại theo ảnh, `toeic-photos.zip` 45 MB nhập trên emulator → 170 ảnh, bài luyện Part 1 hiện ảnh thật. Validator 0 lỗi/0 cảnh báo, unit test pass |
 | GĐ12 Cải thiện cách học | ✅ Xong (2026-12-08) | 6 mục ở 11/GĐ12; unit test pass sau mỗi mục, 41 instrumented test pass trên emulator (gồm ôn lỗi 1/3/7 ngày), app cài và mở được với DB v6; ảnh màu: gói `toeic-photos.zip` dựng lại (170 ảnh), manifest v138 |
-| GĐ13 Bám đề thật + số lượng + UI + cách học | ✅ Xong (2026-12-23) | 20 đề full đúng thành phần đề thật, kho luyện cân lại tỉ lệ; 3.008 từ; Part 1 200 nhóm luyện tập, 310 ảnh, gói 43 MB; tổng 8.997 câu, validator 0 lỗi / 0 cảnh báo, manifest v160; FSRS-6 (DB v7), Trang chủ mới, Lexend; unit test pass |
+| GĐ13 Bám đề thật + số lượng + UI + cách học | ✅ Xong (2026-12-23) | 20 đề full đúng thành phần đề thật, kho luyện cân lại tỉ lệ; placement 52 câu và đề cuối unit theo tỉ lệ đề thật; 3.008 từ; Part 1 200 nhóm luyện tập, mọi nhóm Part 1 có ảnh (334 ảnh); ảnh + giọng neural nằm sẵn trong APK; tổng 9.022 câu, validator 0 lỗi / 0 cảnh báo, manifest v162; FSRS-6 (DB v7), Trang chủ mới, Lexend; unit test pass |

@@ -19,8 +19,8 @@ warnings) is written to `out/report.md` (git-ignored). Errors stop the build; wa
 |---|---|---|
 | `src/questions/p1..p7/` | `.q` | practice groups → `q_part1..7.json` |
 | `src/questions/tests/` | `.q` with `u=TEST` | full tests 1–20: `fN_listening.q`, `fN_reading_56.q`, `fN_reading_7.q` (groups `fN_p1_01`...), never shown in practice |
-| `src/questions/placement/` | `.q` with `u=PLACEMENT` | placement forms A–F (`pl1_`...`pl6_`), only used by the placement tests |
-| `src/questions/unit/` | `.q` with `u=TEST` | end-of-unit tests (`ut_l1_01_`... → `unit_lX_uY_test`, linked by `unitTestId` in the roadmap) |
+| `src/questions/placement/` | `.q` with `u=PLACEMENT` | placement forms A–F (`pl1_`...`pl6_`), 52 questions each (about a quarter of every Part: P1 2, P2 6, P3 3 conversations, P4 3 talks with a graphic last, P5 8, P6 1 text, P7 2/3/4 singles + one 5-question multiple-passage set), only used by the placement tests |
+| `src/questions/unit/` | `.q` with `u=TEST` | end-of-unit tests (`ut_l1_01_`... → `unit_lX_uY_test`, linked by `unitTestId` in the roadmap); each covers the Parts its unit practises, split in real-test proportions |
 | `src/questions/legacy/` | `.json` | sample items from earlier phases (practice) |
 | `src/vocab/` | `.v` | `vocab.json` |
 | `src/grammar/` | `.md` | `grammar.json` |
@@ -61,7 +61,7 @@ Every full test follows the ETS sample test / IIBC published format, the validat
 
 | Part | Layout |
 |---|---|
-| 1 | 6 photo groups (CC0 photos, `img=` file name from `tools/photos/photos.json`) |
+| 1 | 6 photo groups (CC0 photos in `app/src/main/assets/images`, `img=<group id>.jpg`; every Part 1 group in the app has one) |
 | 2 | 25 items |
 | 3 | 13 conversations × 3: three speakers at 03 and 10, implied meaning at 06 and 09, graphics at 11–13 |
 | 4 | 10 talks × 3: implied meaning at 02, 05, 08, graphics at 09–10 |

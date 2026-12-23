@@ -23,8 +23,8 @@ Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho ap
 
 ### Bắt đầu và lộ trình
 - **Onboarding:** nhập điểm mục tiêu (450 → 900+), ngày thi dự kiến và số phút học mỗi ngày.
-- **Placement test:** 6 đề × 50 câu (đề A–F), ước tính điểm L&R ban đầu. Khi làm lại, app chọn đề lâu chưa làm nhất.
-- **Lộ trình theo mốc điểm:** 22 unit phủ 30 chủ đề ngữ pháp, mỗi unit có bài kiểm tra cuối unit.
+- **Placement test:** 6 đề × 52 câu (đề A–F), mỗi Part bằng khoảng 1/4 đề thật (P1 2 ảnh · P2 6 · P3 3 hội thoại · P4 3 bài nói · P5 8 · P6 1 đoạn · P7 3 đoạn đơn + 1 bộ đa đoạn), ước tính điểm L&R ban đầu. Khi làm lại, app chọn đề lâu chưa làm nhất.
+- **Lộ trình theo mốc điểm:** 22 unit phủ 30 chủ đề ngữ pháp, mỗi unit có bài kiểm tra cuối unit. Bài kiểm tra gồm đúng các Part mà unit luyện, chia số câu theo tỉ lệ đề thật (ví dụ Part 2 + Part 5 là 5 + 5, Part 3 + Part 5 là 2 hội thoại + 5 câu).
 - **Kế hoạch hằng ngày tự sinh:**
   - Thời gian chia cho từ vựng, ngữ pháp, nghe, đọc và Speaking/Writing, nghiêng về Part yếu nhất.
   - Nhiệm vụ tự đánh dấu là xong khi bạn học. Nếu bỏ lỡ vài ngày, phần còn thiếu được dồn bù.
@@ -36,12 +36,12 @@ Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho ap
   - Chế độ luyện tập hiện đáp án và giải thích tiếng Việt ngay.
   - Chế độ thi chỉ cho nghe một lần, không xem gì cho tới khi nộp bài.
 - **Audio:**
-  - Dùng TTS của máy, hoặc gói giọng đọc neural (Piper) tải về để nghe tự nhiên hơn.
+  - Giọng neural (Piper) thu sẵn cho mọi câu thoại, nằm ngay trong APK, không cần mạng; câu nào thiếu thì đọc bằng TTS của máy.
   - Có giọng Mỹ, Anh, Úc, Canada; chỉnh được tốc độ 0.75×–1.25×.
 - **Transcript Part 3/4:**
   - Ẩn cho tới khi bạn trả lời xong cả nhóm câu, để bạn nghe trước rồi mới đọc.
   - Câu đang phát được tô sáng; nút ▶ để **nghe lại riêng một câu thoại**.
-- **Part 1 có ảnh thật:** 310 ảnh CC0 từ Wikimedia Commons (200 nhóm luyện tập + 6 ảnh cho mỗi đề full), tải riêng dưới dạng gói ảnh.
+- **Part 1 có ảnh thật:** 334 ảnh CC0 từ Wikimedia Commons, có sẵn trong app (mọi nhóm Part 1: 200 nhóm luyện tập, 6 ảnh mỗi đề full, placement và đề cuối unit).
 - **Tra từ ngay trong câu hỏi:** chạm vào một từ để xem nghĩa, phiên âm, ví dụ và **thêm vào flashcard**. Chức năng này tắt ở chế độ thi.
 - **Luyện tính giờ** cho Part 5–7, theo nhịp 20 / 30 / 60 giây mỗi câu.
 - **Bookmark và ghi chú** cho từng câu.
@@ -103,7 +103,7 @@ Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho ap
 - **Sao lưu và khôi phục:**
   - Sao lưu thủ công ra một file JSON.
   - Tự động sao lưu mỗi 7 ngày, giữ 4 bản gần nhất.
-- **Nhập gói `.zip`:** gói nội dung, gói giọng đọc, gói ảnh.
+- **Nhập gói `.zip`** (tùy chọn): gói nội dung, giọng đọc hoặc ảnh bổ sung; file trong gói được dùng trước file có sẵn.
 - **Thống kê từng câu:** xuất ra file CSV.
 
 ---
@@ -113,13 +113,14 @@ Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho ap
 | Loại | Số lượng |
 |---|---|
 | Kho luyện tập | P1 200 · P2 500 · P3 274 · P4 150 · P5 1.000 · P6 100 · P7 313 đoạn (209 đơn, 104 kép/ba) |
-| Đề thi | 20 full · 20 Listening · 20 Reading · 20 mini test · 6 placement (tổng cộng 8.997 câu hỏi) |
+| Đề thi | 20 full · 20 Listening · 20 Reading · 20 mini test · 6 placement (tổng cộng 9.022 câu hỏi) |
 | Từ vựng | 3.008 từ / 19 chủ đề |
 | Ngữ pháp | 30 chủ đề |
 | Speaking / Writing | 20 + 20 bộ đề |
 
-Gói giọng đọc (≈ 140 MB) và gói ảnh Part 1 (≈ 43 MB) **không nằm trong APK**. Bạn tự tạo chúng bằng
-`tools/tts-gen` và `tools/photos`, rồi nhập vào app ở *Cài đặt → Gói nội dung*.
+Ảnh Part 1 (≈ 47 MB) và giọng đọc neural **nằm sẵn trong APK**, cài xong là dùng, không cần nhập gì thêm.
+Ảnh được commit trong `app/src/main/assets/images`. Giọng đọc quá lớn để commit nên nằm trong `app/packs/tts`
+(không commit): bản build từ mã nguồn cần chạy `tools/tts-gen` trước, nếu không app đọc bằng TTS của máy.
 
 ## Công nghệ
 
@@ -143,7 +144,7 @@ Bản web dùng **cùng bộ nội dung** với app Android (đọc trực tiế
 - Thống kê: điểm ước tính, tỉ lệ đúng theo Part, điểm yếu kèm nút "Luyện", số câu và phút học mỗi ngày.
 - Sao lưu/khôi phục ra file JSON.
 
-Khác với app Android: Part 1 hiện mô tả thay cho ảnh, chưa có dictation/shadowing, chưa có nhận dạng giọng nói và nhận xét tự động S/W,
+Khác với app Android: đọc bằng giọng có sẵn của máy (không có giọng neural), chưa có dictation/shadowing, chưa có nhận dạng giọng nói và nhận xét tự động S/W,
 bản ghi Speaking không được lưu lại, tiến độ lưu trong trình duyệt (Safari có thể xóa dữ liệu của trang lâu không mở — nên sao lưu định kỳ)
 và không chuyển qua lại được với app Android.
 
@@ -177,6 +178,13 @@ Cần:
 ./gradlew lintDebug
 ```
 
+Để APK có giọng neural, trước khi build hãy xuất danh sách câu và tạo giọng (cần `pip install -r tools/tts-gen/requirements.txt`):
+
+```
+TTS_LINES_OUT=$PWD/tools/tts-gen/build/lines.tsv ./gradlew testDebugUnitTest --tests '*SpeechLinesExportTest*'
+python tools/tts-gen/generate.py     # tạo mp3 còn thiếu, chép vào app/packs/tts
+```
+
 Khi thêm một enum làm tham số route điều hướng, phải gắn `@Keep` cho enum đó; nếu không, bản release sẽ crash lúc khởi động.
 
 ## Cập nhật nội dung
@@ -201,8 +209,8 @@ app/src/main/java/com/khang/toeic/
               roadmap, stats, settings, mistakes, bookmarks, questiontools
   navigation/ route type-safe + NavHost
 tools/content-gen/   nguồn nội dung, validator, script build
-tools/tts-gen/       sinh gói giọng đọc Piper
-tools/photos/        tìm ảnh CC0 + đóng gói ảnh Part 1
+tools/tts-gen/       sinh giọng đọc Piper, chép vào app/packs/tts
+tools/photos/        tìm ảnh CC0, thu nhỏ vào app/src/main/assets/images
 docs/                trang giới thiệu (GitHub Pages)
 web/                 bản web PWA cho iPhone (deploy tại /app/)
 tools/web/           script ghép site cho GitHub Pages
