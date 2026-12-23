@@ -13,7 +13,7 @@ Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho ap
 |---|---|
 | Phiên bản | 1.1.0 |
 | Android | 8.0 trở lên (minSdk 26, targetSdk 37) |
-| Dung lượng APK | ≈ 290 MB, kèm toàn bộ nội dung, ảnh Part 1 và giọng đọc neural |
+| Dung lượng APK | ≈ 270 MB, kèm toàn bộ nội dung, ảnh Part 1 và giọng đọc neural |
 | iPhone, iPad, máy tính | Bản web, thêm vào màn hình chính là dùng như app |
 | Ngôn ngữ giao diện | Tiếng Việt |
 | Dữ liệu | Chỉ lưu trên máy; sao lưu ra file JSON |
