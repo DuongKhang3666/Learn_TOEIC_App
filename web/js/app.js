@@ -1,18 +1,25 @@
 import { C, S, save, esc, loadContent, loadStore, replaceStore, resetStore, shuffle, isPractice, dueMistakes, openMistakes, currentEstimate,
   firstAttempts, dueCards, newCard, review, leeches, LEECH_LAPSES, fmtDate, fmtDateTime, todayKey, speak, stopSpeech, DAY, uid } from './core.js';
-import { ui, go, md, wordCard, bindLookup, ic, tile, linkCard, monoTile, TONES } from './ui.js';
+import { ui, go, md, wordCard, bindLookup, ic, tile, linkCard, TONES, filterBar, bindFilter, picks, openSheet } from './ui.js';
 import { startAttempt, inProgress, renderSession, renderResult, renderReview } from './session.js';
 import { renderSwHub, renderSwTask } from './speakwrite.js';
 
 const V = () => document.getElementById('view');
 const PART_NAMES = { 1: 'Mô tả tranh', 2: 'Hỏi – đáp', 3: 'Hội thoại', 4: 'Bài nói', 5: 'Hoàn thành câu', 6: 'Hoàn thành đoạn văn', 7: 'Đọc hiểu' };
 const TOPICS = { office: 'Văn phòng', hr: 'Nhân sự', finance: 'Tài chính', marketing: 'Marketing', travel: 'Du lịch', dining: 'Ăn uống', shopping: 'Mua sắm',
-  manufacturing: 'Sản xuất', health: 'Sức khỏe', housing: 'Nhà ở', transportation: 'Giao thông', technology: 'Công nghệ', events: 'Sự kiện', general: 'Chung', business: 'Kinh doanh' };
+  manufacturing: 'Sản xuất', health: 'Sức khỏe', housing: 'Nhà ở', transportation: 'Giao thông', technology: 'Công nghệ', events: 'Sự kiện', general: 'Chung', business: 'Kinh doanh',
+  retail: 'Bán lẻ', shipping: 'Vận chuyển hàng', contracts: 'Hợp đồng', management: 'Quản lý', media: 'Truyền thông' };
+// Same icon family and tones as the Home and More pages.
+const TOPIC_ICON = { office: ['work', 'blue'], hr: ['people', 'purple'], finance: ['money', 'green'], marketing: ['trending_up', 'orange'], travel: ['flight', 'teal'],
+  dining: ['restaurant', 'orange'], shopping: ['cart', 'red'], retail: ['cart', 'red'], manufacturing: ['build', 'blue'], health: ['hospital', 'red'],
+  housing: ['home', 'teal'], transportation: ['car', 'purple'], technology: ['computer', 'blue'], events: ['event', 'purple'], general: ['vocab', 'teal'],
+  business: ['business', 'green'], shipping: ['shipping', 'orange'], contracts: ['note', 'green'], management: ['chart', 'purple'], media: ['image', 'orange'] };
+const topicTile = (t) => tile(...(TOPIC_ICON[t] || ['vocab', 'blue']));
+const LEVEL_TONE = (l) => TONES[Math.max(0, l - 1) % TONES.length];
 const topicName = (t) => TOPICS[t] || t;
 // Listening Parts blue, Reading Parts green: the colour says which section at a glance.
 const PART_ICON = { 1: 'image', 2: 'forum', 3: 'headphones', 4: 'volume', 5: 'edit', 6: 'subject', 7: 'article' };
 const partTone = (p) => (p <= 4 ? 'blue' : 'green');
-const toneOf = (key) => TONES[[...String(key)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % TONES.length];
 const SKILL_NAMES = [
   [/^listening\.(photo_action|photo_state)$/, 'Nghe: mô tả tranh'],
   [/^listening\.(wh_question|choice|choice_question|negative_question|statement|yes_no|tag_question|indirect_question)$/, 'Nghe: dạng câu hỏi Part 2'],
@@ -164,10 +171,12 @@ function mistakes() {
   const fixed = Object.values(S.mistakes).filter((m) => m.status === 'FIXED').length;
   V().innerHTML = `<div class="card hero"><div class="row">${tile('error_book', 'red')}<div class="grow"><b>${due.length}</b> câu đến hạn · ${open.length} đang mở · ${fixed} đã sửa</div></div>
     <p class="small muted">Câu sai được ôn lại sau 1, 3 rồi 7 ngày. Đúng 3 lần vào ngày đến hạn thì coi là đã sửa.</p></div>
+    ${filterBar('mistakes', [{ key: 'all', label: 'Tất cả', count: open.length }, ...[1, 2, 3, 4, 5, 6, 7].map((p) => ({ key: String(p), label: `Part ${p}`, count: open.filter(([q]) => C.groupOfQ.get(q)?.part === p).length })).filter((o) => o.count)], picks.mistakes || 'all')}
     <button class="btn primary block" id="review" ${open.length ? '' : 'disabled'}>${ic('replay')}${due.length ? `Ôn ${Math.min(due.length, 20)} câu đến hạn` : 'Ôn các câu đang mở'}</button>
-    ${open.slice(0, 100).map(([qid, m]) => { const q = C.qById.get(qid); const g = C.groupOfQ.get(qid); if (!q) return '';
-      return `<div class="list-item"><div class="grow"><span class="tag">Part ${g.part}</span> <span class="small">${esc((q.stem || g.transcript?.[0]?.text || q.options[q.answer]).slice(0, 90))}</span>
-      <div class="small muted">Sai ${m.wrong} lần · ${m.next <= Date.now() ? 'đến hạn' : 'ôn ngày ' + fmtDate(m.next)} · ${m.streak}/3</div></div></div>`; }).join('')}`;
+    <div class="card list">${open.filter(([qid]) => !picks.mistakes || picks.mistakes === 'all' || String(C.groupOfQ.get(qid)?.part) === picks.mistakes).slice(0, 60).map(([qid, m]) => { const q = C.qById.get(qid); const g = C.groupOfQ.get(qid); if (!q) return '';
+      return `<div class="list-item">${tile(PART_ICON[g.part], partTone(g.part))}<div class="grow"><span class="small">${esc((q.stem || g.transcript?.[0]?.text || q.options[q.answer]).slice(0, 90))}</span>
+      <div class="small muted">Part ${g.part} · sai ${m.wrong} lần · ${m.next <= Date.now() ? 'đến hạn' : 'ôn ngày ' + fmtDate(m.next)} · ${m.streak}/3</div></div></div>`; }).join('') || '<p class="muted center pad">Không có câu nào.</p>'}</div>`;
+  bindFilter(V(), 'mistakes', mistakes);
   document.getElementById('review').onclick = () => {
     const ids = (due.length ? due : open.map(([id]) => id)).slice(0, 20);
     const gids = [...new Set(ids.map((q) => C.groupOfQ.get(q)?.id).filter(Boolean))];
@@ -176,24 +185,47 @@ function mistakes() {
 }
 
 // ------------------------------------------------------------ tests
+/** Short label of a test inside its category: "1".."20", or the form letter of a placement test. */
+const testNo = (t, i) => (t.title.match(/số\s*(\d+)/) || t.title.match(/đề\s+([A-Z])\b/) || [, i + 1])[1];
 function tests() {
   ui({ title: 'Thi thử', tab: 'tests' });
   const done = new Set(S.attempts.filter((a) => a.finishedAt && a.mode === 'exam').map((a) => a.testId));
-  const groups = [['FULL', 'Đề full (200 câu, 120 phút)'], ['LISTENING', 'Đề Listening (100 câu)'], ['READING', 'Đề Reading (100 câu)'], ['MINI', 'Mini test'], ['PLACEMENT', 'Bài test đầu vào']];
-  const TYPE_ICON = { FULL: ['exam', 'orange'], LISTENING: ['headphones', 'blue'], READING: ['article', 'green'], MINI: ['timer', 'teal'], PLACEMENT: ['school', 'purple'] };
+  const best = {}; for (const a of S.attempts) if (a.finishedAt && a.testId && a.score?.total) best[a.testId] = Math.max(best[a.testId] || 0, a.score.total);
+  const TYPES = [['FULL', 'Đề full', 'exam', 'orange'], ['LISTENING', 'Listening', 'headphones', 'blue'],
+    ['READING', 'Reading', 'article', 'green'], ['MINI', 'Mini test', 'timer', 'teal'], ['PLACEMENT', 'Đầu vào', 'school', 'purple']];
   const hist = S.attempts.filter((a) => a.finishedAt).sort((a, b) => b.finishedAt - a.finishedAt).slice(0, 30);
-  V().innerHTML = groups.map(([type, label]) => `<h2>${label}</h2>` + C.tests.filter((t) => t.type === type).map((t) => `
-    <div class="card"><div class="row">${tile(...TYPE_ICON[type])}<div class="grow"><b>${esc(t.title)}</b><div class="small muted">${ic('timer', 'inl')}${Math.round(t.durationSec / 60)} phút${done.has(t.id) ? ` · ${ic('check', 'inl ok')}đã làm (làm lại không tính điểm)` : ''}</div></div></div>
-    <div class="row" style="margin-top:10px"><button class="btn primary sm" data-exam="${t.id}">${ic('timer')}Làm bài thi</button><button class="btn sm" data-prac="${t.id}">${ic('practice')}Luyện tập</button></div></div>`).join('')).join('') +
-    `<h2>Lịch sử</h2>${hist.length ? hist.map((a) => `<a class="list-item" href="#/result/${a.id}">${tile('chart', 'blue')}<div class="grow"><b>${esc(a.title)}</b><div class="small muted">${fmtDateTime(a.finishedAt)}</div></div>
-      <b>${a.score?.total ? '≈ ' + a.score.total : `${a.qids.filter((q) => a.answers[q]?.correct).length}/${a.qids.length}`}</b>${ic('chevron_right', 'chev')}</a>`).join('') : '<p class="muted">Chưa có bài nào.</p>'}`;
-  V().querySelectorAll('[data-exam]').forEach((b) => b.onclick = () => {
-    const t = C.tests.find((x) => x.id === b.dataset.exam);
-    if (done.has(t.id) && !confirm('Bạn đã làm đề này. Lần làm lại không tính vào điểm ước tính. Tiếp tục?')) return;
-    startAttempt({ kind: t.type, testId: t.id, title: t.title, mode: 'exam', groupIds: t.items, limitMs: t.durationSec * 1000 });
+  const cur = picks.tests || 'FULL';
+  const options = [...TYPES.map(([k, label]) => ({ key: k, label, count: C.tests.filter((t) => t.type === k).length })), { key: 'HIST', label: 'Lịch sử', count: hist.length }];
+  let body;
+  if (cur === 'HIST') {
+    body = hist.length ? hist.map((a) => `<a class="list-item" href="#/result/${a.id}">${tile('chart', 'blue')}<div class="grow"><b>${esc(a.title)}</b><div class="small muted">${fmtDateTime(a.finishedAt)}</div></div>
+      <b>${a.score?.total ? '≈ ' + a.score.total : `${a.qids.filter((q) => a.answers[q]?.correct).length}/${a.qids.length}`}</b>${ic('chevron_right', 'chev')}</a>`).join('') : '<p class="muted center pad">Chưa có bài nào.</p>';
+  } else {
+    const [, , , tone] = TYPES.find(([k]) => k === cur);
+    const list = C.tests.filter((t) => t.type === cur);
+    const sub = `${(list[0].title.match(/\((\d+) câu\)/) || [, list[0].items.length])[1]} câu · ${Math.round(list[0].durationSec / 60)} phút`;
+    const nDone = list.filter((t) => done.has(t.id)).length;
+    body = `<p class="small muted">${sub} · đã làm ${nDone}/${list.length} đề. Chạm vào đề để chọn làm bài thi hoặc luyện tập.</p>
+      <div class="testgrid">${list.map((t, i) => `<button class="tcell ${done.has(t.id) ? 'done' : ''}" data-test="${t.id}">
+        <span class="tnum t-${tone}">${testNo(t, i)}</span>
+        <span class="small">${best[t.id] ? `≈ ${best[t.id]}` : done.has(t.id) ? `${ic('check', 'inl')}Đã làm` : 'Chưa làm'}</span></button>`).join('')}</div>`;
+  }
+  V().innerHTML = filterBar('tests', options, cur) + body;
+  bindFilter(V(), 'tests', tests);
+  V().querySelectorAll('[data-test]').forEach((b) => b.onclick = () => {
+    const t = C.tests.find((x) => x.id === b.dataset.test);
+    const sheet = openSheet(`<div class="row">${tile(...TYPES.find(([k]) => k === t.type).slice(2, 4))}<div class="grow"><b>${esc(t.title)}</b>
+        <div class="small muted">${Math.round(t.durationSec / 60)} phút${done.has(t.id) ? ' · đã làm, làm lại không tính vào điểm ước tính' : ''}</div></div></div>
+      <p class="small muted" style="margin-top:12px">Làm bài thi: tính giờ, mỗi đoạn nghe phát một lần, có điểm ước tính. Luyện tập: không tính giờ, xem đáp án ngay sau mỗi câu.</p>
+      <button class="btn primary block" data-mode="exam">${ic('timer')}Làm bài thi</button>
+      <button class="btn block" data-mode="practice">${ic('practice')}Luyện tập</button>
+      <button class="btn block ghost" data-close>Đóng</button>`);
+    sheet.querySelector('[data-mode="exam"]').onclick = () => {
+      if (done.has(t.id) && !confirm('Bạn đã làm đề này. Lần làm lại không tính vào điểm ước tính. Tiếp tục?')) return;
+      startAttempt({ kind: t.type, testId: t.id, title: t.title, mode: 'exam', groupIds: t.items, limitMs: t.durationSec * 1000 });
+    };
+    sheet.querySelector('[data-mode="practice"]').onclick = () => startAttempt({ kind: 'PRACTICE', testId: null, title: t.title + ' (luyện)', mode: 'practice', groupIds: t.items });
   });
-  V().querySelectorAll('[data-prac]').forEach((b) => b.onclick = () => { const t = C.tests.find((x) => x.id === b.dataset.prac);
-    startAttempt({ kind: 'PRACTICE', testId: null, title: t.title + ' (luyện)', mode: 'practice', groupIds: t.items }); });
 }
 
 // ------------------------------------------------------------ vocab
@@ -201,24 +233,36 @@ function vocabHub() {
   ui({ title: 'Từ vựng', tab: 'vocab' });
   const due = dueCards().length; const total = Object.keys(S.cards).length;
   const known = Object.values(S.cards).filter((c) => c.ivl >= 21).length;
-  const topics = [...new Set(C.vocab.map((v) => v.topic))];
+  const count = (t) => C.vocab.filter((v) => v.topic === t).length;
+  const topics = [...new Set(C.vocab.map((v) => v.topic))].sort((a, b) => (a === 'general') - (b === 'general') || count(b) - count(a));
   V().innerHTML = `<div class="card hero"><div class="row">${tile('vocab', 'purple')}<div class="grow"><b>${due}</b> thẻ đến hạn · ${total} từ trong sổ · ${known} đã thuộc</div></div>
       <a class="btn primary block" href="#/vocab/study">${ic('play')}Học ngay</a>
       <a class="btn block" href="#/vocab/study/type">${ic('keyboard')}Ôn kiểu nhìn nghĩa, gõ từ</a></div>
     ${leeches().length ? linkCard('#/vocab/leeches', 'lightbulb', 'red', 'Từ hay quên', `${leeches().length} từ đã quên từ ${LEECH_LAPSES} lần trở lên. Xem lại ví dụ và tự đặt câu với chúng.`) : ''}
     <label class="search">${ic('search')}<input type="search" id="q" placeholder="Tìm từ (tiếng Anh hoặc tiếng Việt)"></label><div id="res"></div>
-    <h2>Chủ đề</h2>${topics.map((t) => `<a class="card link" href="#/vocab/topic/${t}"><div class="row">${monoTile(topicName(t).slice(0, 1), toneOf(t))}<span class="grow"><b>${esc(topicName(t))}</b></span><span class="small muted">${C.vocab.filter((v) => v.topic === t).length} từ</span>${ic('chevron_right', 'chev')}</div></a>`).join('')}`;
+    <h2>Chủ đề</h2><div class="topicgrid">${topics.map((t) => `<a class="card link topic" href="#/vocab/topic/${t}">${topicTile(t)}<b>${esc(topicName(t))}</b>
+      <span class="small muted">${count(t)} từ${C.vocab.some((v) => v.topic === t && S.cards[v.id]) ? ` · ${C.vocab.filter((v) => v.topic === t && S.cards[v.id]).length} trong sổ` : ''}</span></a>`).join('')}</div>`;
   document.getElementById('q').oninput = (e) => {
     const s = e.target.value.trim().toLowerCase();
     document.getElementById('res').innerHTML = s.length < 2 ? '' : C.vocab.filter((v) => v.word.toLowerCase().startsWith(s) || v.meaningVi.toLowerCase().includes(s)).slice(0, 30).map(wordRow).join('');
   };
 }
 const wordRow = (v) => `<a class="list-item" href="#/word/${v.id}"><div class="grow"><b>${esc(v.word)}</b> <i class="small muted">${esc(v.pos || '')}</i><div class="small muted">${esc(v.meaningVi)}</div></div>${S.cards[v.id] ? '<span class="tag">Trong sổ</span>' : ''}</a>`;
-function vocabTopic(t) {
+function vocabTopic(t, shown = 50) {
   ui({ title: topicName(t), back: true, tab: 'vocab' });
-  const list = C.vocab.filter((v) => v.topic === t).sort((a, b) => (a.level || 0) - (b.level || 0));
-  V().innerHTML = `<button class="btn primary block" id="addall">${ic('add')}Thêm cả chủ đề vào flashcard</button>` + list.map(wordRow).join('');
-  document.getElementById('addall').onclick = () => { let n = 0; for (const v of list) if (!S.cards[v.id]) { S.cards[v.id] = newCard(); n++; } save(); alert(`Đã thêm ${n} từ.`); vocabTopic(t); };
+  const all = C.vocab.filter((v) => v.topic === t).sort((a, b) => (a.level || 0) - (b.level || 0) || a.word.localeCompare(b.word));
+  const levels = [...new Set(all.map((v) => v.level || 0))].sort((a, b) => a - b);
+  const key = 'topic-' + t; const cur = picks[key] || 'all';
+  const list = cur === 'all' ? all : cur === 'mine' ? all.filter((v) => S.cards[v.id]) : all.filter((v) => String(v.level || 0) === cur);
+  const options = [{ key: 'all', label: 'Tất cả', count: all.length }, { key: 'mine', label: 'Trong sổ', count: all.filter((v) => S.cards[v.id]).length },
+    ...levels.map((l) => ({ key: String(l), label: `Cấp ${l}`, count: all.filter((v) => (v.level || 0) === l).length }))];
+  V().innerHTML = filterBar(key, options, cur) + `<div class="row card hero">${topicTile(t)}<div class="grow"><b>${list.length} từ</b><div class="small muted">${cur === 'all' ? 'Sắp theo cấp, từ dễ đến khó' : options.find((o) => o.key === cur).label}</div></div></div>
+    <button class="btn primary block" id="addall">${ic('add')}Thêm ${list.length} từ này vào flashcard</button>
+    <div class="card list">${list.slice(0, shown).map(wordRow).join('') || '<p class="muted center pad">Không có từ nào.</p>'}</div>
+    ${list.length > shown ? `<button class="btn block" id="more">Xem thêm ${Math.min(50, list.length - shown)} từ (còn ${list.length - shown})</button>` : ''}`;
+  bindFilter(V(), key, () => vocabTopic(t));
+  document.getElementById('more')?.addEventListener('click', () => { const y = window.scrollY; vocabTopic(t, shown + 50); window.scrollTo(0, y); });
+  document.getElementById('addall').onclick = () => { let n = 0; for (const v of list) if (!S.cards[v.id]) { S.cards[v.id] = newCard(); n++; } save(); alert(`Đã thêm ${n} từ.`); vocabTopic(t, shown); };
 }
 function wordDetail(id) {
   const v = C.vocabById.get(id); if (!v) return go('/vocab');
@@ -310,7 +354,12 @@ function speakIfFront(v, flipped) { if (!flipped) try { speak([{ text: v.word }]
 // ------------------------------------------------------------ grammar
 function grammar() {
   ui({ title: 'Ngữ pháp', back: true, tab: 'practice' });
-  V().innerHTML = C.grammar.map((g) => `<a class="list-item" href="#/grammar/${g.id}">${monoTile(g.level, TONES[(g.level - 1) % TONES.length])}<div class="grow"><b>${esc(g.title)}</b><div class="small muted">Cấp ${g.level}</div></div>${ic('chevron_right', 'chev')}</a>`).join('');
+  const levels = [...new Set(C.grammar.map((g) => g.level))].sort((a, b) => a - b);
+  const cur = picks.grammar || String(levels[0]);
+  const list = C.grammar.filter((g) => cur === 'all' || String(g.level) === cur);
+  V().innerHTML = filterBar('grammar', [...levels.map((l) => ({ key: String(l), label: `Cấp ${l}`, count: C.grammar.filter((g) => g.level === l).length })), { key: 'all', label: 'Tất cả', count: C.grammar.length }], cur) +
+    `<div class="card list">${list.map((g) => `<a class="list-item" href="#/grammar/${g.id}">${tile('school', LEVEL_TONE(g.level))}<div class="grow"><b>${esc(g.title)}</b><div class="small muted">Cấp ${g.level}</div></div>${ic('chevron_right', 'chev')}</a>`).join('')}</div>`;
+  bindFilter(V(), 'grammar', grammar);
 }
 function grammarTopic(id) {
   const g = C.grammar.find((x) => x.id === id); if (!g) return go('/grammar');
@@ -329,7 +378,7 @@ function stats() {
     for (const [map, tag] of [[skills, q.skillTag], [traps, q.trapTag]]) if (tag) { const s = map[tag] || (map[tag] = { tag, c: 0, t: 0 }); s.t++; if (x.correct) s.c++; } }
   const weak = [...Object.values(skills).map((s) => ({ ...s, kind: 'skill' })), ...Object.values(traps).map((s) => ({ ...s, kind: 'trap' }))]
     .filter((s) => s.t >= 6 && s.c / s.t < 0.8).sort((a, b) => a.c / a.t - b.c / b.t).slice(0, 5);
-  const days = Object.entries(S.days).sort().slice(-28);
+  const days = Array.from({ length: 28 }, (_, i) => { const k = todayKey(Date.now() - (27 - i) * DAY); return [k, S.days[k] || { q: 0, ms: 0 }]; });
   let streak = 0; for (let d = Date.now(); S.days[todayKey(d)]?.q || S.days[todayKey(d)]?.ms; d -= DAY) streak++;
   const hist = firstAttempts().filter((a) => a.score?.total);
   V().innerHTML = `<div class="grid2"><div class="card center">${tile('chart', 'blue')}<div class="small muted">Ước tính</div><div class="big">${est.total || '—'}</div></div>
@@ -337,7 +386,7 @@ function stats() {
     <h2>Điểm qua các bài thi</h2>${hist.length ? hist.map((a) => `<div class="list-item"><span class="grow">${esc(a.title)} <span class="small muted">${fmtDate(a.finishedAt)}</span></span><b>${a.score.total}</b></div>`).join('') : '<p class="muted">Chưa có bài thi tính điểm.</p>'}
     <h2>Tỉ lệ đúng theo Part</h2>${parts.length ? parts.map((p) => `<div class="card"><div class="row">${tile(PART_ICON[p.part], partTone(p.part))}<span class="grow">Part ${p.part}</span><b>${Math.round(p.c * 100 / p.t)}%</b><span class="small muted">${p.t} câu</span></div><div class="bar"><i style="width:${p.c * 100 / p.t}%"></i></div></div>`).join('') : '<p class="muted">Chưa có dữ liệu.</p>'}
     <h2>Điểm yếu</h2>${weak.length ? weak.map((w, i) => `<div class="card"><div class="row"><div class="grow"><b>${esc(SKILL_VI(w.tag))}</b><div class="small muted">${w.kind === 'trap' ? 'Bẫy' : 'Kỹ năng'} · ${Math.round(w.c * 100 / w.t)}% đúng (${w.t} câu)</div></div><button class="btn sm" data-w="${i}">${ic('practice')}Luyện</button></div></div>`).join('') : '<p class="muted">Cần ít nhất 6 câu mỗi dạng để xác định điểm yếu.</p>'}
-    <h2>28 ngày gần nhất</h2>${days.length ? days.map(([d, x]) => `<div class="list-item small"><span class="grow">${d}</span><span>${x.q} câu · ${Math.round(x.ms / 60000)} phút</span></div>`).join('') : '<p class="muted">Chưa có.</p>'}`;
+    <h2>28 ngày gần nhất</h2>${daysChart(days)}`;
   V().querySelectorAll('[data-w]').forEach((b) => b.onclick = () => {
     const w = weak[+b.dataset.w]; const field = w.kind === 'trap' ? 'trapTag' : 'skillTag';
     const seen = new Set(S.attempts.flatMap((a) => Object.keys(a.answers)));
@@ -345,6 +394,14 @@ function stats() {
     const pick = []; let n = 0; for (const g of gs) { if (n >= 12) break; pick.push(g.id); n += g.questions.length; }
     startAttempt({ kind: 'PRACTICE', title: 'Luyện: ' + SKILL_VI(w.tag), mode: 'practice', groupIds: pick });
   });
+}
+
+/** Minutes per day as bars (tap a bar to see the day), instead of a long list. */
+function daysChart(days) {
+  const max = Math.max(1, ...days.map(([, x]) => x.ms));
+  const total = days.reduce((n, [, x]) => n + x.ms, 0);
+  return `<div class="card"><div class="days">${days.map(([d, x]) => `<i title="${d}: ${x.q} câu, ${Math.round(x.ms / 60000)} phút" style="height:${x.ms ? Math.max(6, Math.round(100 * x.ms / max)) : 0}%"></i>`).join('')}</div>
+    <div class="small muted">${days.filter(([, x]) => x.ms || x.q).length} ngày có học · tổng ${Math.round(total / 60000)} phút · ${days.reduce((n, [, x]) => n + x.q, 0)} câu</div></div>`;
 }
 
 // ------------------------------------------------------------ more + settings
@@ -357,9 +414,15 @@ function more() {
 }
 function roadmap() {
   ui({ title: 'Lộ trình', back: true, tab: 'more' });
-  V().innerHTML = C.roadmap.map((u) => `<div class="card"><div class="row">${monoTile(u.level, TONES[(u.level - 1) % TONES.length])}<div class="grow"><span class="tag">Cấp ${u.level}</span> <b>${esc(u.title)}</b></div></div><p class="small muted">${esc(u.description || '')}</p>
-    <div class="chips">${(u.grammarTopicIds || []).map((g) => `<a class="chip" href="#/grammar/${g}">${esc(C.grammar.find((x) => x.id === g)?.title || g)}</a>`).join('')}
-    ${(u.practice || []).map((p) => `<a class="chip" href="#/practice/${p.part}">Part ${p.part}</a>`).join('')}</div></div>`).join('');
+  const levels = [...new Set(C.roadmap.map((u) => u.level))].sort((a, b) => a - b);
+  const est = currentEstimate().total;
+  const guess = est ? (est < 300 ? 0 : est < 450 ? 1 : est < 600 ? 2 : est < 750 ? 3 : est < 850 ? 4 : 5) : levels[0];
+  const cur = picks.roadmap || String(levels.includes(guess) ? guess : levels[0]);
+  V().innerHTML = filterBar('roadmap', levels.map((l) => ({ key: String(l), label: `Cấp ${l}`, count: C.roadmap.filter((u) => u.level === l).length })), cur) +
+    C.roadmap.filter((u) => String(u.level) === cur).map((u, i) => `<div class="card"><div class="row">${tile('route', LEVEL_TONE(u.level))}<div class="grow"><div class="small muted">Unit ${i + 1}</div><b>${esc(u.title)}</b></div></div><p class="small muted">${esc(u.description || '')}</p>
+    <div class="chips">${(u.grammarTopicIds || []).map((g) => `<a class="chip" href="#/grammar/${g}">${ic('school', 'inl')}${esc(C.grammar.find((x) => x.id === g)?.title || g)}</a>`).join('')}
+    ${(u.practice || []).map((p) => `<a class="chip" href="#/practice/${p.part}">${ic(PART_ICON[p.part], 'inl')}Part ${p.part}</a>`).join('')}</div></div>`).join('');
+  bindFilter(V(), 'roadmap', roadmap);
 }
 function settings() {
   ui({ title: 'Cài đặt', back: true, tab: 'more' });
@@ -410,8 +473,14 @@ function enterView() {
   void v.offsetWidth;
   v.classList.add('enter');
 }
+// Each history entry remembers its scroll position: new pages open at the top, Back returns to where you were.
+let scrollTick = 0;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('scroll', () => { clearTimeout(scrollTick); scrollTick = setTimeout(() => history.replaceState({ ...(history.state || {}), y: window.scrollY }, ''), 80); }, { passive: true });
 function route() {
   stopSpeech();
+  const y = history.state?.y;
+  setTimeout(() => window.scrollTo(0, y || 0), 0);
   const path = location.hash.replace(/^#/, '') || '/';
   if (!S.profile && path !== '/') return go('/', true);
   for (const [re, fn] of routes) { const m = path.match(re); if (m) { fn(...m.slice(1)); enterView(); return; } }

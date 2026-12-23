@@ -1,6 +1,6 @@
 // Speaking & Writing practice: timers, recording (Speaking), word count (Writing), self-scoring, history.
 import { C, S, save, esc, fmtClock, fmtDateTime, speak, stopSpeech } from './core.js';
-import { ui, ic, monoTile } from './ui.js';
+import { ui, ic, tile, filterBar, bindFilter, picks } from './ui.js';
 
 export const maxScore = (t) => t.skill === 'SPEAKING' ? (t.taskNo === 11 ? 5 : 3) : (t.taskNo <= 5 ? 3 : t.taskNo <= 7 ? 4 : 5);
 const V = () => document.getElementById('view');
@@ -11,9 +11,16 @@ export function renderSwHub(skill) {
   const tasks = C.sw.filter((t) => t.skill === skill);
   const sets = [...new Set(tasks.map((t) => t.setId))];
   const last = (id) => S.sw.filter((r) => r.taskId === id).sort((a, b) => b.at - a.at)[0];
-  V().innerHTML = `<p class="small muted">Mỗi bộ có ${skill === 'SPEAKING' ? 11 : 8} câu theo đúng dạng đề thật. Làm xong tự chấm theo thang điểm của câu.</p>` +
-    sets.map((s, i) => `<h2>Bộ ${i + 1}</h2>` + tasks.filter((t) => t.setId === s).sort((a, b) => a.taskNo - b.taskNo).map((t) => { const l = last(t.id);
-      return `<a class="list-item" href="#/sw/task/${t.id}">${monoTile(t.taskNo, skill === 'SPEAKING' ? 'orange' : 'teal')}<div class="grow"><b>Câu ${t.taskNo}</b><div class="small muted">${esc(t.prompt.slice(0, 80))}…</div></div>${l ? `<span class="tag">${l.score}/${maxScore(t)}</span>` : ''}</a>`; }).join('')).join('');
+  const key = 'sw-' + skill;
+  const scored = (s) => tasks.filter((t) => t.setId === s && last(t.id)).length;
+  const firstOpen = sets.find((s) => scored(s) < tasks.filter((t) => t.setId === s).length) || sets[0];
+  const cur = picks[key] || firstOpen;
+  const icon = skill === 'SPEAKING' ? ['mic', 'orange'] : ['keyboard', 'teal'];
+  V().innerHTML = filterBar(key, sets.map((s, i) => ({ key: s, label: `Bộ ${i + 1}`, count: scored(s) ? `${scored(s)}/${tasks.filter((t) => t.setId === s).length}` : null })), cur) +
+    `<p class="small muted">Mỗi bộ có ${skill === 'SPEAKING' ? 11 : 8} câu theo đúng dạng đề thật. Làm xong tự chấm theo thang điểm của câu.</p>
+    <div class="card list">${tasks.filter((t) => t.setId === cur).sort((a, b) => a.taskNo - b.taskNo).map((t) => { const l = last(t.id);
+      return `<a class="list-item" href="#/sw/task/${t.id}">${tile(...icon)}<div class="grow"><b>Câu ${t.taskNo}</b><div class="small muted">${esc(t.prompt.slice(0, 80))}…</div></div>${l ? `<span class="tag">${l.score}/${maxScore(t)}</span>` : ''}${ic('chevron_right', 'chev')}</a>`; }).join('')}</div>`;
+  bindFilter(V(), key, () => renderSwHub(skill));
 }
 
 let rec = null, timerId = null;

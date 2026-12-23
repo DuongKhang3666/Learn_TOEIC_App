@@ -13,6 +13,30 @@ export const linkCard = (href, icon, tone, title, sub = '', extra = '') => `<a c
 /** Tile with one or two characters instead of an icon (levels, topics). */
 export const monoTile = (text, tone) => `<span class="tile mono t-${tone}">${esc(text)}</span>`;
 export const TONES = ['blue', 'green', 'orange', 'purple', 'teal', 'red'];
+
+// ------------------------------------------------------------ filter bar
+/** Last pick per filter bar, so coming back to a page shows the same category (this visit only). */
+export const picks = {};
+/**
+ * A row of category chips that stays under the top bar and scrolls sideways; shows one category of a long page at a time.
+ * options: [{ key, label, count? }]. Clicking calls onPick(key) after storing it in picks[name].
+ */
+export function filterBar(name, options, current) {
+  return `<div class="filters" data-filter="${name}">${options.map((o) => `<button class="chip ${String(o.key) === String(current) ? 'on' : ''}" data-key="${esc(o.key)}">${esc(o.label)}${o.count != null ? `<span class="n">${o.count}</span>` : ''}</button>`).join('')}</div>`;
+}
+export function bindFilter(root, name, onPick) {
+  const bar = root.querySelector(`[data-filter="${name}"]`); if (!bar) return;
+  bar.querySelector('.chip.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  bar.querySelectorAll('.chip').forEach((b) => b.onclick = () => { picks[name] = b.dataset.key; onPick(b.dataset.key); window.scrollTo(0, 0); });
+}
+/** Shows [html] in the bottom sheet; tapping outside closes it. */
+export function openSheet(html) {
+  const sheet = document.getElementById('sheet');
+  sheet.innerHTML = html; sheet.hidden = false; document.getElementById('scrim').hidden = false;
+  sheet.querySelectorAll('[data-close]').forEach((b) => b.onclick = closeSheet);
+  return sheet;
+}
+document.getElementById('scrim').onclick = () => closeSheet();
 export { ic, tile };
 
 export function go(path, replace = false) {
@@ -44,11 +68,11 @@ export function showWord(word) {
       <a class="btn block" href="#/word/${v.id}">Xem chi tiết</a><button class="btn block" data-close>Đóng</button>`;
     sheet.querySelector('[data-add]').onclick = (e) => { S.cards[v.id] = newCard(); save(); e.target.disabled = true; e.target.textContent = 'Đã có trong flashcard'; e.target.classList.remove('primary'); };
   }
-  sheet.hidden = false;
+  sheet.hidden = false; document.getElementById('scrim').hidden = false;
   sheet.querySelector('[data-close]').onclick = closeSheet;
   sheet.querySelector('[data-say]')?.addEventListener('click', () => speak([{ text: v.word }]));
 }
-export function closeSheet() { const s = document.getElementById('sheet'); s.hidden = true; s.innerHTML = ''; }
+export function closeSheet() { const s = document.getElementById('sheet'); s.hidden = true; s.innerHTML = ''; document.getElementById('scrim').hidden = true; }
 export function wordCard(v, full = false) {
   const ex = full ? inAppExamples(v.word) : [];
   return `<div class="row"><div class="grow"><span style="font-size:1.5rem;font-weight:700">${esc(v.word)}</span> <i class="muted">${esc(v.pos || '')}</i>

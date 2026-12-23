@@ -1,6 +1,6 @@
 // Practice and test sessions, result and review.
 import { C, S, save, esc, LETTERS, uid, fmtClock, recordAnswer, logDay, scoreAttempt, speak, stopSpeech, scriptFor, audioSupported, firstAttempts, SCORED } from './core.js';
-import { ui, go, wordsHtml, bindLookup, ic, tile } from './ui.js';
+import { ui, go, wordsHtml, bindLookup, ic, tile, filterBar, bindFilter, picks } from './ui.js';
 
 const PART_ICON = { 1: 'image', 2: 'forum', 3: 'headphones', 4: 'volume', 5: 'edit', 6: 'subject', 7: 'article' };
 
@@ -166,11 +166,19 @@ export function renderReview(id, onlyWrong = false) {
   const a = byId(id); if (!a) return go('/');
   ui({ title: 'Xem lại', back: true, tabs: false });
   const nums = firstNumbers(a);
-  const groups = a.groupIds.map((gid) => C.groupById.get(gid)).filter((g) => !onlyWrong || g.questions.some((q) => !a.answers[q.id]?.correct));
-  document.getElementById('view').innerHTML = `<div class="chips"><a class="chip ${onlyWrong ? '' : 'on'}" href="#/review/${a.id}">Tất cả</a><a class="chip ${onlyWrong ? 'on' : ''}" href="#/review/${a.id}/wrong">Chỉ câu sai</a></div>` +
+  const matching = a.groupIds.map((gid) => C.groupById.get(gid)).filter((g) => g && (!onlyWrong || g.questions.some((q) => !a.answers[q.id]?.correct)));
+  // Long tests: one Part at a time (a full test is 200 questions).
+  const parts = [...new Set(matching.map((g) => g.part))].sort();
+  const key = 'review-' + id;
+  const curPart = parts.length > 1 && matching.length > 12 ? (parts.includes(+picks[key]) ? +picks[key] : parts[0]) : null;
+  const groups = curPart ? matching.filter((g) => g.part === curPart) : matching;
+  const wrongIn = (p) => matching.filter((g) => g.part === p).reduce((n, g) => n + g.questions.filter((q) => !a.answers[q.id]?.correct).length, 0);
+  document.getElementById('view').innerHTML = (curPart ? filterBar(key, parts.map((p) => ({ key: p, label: `Part ${p}`, count: wrongIn(p) ? `${wrongIn(p)} sai` : null })), curPart) : '') +
+    `<div class="chips"><a class="chip ${onlyWrong ? '' : 'on'}" href="#/review/${a.id}">Tất cả</a><a class="chip ${onlyWrong ? 'on' : ''}" href="#/review/${a.id}/wrong">Chỉ câu sai</a></div>` +
     groups.map((g) => `<div class="card gcard"><span class="tag">Part ${g.part}</span>${audioBar(g, a, false)}${material(g, nums[g.id], {})}${transcript(g)}
       ${g.questions.map((q, i) => question(q, nums[g.id] + i, g, a.answers[q.id], { reveal: true })).join('')}</div>`).join('');
   const view = document.getElementById('view');
+  bindFilter(view, key, () => renderReview(id, onlyWrong));
   view.querySelectorAll('.gcard').forEach((card, idx) => {
     const g = groups[idx]; if (!g) return;
     const hl = (i) => card.querySelectorAll('.line').forEach((el) => el.classList.toggle('on', +el.dataset.line === i));

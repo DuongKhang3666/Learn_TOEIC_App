@@ -150,3 +150,29 @@ textarea { min-height: 180px; }
 .list-item:last-child { border-bottom: 0; }
 .ok { color: var(--ok); } .bad { color: var(--bad); }
 .timer { font-size: 2.2rem; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* Category bar for long pages: stays under the top bar, scrolls sideways. */
+.filters { position: sticky; top: calc(52px + var(--safe-t)); z-index: 5; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  margin: -16px -16px 6px; padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.filters::-webkit-scrollbar { display: none; }
+.filters .chip { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.chip .n { font-size: .75rem; font-weight: 700; padding: 0 6px; border-radius: 999px; background: var(--soft); color: var(--brand); line-height: 1.5; }
+.chip.on .n { background: rgba(255, 255, 255, .25); color: inherit; }
+.chip .ic.inl { vertical-align: -.2em; }
+/* Several rows inside one card, divided by lines: shorter than one card per row. */
+.card.list { padding: 0 14px; }
+button.list-item { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.card.list .list-item:last-child { border-bottom: 0; }
+.scrim { position: fixed; inset: 0; z-index: 29; background: rgba(0, 0, 0, .35); }
+.days { display: flex; align-items: flex-end; gap: 3px; height: 90px; margin-bottom: 8px; }
+.days i { flex: 1; background: var(--brand); border-radius: 3px 3px 0 0; box-shadow: inset 0 -3px 0 var(--soft); }
+.days { background: linear-gradient(var(--line), var(--line)) bottom / 100% 1px no-repeat; }
+.testgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 8px; }
+.tcell { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--card); color: var(--muted); font: inherit; cursor: pointer; }
+.tcell .tnum { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 1.05rem; background: var(--tb); color: var(--tf); }
+.tcell.done { border-color: var(--ok); color: var(--ok); }
+.tcell:active { transform: scale(.96); transition: transform .08s; }
+.topicgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.topicgrid .card { margin: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; }
+.topicgrid .tile { margin-bottom: 4px; }
