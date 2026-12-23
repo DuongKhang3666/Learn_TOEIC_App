@@ -1,5 +1,8 @@
 package com.khang.toeic.feature.test.result
 
+import com.khang.toeic.core.designsystem.component.animatedCount
+import com.khang.toeic.core.designsystem.component.staggeredEnter
+import com.khang.toeic.core.designsystem.component.AnimatedProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +20,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -83,7 +85,7 @@ fun TestResultScreen(
                 colors = CardDefaults.cardColors(
                     containerColor = if (passed) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.errorContainer,
                 ),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().staggeredEnter(0),
             ) {
                 Text(
                     if (passed) stringResource(R.string.unit_result_pass, percent)
@@ -98,12 +100,12 @@ fun TestResultScreen(
             val level = ScoreLevel.forTotal(total.score)
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().staggeredEnter(1),
             ) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(stringResource(R.string.result_estimated), style = MaterialTheme.typography.labelLarge)
                     Text(
-                        stringResource(R.string.result_total, total.score),
+                        stringResource(R.string.result_total, animatedCount(total.score, durationMs = 1200)),
                         style = MaterialTheme.typography.displayMedium,
                         fontWeight = FontWeight.Bold,
                     )
@@ -167,19 +169,19 @@ fun TestResultScreen(
             }
         } else {
             Text(
-                stringResource(R.string.result_correct_count, correctTotal, answeredTotal),
+                stringResource(R.string.result_correct_count, animatedCount(correctTotal), answeredTotal),
                 style = MaterialTheme.typography.headlineSmall,
             )
         }
 
-        Card(Modifier.fillMaxWidth()) {
+        Card(Modifier.fillMaxWidth().staggeredEnter(3)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(stringResource(R.string.result_by_part), style = MaterialTheme.typography.titleMedium)
                 details.score.parts.forEach { part ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(R.string.result_part_row, part.part), modifier = Modifier.widthIn(min = 64.dp).padding(end = 8.dp), softWrap = false)
-                        LinearProgressIndicator(
-                            progress = { part.accuracy.toFloat() },
+                        AnimatedProgressBar(
+                            progress = part.accuracy.toFloat(),
                             color = if (part.part in details.score.weakParts) MaterialTheme.colorScheme.error else correctColor(),
                             modifier = Modifier.weight(1f),
                         )

@@ -7,7 +7,9 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.runtime.LaunchedEffect
 import com.khang.toeic.core.designsystem.component.MotionMs
 import com.khang.toeic.core.designsystem.component.SlideUpPanel
+import com.khang.toeic.core.designsystem.component.popWhen
 import com.khang.toeic.core.designsystem.component.pressScale
+import com.khang.toeic.core.designsystem.component.shakeWhen
 import com.khang.toeic.core.designsystem.component.rememberHaptics
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -429,6 +431,7 @@ private fun OptionRow(letter: String, text: String, state: OptionState, enabled:
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 40.dp)
+            .shakeWhen(state == OptionState.WRONG)
             .pressScale(interaction, pressed = 0.98f)
             .clip(RoundedCornerShape(12.dp))
             .selectable(
@@ -458,6 +461,8 @@ private fun LetterButton(letter: String, state: OptionState, enabled: Boolean, o
         border = BorderStroke(if (state == OptionState.NORMAL) 1.dp else 2.dp, border),
         modifier = Modifier
             .size(56.dp)
+            .shakeWhen(state == OptionState.WRONG)
+            .popWhen(state == OptionState.CORRECT, peak = 1.12f)
             .pressScale(interaction, pressed = 0.92f)
             .clip(CircleShape)
             .selectable(
@@ -483,6 +488,7 @@ private fun LetterBadge(letter: String, state: OptionState) {
     Box(
         Modifier
             .size(size)
+            .popWhen(state == OptionState.CORRECT)
             .border(1.5.dp, border, CircleShape),
         contentAlignment = Alignment.Center,
     ) {

@@ -1,5 +1,19 @@
 package com.khang.toeic.feature.home
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import com.khang.toeic.core.designsystem.component.MotionEasing
+import com.khang.toeic.core.designsystem.component.MotionMs
+import com.khang.toeic.core.designsystem.component.rememberReducedMotion
+import com.khang.toeic.core.designsystem.component.staggeredEnter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -109,7 +123,7 @@ private fun HomeContent(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.staggeredEnter(0)) {
             Text(
                 if (state.displayName.isBlank()) stringResource(R.string.home_greeting_anon)
                 else stringResource(R.string.home_greeting, state.displayName),
@@ -119,22 +133,25 @@ private fun HomeContent(
             StreakRow(state, onOpenStats)
         }
 
-        HeroCard(state, onContinue = viewModel::continueStudy, onOpenStats = onOpenStats)
+        Box(Modifier.staggeredEnter(1)) { HeroCard(state, onContinue = viewModel::continueStudy, onOpenStats = onOpenStats) }
 
-        state.inProgress?.let { ResumeCard(it, state.inProgressTitle, onResume) }
+        // Cards that come and go with the data expand into place instead of pushing the page.
+        ExpandIn(state.inProgress) { ResumeCard(it, state.inProgressTitle, onResume) }
 
-        state.today?.let { TodayCard(it, viewModel::open, viewModel::setDone) }
+        Box(Modifier.staggeredEnter(2)) {
+            ExpandIn(state.today) { TodayCard(it, viewModel::open, viewModel::setDone) }
+        }
 
-        if (state.dueCards > 0 || state.openMistakes > 0) {
+        ExpandIn((state.dueCards to state.openMistakes).takeIf { state.dueCards > 0 || state.openMistakes > 0 }) { (due, mistakes) ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
                 ShortcutTile(
-                    count = state.dueCards,
+                    count = due,
                     label = stringResource(R.string.home_tile_cards),
                     onClick = { onStudyVocab(StudyKind.REVIEW) },
                     modifier = Modifier.weight(1f),
                 )
                 ShortcutTile(
-                    count = state.openMistakes,
+                    count = mistakes,
                     label = stringResource(R.string.home_tile_mistakes),
                     onClick = onOpenMistakes,
                     modifier = Modifier.weight(1f),
@@ -142,9 +159,11 @@ private fun HomeContent(
             }
         }
 
-        ScoreCard(state, onStartTest, onOpenStats)
+        Column(Modifier.staggeredEnter(3), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            ScoreCard(state, onStartTest, onOpenStats)
+        }
 
-        Card(onClick = onOpenRoadmap, modifier = Modifier.fillMaxWidth()) {
+        Card(onClick = onOpenRoadmap, modifier = Modifier.fillMaxWidth().staggeredEnter(4)) {
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(painterResource(R.drawable.ic_route), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Column(Modifier.weight(1f).padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -218,5 +237,23 @@ private fun TargetLines(state: HomeUiState, current: Int?) {
         if (days >= 0) {
             Text(stringResource(R.string.home_exam_in, date.format(DATE), days), style = MaterialTheme.typography.bodyMedium)
         }
+    }
+}
+
+/**
+ * Shows [content] for a non-null [value], expanding and fading in when it appears and collapsing
+ * when it goes; the last value stays on screen while it collapses.
+ */
+@Composable
+private fun <T : Any> ExpandIn(value: T?, content: @Composable (T) -> Unit) {
+    val reduced = rememberReducedMotion()
+    var last by remember { mutableStateOf(value) }
+    if (value != null) last = value
+    AnimatedVisibility(
+        visible = value != null,
+        enter = if (reduced) EnterTransition.None else expandVertically(tween(MotionMs.LONG, easing = MotionEasing.EmphasizedDecelerate)) + fadeIn(tween(MotionMs.LONG)),
+        exit = if (reduced) ExitTransition.None else shrinkVertically(tween(MotionMs.MEDIUM)) + fadeOut(tween(MotionMs.SHORT)),
+    ) {
+        last?.let { content(it) }
     }
 }

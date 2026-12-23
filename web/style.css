@@ -87,7 +87,7 @@ table.graphic th, table.graphic td { border: 1px solid var(--line); padding: 6px
 .flash.turn { animation: turn .35s ease-out; }
 @keyframes turn { from { transform: perspective(800px) rotateY(80deg); opacity: .4; } to { transform: none; opacity: 1; } }
 .progress { height: 6px; border-radius: 3px; background: var(--soft); overflow: hidden; margin-bottom: 8px; }
-.progress i { display: block; height: 100%; background: var(--brand); transition: width .25s; }
+.progress i { display: block; height: 100%; background: var(--brand); }
 .card.warn { border-color: transparent; background: var(--bad-bg); }
 .btn.ghost { background: transparent; border-color: transparent; }
 .home-hero .row { gap: 16px; align-items: center; }
@@ -101,7 +101,11 @@ table.graphic th, table.graphic td { border: 1px solid var(--line); padding: 6px
 .week .on i { background: var(--brand); } .week .today { font-weight: 700; color: var(--fg); } .week .today i { width: 15px; height: 15px; }
 .big-btn { margin-top: 14px; padding: 15px; font-size: 1.05rem; }
 .btn:active, .card.link:active { transform: scale(.97); transition: transform .08s; }
-@media (prefers-reduced-motion: reduce) { .flash.turn { animation: none; } .progress i { transition: none; } }
+#view.enter { animation: enter .32s cubic-bezier(.05, .7, .1, 1); }
+@keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.expl, .verdict-ok, .verdict-bad { animation: enter .3s cubic-bezier(.05, .7, .1, 1); }
+.progress i { transition: width .45s cubic-bezier(.2, 0, 0, 1); }
+@media (prefers-reduced-motion: reduce) { .flash.turn, #view.enter, .expl, .verdict-ok, .verdict-bad { animation: none; } .progress i { transition: none; } }
 .rate { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .rate .btn { padding: 10px 4px; font-size: .88rem; border-radius: 12px; }
 textarea, input[type=text], input[type=search], input[type=date], select { width: 100%; font: inherit; color: var(--fg); background: var(--card);

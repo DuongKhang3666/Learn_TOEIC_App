@@ -1,5 +1,6 @@
 package com.khang.toeic.feature.grammar
 
+import com.khang.toeic.core.designsystem.component.AnimatedProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,7 +18,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -102,8 +102,8 @@ private fun AccuracyLine(item: GrammarTopicItem) {
         return
     }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        LinearProgressIndicator(
-            progress = { acc.correct.toFloat() / acc.answered },
+        AnimatedProgressBar(
+            progress = acc.correct.toFloat() / acc.answered,
             color = if (acc.percent >= GOOD_ACCURACY) correctColor() else MaterialTheme.colorScheme.error,
             modifier = Modifier.weight(1f),
         )

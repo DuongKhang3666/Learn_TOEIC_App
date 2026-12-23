@@ -1,6 +1,9 @@
 package com.khang.toeic.feature.home
 
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.runtime.LaunchedEffect
+import com.khang.toeic.core.designsystem.component.MotionEasing
+import com.khang.toeic.core.designsystem.component.AnimatedProgressBar
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -20,7 +23,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -124,7 +126,11 @@ internal fun HeroCard(state: HomeUiState, onContinue: () -> Unit, onOpenStats: (
 private fun GoalRing(fraction: Float, content: @Composable () -> Unit) {
     val reduced = rememberReducedMotion()
     val target = fraction.coerceIn(0f, 1f)
-    val shown by animateFloatAsState(target, if (reduced) tween(0) else tween(MotionMs.LONG * 2), label = "goalRing")
+    val ring = remember { Animatable(if (reduced) target else 0f) }
+    LaunchedEffect(target, reduced) {
+        if (reduced) ring.snapTo(target) else ring.animateTo(target, tween(MotionMs.LONG * 3, easing = MotionEasing.EmphasizedDecelerate))
+    }
+    val shown = ring.value
     val track = MaterialTheme.colorScheme.surface.copy(alpha = 0.6f)
     val fill = MaterialTheme.colorScheme.primary
     Box(Modifier.size(96.dp), contentAlignment = Alignment.Center) {
@@ -200,8 +206,8 @@ internal fun TodayCard(plan: TodayPlan, onOpen: (TodayTask) -> Unit, onDone: (To
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                LinearProgressIndicator(
-                    progress = { if (total == 0) 0f else plan.doneCount.toFloat() / total },
+                AnimatedProgressBar(
+                    progress = if (total == 0) 0f else plan.doneCount.toFloat() / total,
                     drawStopIndicator = {},
                     modifier = Modifier.fillMaxWidth(),
                 )

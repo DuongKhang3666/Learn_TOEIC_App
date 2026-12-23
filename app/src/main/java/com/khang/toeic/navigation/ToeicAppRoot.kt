@@ -1,13 +1,23 @@
 package com.khang.toeic.navigation
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.ui.Alignment
+import androidx.navigation.NavBackStackEntry
+import com.khang.toeic.core.designsystem.component.MotionEasing
+import com.khang.toeic.core.designsystem.component.sharedAxisDistance
+import com.khang.toeic.core.designsystem.component.sharedAxisX
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import com.khang.toeic.core.designsystem.component.MotionMs
 import com.khang.toeic.core.designsystem.component.rememberReducedMotion
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -115,7 +125,17 @@ fun ToeicAppRoot(startDestination: Any) {
 
     Scaffold(
         bottomBar = {
-            if (showBottomBar) {
+            // The bar slides away under full-screen flows and comes back with the tabs.
+            val reducedBar = rememberReducedMotion()
+            AnimatedVisibility(
+                visible = showBottomBar,
+                enter = if (reducedBar) EnterTransition.None
+                else slideInVertically(tween(MotionMs.LONG, easing = MotionEasing.EmphasizedDecelerate)) { it } +
+                    expandVertically(tween(MotionMs.LONG, easing = MotionEasing.EmphasizedDecelerate), expandFrom = Alignment.Top),
+                exit = if (reducedBar) ExitTransition.None
+                else slideOutVertically(tween(MotionMs.MEDIUM, easing = MotionEasing.EmphasizedAccelerate)) { it } +
+                    shrinkVertically(tween(MotionMs.MEDIUM, easing = MotionEasing.EmphasizedAccelerate), shrinkTowards = Alignment.Top),
+            ) {
                 NavigationBar {
                     TopLevelDestination.entries.forEach { destination ->
                         val selected = currentDestination?.hierarchy
@@ -131,9 +151,13 @@ fun ToeicAppRoot(startDestination: Any) {
             }
         },
     ) { innerPadding ->
-        // Screens slide in a little and fade (forward), and back out the same way; none with reduced motion.
+        // Into a screen and back out: Material shared axis X (slide 30 dp + fade). Between the
+        // bottom tabs: fade through (no direction, the tabs are siblings). None with reduced motion.
         val reduced = rememberReducedMotion()
-        val shift = { full: Int -> full / 12 }
+        val distance = sharedAxisDistance()
+        val isTabSwitch: AnimatedContentTransitionScope<NavBackStackEntry>.() -> Boolean = {
+            initialState.destination.isTopLevel() && targetState.destination.isTopLevel()
+        }
         NavHost(
             navController = navController,
             startDestination = startDestination,
@@ -141,14 +165,32 @@ fun ToeicAppRoot(startDestination: Any) {
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding),
             enterTransition = {
-                if (reduced) EnterTransition.None
-                else fadeIn(tween(MotionMs.MEDIUM)) + slideInHorizontally(tween(MotionMs.MEDIUM), shift)
+                when {
+                    reduced -> EnterTransition.None
+                    isTabSwitch() -> fadeThroughIn()
+                    else -> sharedAxisX(forward = true, reduced = false, distancePx = distance).targetContentEnter
+                }
             },
-            exitTransition = { if (reduced) ExitTransition.None else fadeOut(tween(MotionMs.SHORT)) },
-            popEnterTransition = { if (reduced) EnterTransition.None else fadeIn(tween(MotionMs.MEDIUM)) },
+            exitTransition = {
+                when {
+                    reduced -> ExitTransition.None
+                    isTabSwitch() -> fadeOut(tween(90, easing = MotionEasing.EmphasizedAccelerate))
+                    else -> sharedAxisX(forward = true, reduced = false, distancePx = distance).initialContentExit
+                }
+            },
+            popEnterTransition = {
+                when {
+                    reduced -> EnterTransition.None
+                    isTabSwitch() -> fadeThroughIn()
+                    else -> sharedAxisX(forward = false, reduced = false, distancePx = distance).targetContentEnter
+                }
+            },
             popExitTransition = {
-                if (reduced) ExitTransition.None
-                else fadeOut(tween(MotionMs.SHORT)) + slideOutHorizontally(tween(MotionMs.MEDIUM), shift)
+                when {
+                    reduced -> ExitTransition.None
+                    isTabSwitch() -> fadeOut(tween(90, easing = MotionEasing.EmphasizedAccelerate))
+                    else -> sharedAxisX(forward = false, reduced = false, distancePx = distance).initialContentExit
+                }
             },
         ) {
             composable<HomeRoute> {
@@ -380,3 +422,11 @@ private fun NavLabel(text: String) {
 }
 
 private const val NAV_MAX_FONT_SCALE = 1.15f
+
+private fun NavDestination.isTopLevel(): Boolean =
+    TopLevelDestination.entries.any { top -> hierarchy.any { it.hasRoute(top.routeClass) } }
+
+/** Material "fade through": the new tab fades in and grows from 92 % after the old one is gone. */
+private fun fadeThroughIn(): EnterTransition =
+    fadeIn(tween(210, delayMillis = 90, easing = MotionEasing.EmphasizedDecelerate)) +
+        scaleIn(tween(210, delayMillis = 90, easing = MotionEasing.EmphasizedDecelerate), initialScale = 0.92f)

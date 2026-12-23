@@ -1,5 +1,6 @@
 package com.khang.toeic.feature.roadmap
 
+import com.khang.toeic.core.designsystem.component.AnimatedProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -18,7 +19,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -139,8 +139,8 @@ private fun LevelCard(level: LevelState, current: Int, target: Int?, onOpenUnit:
                 return@Column
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                LinearProgressIndicator(
-                    progress = { level.percent / 100f },
+                AnimatedProgressBar(
+                    progress = level.percent / 100f,
                     drawStopIndicator = {},
                     modifier = Modifier.weight(1f),
                 )

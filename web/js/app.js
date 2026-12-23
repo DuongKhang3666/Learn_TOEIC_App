@@ -398,11 +398,18 @@ const routes = [
   [/^\/word\/([\w-]+)$/, wordDetail], [/^\/grammar$/, grammar], [/^\/grammar\/(\w+)$/, grammarTopic], [/^\/stats$/, stats], [/^\/more$/, more],
   [/^\/roadmap$/, roadmap], [/^\/settings$/, settings], [/^\/sw\/(SPEAKING|WRITING)$/, renderSwHub], [/^\/sw\/task\/([\w-]+)$/, renderSwTask],
 ];
+// Each new screen fades and rises a little into place (CSS .enter; off with reduced motion).
+function enterView() {
+  const v = V();
+  v.classList.remove('enter');
+  void v.offsetWidth;
+  v.classList.add('enter');
+}
 function route() {
   stopSpeech();
   const path = location.hash.replace(/^#/, '') || '/';
   if (!S.profile && path !== '/') return go('/', true);
-  for (const [re, fn] of routes) { const m = path.match(re); if (m) { fn(...m.slice(1)); return; } }
+  for (const [re, fn] of routes) { const m = path.match(re); if (m) { fn(...m.slice(1)); enterView(); return; } }
   go('/', true);
 }
 

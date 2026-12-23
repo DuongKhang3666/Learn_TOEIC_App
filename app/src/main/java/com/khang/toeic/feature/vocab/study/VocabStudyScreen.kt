@@ -1,7 +1,13 @@
 package com.khang.toeic.feature.vocab.study
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import com.khang.toeic.core.designsystem.component.AnimatedProgressBar
+import com.khang.toeic.core.designsystem.component.popWhen
+import com.khang.toeic.core.designsystem.component.shakeWhen
+import com.khang.toeic.core.designsystem.component.sharedAxisDistance
+import com.khang.toeic.core.designsystem.component.sharedAxisX
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -31,7 +37,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -165,35 +170,41 @@ private fun StudyContent(state: VocabStudyUiState, card: StudyCard, vm: VocabStu
     AnswerHaptics(state.correct)
     Column(Modifier.fillMaxSize()) {
         val total = state.doneCount + state.remaining
-        val progress by animateFloatAsState(
+        AnimatedProgressBar(
             if (total == 0) 0f else state.doneCount.toFloat() / total,
-            tween(MotionMs.MEDIUM),
-            label = "studyProgress",
-        )
-        LinearProgressIndicator(
-            progress = { progress },
             modifier = Modifier.fillMaxWidth(),
+            durationMs = MotionMs.LONG,
         )
-        Column(
-            Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            if (card.isNew) {
-                Text(
-                    stringResource(R.string.vocab_study_new_word),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.secondary,
-                )
-            }
-            when (card.exercise) {
-                Exercise.FLIP -> FlipCard(state, card, vm)
-                Exercise.MEANING -> MeaningQuiz(state, card, vm)
-                Exercise.LISTEN -> ListenQuiz(state, card, vm)
-                Exercise.FILL -> FillQuiz(state, card, vm)
-                Exercise.TYPE -> TypeQuiz(state, card, vm)
+        // Each new card slides in from the right; the answered one moves out to the left.
+        val reduced = rememberReducedMotion()
+        val distance = sharedAxisDistance()
+        AnimatedContent(
+            targetState = card,
+            transitionSpec = { sharedAxisX(forward = true, reduced = reduced, distancePx = distance) },
+            label = "studyCard",
+            modifier = Modifier.weight(1f),
+        ) { shown ->
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                if (shown.isNew) {
+                    Text(
+                        stringResource(R.string.vocab_study_new_word),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.secondary,
+                    )
+                }
+                when (shown.exercise) {
+                    Exercise.FLIP -> FlipCard(state, shown, vm)
+                    Exercise.MEANING -> MeaningQuiz(state, shown, vm)
+                    Exercise.LISTEN -> ListenQuiz(state, shown, vm)
+                    Exercise.FILL -> FillQuiz(state, shown, vm)
+                    Exercise.TYPE -> TypeQuiz(state, shown, vm)
+                }
             }
         }
         BottomActions(state, card, vm)
@@ -301,7 +312,7 @@ private fun TypedField(state: VocabStudyUiState, vm: VocabStudyViewModel) {
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { vm.checkTyped() }),
         isError = state.correct == false,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().shakeWhen(state.correct == false),
     )
 }
 
@@ -315,11 +326,14 @@ private fun Options(state: VocabStudyUiState, card: StudyCard, vm: VocabStudyVie
                 index == state.chosenIndex -> MaterialTheme.colorScheme.error
                 else -> MaterialTheme.colorScheme.outlineVariant
             }
+            val shownBorder by animateColorAsState(border, tween(MotionMs.MEDIUM), label = "vocabOption")
             val interaction = remember { MutableInteractionSource() }
             OutlinedCard(
-                border = BorderStroke(if (state.revealed && (index == card.answerIndex || index == state.chosenIndex)) 2.dp else 1.dp, border),
+                border = BorderStroke(if (state.revealed && (index == card.answerIndex || index == state.chosenIndex)) 2.dp else 1.dp, shownBorder),
                 modifier = Modifier
                     .fillMaxWidth()
+                    .shakeWhen(state.revealed && index == state.chosenIndex && index != card.answerIndex)
+                    .popWhen(state.revealed && index == card.answerIndex, peak = 1.03f)
                     .pressScale(interaction)
                     .clickable(interactionSource = interaction, indication = LocalIndication.current, enabled = !state.revealed) { vm.choose(index) },
             ) {

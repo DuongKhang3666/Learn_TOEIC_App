@@ -1,5 +1,13 @@
 package com.khang.toeic.feature.test.session
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import com.khang.toeic.core.designsystem.component.MotionMs
+import com.khang.toeic.core.designsystem.component.rememberReducedMotion
+import com.khang.toeic.core.designsystem.component.sharedAxisDistance
+import com.khang.toeic.core.designsystem.component.sharedAxisX
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.speech.tts.TextToSpeech
@@ -226,8 +234,19 @@ fun TestSessionContent(
         bottomBar = { SessionBottomBar(state, onPrevious, onNext, onRequestSubmit) },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
+        // Next / previous group slides along the horizontal axis; each page keeps its own scroll.
+        val reduced = rememberReducedMotion()
+        val distance = sharedAxisDistance()
+        AnimatedContent(
+            targetState = page,
+            contentKey = { it.group.id },
+            transitionSpec = {
+                sharedAxisX(targetState.firstNumber >= initialState.firstNumber, reduced, distance)
+            },
+            label = "sessionPage",
+            modifier = Modifier.fillMaxSize(),
+        ) { page ->
         val listState = rememberLazyListState()
-        LaunchedEffect(state.currentPage) { listState.scrollToItem(0) }
         LazyColumn(
             state = listState,
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 24.dp),
@@ -245,9 +264,11 @@ fun TestSessionContent(
             val transcriptVisible = !state.isExam && page.group.id in state.transcriptShown
             if (transcriptVisible) {
                 item(key = "transcript") {
-                    TranscriptCard(page.group.transcript, page.group.translationVi, state.audio.activeLine, onLookup = onLookup,
-                        onPlayLine = onPlayLine.takeIf { page.group.audioRef == null && page.group.part in 3..4 },
-                    )
+                    Box(Modifier.animateItem()) {
+                        TranscriptCard(page.group.transcript, page.group.translationVi, state.audio.activeLine, onLookup = onLookup,
+                            onPlayLine = onPlayLine.takeIf { page.group.audioRef == null && page.group.part in 3..4 },
+                        )
+                    }
                 }
             }
             page.group.questions.forEachIndexed { i, question ->
@@ -272,8 +293,11 @@ fun TestSessionContent(
             if (!state.isExam && page.group.part >= 5 && page.group.translationVi != null &&
                 page.group.questions.all { it.id in state.answers }
             ) {
-                item(key = "translation") { TranscriptCard(emptyList(), page.group.translationVi, null) }
+                item(key = "translation") {
+                    Box(Modifier.animateItem()) { TranscriptCard(emptyList(), page.group.translationVi, null) }
+                }
             }
+        }
         }
     }
 
@@ -380,6 +404,12 @@ private fun TimerChip(state: TestSessionUiState) {
     val remaining = state.remainingMs
     val shown = remaining ?: state.elapsedMs
     val low = remaining != null && remaining <= 5 * 60_000L
+    val tint by animateColorAsState(
+        if (low) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant, tween(MotionMs.LONG), label = "timerTint",
+    )
+    val textColor by animateColorAsState(
+        if (low) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface, tween(MotionMs.LONG), label = "timerText",
+    )
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.padding(horizontal = 4.dp),
@@ -388,14 +418,14 @@ private fun TimerChip(state: TestSessionUiState) {
             painterResource(R.drawable.ic_timer),
             contentDescription = null,
             modifier = Modifier.size(18.dp),
-            tint = if (low) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = tint,
         )
         Spacer(Modifier.width(4.dp))
         Text(
             formatClock(shown),
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.SemiBold,
-            color = if (low) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+            color = textColor,
         )
     }
 }
@@ -437,12 +467,14 @@ private fun AudioPanel(
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     FilledTonalIconButton(onClick = onTogglePlay, enabled = state.audio.available) {
-                        Icon(
-                            painterResource(if (state.audio.playing) R.drawable.ic_pause else R.drawable.ic_play),
-                            contentDescription = stringResource(
-                                if (state.audio.playing) R.string.session_audio_pause else R.string.session_audio_play,
-                            ),
-                        )
+                        Crossfade(state.audio.playing, animationSpec = tween(MotionMs.SHORT), label = "playIcon") { playing ->
+                            Icon(
+                                painterResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play),
+                                contentDescription = stringResource(
+                                    if (playing) R.string.session_audio_pause else R.string.session_audio_play,
+                                ),
+                            )
+                        }
                     }
                     IconButton(onClick = onReplay, enabled = state.audio.available) {
                         Icon(painterResource(R.drawable.ic_replay), contentDescription = stringResource(R.string.session_audio_replay))

@@ -1,5 +1,6 @@
 package com.khang.toeic.feature.listening
 
+import com.khang.toeic.core.designsystem.component.AnimatedProgressBar
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -149,8 +150,8 @@ private fun DrillGroupCard(item: DrillGroup, mode: DrillMode, onClick: () -> Uni
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (accuracy != null) {
-                LinearProgressIndicator(
-                    progress = { accuracy },
+                AnimatedProgressBar(
+                    progress = accuracy,
                     color = accuracyColor(accuracy),
                     drawStopIndicator = {},
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
@@ -199,8 +200,8 @@ private fun DictationContent(state: DictationUiState, vm: DictationViewModel) {
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        LinearProgressIndicator(
-            progress = { (state.index + 1f) / state.sentences.size },
+        AnimatedProgressBar(
+            progress = (state.index + 1f) / state.sentences.size,
             drawStopIndicator = {},
             modifier = Modifier.fillMaxWidth(),
         )

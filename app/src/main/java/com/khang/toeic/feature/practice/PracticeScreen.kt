@@ -1,5 +1,6 @@
 package com.khang.toeic.feature.practice
 
+import com.khang.toeic.core.designsystem.component.AnimatedProgressBar
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,7 +15,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -182,8 +182,8 @@ private fun PartCard(progress: PartProgress, color: Color, onOpen: (Int) -> Unit
                     stringResource(R.string.part_title, progress.part, stringResource(partNameRes(progress.part))),
                     style = MaterialTheme.typography.titleSmall,
                 )
-                LinearProgressIndicator(
-                    progress = { if (progress.total == 0) 0f else progress.answered.toFloat() / progress.total },
+                AnimatedProgressBar(
+                    progress = if (progress.total == 0) 0f else progress.answered.toFloat() / progress.total,
                     color = color,
                     trackColor = color.copy(alpha = 0.15f),
                     drawStopIndicator = {},

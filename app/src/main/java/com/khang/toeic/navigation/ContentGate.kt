@@ -1,5 +1,8 @@
 package com.khang.toeic.navigation
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
+import com.khang.toeic.core.designsystem.component.MotionMs
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,10 +30,17 @@ fun ContentGate(
     onRetry: () -> Unit,
     content: @Composable () -> Unit,
 ) {
-    when (state) {
-        is SeedState.Ready -> content()
-        is SeedState.Failed -> SeedErrorScreen(state, onRetry)
-        SeedState.Idle, SeedState.Running -> SeedLoadingScreen()
+    // The first-run loading screen fades into the app instead of cutting to it.
+    Crossfade(
+        targetState = state,
+        animationSpec = tween(MotionMs.LONG),
+        label = "contentGate",
+    ) { shown ->
+        when (shown) {
+            is SeedState.Ready -> content()
+            is SeedState.Failed -> SeedErrorScreen(shown, onRetry)
+            SeedState.Idle, SeedState.Running -> SeedLoadingScreen()
+        }
     }
 }
 

@@ -1,5 +1,6 @@
 package com.khang.toeic.feature.vocab
 
+import com.khang.toeic.core.designsystem.component.AnimatedProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -17,7 +18,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -141,8 +141,8 @@ fun VocabScreen(
                             style = MaterialTheme.typography.labelLarge,
                         )
                     }
-                    LinearProgressIndicator(
-                        progress = { if (t.total == 0) 0f else t.inNotebook.toFloat() / t.total },
+                    AnimatedProgressBar(
+                        progress = if (t.total == 0) 0f else t.inNotebook.toFloat() / t.total,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
