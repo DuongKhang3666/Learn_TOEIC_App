@@ -682,6 +682,14 @@ Thứ tự đã thống nhất với chủ dự án (2026-12-06): #4 → #1 → 
 - [x] **#6 Nhỏ:** nghe lại từng câu thoại trong transcript Part 3/4 (âm thanh TTS/gói giọng; nhóm có file audio riêng thì không); transcript vẫn ẩn tới khi trả lời xong cả nhóm (chế độ "nghe trước"); 2 tuần cuối kế hoạch có đề full mỗi 3 ngày (trừ ngày trước thi) và ôn lỗi mỗi ngày; lịch sử đề Speaking/Writing hiện chênh lệch so với lần trước; 3 ảnh đen trắng (f4_p1_03, f10_p1_06, p1_ph_040) thay bằng ảnh màu CC0.
 - **Xong khi:** cả 6 mục xong, unit + instrumented test pass, đã thử trên emulator.
 
+### Giai đoạn 13 — Bám đề thật, đủ số lượng, giao diện và cách học (sau so sánh với app trên store, 2026-12-22)
+
+- [x] **#1 Tỉ lệ như đề thật (theo đề mẫu ETS và bố cục công bố của IIBC):** cả 20 đề full theo bố cục 6/25/39/30/30/16/54; Part 3 mỗi đề 2 hội thoại 3 người, 2 câu hàm ý, biểu đồ ở hội thoại 11–13; Part 4 3 câu hàm ý ở bài 1–8, biểu đồ ở bài 9–10; Part 6 mỗi đoạn 1 câu chèn câu; Part 7 10 đoạn đơn (2/2/2/2/3/3/3/4/4/4 câu) + 2 đoạn kép + 3 đoạn ba, 2 câu chèn câu, 2 chat có câu hàm ý, 3 câu từ đồng nghĩa trong ngữ cảnh. Kho luyện cũng được bổ sung theo tỉ lệ này (P3 3 người/biểu đồ, P4 hàm ý, P7 đoạn ba, chèn câu, từ trong ngữ cảnh).
+- [x] **#2 Số lượng:** 20 đề full (+ 20 Listening, 20 Reading, 20 mini test), từ vựng 3.008 từ / 19 chủ đề, Part 1 luyện tập 200 nhóm ảnh thật (310 ảnh CC0 gồm cả đề), tổng 8.997 câu hỏi.
+- [x] **#3 Giao diện:** Trang chủ một nút "Học tiếp", vòng mục tiêu ngày, dải 7 ngày; chuyển cảnh, rung phản hồi (tắt theo "giảm chuyển động"); font Lexend (OFL).
+- [x] **#4 Cách học:** FSRS-6 thay SM-2 (DB v7), hoàn tác lần chấm, danh sách "từ hay quên", bài gõ từ theo nghĩa; bản web cùng thay đổi.
+- **Xong khi:** validator 0 lỗi / 0 cảnh báo, unit test pass, instrumented test pass trên emulator.
+
 **Thứ tự MVP dùng được sớm nhất:** GĐ0 → 1 → 2 → 3 → 4 (+ nội dung MVP từ GĐ9). Sau đó GĐ5 → 6 → 7 → 8 → 10.
 
 ---
@@ -838,6 +846,10 @@ Thứ tự đã thống nhất với chủ dự án (2026-12-06): #4 → #1 → 
 | 2026-12-06 | Soát độ khó: chỉ viết lại phần câu hỏi/đáp án (giữ transcript và đoạn đọc) của các nhóm P3 01/04/07/10, P4 02/05/08, P7 02/05/08/12 ở đề 3–10 theo `TRAPS.md` — đáp án đúng diễn đạt lại, ≥ 1 phương án sai lặp từ trong bài, thêm câu hàm ý / NOT / đổi thời gian / nhầm người nói, gắn trapTag; `d=` của các nhóm này tăng 1 bậc. Thống kê CSV dùng tỉ lệ đúng *lần đầu*; `recalibrate.py` đổi `d=` tối đa 1 bậc mỗi lần chạy | Câu dễ đoán vì đáp án lặp nguyên văn và phương án sai lạc đề; một người học nên số liệu nhiễu, chỉnh từ từ |
 | 2026-12-07 | Ảnh Part 1 lấy từ Wikimedia Commons, chỉ file mang tuyên bố CC0 (P275=Q6938433), tải bản thu nhỏ 1280 px qua API công khai; Unsplash/Pexels cần API key/tài khoản nên không dùng. Ảnh gốc không commit (`originals/`), `photos.json` ghi nguồn + tác giả. Tránh ảnh người nổi tiếng/chính khách | Miễn phí, không cần tài khoản, giấy phép rõ ràng; ảnh đúng cảnh hiếm nên viết lại câu theo ảnh thay vì tìm ảnh theo câu |
 | 2026-12-08 | Ôn lỗi giãn cách 1/3/7 ngày thay cho "đúng 3 lần liên tiếp"; lần làm lại cùng một đề chỉ để luyện, chỉ lần đầu mỗi đề vào ước tính/hiệu chỉnh; DB v6 dùng AutoMigration (thêm 2 cột có mặc định) | Đúng liên tiếp trong cùng buổi không chứng tỏ đã nhớ; làm lại đề đã biết đáp án làm điểm ước tính cao giả |
+| 2026-12-22 | "Đề thật" = đề mẫu ETS (TOEIC L&R Sample Test) + bố cục công bố của IIBC; không chép câu ETS mà viết câu mới theo đúng thành phần từng Part (số câu, 3 người nói, hàm ý, biểu đồ, chèn câu, từ trong ngữ cảnh, số câu mỗi bộ Part 7). Placement `pl1–6` và đề cuối unit `ut_` giữ bố cục riêng (đo trình độ nhanh), không đổi theo tỉ lệ này | Tỉ lệ khớp đề thật mà không vi phạm bản quyền; placement/unit là bài ngắn có mục đích khác |
+| 2026-12-22 | Flashcard chuyển sang FSRS-6 (trọng số mặc định), thẻ cũ suy ra stability/difficulty từ interval/ease (DB v7, AutoMigration) | FSRS là thuật toán mặc định của Anki hiện nay, ít lượt ôn hơn cho cùng mức nhớ |
+| 2026-12-23 | Đề 11–20 viết mới, mỗi câu kiểm tra trùng với kho luyện và đề khác bằng validator trước khi commit; Part 1 dùng ảnh CC0 có sẵn trong kho ứng viên đã tìm (API tìm kiếm Commons báo bận), chỉ tải ảnh đã chọn | Không lặp câu; không phụ thuộc API tìm kiếm |
+| 2026-12-23 | Gói ảnh Part 1 thu nhỏ còn tối đa 1024 px, JPEG chất lượng 75: 310 ảnh ≈ 43 MB (1280 px / 80 là 85 MB) | Vẫn nét trên màn hình điện thoại, tải và nhập nhanh hơn |
 
 ### 14.3 Tiến độ
 
@@ -857,3 +869,4 @@ Thứ tự đã thống nhất với chủ dự án (2026-12-06): #4 → #1 → 
 | Nội dung mức "Đầy đủ" (8.2) | ✅ Xong (2026-12-06) | Đợt bổ sung viết tay, không AI: kho luyện P1 120 / P2 500 / P3 200 / P4 150 / P5 1.000 / P6 100 / P7 200 + 60; từ vựng 2.003; S/W 20 + 20 bộ; full test 10 (+ Listening/Reading test 10 + 10); placement 6 đề × 50. Validator 0 lỗi / 0 cảnh báo, manifest v122, unit test pass sau mỗi đợt. Mini test 3–10 = nửa mỗi Part của full test 3–10 (cùng cách chọn như mini 1–2). Emulator: 40 instrumented test pass (gồm BundledContentTest), app mở và seed gói mới không lỗi. Còn: thử trên điện thoại thật |
 | GĐ11 Khắc phục 5 điểm yếu | ✅ Xong (2026-12-07) | #4 hiệu chỉnh điểm, #5 nhận xét S/W, #3 soát độ khó (88 nhóm viết lại, manifest v130) xong. #1 gói giọng Piper 12.357 câu (2 zip, 142 MB) nhập và phát được trên emulator. #2: 170 ảnh CC0 (Wikimedia Commons), 170 nhóm Part 1 viết lại theo ảnh, `toeic-photos.zip` 45 MB nhập trên emulator → 170 ảnh, bài luyện Part 1 hiện ảnh thật. Validator 0 lỗi/0 cảnh báo, unit test pass |
 | GĐ12 Cải thiện cách học | ✅ Xong (2026-12-08) | 6 mục ở 11/GĐ12; unit test pass sau mỗi mục, 41 instrumented test pass trên emulator (gồm ôn lỗi 1/3/7 ngày), app cài và mở được với DB v6; ảnh màu: gói `toeic-photos.zip` dựng lại (170 ảnh), manifest v138 |
+| GĐ13 Bám đề thật + số lượng + UI + cách học | ✅ Xong (2026-12-23) | 20 đề full đúng thành phần đề thật, kho luyện cân lại tỉ lệ; 3.008 từ; Part 1 200 nhóm luyện tập, 310 ảnh, gói 43 MB; tổng 8.997 câu, validator 0 lỗi / 0 cảnh báo, manifest v160; FSRS-6 (DB v7), Trang chủ mới, Lexend; unit test pass |

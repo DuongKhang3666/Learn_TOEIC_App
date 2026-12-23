@@ -41,14 +41,14 @@ Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho ap
 - **Transcript Part 3/4:**
   - Ẩn cho tới khi bạn trả lời xong cả nhóm câu, để bạn nghe trước rồi mới đọc.
   - Câu đang phát được tô sáng; nút ▶ để **nghe lại riêng một câu thoại**.
-- **Part 1 có ảnh thật:** 170 ảnh CC0 từ Wikimedia Commons, tải riêng dưới dạng gói ảnh.
+- **Part 1 có ảnh thật:** 310 ảnh CC0 từ Wikimedia Commons (200 nhóm luyện tập + 6 ảnh cho mỗi đề full), tải riêng dưới dạng gói ảnh.
 - **Tra từ ngay trong câu hỏi:** chạm vào một từ để xem nghĩa, phiên âm, ví dụ và **thêm vào flashcard**. Chức năng này tắt ở chế độ thi.
 - **Luyện tính giờ** cho Part 5–7, theo nhịp 20 / 30 / 60 giây mỗi câu.
 - **Bookmark và ghi chú** cho từng câu.
 
 ### Thi thử
-- **10 đề full** (200 câu, 120 phút), đúng bố cục đề thật: 6 / 25 / 39 / 30 / 30 / 16 / 54 câu cho Part 1–7.
-- **10 đề Listening** và **10 đề Reading** riêng (mỗi đề 100 câu).
+- **20 đề full** (200 câu, 120 phút), đúng bố cục đề thật: 6 / 25 / 39 / 30 / 30 / 16 / 54 câu cho Part 1–7.
+- **20 đề Listening** và **20 đề Reading** riêng (mỗi đề 100 câu).
 - **Mini test** để kiểm tra nhanh.
 - **Quy đổi điểm:** từ số câu đúng ra thang điểm 5–495 cho mỗi phần (bảng quy đổi xấp xỉ).
 - **Hiệu chỉnh theo điểm thật:** nhập điểm thi thật hoặc điểm sách ETS để app điều chỉnh cách quy đổi.
@@ -66,9 +66,9 @@ Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho ap
 - **Trang chủ** báo số câu đến hạn; nút "Ôn lỗi" lấy những câu đến hạn trước.
 
 ### Từ vựng và ngữ pháp
-- **Kho từ:** khoảng 2.000 từ, 15 chủ đề. Mỗi từ có phiên âm US/UK, nghĩa tiếng Việt, định nghĩa, ví dụ, cụm từ đi kèm và họ từ.
+- **Kho từ:** 3.008 từ, 19 chủ đề. Mỗi từ có phiên âm US/UK, nghĩa tiếng Việt, định nghĩa, ví dụ, cụm từ đi kèm và họ từ.
 - **Ví dụ thật:** mỗi từ kèm các câu trong chính app có dùng từ đó (mục "Gặp trong câu hỏi của app").
-- **Flashcard SRS** theo thuật toán SM-2 (kiểu Anki).
+- **Flashcard SRS** theo thuật toán FSRS-6 (thuật toán mặc định của Anki hiện nay), có hoàn tác lần chấm và danh sách "từ hay quên".
   - Bài học trộn nhiều dạng: thẻ lật, chọn nghĩa, điền từ, nghe rồi viết.
 - **Ngữ pháp:** 30 chủ đề, mỗi chủ đề có bài giảng và bài tập Part 5.
 
@@ -112,13 +112,13 @@ Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho ap
 
 | Loại | Số lượng |
 |---|---|
-| Kho luyện tập | P1 120 · P2 500 · P3 200 · P4 150 · P5 1.000 · P6 100 · P7 260 đoạn |
-| Đề thi | 10 full · 10 Listening · 10 Reading · mini test · 6 placement |
-| Từ vựng | ≈ 2.000 từ / 15 chủ đề |
+| Kho luyện tập | P1 200 · P2 500 · P3 274 · P4 150 · P5 1.000 · P6 100 · P7 313 đoạn (209 đơn, 104 kép/ba) |
+| Đề thi | 20 full · 20 Listening · 20 Reading · 20 mini test · 6 placement (tổng cộng 8.997 câu hỏi) |
+| Từ vựng | 3.008 từ / 19 chủ đề |
 | Ngữ pháp | 30 chủ đề |
 | Speaking / Writing | 20 + 20 bộ đề |
 
-Gói giọng đọc (≈ 140 MB) và gói ảnh Part 1 (≈ 45 MB) **không nằm trong APK**. Bạn tự tạo chúng bằng
+Gói giọng đọc (≈ 140 MB) và gói ảnh Part 1 (≈ 43 MB) **không nằm trong APK**. Bạn tự tạo chúng bằng
 `tools/tts-gen` và `tools/photos`, rồi nhập vào app ở *Cài đặt → Gói nội dung*.
 
 ## Công nghệ
@@ -138,7 +138,7 @@ Bản web dùng **cùng bộ nội dung** với app Android (đọc trực tiế
 - Luyện Part 1–7 theo độ khó, chủ đề; luyện tính giờ Part 5–7; tra từ bằng cách chạm và thêm vào flashcard.
 - Nghe bằng giọng đọc có sẵn của máy (Web Speech), chọn giọng US/UK/AU/CA và tốc độ; transcript hiện sau khi trả lời, nghe lại từng câu thoại Part 3/4.
 - Thi thử: đề full, Listening, Reading, mini test, bài test đầu vào; bấm giờ, nghe 1 lần, chấm và quy đổi điểm, xem lại đáp án; lần làm lại không tính điểm.
-- Sổ tay câu sai ôn giãn cách 1 → 3 → 7 ngày, flashcard SM-2, ngữ pháp, lộ trình.
+- Sổ tay câu sai ôn giãn cách 1 → 3 → 7 ngày, flashcard FSRS-6, ngữ pháp, lộ trình.
 - Speaking (ghi âm bằng micro, nghe lại) và Writing (đếm từ), câu mẫu, tự chấm, lịch sử điểm.
 - Thống kê: điểm ước tính, tỉ lệ đúng theo Part, điểm yếu kèm nút "Luyện", số câu và phút học mỗi ngày.
 - Sao lưu/khôi phục ra file JSON.

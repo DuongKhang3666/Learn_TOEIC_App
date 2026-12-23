@@ -18,8 +18,8 @@ warnings) is written to `out/report.md` (git-ignored). Errors stop the build; wa
 | Folder | Format | Becomes |
 |---|---|---|
 | `src/questions/p1..p7/` | `.q` | practice groups → `q_part1..7.json` |
-| `src/questions/tests/` | `.q` with `u=TEST` | full-test groups (`f1_`, `f2_`), never shown in practice |
-| `src/questions/placement/` | `.q` with `u=PLACEMENT` | placement forms A/B (`pl1_`, `pl2_`), only used by the placement tests |
+| `src/questions/tests/` | `.q` with `u=TEST` | full tests 1–20: `fN_listening.q`, `fN_reading_56.q`, `fN_reading_7.q` (groups `fN_p1_01`...), never shown in practice |
+| `src/questions/placement/` | `.q` with `u=PLACEMENT` | placement forms A–F (`pl1_`...`pl6_`), only used by the placement tests |
 | `src/questions/unit/` | `.q` with `u=TEST` | end-of-unit tests (`ut_l1_01_`... → `unit_lX_uY_test`, linked by `unitTestId` in the roadmap) |
 | `src/questions/legacy/` | `.json` | sample items from earlier phases (practice) |
 | `src/vocab/` | `.v` | `vocab.json` |
@@ -39,7 +39,7 @@ g: Graphic title                         graphic for "Look at the graphic" quest
 g| Col 1 | Col 2                         first g| row = columns, then data rows
 # email | To: ... | Subject: ...         passage: type | title; following lines are the text
 tr: Vietnamese translation               optional, shown after answering
-? Question stem | skill.tag | trap [d=4]  "_" as the stem when the options are the question (P1, P2, P6)
+? Question stem | skill.tag | trap [d=4] [r=2]  "_" as the stem when the options are the question (P1, P2, P6); r= = revision
 * correct option
 - wrong option
 = explanation (Vietnamese; quote option text, never "(A)")
@@ -54,6 +54,37 @@ tr: Vietnamese translation               optional, shown after answering
   `sha1(SLOT_SALT + question id) % n`. It is stable (editing other items never moves it) and
   `SLOT_SALT` is chosen so every Part stays near 25% per letter. Options that are all `[1]`..`[4]`
   keep their natural order.
+
+### Full-test layout (real-test composition)
+
+Every full test follows the ETS sample test / IIBC published format, the validator checks the counts:
+
+| Part | Layout |
+|---|---|
+| 1 | 6 photo groups (CC0 photos, `img=` file name from `tools/photos/photos.json`) |
+| 2 | 25 items |
+| 3 | 13 conversations × 3: three speakers at 03 and 10, implied meaning at 06 and 09, graphics at 11–13 |
+| 4 | 10 talks × 3: implied meaning at 02, 05, 08, graphics at 09–10 |
+| 5 | 30 items |
+| 6 | 4 passages × 4, one sentence insertion each |
+| 7 | singles 01–10 with 2,2,2,2,3,3,3,4,4,4 questions (insertion at 05 and 09, chats with implied meaning at 02 and 08), doubles 11–12, triples 13–15 (5 each); vocabulary in context at 10, 12, 14 |
+
+A new test also needs `mini_test_N`, `listening_test_N`, `reading_test_N` and `full_test_N` in
+`src/tests/tests.json`; until then the report warns "TEST group not used by any test".
+
+### Editing published items
+
+A question's id comes from its group id and position. When a question is rewritten (different
+meaning, not a typo fix), give it a new id so old answers and mistakes do not point at text the
+learner never saw:
+
+- `r=N` on the `?` line: a new id for that question only.
+- `python replace_groups.py <rewrites.q> <target.q>...`: swap whole groups; the rewrite is named
+  `@<old id>r` (`r2`, `r3`...) and keeps the old position.
+- `python revise_questions.py <spec> <target.q>...`: rewrite single questions (and, with `%sub`,
+  passage text) inside existing groups; adds `r=` for you. `{VOC}` builds a vocabulary-in-context stem.
+- `python recalibrate.py <stats.csv> [--apply]`: suggest `d=` from the app's per-question export.
+- `TRAPS.md`: checklist of ETS-style traps per Part used when writing or revising items.
 
 ## `.v` — vocabulary
 
