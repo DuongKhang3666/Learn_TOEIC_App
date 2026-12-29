@@ -21,6 +21,8 @@ data class WordDetailUiState(
     val word: StudyWord? = null,
     /** Sentences from in-app questions that use this word. */
     val appExamples: List<String> = emptyList(),
+    /** Confusable groups this word belongs to ("Dễ nhầm với"). */
+    val confusables: List<com.khang.toeic.core.model.Confusable> = emptyList(),
 )
 
 @HiltViewModel
@@ -29,15 +31,17 @@ class WordDetailViewModel @Inject constructor(
     private val repository: VocabStudyRepository,
     private val speaker: WordSpeaker,
     private val questions: com.khang.toeic.core.data.QuestionRepository,
+    private val extras: com.khang.toeic.core.data.ExtrasRepository,
 ) : ViewModel() {
 
     private val vocabId = savedStateHandle.toRoute<WordDetailRoute>().vocabId
     private var speakJob: Job? = null
 
     private val examples = kotlinx.coroutines.flow.MutableStateFlow<List<String>>(emptyList())
+    private val groups = kotlinx.coroutines.flow.MutableStateFlow<List<com.khang.toeic.core.model.Confusable>>(emptyList())
 
-    val state: StateFlow<WordDetailUiState> = kotlinx.coroutines.flow.combine(repository.observeWords(), examples) { all, ex ->
-        WordDetailUiState(loading = false, word = all.firstOrNull { it.vocab.id == vocabId }, appExamples = ex)
+    val state: StateFlow<WordDetailUiState> = kotlinx.coroutines.flow.combine(repository.observeWords(), examples, groups) { all, ex, g ->
+        WordDetailUiState(loading = false, word = all.firstOrNull { it.vocab.id == vocabId }, appExamples = ex, confusables = g)
     }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WordDetailUiState())
 
@@ -45,6 +49,7 @@ class WordDetailViewModel @Inject constructor(
         speaker.warmUp()
         viewModelScope.launch {
             val word = repository.getAllVocab().firstOrNull { it.id == vocabId }?.word ?: return@launch
+            groups.value = extras.confusablesFor(word)
             examples.value = questions.examplesFor(word)
         }
     }

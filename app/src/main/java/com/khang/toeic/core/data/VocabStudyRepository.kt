@@ -20,6 +20,8 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import com.khang.toeic.core.datastore.UserPreferencesRepository
 import java.time.Clock
 import java.time.Instant
 import java.time.LocalDate
@@ -92,18 +94,39 @@ interface VocabStudyRepository {
 
     /** Adds the time spent in a study session to today's stats. */
     suspend fun addStudyTime(ms: Long)
+
+    /** Recall of learnt cards over the last [days] days: (remembered, reviewed). */
+    fun observeRetention(days: Int = 30): Flow<Pair<Int, Int>>
+
+    /** Learnt cards coming due on each of the next [days] days (index 0 = today, overdue included). */
+    fun observeForecast(days: Int = 14): Flow<List<Int>>
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class DefaultVocabStudyRepository @Inject constructor(
+class DefaultVocabStudyRepository(
     private val db: AppDatabase,
     private val clock: Clock,
+    /** Target recall chosen in Settings (FSRS desired retention). */
+    private val desiredRetention: suspend () -> Double,
 ) : VocabStudyRepository {
+
+    @Inject
+    constructor(db: AppDatabase, clock: Clock, preferences: UserPreferencesRepository) :
+        this(db, clock, { preferences.userPreferences.first().desiredRetention.toDouble() })
+
+    /** Tests: the default 90% retention. */
+    constructor(db: AppDatabase, clock: Clock) : this(db, clock, { FsrsScheduler.DESIRED_RETENTION })
 
     private val cards = db.vocabCardDao()
     private val vocab = db.vocabDao()
     private val dailyStats = db.dailyStatDao()
-    private val scheduler = FsrsScheduler()
+    @Volatile private var scheduler = FsrsScheduler()
+
+    /** Rebuilds the scheduler when the retention setting changed (cheap: it only holds constants). */
+    private suspend fun refreshScheduler() {
+        val r = desiredRetention()
+        if (r != scheduler.retention) scheduler = FsrsScheduler(desiredRetention = r)
+    }
 
     private fun startOfToday(): Long =
         LocalDate.now(clock).atStartOfDay(clock.zone).toInstant().toEpochMilli()
@@ -153,6 +176,7 @@ class DefaultVocabStudyRepository @Inject constructor(
         }
 
     override suspend fun getDue(limit: Int): List<StudyWord> {
+        refreshScheduler()
         if (limit <= 0) return emptyList()
         val due = cards.getDue(clock.millis(), limit)
             .sortedWith(compareBy<VocabCardEntity> { it.state == CardState.REVIEW }.thenBy { it.dueAt })
@@ -160,6 +184,7 @@ class DefaultVocabStudyRepository @Inject constructor(
     }
 
     override suspend fun getNew(limit: Int): List<StudyWord> {
+        refreshScheduler()
         if (limit <= 0) return emptyList()
         val added = withVocab(cards.getNew(limit))
         val rest = limit - added.size
@@ -176,6 +201,7 @@ class DefaultVocabStudyRepository @Inject constructor(
     }
 
     override suspend fun rate(vocabId: String, rating: Rating): RateResult = db.withTransaction {
+        refreshScheduler()
         val now = clock.millis()
         val existing = cards.get(vocabId)
         val before = existing?.toSrs() ?: SrsCard()
@@ -229,6 +255,20 @@ class DefaultVocabStudyRepository @Inject constructor(
             leeches.mapNotNull { c -> byId[c.vocabId]?.let { StudyWord(it.toModel(), c.toSrs()) } }
         }
 
+    override fun observeRetention(days: Int): Flow<Pair<Int, Int>> {
+        val since = startOfToday() - (days - 1) * DAY_MS
+        return combine(cards.observeMatureRecallsSince(since), cards.observeMatureReviewsSince(since)) { ok, all -> ok to all }
+    }
+
+    override fun observeForecast(days: Int): Flow<List<Int>> {
+        val start = startOfToday()
+        return cards.observeDueTimesBefore(start + days * DAY_MS).map { times ->
+            val out = IntArray(days)
+            times.forEach { t -> out[((t - start) / DAY_MS).toInt().coerceIn(0, days - 1)]++ }
+            out.toList()
+        }
+    }
+
     override fun preview(card: SrsCard?): Map<Rating, Long> = scheduler.preview(card ?: SrsCard(), clock.millis())
 
     override suspend fun addTopic(topic: String): Int = db.withTransaction {
@@ -261,6 +301,7 @@ class DefaultVocabStudyRepository @Inject constructor(
     private companion object {
         const val XP_PER_CARD = 1
         const val TICK_MS = 60_000L
+        const val DAY_MS = 86_400_000L
     }
 }
 

@@ -227,3 +227,16 @@ data class DailyStatEntity(
     val cardsReviewed: Int = 0,
     val xp: Int = 0,
 )
+
+/**
+ * Best result of one fixed practice set (vocab quiz lesson, sentence builder set, confusable
+ * group, find-the-error topic). [setId] is "<kind>:<id>", e.g. "vq:office:3".
+ */
+@Entity(tableName = "practice_score")
+data class PracticeScoreEntity(
+    @PrimaryKey val setId: String,
+    val best: Int,
+    val total: Int,
+    val attempts: Int,
+    val lastAt: Long,
+)

@@ -14,6 +14,7 @@ import com.khang.toeic.core.database.dao.DictationDao
 import com.khang.toeic.core.database.dao.GrammarDao
 import com.khang.toeic.core.database.dao.MistakeDao
 import com.khang.toeic.core.database.dao.PlanDao
+import com.khang.toeic.core.database.dao.PracticeScoreDao
 import com.khang.toeic.core.database.dao.QuestionDao
 import com.khang.toeic.core.database.dao.RoadmapDao
 import com.khang.toeic.core.database.dao.SwResponseDao
@@ -31,6 +32,7 @@ import com.khang.toeic.core.database.entity.DictationLogEntity
 import com.khang.toeic.core.database.entity.GrammarTopicEntity
 import com.khang.toeic.core.database.entity.MistakeEntity
 import com.khang.toeic.core.database.entity.PlanTaskEntity
+import com.khang.toeic.core.database.entity.PracticeScoreEntity
 import com.khang.toeic.core.database.entity.QuestionEntity
 import com.khang.toeic.core.database.entity.QuestionGroupEntity
 import com.khang.toeic.core.database.entity.RoadmapUnitEntity
@@ -51,7 +53,7 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
  * Migration with a migration test (spec 7.1). Schemas are exported to app/schemas/.
  */
 @Database(
-    version = 7,
+    version = 8,
     exportSchema = true,
     autoMigrations = [
         // v2: attempt.mode, attempt.interrupted
@@ -66,6 +68,8 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
         AutoMigration(from = 5, to = 6),
         // v7: vocab_card.stability / difficulty (FSRS-6 replaces SM-2)
         AutoMigration(from = 6, to = 7),
+        // v8: practice_score (best result of fixed practice sets)
+        AutoMigration(from = 7, to = 8),
     ],
     entities = [
         // Content
@@ -93,6 +97,7 @@ import com.khang.toeic.core.database.entity.VocabReviewLogEntity
         StudyPlanEntity::class,
         PlanTaskEntity::class,
         DailyStatEntity::class,
+        PracticeScoreEntity::class,
     ],
 )
 @TypeConverters(Converters::class)
@@ -114,6 +119,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun unitProgressDao(): UnitProgressDao
     abstract fun planDao(): PlanDao
     abstract fun dailyStatDao(): DailyStatDao
+    abstract fun practiceScoreDao(): PracticeScoreDao
 
     @DeleteTable(tableName = "ai_usage")
     class DropAiUsage : AutoMigrationSpec

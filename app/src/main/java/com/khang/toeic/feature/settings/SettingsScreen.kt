@@ -157,6 +157,7 @@ fun SettingsScreen(onBack: () -> Unit, onOpenCalibration: () -> Unit = {}, viewM
                 Chips(NEW_CARDS, prefs.newCardsPerDay, { it.toString() }) { viewModel.setCardLimits(newPerDay = it) }
                 Text(stringResource(R.string.settings_max_reviews), style = MaterialTheme.typography.titleSmall)
                 Chips(MAX_REVIEWS, prefs.maxReviewsPerDay, { it.toString() }) { viewModel.setCardLimits(maxReviews = it) }
+                RetentionSlider(prefs.desiredRetention, viewModel::setDesiredRetention)
             }
 
             Section(stringResource(R.string.settings_backup)) {
@@ -340,6 +341,22 @@ private fun RateSlider(rate: Float, onChange: (Float) -> Unit) {
             valueRange = 0.5f..1.5f,
             steps = 19,
         )
+    }
+}
+
+@Composable
+private fun RetentionSlider(retention: Float, onChange: (Float) -> Unit) {
+    var value by remember(retention) { mutableFloatStateOf(retention) }
+    Column {
+        Text(stringResource(R.string.settings_retention, (value * 100).roundToInt()), style = MaterialTheme.typography.titleSmall)
+        Slider(
+            value = value,
+            onValueChange = { value = (it * 100).roundToInt() / 100f },
+            onValueChangeFinished = { onChange(value) },
+            valueRange = 0.8f..0.95f,
+            steps = 14,
+        )
+        Text(stringResource(R.string.settings_retention_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

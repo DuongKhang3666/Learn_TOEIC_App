@@ -43,6 +43,8 @@ fun PracticeScreen(
     onOpenDrills: (DrillMode) -> Unit,
     onOpenSw: (SwSkill) -> Unit,
     onResume: (Long) -> Unit,
+    /** Opens an extra practice screen by guide target key (vocab_quiz, confusables, errors, builder, roleplay). */
+    onOpenExtra: (String) -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: PracticeViewModel = hiltViewModel(),
 ) {
@@ -88,6 +90,48 @@ fun PracticeScreen(
             }
         }
 
+        item { SectionHeader(stringResource(R.string.practice_words_grammar)) }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    ToolCard(
+                        icon = R.drawable.ic_quiz,
+                        title = stringResource(R.string.vocab_quiz_title),
+                        subtitle = stringResource(R.string.vocab_quiz_sub),
+                        tint = MaterialTheme.colorScheme.primary,
+                        onClick = { onOpenExtra("vocab_quiz") },
+                        modifier = Modifier.weight(1f),
+                    )
+                    ToolCard(
+                        icon = R.drawable.ic_compare,
+                        title = stringResource(R.string.confusables_title),
+                        subtitle = stringResource(R.string.practice_confusables_sub),
+                        tint = MaterialTheme.colorScheme.tertiary,
+                        onClick = { onOpenExtra("confusables") },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    ToolCard(
+                        icon = R.drawable.ic_spellcheck,
+                        title = stringResource(R.string.errors_title),
+                        subtitle = stringResource(R.string.practice_errors_sub),
+                        tint = MaterialTheme.colorScheme.error,
+                        onClick = { onOpenExtra("errors") },
+                        modifier = Modifier.weight(1f),
+                    )
+                    ToolCard(
+                        icon = R.drawable.ic_puzzle,
+                        title = stringResource(R.string.builder_title),
+                        subtitle = stringResource(R.string.practice_builder_sub),
+                        tint = SkillColors.Reading,
+                        onClick = { onOpenExtra("builder") },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+        }
+
         item { SectionHeader(stringResource(R.string.practice_listening)) }
         items(state.parts.filter { it.part <= 4 }, key = { "p${it.part}" }) { PartCard(it, SkillColors.Listening, onOpenPart) }
         item { SectionHeader(stringResource(R.string.practice_drills)) }
@@ -107,6 +151,14 @@ fun PracticeScreen(
                     subtitle = stringResource(R.string.practice_shadowing_sub),
                     tint = SkillColors.Speaking,
                     onClick = { onOpenDrills(DrillMode.SHADOWING) },
+                    modifier = Modifier.weight(1f),
+                )
+                ToolCard(
+                    icon = R.drawable.ic_forum,
+                    title = stringResource(R.string.roleplay_title),
+                    subtitle = stringResource(R.string.practice_roleplay_sub),
+                    tint = SkillColors.Speaking,
+                    onClick = { onOpenExtra("roleplay") },
                     modifier = Modifier.weight(1f),
                 )
             }

@@ -278,7 +278,7 @@ class BackupManager @Inject constructor(
         val USER_TABLES = listOf(
             "attempt", "attempt_answer", "mistake", "bookmark", "vocab_card", "vocab_review_log",
             "sw_test_result", "sw_response", "dictation_log", "unit_progress", "study_plan", "plan_task",
-            "daily_stat",
+            "daily_stat", "practice_score",
         )
 
         /** Content tables with a source column. */

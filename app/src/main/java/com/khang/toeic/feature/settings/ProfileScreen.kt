@@ -47,6 +47,7 @@ fun ProfileScreen(
     onOpenStats: () -> Unit,
     onOpenRoadmap: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenGuide: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
@@ -65,7 +66,10 @@ fun ProfileScreen(
             LinkCard(R.drawable.ic_chart, stringResource(R.string.stats_title), onOpenStats, Modifier.weight(1f))
             LinkCard(R.drawable.ic_route, stringResource(R.string.roadmap_title), onOpenRoadmap, Modifier.weight(1f))
         }
-        LinkCard(R.drawable.ic_settings, stringResource(R.string.settings_title), onOpenSettings, Modifier.fillMaxWidth())
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            LinkCard(R.drawable.ic_settings, stringResource(R.string.settings_title), onOpenSettings, Modifier.weight(1f))
+            LinkCard(R.drawable.ic_help, stringResource(R.string.guide_title), onOpenGuide, Modifier.weight(1f))
+        }
 
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

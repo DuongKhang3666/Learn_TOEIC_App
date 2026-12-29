@@ -105,6 +105,8 @@ class SettingsViewModel @Inject constructor(
     fun setAccent(accent: Accent) = launch { preferences.setPreferredAccent(accent) }
     fun setTtsRate(rate: Float) = launch { preferences.setTtsRate(rate) }
 
+    fun setDesiredRetention(value: Float) = launch { preferences.setDesiredRetention(value) }
+
     fun testVoice() {
         speakJob?.cancel()
         speakJob = viewModelScope.launch {

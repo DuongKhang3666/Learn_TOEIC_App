@@ -1,5 +1,6 @@
 import { C, S, save, esc, loadContent, loadStore, replaceStore, resetStore, shuffle, isPractice, dueMistakes, openMistakes, currentEstimate,
-  firstAttempts, dueCards, newCard, review, leeches, LEECH_LAPSES, fmtDate, fmtDateTime, todayKey, speak, stopSpeech, DAY, uid } from './core.js';
+  firstAttempts, dueCards, newCard, review, leeches, LEECH_LAPSES, fmtDate, fmtDateTime, todayKey, speak, stopSpeech, DAY, uid, logReview } from './core.js';
+import { extraRoutes, setTopicNamer, mergeMyWords, appendConfusables, statsExtras, backupReminder } from './extras.js';
 import { ui, go, md, wordCard, bindLookup, ic, tile, linkCard, TONES, filterBar, bindFilter, picks, openSheet } from './ui.js';
 import { startAttempt, inProgress, renderSession, renderResult, renderReview } from './session.js';
 import { renderSwHub, renderSwTask } from './speakwrite.js';
@@ -8,15 +9,17 @@ const V = () => document.getElementById('view');
 const PART_NAMES = { 1: 'Mô tả tranh', 2: 'Hỏi – đáp', 3: 'Hội thoại', 4: 'Bài nói', 5: 'Hoàn thành câu', 6: 'Hoàn thành đoạn văn', 7: 'Đọc hiểu' };
 const TOPICS = { office: 'Văn phòng', hr: 'Nhân sự', finance: 'Tài chính', marketing: 'Marketing', travel: 'Du lịch', dining: 'Ăn uống', shopping: 'Mua sắm',
   manufacturing: 'Sản xuất', health: 'Sức khỏe', housing: 'Nhà ở', transportation: 'Giao thông', technology: 'Công nghệ', events: 'Sự kiện', general: 'Chung', business: 'Kinh doanh',
-  retail: 'Bán lẻ', shipping: 'Vận chuyển hàng', contracts: 'Hợp đồng', management: 'Quản lý', media: 'Truyền thông' };
+  retail: 'Bán lẻ', shipping: 'Vận chuyển hàng', contracts: 'Hợp đồng', management: 'Quản lý', media: 'Truyền thông', mine: 'Từ của tôi' };
 // Same icon family and tones as the Home and More pages.
 const TOPIC_ICON = { office: ['work', 'blue'], hr: ['people', 'purple'], finance: ['money', 'green'], marketing: ['trending_up', 'orange'], travel: ['flight', 'teal'],
   dining: ['restaurant', 'orange'], shopping: ['cart', 'red'], retail: ['cart', 'red'], manufacturing: ['build', 'blue'], health: ['hospital', 'red'],
   housing: ['home', 'teal'], transportation: ['car', 'purple'], technology: ['computer', 'blue'], events: ['event', 'purple'], general: ['vocab', 'teal'],
-  business: ['business', 'green'], shipping: ['shipping', 'orange'], contracts: ['note', 'green'], management: ['chart', 'purple'], media: ['image', 'orange'] };
+  business: ['business', 'green'], shipping: ['shipping', 'orange'], contracts: ['note', 'green'], management: ['chart', 'purple'], media: ['image', 'orange'],
+  mine: ['playlist_add', 'teal'] };
 const topicTile = (t) => tile(...(TOPIC_ICON[t] || ['vocab', 'blue']));
 const LEVEL_TONE = (l) => TONES[Math.max(0, l - 1) % TONES.length];
 const topicName = (t) => TOPICS[t] || t;
+setTopicNamer(topicName);
 // Listening Parts blue, Reading Parts green: the colour says which section at a glance.
 const PART_ICON = { 1: 'image', 2: 'forum', 3: 'headphones', 4: 'volume', 5: 'edit', 6: 'subject', 7: 'article' };
 const partTone = (p) => (p <= 4 ? 'blue' : 'green');
@@ -87,6 +90,7 @@ function home() {
       <div class="grow"><b>${mins >= goal ? 'Đã đạt mục tiêu hôm nay' : `Còn ${goal - mins} phút để đạt mục tiêu hôm nay`}</b>
         <div class="week">${week.map((w) => `<span class="${w.on ? 'on' : ''} ${w.today ? 'today' : ''}"><i></i>${w.label}</span>`).join('')}</div></div></div>
       ${next ? `<a class="btn primary block big-btn" href="${next}">${ic('play')}Học tiếp</a>` : `<button class="btn primary block big-btn" id="placement2">${ic('play')}Học tiếp</button>`}</div>
+    ${backupReminder()}
     ${cur ? linkCard(`#/session/${cur.id}`, 'replay', 'orange', 'Tiếp tục bài đang làm', `${esc(cur.title)} · ${Object.keys(cur.answers).length}/${cur.qids.length} câu`) : ''}
     <div class="card"><div class="row">${tile('chart', 'blue')}<div class="grow"><div class="small muted">Điểm ước tính hiện tại</div>
       <div class="big">${est.total ? '≈ ' + est.total : '—'}</div><div class="small muted">${est.total ? `L ${est.L.score} · R ${est.R.score}` : 'Làm bài test đầu vào để có điểm'} · mục tiêu ${S.profile.target}</div></div>
@@ -125,8 +129,12 @@ function practiceHub() {
   ui({ title: 'Luyện tập', tab: 'practice' });
   const acc = Object.fromEntries(partAccuracy().map((p) => [p.part, p]));
   V().innerHTML = `<h2>Listening</h2>${[1, 2, 3, 4].map(partLink).join('')}<h2>Reading</h2>${[5, 6, 7].map(partLink).join('')}
+    <h2>Từ và ngữ pháp</h2><div class="grid2">${[['#/lessons/vq', 'quiz', 'blue', 'Trắc nghiệm từ', 'Bài 10 từ theo chủ đề'], ['#/confusables', 'compare', 'orange', 'Từ dễ nhầm', 'affect hay effect?'],
+      ['#/errors', 'spellcheck', 'red', 'Tìm chỗ sai', 'Chạm vào từ sai'], ['#/lessons/sb', 'puzzle', 'green', 'Ghép câu', 'Xếp từ thành câu']]
+      .map(([h, i, t, a, b]) => `<a class="card link tool" href="${h}">${tile(i, t)}<b>${a}</b><span class="small muted">${b}</span></a>`).join('')}</div>
     <h2>Khác</h2>${linkCard('#/mistakes', 'error_book', 'red', 'Sổ tay câu sai', 'Ôn giãn cách 1 → 3 → 7 ngày')}
     ${linkCard('#/grammar', 'school', 'purple', 'Ngữ pháp', `${C.grammar.length} chủ đề`)}
+    ${linkCard('#/roleplay', 'forum', 'orange', 'Đóng vai', 'Nói phần của bạn trong hội thoại Part 3')}
     ${linkCard('#/sw/SPEAKING', 'mic', 'orange', 'Speaking', 'Ghi âm theo đúng dạng đề, tự chấm')}${linkCard('#/sw/WRITING', 'keyboard', 'teal', 'Writing', 'Viết theo đúng dạng đề, tự chấm')}`;
   function partLink(p) { const a = acc[p]; return linkCard(`#/practice/${p}`, PART_ICON[p], partTone(p), `Part ${p} · ${PART_NAMES[p]}`,
     `${C.groups.filter((g) => g.part === p && isPractice(g)).length} nhóm câu${a ? ` · ${Math.round(a.c * 100 / a.t)}% đúng (${a.t} câu)` : ''}`); }
@@ -238,6 +246,7 @@ function vocabHub() {
   V().innerHTML = `<div class="card hero"><div class="row">${tile('vocab', 'purple')}<div class="grow"><b>${due}</b> thẻ đến hạn · ${total} từ trong sổ · ${known} đã thuộc</div></div>
       <a class="btn primary block" href="#/vocab/study">${ic('play')}Học ngay</a>
       <a class="btn block" href="#/vocab/study/type">${ic('keyboard')}Ôn kiểu nhìn nghĩa, gõ từ</a></div>
+    ${linkCard('#/mywords', 'playlist_add', 'teal', 'Từ của tôi', `${(S.myWords || []).length} từ tự thêm · từ gặp ngoài đời`)}
     ${leeches().length ? linkCard('#/vocab/leeches', 'lightbulb', 'red', 'Từ hay quên', `${leeches().length} từ đã quên từ ${LEECH_LAPSES} lần trở lên. Xem lại ví dụ và tự đặt câu với chúng.`) : ''}
     <label class="search">${ic('search')}<input type="search" id="q" placeholder="Tìm từ (tiếng Anh hoặc tiếng Việt)"></label><div id="res"></div>
     <h2>Chủ đề</h2><div class="topicgrid">${topics.map((t) => `<a class="card link topic" href="#/vocab/topic/${t}">${topicTile(t)}<b>${esc(topicName(t))}</b>
@@ -272,6 +281,7 @@ function wordDetail(id) {
     ${c ? `<p class="small muted">${c.state === 'NEW' ? 'Thẻ mới, chưa học' : `Ôn lại: ${fmtDateTime(c.due)} · khoảng ${Math.round(c.ivl)} ngày`}</p><button class="btn block" id="rm">${ic('delete')}Xóa khỏi flashcard</button>`
       : `<button class="btn primary block" id="add">${ic('add')}Thêm vào flashcard</button>`}`;
   V().querySelectorAll('[data-say]').forEach((b) => b.onclick = () => speak([{ text: v.word }]));
+  appendConfusables(V(), v.word);
   document.getElementById('add')?.addEventListener('click', () => { S.cards[id] = newCard(); save(); wordDetail(id); });
   document.getElementById('rm')?.addEventListener('click', () => { if (confirm('Xóa từ này khỏi flashcard?')) { delete S.cards[id]; save(); wordDetail(id); } });
 }
@@ -299,13 +309,16 @@ function study(mode) {
   const rate = (id, c, r) => {
     last = { id, prev: { ...c }, queue: queue.slice(), newInc: c.state === 'NEW', done };
     if (c.state === 'NEW') S.newToday.n++;
+    S.revlog = S.revlog || []; last.revlog = S.revlog.slice(); last.days = JSON.stringify(S.days[todayKey()] || null);
+    if (c.state !== 'NEW') logReview(c.ivl, r); else logReview(0, r);
     S.cards[id] = review(c, r); save(); done++; queue.shift(); flipped = false; typed = null;
     navigator.vibrate?.(r === 1 ? [30, 40, 30] : 15);
     draw();
   };
   const undo = () => {
     if (!last) return;
-    S.cards[last.id] = last.prev; if (last.newInc) S.newToday.n--; queue = last.queue; done = last.done; last = null; flipped = false; typed = null; save(); draw();
+    S.cards[last.id] = last.prev; if (last.newInc) S.newToday.n--; queue = last.queue; S.revlog = last.revlog;
+    if (last.days !== 'null') S.days[todayKey()] = JSON.parse(last.days); else delete S.days[todayKey()]; done = last.done; last = null; flipped = false; typed = null; save(); draw();
   };
   const undoBtn = () => (last ? `<button class="btn block ghost" id="undo">${ic('undo')}Hoàn tác thẻ vừa chấm</button>` : '');
   const draw = () => {
@@ -383,6 +396,7 @@ function stats() {
   const hist = firstAttempts().filter((a) => a.score?.total);
   V().innerHTML = `<div class="grid2"><div class="card center">${tile('chart', 'blue')}<div class="small muted">Ước tính</div><div class="big">${est.total || '—'}</div></div>
       <div class="card center">${tile('fire', 'orange')}<div class="small muted">Chuỗi ngày học</div><div class="big">${streak}</div></div></div>
+    ${statsExtras()}
     <h2>Điểm qua các bài thi</h2>${hist.length ? hist.map((a) => `<div class="list-item"><span class="grow">${esc(a.title)} <span class="small muted">${fmtDate(a.finishedAt)}</span></span><b>${a.score.total}</b></div>`).join('') : '<p class="muted">Chưa có bài thi tính điểm.</p>'}
     <h2>Tỉ lệ đúng theo Part</h2>${parts.length ? parts.map((p) => `<div class="card"><div class="row">${tile(PART_ICON[p.part], partTone(p.part))}<span class="grow">Part ${p.part}</span><b>${Math.round(p.c * 100 / p.t)}%</b><span class="small muted">${p.t} câu</span></div><div class="bar"><i style="width:${p.c * 100 / p.t}%"></i></div></div>`).join('') : '<p class="muted">Chưa có dữ liệu.</p>'}
     <h2>Điểm yếu</h2>${weak.length ? weak.map((w, i) => `<div class="card"><div class="row"><div class="grow"><b>${esc(SKILL_VI(w.tag))}</b><div class="small muted">${w.kind === 'trap' ? 'Bẫy' : 'Kỹ năng'} · ${Math.round(w.c * 100 / w.t)}% đúng (${w.t} câu)</div></div><button class="btn sm" data-w="${i}">${ic('practice')}Luyện</button></div></div>`).join('') : '<p class="muted">Cần ít nhất 6 câu mỗi dạng để xác định điểm yếu.</p>'}
@@ -408,7 +422,8 @@ function daysChart(days) {
 function more() {
   ui({ title: 'Thêm', tab: 'more' });
   V().innerHTML = ['#/stats|Thống kê|Điểm, tỉ lệ đúng, điểm yếu|chart|blue', '#/roadmap|Lộ trình|Các unit theo mốc điểm|route|teal', '#/grammar|Ngữ pháp|Bài giảng + bài tập|school|purple',
-    '#/sw/SPEAKING|Speaking|Ghi âm, tự chấm|mic|orange', '#/sw/WRITING|Writing|Viết, tự chấm|keyboard|teal', '#/mistakes|Sổ tay câu sai|Ôn giãn cách|error_book|red', '#/settings|Cài đặt|Giọng đọc, sao lưu|settings|blue']
+    '#/sw/SPEAKING|Speaking|Ghi âm, tự chấm|mic|orange', '#/sw/WRITING|Writing|Viết, tự chấm|keyboard|teal', '#/mistakes|Sổ tay câu sai|Ôn giãn cách|error_book|red', '#/settings|Cài đặt|Giọng đọc, sao lưu|settings|blue',
+    '#/guide|Hướng dẫn sử dụng|Mỗi ngày học gì, nên luyện mục nào|help|green']
     .map((s) => { const [h, t, d, i, tone] = s.split('|'); return linkCard(h, i, tone, t, d); }).join('') +
     `<p class="small muted center">Nội dung v${C.version} · dữ liệu lưu trong trình duyệt</p>`;
 }
@@ -431,6 +446,9 @@ function settings() {
     <div class="chips">${[0.75, 0.9, 1, 1.1, 1.25].map((r) => `<button class="chip ${s.rate == r ? 'on' : ''}" data-r="${r}">${r}×</button>`).join('')}</div>
     <button class="btn block" id="test">${ic('volume')}Nghe thử</button>
     <h2>Từ mới mỗi ngày</h2><div class="chips">${[5, 10, 15, 20, 30].map((n) => `<button class="chip ${s.newPerDay === n ? 'on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
+    <h2>Mức ghi nhớ mong muốn: <span id="retv">${Math.round((s.retention || 0.9) * 100)}</span>%</h2>
+    <input type="range" id="ret" min="80" max="95" step="1" value="${Math.round((s.retention || 0.9) * 100)}" style="width:100%">
+    <p class="small muted">Cao hơn thì nhớ chắc hơn nhưng phải ôn nhiều thẻ hơn mỗi ngày.</p>
     <h2>Mục tiêu</h2><div class="chips">${[450, 550, 650, 750, 850, 900].map((t) => `<button class="chip ${S.profile?.target === t ? 'on' : ''}" data-t="${t}">${t}</button>`).join('')}</div>
     <input type="date" id="exam" value="${S.profile?.examDate || ''}">
     <h2>Sao lưu</h2><button class="btn block" id="export">${ic('download')}Sao lưu ra file</button><label class="btn block">${ic('upload')}Khôi phục từ file<input type="file" id="import" accept=".json,application/json" hidden></label>
@@ -441,10 +459,13 @@ function settings() {
   V().querySelectorAll('[data-r]').forEach((b) => b.onclick = () => { s.rate = +b.dataset.r; re(); });
   V().querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { s.newPerDay = +b.dataset.n; re(); });
   V().querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { S.profile.target = +b.dataset.t; re(); });
+  document.getElementById('ret').oninput = (e) => { document.getElementById('retv').textContent = e.target.value; };
+  document.getElementById('ret').onchange = (e) => { s.retention = +e.target.value / 100; save(); };
   document.getElementById('exam').onchange = (e) => { S.profile.examDate = e.target.value || null; save(); };
   document.getElementById('test').onclick = () => speak([{ text: 'Welcome to your TOEIC practice. The meeting has been moved to Thursday afternoon.' }]);
   document.getElementById('export').onclick = async () => {
     const blob = new Blob([JSON.stringify({ app: 'learn-toeic-web', at: Date.now(), data: S })], { type: 'application/json' });
+    S.lastBackupAt = Date.now(); save();
     const name = `toeic-backup-${todayKey()}.json`; const file = new File([blob], name, { type: 'application/json' });
     if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch { /* fall back to download */ } }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
@@ -465,6 +486,7 @@ const routes = [
   [/^\/review\/(\w+)\/wrong$/, (id) => renderReview(id, true)], [/^\/vocab$/, vocabHub], [/^\/vocab\/study$/, () => study()], [/^\/vocab\/study\/type$/, () => study('type')], [/^\/vocab\/leeches$/, vocabLeeches], [/^\/vocab\/topic\/(\w+)$/, vocabTopic],
   [/^\/word\/([\w-]+)$/, wordDetail], [/^\/grammar$/, grammar], [/^\/grammar\/(\w+)$/, grammarTopic], [/^\/stats$/, stats], [/^\/more$/, more],
   [/^\/roadmap$/, roadmap], [/^\/settings$/, settings], [/^\/sw\/(SPEAKING|WRITING)$/, renderSwHub], [/^\/sw\/task\/([\w-]+)$/, renderSwTask],
+  ...extraRoutes,
 ];
 // Each new screen fades and rises a little into place (CSS .enter; off with reduced motion).
 function enterView() {
@@ -489,7 +511,7 @@ function route() {
 
 (async () => {
   loadStore();
-  try { await loadContent(); } catch (e) { V().innerHTML = `<p class="bad pad center">Không tải được nội dung (${esc(e.message)}). Kiểm tra kết nối rồi mở lại.</p>`; return; }
+  try { await loadContent(); mergeMyWords(); } catch (e) { V().innerHTML = `<p class="bad pad center">Không tải được nội dung (${esc(e.message)}). Kiểm tra kết nối rồi mở lại.</p>`; return; }
   window.addEventListener('hashchange', route);
   route();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

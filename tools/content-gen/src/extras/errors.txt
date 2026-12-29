@@ -1,0 +1,185 @@
+// Câu có một chỗ sai để người học tìm lỗi, tự soạn (không chép đề hay sách). Không đánh lại id.
+// Cú pháp:
+//   @ id chủ điểm | tên chủ điểm | id bài ngữ pháp liên quan
+//   id | cấp 1-3 | câu sai, từ sai đặt trong [ ] | câu đúng | nghĩa tiếng Việt | lý do
+// Các từ cách nhau bằng dấu cách; dấu câu dính vào từ đứng trước.
+
+@ word_form | Từ loại | gr_word_form
+1 | 1 | The new manager is very [friend] to all employees. | The new manager is very friendly to all employees. | Quản lý mới rất thân thiện với mọi nhân viên. | Sau very cần tính từ: friendly.
+2 | 1 | Please read the instructions [careful] before you begin. | Please read the instructions carefully before you begin. | Hãy đọc kỹ hướng dẫn trước khi bắt đầu. | Bổ nghĩa cho động từ read cần trạng từ: carefully.
+3 | 1 | We appreciate your [patient] during the renovation. | We appreciate your patience during the renovation. | Cảm ơn sự kiên nhẫn của quý khách trong thời gian cải tạo. | Sau tính từ sở hữu your cần danh từ: patience.
+4 | 2 | The marketing team made a [decide] to change the logo. | The marketing team made a decision to change the logo. | Nhóm marketing quyết định đổi logo. | Sau mạo từ a cần danh từ: decision.
+5 | 2 | Sales increased [significant] in the last quarter. | Sales increased significantly in the last quarter. | Doanh số tăng đáng kể trong quý vừa rồi. | Bổ nghĩa cho động từ increased cần trạng từ: significantly.
+6 | 2 | Ms. Choi is an [experience] accountant. | Ms. Choi is an experienced accountant. | Cô Choi là một kế toán giàu kinh nghiệm. | Đứng trước danh từ accountant cần tính từ: experienced.
+7 | 2 | The hotel offers [comfort] rooms at reasonable prices. | The hotel offers comfortable rooms at reasonable prices. | Khách sạn có phòng thoải mái với giá hợp lý. | Trước danh từ rooms cần tính từ: comfortable.
+8 | 3 | All applicants must show proof of [employ]. | All applicants must show proof of employment. | Mọi ứng viên phải xuất trình giấy tờ chứng minh việc làm. | Sau giới từ of cần danh từ: employment.
+9 | 3 | The software is [extreme] easy to install. | The software is extremely easy to install. | Phần mềm cực kỳ dễ cài. | Bổ nghĩa cho tính từ easy cần trạng từ: extremely.
+10 | 3 | Our goal is to improve customer [satisfy]. | Our goal is to improve customer satisfaction. | Mục tiêu của chúng tôi là nâng cao sự hài lòng của khách hàng. | Danh từ ghép customer + danh từ: satisfaction.
+
+@ subject_verb | Hoà hợp chủ ngữ và động từ | gr_subject_verb
+11 | 1 | The list of participants [are] on the table. | The list of participants is on the table. | Danh sách người tham dự nằm trên bàn. | Chủ ngữ chính là The list (số ít), không phải participants: is.
+12 | 1 | Each of the rooms [have] a private bathroom. | Each of the rooms has a private bathroom. | Mỗi phòng đều có phòng tắm riêng. | Each of + danh từ số nhiều vẫn đi với động từ số ít: has.
+13 | 1 | Our new office [are] near the station. | Our new office is near the station. | Văn phòng mới của chúng tôi ở gần ga. | office là số ít: is.
+14 | 2 | The number of visitors [have] doubled this year. | The number of visitors has doubled this year. | Số lượng khách tham quan tăng gấp đôi năm nay. | The number of + danh từ số nhiều đi với động từ số ít.
+15 | 2 | A number of employees [has] asked for flexible hours. | A number of employees have asked for flexible hours. | Một số nhân viên đã xin giờ làm linh hoạt. | A number of (= nhiều) đi với động từ số nhiều.
+16 | 2 | Neither the manager nor the assistants [was] at the meeting. | Neither the manager nor the assistants were at the meeting. | Cả quản lý lẫn các trợ lý đều không có mặt ở cuộc họp. | Neither… nor…: động từ hoà theo chủ ngữ gần nhất (the assistants).
+17 | 2 | Everyone in the department [work] on Saturdays this month. | Everyone in the department works on Saturdays this month. | Tháng này mọi người trong phòng đều làm thứ Bảy. | Everyone là số ít: works.
+18 | 3 | The information on these pages [are] confidential. | The information on these pages is confidential. | Thông tin trong những trang này là bí mật. | information không đếm được nên đi với is.
+19 | 3 | The manager, along with two assistants, [are] visiting the factory. | The manager, along with two assistants, is visiting the factory. | Quản lý cùng hai trợ lý đang thăm nhà máy. | along with không làm chủ ngữ thành số nhiều: is.
+20 | 3 | Two weeks [are] enough time to finish the report. | Two weeks is enough time to finish the report. | Hai tuần là đủ thời gian để viết xong báo cáo. | Khoảng thời gian coi như một khối: is.
+
+@ verb_tense | Thì của động từ | gr_verb_tense
+21 | 1 | Mr. Kim [join] the company two years ago. | Mr. Kim joined the company two years ago. | Ông Kim vào công ty hai năm trước. | ago chỉ quá khứ: joined.
+22 | 1 | We [have finished] the project last week. | We finished the project last week. | Chúng tôi làm xong dự án tuần trước. | Có mốc quá khứ last week thì dùng quá khứ đơn, không dùng hiện tại hoàn thành.
+23 | 1 | The store [open] at 9 a.m. every day. | The store opens at 9 a.m. every day. | Cửa hàng mở cửa lúc 9 giờ sáng mỗi ngày. | Lịch cố định, chủ ngữ số ít: opens.
+24 | 2 | Ms. Lopez [works] here since 2018. | Ms. Lopez has worked here since 2018. | Cô Lopez làm ở đây từ năm 2018. | since + mốc thời gian dùng hiện tại hoàn thành.
+25 | 2 | By the time we arrived, the meeting [has] already started. | By the time we arrived, the meeting had already started. | Khi chúng tôi đến, cuộc họp đã bắt đầu. | Việc xảy ra trước một việc khác trong quá khứ: quá khứ hoàn thành.
+26 | 2 | I will call you as soon as the package [will arrive]. | I will call you as soon as the package arrives. | Tôi sẽ gọi bạn ngay khi gói hàng đến. | Sau as soon as, when, before (nói về tương lai) dùng hiện tại đơn.
+27 | 2 | The technician [repairs] the printer right now. | The technician is repairing the printer right now. | Kỹ thuật viên đang sửa máy in. | right now: hiện tại tiếp diễn.
+28 | 3 | Next month, Mr. Diaz [works] here for ten years. | Next month, Mr. Diaz will have worked here for ten years. | Đến tháng sau, ông Diaz sẽ làm ở đây tròn mười năm. | Đến một mốc tương lai thì việc đã kéo dài: tương lai hoàn thành.
+29 | 3 | While I [drive] to work, I heard the news. | While I was driving to work, I heard the news. | Trong lúc lái xe đi làm, tôi nghe tin. | Việc đang diễn ra trong quá khứ thì bị một việc khác xen vào: quá khứ tiếp diễn.
+30 | 3 | The results [announce] yesterday. | The results were announced yesterday. | Kết quả đã được công bố hôm qua. | Kết quả bị công bố, có yesterday: bị động quá khứ.
+
+@ pronoun | Đại từ | gr_pronoun
+31 | 1 | Please send the report to Ms. Ito and [I]. | Please send the report to Ms. Ito and me. | Hãy gửi báo cáo cho cô Ito và tôi. | Sau giới từ to cần đại từ tân ngữ: me.
+32 | 1 | The company moved [it's] headquarters to Seoul. | The company moved its headquarters to Seoul. | Công ty chuyển trụ sở chính đến Seoul. | Sở hữu của nó viết its; it's là it is.
+33 | 1 | Mr. Park and [me] will lead the workshop. | Mr. Park and I will lead the workshop. | Ông Park và tôi sẽ dẫn buổi hội thảo. | Làm chủ ngữ cần I.
+34 | 2 | The guests enjoyed [theirself] at the party. | The guests enjoyed themselves at the party. | Khách rất vui ở bữa tiệc. | Đại từ phản thân của they là themselves.
+35 | 2 | This desk is mine, and that one is [her]. | This desk is mine, and that one is hers. | Bàn này của tôi, còn bàn kia của cô ấy. | Đứng một mình không có danh từ sau cần đại từ sở hữu: hers.
+36 | 2 | Ms. Gray prepared the slides [herself's]. | Ms. Gray prepared the slides herself. | Cô Gray tự chuẩn bị các trang chiếu. | Tự mình làm: herself.
+37 | 2 | Employees should keep [them] desks tidy. | Employees should keep their desks tidy. | Nhân viên nên giữ bàn làm việc gọn gàng. | Trước danh từ desks cần tính từ sở hữu: their.
+38 | 3 | The final decision is up to you and [myself]. | The final decision is up to you and me. | Quyết định cuối cùng tuỳ bạn và tôi. | Phản thân chỉ dùng khi chủ ngữ cũng là tôi; ở đây cần me.
+39 | 3 | Our prices are lower than [their]. | Our prices are lower than theirs. | Giá của chúng tôi thấp hơn giá của họ. | So với giá của họ, không có danh từ theo sau: theirs.
+40 | 3 | Each employee must update [their's] password every month. | Each employee must update their password every month. | Mỗi nhân viên phải đổi mật khẩu hằng tháng. | Tính từ sở hữu their không có dấu nháy.
+
+@ quantifier | Danh từ đếm được, mạo từ và từ chỉ lượng | gr_quantifier
+41 | 1 | Can you give me some [informations] about the tour? | Can you give me some information about the tour? | Bạn cho tôi ít thông tin về tour được không? | information không đếm được, không thêm s.
+42 | 1 | We need [an] new printer for the office. | We need a new printer for the office. | Văn phòng cần một máy in mới. | Trước âm phụ âm /n/ dùng a.
+43 | 1 | There are [much] restaurants near the hotel. | There are many restaurants near the hotel. | Gần khách sạn có nhiều nhà hàng. | restaurants đếm được số nhiều: many.
+44 | 2 | All of our [equipments] were checked last week. | All of our equipment was checked last week. | Mọi thiết bị của chúng tôi đã được kiểm tra tuần trước. | equipment không đếm được, động từ số ít.
+45 | 2 | Please bring your [luggages] to the front desk. | Please bring your luggage to the front desk. | Vui lòng mang hành lý ra quầy lễ tân. | luggage không đếm được.
+46 | 2 | The report contains [less] errors than last year's. | The report contains fewer errors than last year's. | Báo cáo có ít lỗi hơn bản năm ngoái. | errors đếm được số nhiều: fewer.
+47 | 2 | Every [employees] will receive a bonus. | Every employee will receive a bonus. | Mọi nhân viên sẽ được thưởng. | every + danh từ số ít.
+48 | 3 | She gave me a useful [advice] about the interview. | She gave me some useful advice about the interview. | Cô ấy cho tôi vài lời khuyên hữu ích về buổi phỏng vấn. | advice không đếm được, không dùng a.
+49 | 3 | Only [a little] people attended the morning session. | Only a few people attended the morning session. | Chỉ vài người dự buổi sáng. | people đếm được: a few.
+50 | 3 | [Most of] employees prefer to work from home on Fridays. | Most employees prefer to work from home on Fridays. | Hầu hết nhân viên thích làm ở nhà vào thứ Sáu. | Most of phải có the / our trước danh từ; nói chung thì dùng Most + danh từ.
+
+@ preposition | Giới từ thời gian và nơi chốn | gr_preposition
+51 | 1 | The meeting will start [on] 10 a.m. | The meeting will start at 10 a.m. | Cuộc họp bắt đầu lúc 10 giờ sáng. | Giờ cụ thể dùng at.
+52 | 1 | Our office is closed [in] Sundays. | Our office is closed on Sundays. | Văn phòng đóng cửa vào Chủ nhật. | Ngày trong tuần dùng on.
+53 | 1 | The conference will be held [at] June. | The conference will be held in June. | Hội nghị sẽ diễn ra vào tháng Sáu. | Tháng, năm dùng in.
+54 | 2 | Please submit the form [until] Friday. | Please submit the form by Friday. | Hãy nộp đơn chậm nhất là thứ Sáu. | Hạn chót dùng by; until là kéo dài đến lúc đó.
+55 | 2 | She has worked here [since] five years. | She has worked here for five years. | Cô ấy đã làm ở đây năm năm. | Khoảng thời gian dùng for.
+56 | 2 | The keys are [in] the top of the cabinet. | The keys are on the top of the cabinet. | Chìa khoá ở trên nóc tủ. | Trên bề mặt dùng on.
+57 | 2 | We arrived [to] the airport at noon. | We arrived at the airport at noon. | Chúng tôi đến sân bay lúc trưa. | arrive at với địa điểm cụ thể, không dùng to.
+58 | 3 | The bank is [among] the post office and the library. | The bank is between the post office and the library. | Ngân hàng nằm giữa bưu điện và thư viện. | Giữa hai nơi dùng between.
+59 | 3 | The shuttle runs every hour [since] 7 a.m. to 10 p.m. | The shuttle runs every hour from 7 a.m. to 10 p.m. | Xe đưa đón chạy mỗi giờ từ 7 giờ sáng đến 10 giờ tối. | Khoảng từ… đến… dùng from… to…
+60 | 3 | The package should arrive [during] three days. | The package should arrive within three days. | Gói hàng sẽ đến trong vòng ba ngày. | Trong vòng một khoảng (không quá) dùng within.
+
+@ gerund_infinitive | V-ing hay to V | gr_gerund_infinitive
+61 | 1 | I look forward to [meet] you next week. | I look forward to meeting you next week. | Tôi mong được gặp bạn tuần tới. | look forward to + V-ing (to ở đây là giới từ).
+62 | 1 | We decided [moving] the event indoors. | We decided to move the event indoors. | Chúng tôi quyết định chuyển sự kiện vào trong nhà. | decide + to V.
+63 | 1 | Would you mind [to close] the window? | Would you mind closing the window? | Bạn đóng giúp cửa sổ được không? | mind + V-ing.
+64 | 2 | The manager agreed [reviewing] the proposal. | The manager agreed to review the proposal. | Quản lý đồng ý xem xét đề xuất. | agree + to V.
+65 | 2 | Please avoid [to use] your phone in the lab. | Please avoid using your phone in the lab. | Vui lòng tránh dùng điện thoại trong phòng thí nghiệm. | avoid + V-ing.
+66 | 2 | Ms. Hill is responsible for [train] new staff. | Ms. Hill is responsible for training new staff. | Cô Hill phụ trách đào tạo nhân viên mới. | Sau giới từ for cần V-ing.
+67 | 2 | The company plans [expanding] into Asia. | The company plans to expand into Asia. | Công ty định mở rộng sang châu Á. | plan + to V.
+68 | 3 | Thank you for [to choose] our hotel. | Thank you for choosing our hotel. | Cảm ơn quý khách đã chọn khách sạn của chúng tôi. | Thank you for + V-ing.
+69 | 3 | We are committed to [provide] excellent service. | We are committed to providing excellent service. | Chúng tôi cam kết mang lại dịch vụ tuyệt vời. | be committed to + V-ing.
+70 | 3 | The new rules make it easier [applying] for a permit. | The new rules make it easier to apply for a permit. | Quy định mới giúp xin giấy phép dễ hơn. | make it + tính từ + to V.
+
+@ passive | Câu bị động | gr_passive
+71 | 1 | The report [was write] by the sales team. | The report was written by the sales team. | Báo cáo do nhóm bán hàng viết. | Bị động: be + V3 (written).
+72 | 1 | All orders [ship] within 24 hours. | All orders are shipped within 24 hours. | Mọi đơn hàng được gửi đi trong 24 giờ. | Đơn hàng được gửi: bị động.
+73 | 1 | The new bridge [was opening] last month. | The new bridge was opened last month. | Cây cầu mới được thông xe tháng trước. | Cây cầu được mở: was opened.
+74 | 2 | The meeting has [cancel] because of the storm. | The meeting has been canceled because of the storm. | Cuộc họp bị huỷ vì bão. | Hiện tại hoàn thành bị động: has been + V3.
+75 | 2 | Visitors are [require] to sign in at the front desk. | Visitors are required to sign in at the front desk. | Khách phải ký tên ở quầy lễ tân. | be required to: bị động.
+76 | 2 | The elevator is [repair] this week. | The elevator is being repaired this week. | Thang máy đang được sửa trong tuần này. | Đang được sửa: is being + V3.
+77 | 2 | The winners will [announce] on Friday. | The winners will be announced on Friday. | Người thắng sẽ được công bố vào thứ Sáu. | Tương lai bị động: will be + V3.
+78 | 3 | The package [delivered] to the wrong address yesterday. | The package was delivered to the wrong address yesterday. | Gói hàng đã bị giao nhầm địa chỉ hôm qua. | Thiếu be: was delivered.
+79 | 3 | The building [has been designed] by a famous architect in 1920. | The building was designed by a famous architect in 1920. | Toà nhà được một kiến trúc sư nổi tiếng thiết kế năm 1920. | Có mốc 1920 thì dùng quá khứ đơn bị động.
+80 | 3 | The problem [was occurred] during the night shift. | The problem occurred during the night shift. | Sự cố xảy ra trong ca đêm. | occur là nội động từ, không có dạng bị động.
+
+@ participle | Phân từ V-ing và V-ed | gr_participle
+81 | 1 | The guests were [boring] during the long speech. | The guests were bored during the long speech. | Khách thấy chán trong bài phát biểu dài. | Cảm xúc của người dùng -ed: bored.
+82 | 1 | The results of the survey were very [surprised]. | The results of the survey were very surprising. | Kết quả khảo sát rất bất ngờ. | Sự vật gây cảm xúc dùng -ing: surprising.
+83 | 1 | We are [exciting] about the new project. | We are excited about the new project. | Chúng tôi rất hào hứng với dự án mới. | Người cảm thấy: excited.
+84 | 2 | Please fill out the [attaching] form. | Please fill out the attached form. | Vui lòng điền vào mẫu đơn đính kèm. | Mẫu đơn được đính kèm: attached.
+85 | 2 | The [remained] tickets will be sold at the door. | The remaining tickets will be sold at the door. | Vé còn lại sẽ bán tại cửa. | Vé còn lại (tự còn): remaining.
+86 | 2 | Customers [interesting] in the offer should call us. | Customers interested in the offer should call us. | Khách quan tâm đến ưu đãi hãy gọi chúng tôi. | Rút gọn của who are interested: interested.
+87 | 2 | The [revising] schedule was posted this morning. | The revised schedule was posted this morning. | Lịch đã sửa được dán sáng nay. | Lịch bị sửa: revised.
+88 | 3 | [Locating] near the beach, the hotel offers a great view. | Located near the beach, the hotel offers a great view. | Nằm gần biển, khách sạn có tầm nhìn đẹp. | Khách sạn được đặt ở gần biển (bị động): Located.
+89 | 3 | Employees [wished] to attend should register online. | Employees wishing to attend should register online. | Nhân viên muốn tham dự hãy đăng ký trực tuyến. | Rút gọn của who wish (chủ động): wishing.
+90 | 3 | The number of [participated] companies has grown. | The number of participating companies has grown. | Số công ty tham gia đã tăng. | Công ty tự tham gia (chủ động): participating.
+
+@ comparison | So sánh | gr_comparison
+91 | 1 | This laptop is [more cheap] than that one. | This laptop is cheaper than that one. | Máy tính này rẻ hơn máy kia. | Tính từ ngắn thêm -er: cheaper.
+92 | 1 | It was the [most good] meal I have ever had. | It was the best meal I have ever had. | Đó là bữa ăn ngon nhất tôi từng ăn. | good – better – best.
+93 | 1 | The new model is twice as fast [than] the old one. | The new model is twice as fast as the old one. | Mẫu mới nhanh gấp đôi mẫu cũ. | So sánh bằng: as… as.
+94 | 2 | Our team finished more quickly [as] expected. | Our team finished more quickly than expected. | Nhóm chúng tôi xong nhanh hơn dự kiến. | So sánh hơn đi với than.
+95 | 2 | This is the [larger] of all our stores. | This is the largest of all our stores. | Đây là cửa hàng lớn nhất trong số các cửa hàng của chúng tôi. | of all: so sánh nhất.
+96 | 2 | The second option is much [more] better. | The second option is much better. | Phương án thứ hai tốt hơn nhiều. | better đã là so sánh hơn, không thêm more.
+97 | 2 | The more you practice, the [confident] you will feel. | The more you practice, the more confident you will feel. | Càng luyện nhiều, bạn càng tự tin. | Càng… càng…: the + so sánh hơn, the + so sánh hơn.
+98 | 3 | This year's profits are [high] than last year's. | This year's profits are higher than last year's. | Lợi nhuận năm nay cao hơn năm ngoái. | Có than thì dùng so sánh hơn: higher.
+99 | 3 | The east wing is not as [larger] as the west wing. | The east wing is not as large as the west wing. | Cánh đông không rộng bằng cánh tây. | as… as dùng tính từ nguyên mẫu.
+100 | 3 | Of the two candidates, Ms. Webb is the [most] qualified. | Of the two candidates, Ms. Webb is the more qualified. | Trong hai ứng viên, cô Webb có trình độ hơn. | So giữa hai người dùng so sánh hơn: the more.
+
+@ relative_clause | Mệnh đề quan hệ | gr_relative_clause
+101 | 1 | The man [which] called you is a client. | The man who called you is a client. | Người đàn ông gọi bạn là khách hàng. | Chỉ người làm chủ ngữ: who.
+102 | 1 | This is the report [who] you asked for. | This is the report that you asked for. | Đây là bản báo cáo bạn yêu cầu. | Chỉ vật: that hoặc which.
+103 | 1 | We hired a designer [whom] work won many awards. | We hired a designer whose work won many awards. | Chúng tôi thuê một nhà thiết kế có tác phẩm đoạt nhiều giải. | Sở hữu (công việc của người đó): whose.
+104 | 2 | The hotel where we stayed [it] was very clean. | The hotel where we stayed was very clean. | Khách sạn chúng tôi ở rất sạch. | Thừa it; mệnh đề quan hệ đã thay cho chủ ngữ.
+105 | 2 | Employees who [works] late can take a taxi home. | Employees who work late can take a taxi home. | Nhân viên làm muộn có thể đi taxi về. | Động từ hoà theo Employees: work.
+106 | 2 | The city [which] I was born is very small. | The city where I was born is very small. | Thành phố nơi tôi sinh ra rất nhỏ. | Chỉ nơi chốn khi không có giới từ: where (hoặc in which).
+107 | 2 | The person to [who] you should speak is Ms. Ray. | The person to whom you should speak is Ms. Ray. | Người bạn nên nói chuyện là cô Ray. | Sau giới từ dùng whom.
+108 | 3 | Mr. Lin, [that] is our director, will give a speech. | Mr. Lin, who is our director, will give a speech. | Ông Lin, giám đốc của chúng tôi, sẽ phát biểu. | Sau dấu phẩy không dùng that.
+109 | 3 | The day [which] the store opened was very busy. | The day when the store opened was very busy. | Ngày cửa hàng khai trương rất đông. | Chỉ thời gian: when.
+110 | 3 | Applicants [whose] have a degree in finance are preferred. | Applicants who have a degree in finance are preferred. | Ưu tiên ứng viên có bằng tài chính. | Làm chủ ngữ của have: who.
+
+@ conditional | Câu điều kiện | gr_conditional
+111 | 1 | If it [will rain] tomorrow, the picnic will be canceled. | If it rains tomorrow, the picnic will be canceled. | Nếu mai trời mưa, buổi dã ngoại sẽ bị huỷ. | Mệnh đề if loại 1 dùng hiện tại đơn.
+112 | 1 | If I [have] more time, I would join the club. | If I had more time, I would join the club. | Nếu có nhiều thời gian hơn, tôi sẽ tham gia câu lạc bộ. | Loại 2 (không có thật ở hiện tại): if + quá khứ.
+113 | 1 | Call me if you [will need] any help. | Call me if you need any help. | Gọi tôi nếu bạn cần giúp. | Sau if không dùng will.
+114 | 2 | If we had left earlier, we [would catch] the train. | If we had left earlier, we would have caught the train. | Nếu đi sớm hơn, chúng tôi đã kịp chuyến tàu. | Loại 3: would have + V3.
+115 | 2 | [Unless] you register by Friday, you can still attend. | If you register by Friday, you can still attend. | Nếu đăng ký trước thứ Sáu, bạn vẫn có thể tham dự. | Nghĩa câu là nếu, không phải trừ khi.
+116 | 2 | If I [was] you, I would accept the offer. | If I were you, I would accept the offer. | Nếu tôi là bạn, tôi sẽ nhận lời. | Lời khuyên giả định: If I were you.
+117 | 2 | The machine stops automatically if it [overheat]. | The machine stops automatically if it overheats. | Máy tự dừng nếu quá nóng. | it là số ít: overheats.
+118 | 3 | Should you have any questions, please [to] contact us. | Should you have any questions, please contact us. | Nếu có câu hỏi, vui lòng liên hệ chúng tôi. | Sau please dùng V nguyên mẫu, không có to. (Should you… là đảo ngữ của If you should.)
+119 | 3 | Had the order [arrive] earlier, we could have used it. | Had the order arrived earlier, we could have used it. | Nếu hàng đến sớm hơn, chúng tôi đã dùng được. | Đảo ngữ loại 3: Had + S + V3.
+120 | 3 | Provided that the weather [will be] good, the tour will go ahead. | Provided that the weather is good, the tour will go ahead. | Miễn là thời tiết tốt, tour sẽ diễn ra. | Provided that giống if: dùng hiện tại đơn.
+
+@ prep_conj | Giới từ hay liên từ | gr_prep_conj
+121 | 1 | [Although] the bad weather, the flight left on time. | Despite the bad weather, the flight left on time. | Dù thời tiết xấu, chuyến bay vẫn cất cánh đúng giờ. | Trước danh từ dùng despite; although cần mệnh đề.
+122 | 1 | [Because] the traffic, we were late. | Because of the traffic, we were late. | Vì kẹt xe, chúng tôi đến muộn. | Trước danh từ dùng because of.
+123 | 1 | Please don't talk [while] the presentation. | Please don't talk during the presentation. | Vui lòng không nói chuyện trong lúc thuyết trình. | Trước danh từ dùng during.
+124 | 2 | [Despite] the store was busy, the service was fast. | Although the store was busy, the service was fast. | Dù cửa hàng đông, phục vụ vẫn nhanh. | Trước mệnh đề dùng although.
+125 | 2 | [During] I was waiting, I read the brochure. | While I was waiting, I read the brochure. | Trong lúc chờ, tôi đọc tờ giới thiệu. | Trước mệnh đề dùng while.
+126 | 2 | The event was postponed [due] the storm. | The event was postponed due to the storm. | Sự kiện bị hoãn do bão. | due to là một cụm, thiếu to.
+127 | 2 | [In spite] the delay, we finished on budget. | In spite of the delay, we finished on budget. | Dù bị chậm, chúng tôi vẫn xong trong ngân sách. | in spite of, thiếu of.
+128 | 3 | [Because of] sales were low, the store closed early. | Because sales were low, the store closed early. | Vì doanh số thấp, cửa hàng đóng cửa sớm. | Trước mệnh đề dùng because.
+129 | 3 | We will wait until the client [will arrive]. | We will wait until the client arrives. | Chúng tôi sẽ đợi đến khi khách đến. | Sau until dùng hiện tại đơn khi nói về tương lai.
+130 | 3 | [Even] the price is high, the product sells well. | Even though the price is high, the product sells well. | Dù giá cao, sản phẩm vẫn bán chạy. | even một mình không nối mệnh đề; dùng even though.
+
+@ subjunctive | Câu giả định và cấu trúc sai khiến | gr_subjunctive
+131 | 2 | The manager suggested that he [takes] a day off. | The manager suggested that he take a day off. | Quản lý đề nghị anh ấy nghỉ một ngày. | suggest that + S + V nguyên mẫu.
+132 | 2 | It is essential that every guest [signs] the form. | It is essential that every guest sign the form. | Điều cần thiết là mọi khách đều ký vào đơn. | It is essential that + V nguyên mẫu.
+133 | 2 | We had the technician [to check] the wiring. | We had the technician check the wiring. | Chúng tôi nhờ kỹ thuật viên kiểm tra dây điện. | have + người + V nguyên mẫu.
+134 | 2 | She got her car [repair] at the garage. | She got her car repaired at the garage. | Cô ấy mang xe đi sửa ở xưởng. | get + vật + V3.
+135 | 2 | The manager let us [to leave] early. | The manager let us leave early. | Quản lý cho chúng tôi về sớm. | let + người + V nguyên mẫu.
+136 | 3 | The committee recommends that the plan [is] approved. | The committee recommends that the plan be approved. | Uỷ ban đề nghị phê duyệt kế hoạch. | recommend that + be + V3.
+137 | 3 | It is important that she [arrives] before noon. | It is important that she arrive before noon. | Điều quan trọng là cô ấy đến trước trưa. | It is important that + V nguyên mẫu.
+138 | 3 | Ms. Lee requested that the meeting [was] moved to Monday. | Ms. Lee requested that the meeting be moved to Monday. | Cô Lee yêu cầu dời cuộc họp sang thứ Hai. | request that + be + V3.
+139 | 3 | The new rule makes employees [to wear] badges. | The new rule makes employees wear badges. | Quy định mới bắt nhân viên đeo thẻ. | make + người + V nguyên mẫu.
+140 | 3 | We need to have the documents [translate] into Spanish. | We need to have the documents translated into Spanish. | Chúng tôi cần dịch tài liệu sang tiếng Tây Ban Nha. | have + vật + V3.
+
+@ prep_collocation | Giới từ đi kèm | gr_prep_collocation
+141 | 1 | Ms. Ford is responsible [of] the budget. | Ms. Ford is responsible for the budget. | Cô Ford phụ trách ngân sách. | responsible for.
+142 | 1 | We are interested [on] your proposal. | We are interested in your proposal. | Chúng tôi quan tâm đến đề xuất của bạn. | interested in.
+143 | 1 | The price depends [of] the size of the order. | The price depends on the size of the order. | Giá tuỳ vào quy mô đơn hàng. | depend on.
+144 | 2 | Please reply [on] the email by Friday. | Please reply to the email by Friday. | Vui lòng trả lời email trước thứ Sáu. | reply to someone / something.
+145 | 2 | The package consists [in] three books. | The package consists of three books. | Gói hàng gồm ba cuốn sách. | consist of.
+146 | 2 | We apologize [about] any inconvenience. | We apologize for any inconvenience. | Chúng tôi xin lỗi vì mọi bất tiện. | apologize for something.
+147 | 2 | She is familiar [to] the new software. | She is familiar with the new software. | Cô ấy quen dùng phần mềm mới. | familiar with (người quen với cái gì).
+148 | 3 | The hotel is known [as] its excellent service. | The hotel is known for its excellent service. | Khách sạn nổi tiếng với dịch vụ tuyệt vời. | known for: nổi tiếng vì; known as: được gọi là.
+149 | 3 | Applicants must comply [to] all safety rules. | Applicants must comply with all safety rules. | Ứng viên phải tuân thủ mọi quy định an toàn. | comply with.
+150 | 3 | There has been a sharp increase [of] demand this year. | There has been a sharp increase in demand this year. | Năm nay nhu cầu tăng mạnh. | increase in + thứ tăng.

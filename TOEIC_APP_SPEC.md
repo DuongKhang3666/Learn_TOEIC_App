@@ -692,6 +692,19 @@ Thứ tự đã thống nhất với chủ dự án (2026-12-06): #4 → #1 → 
 - [x] **#6 Placement và đề cuối unit theo đề thật:** placement 6 đề × 52 câu, mỗi Part ≈ 1/4 đề thật (P1 2 ảnh, P2 6, P3 3 hội thoại, P4 3 bài nói có biểu đồ ở bài cuối, P5 8, P6 1 đoạn có chèn câu, P7 2/3/4 câu + 1 bộ đa đoạn 5 câu), 31 phút. Đề cuối unit gồm đúng các Part unit luyện, chia theo tỉ lệ đề thật. Mọi nhóm Part 1 có ảnh (thay 10 nhóm mẫu chỉ có mô tả bằng `p1_ph_211–220`).
 - **Xong khi:** validator 0 lỗi / 0 cảnh báo, unit test pass, instrumented test pass trên emulator.
 
+### Giai đoạn 14 — Theo các tính năng của app học tiếng Trung cùng chủ dự án (2026-12-30)
+
+Đối chiếu với `DuongKhang3666/Learn_Chinese_Language_App` (bản 2.5.3), lấy những gì hợp với TOEIC, làm cho cả Android và web:
+- [x] **#1 Từ dễ nhầm:** các nhóm từ hay nhầm trong Part 5/6 (affect/effect, rise/raise, among/between, despite/although…), mỗi nhóm có cách phân biệt, ví dụ, câu điền từ; trang từ có dòng "Dễ nhầm với…".
+- [x] **#2 Tìm chỗ sai:** câu có một chỗ sai, chạm vào chỗ sai để xem câu đúng và lý do, chia theo chủ điểm ngữ pháp.
+- [x] **#3 Bài trắc nghiệm từ vựng cố định:** mỗi chủ đề chia bài khoảng 10 từ, 4 dạng (chọn nghĩa, chọn từ, nghe chọn từ, trộn), nhớ điểm cao nhất, từ 70% là đạt, chỉ ra bài nên làm tiếp.
+- [x] **#4 Ghép câu:** xem nghĩa tiếng Việt, chạm các từ để ghép câu ví dụ tiếng Anh; bài cố định theo chủ đề, nhớ điểm.
+- [x] **#5 Đóng vai Part 3:** chọn một người nói, app đọc phần người kia, đến lượt bạn chỉ hiện nghĩa tiếng Việt.
+- [x] **#6 XP, huy hiệu, tỉ lệ nhớ thực tế, dự báo ôn 14 ngày,** mức ghi nhớ mong muốn chỉnh được 80–95%.
+- [x] **#7 Từ của tôi:** tự thêm từ, điền sẵn nghĩa nếu có trong kho, vào flashcard.
+- [x] **#8 Hướng dẫn sử dụng** trong app, có nút mở thẳng từng mục; bản web nhắc sao lưu khi quá 7 ngày.
+- **Xong khi:** unit test pass, instrumented test pass trên emulator, bản web chạy không lỗi console.
+
 **Thứ tự MVP dùng được sớm nhất:** GĐ0 → 1 → 2 → 3 → 4 (+ nội dung MVP từ GĐ9). Sau đó GĐ5 → 6 → 7 → 8 → 10.
 
 ---
@@ -859,6 +872,12 @@ Thứ tự đã thống nhất với chủ dự án (2026-12-06): #4 → #1 → 
 | 2026-12-23 | Bản web có icon: `web/js/icons.js` là SVG inline lấy đúng path từ `res/drawable/ic_*.xml` của app (cùng bộ Material Icons, thêm vài icon cùng bộ: forum, article, edit, subject, search, event, school, download, upload, delete, more, info). Thanh tab có icon + nền viên thuốc cho tab đang chọn; thẻ và danh sách có ô icon màu (Listening xanh dương, Reading xanh lá; mỗi nhóm chức năng một màu, sáng/tối riêng); chủ đề từ vựng, cấp ngữ pháp/lộ trình, câu Speaking/Writing dùng ô chữ cái/số; nút chính có icon. Không dùng emoji | Chủ dự án thấy bản web trống, thiếu ký hiệu. Dùng chung bộ icon với app Android để hai bản nhất quán; tông màu theo ý nghĩa thay vì trang trí |
 | 2026-12-23 | Web: trang dài chia theo loại bằng thanh chip cố định dưới thanh tiêu đề (cuộn ngang, nhớ lựa chọn trong lần dùng): Thi thử (Đề full / Listening / Reading / Mini / Đầu vào / Lịch sử; đề hiện dạng lưới số, chạm để chọn Làm bài thi hoặc Luyện tập trong bảng dưới), chủ đề từ vựng (Tất cả / Trong sổ / theo cấp, mỗi lần 50 từ), Ngữ pháp và Lộ trình (theo cấp; lộ trình mở sẵn cấp gần điểm hiện tại), Speaking/Writing (theo bộ, mở bộ chưa làm xong), Sổ câu sai và Xem lại đáp án (theo Part). Chủ đề từ vựng thành lưới 2 cột có icon theo chủ đề (cùng bộ với Trang chủ, Thêm); 28 ngày gần nhất thành biểu đồ cột. Trang mới mở ở đầu, Quay lại trả về đúng chỗ đang cuộn | Chủ dự án thấy trang Thi thử và các danh sách quá dài, khó dùng |
 | 2026-12-23 | Phiên bản 1.1.0 (versionCode 2): APK release kèm sẵn ảnh Part 1 và toàn bộ giọng neural (≈ 270 MB), đăng ở GitHub Releases; README có ảnh giao diện chụp từ bản web (khung iPhone, dữ liệu học mẫu) trong `docs/screenshots` | Bản 1.0.0 cần nhập gói ảnh/giọng riêng; người xem repo cần thấy giao diện trước khi cài |
+| 2026-12-30 | GĐ14 theo app học tiếng Trung của chủ dự án: nội dung mới viết tay trong `tools/content-gen/src/extras` (66 nhóm từ dễ nhầm, 150 câu tìm chỗ sai theo 15 chủ điểm, `guide.json` dùng chung Android và web), xuất ra `assets/content/{confusables,errors,guide}.json`, không vào manifest/Room, app đọc thẳng file | Nhỏ, chỉ đọc; khỏi đổi schema nội dung và bộ nạp, web dùng lại đúng file |
+| 2026-12-30 | Bài cố định (trắc nghiệm từ, ghép câu, từ dễ nhầm, tìm chỗ sai): điểm cao nhất lưu ở bảng `practice_score` (DB v8, AutoMigration 7→8, có trong sao lưu); bài từ vựng chia theo chủ đề + cấp, mỗi bài ~10 từ theo thứ tự cố định (cấp, từ, id), đuôi ngắn gộp vào bài trước; từ 70% là đạt; XP mỗi bài = số câu đúng + 5 | Bài không đổi giữa các lần làm thì điểm cao nhất mới có nghĩa; giống app tiếng Trung |
+| 2026-12-30 | Ghép câu dùng câu ví dụ của từ vựng (5–14 từ); đóng vai dùng hội thoại Part 3 luyện tập có bản dịch khớp từng câu (274 nhóm), không dùng câu của đề thi | Có sẵn câu + nghĩa viết tay; không lộ đề |
+| 2026-12-30 | Mức ghi nhớ mong muốn của FSRS chỉnh 80–95% (mặc định 90%) trong Cài đặt; tỉ lệ nhớ thực tế = lượt ôn thẻ đã có khoảng cách ≥ 1 ngày trong 30 ngày, trả lời khác Quên; cần ≥ 30 lượt mới nhận xét (lệch > 5 điểm so với mục tiêu) | Giống app tiếng Trung; ít lượt thì tỉ lệ không đáng tin |
+| 2026-12-30 | XP cấp l cần 50·l·(l−1) XP, danh hiệu theo cấp; 24 huy hiệu Android (từ đã thuộc, chuỗi ngày, đề full, số câu, bài đạt, unit, XP, điểm ước tính), web 21 huy hiệu (web không theo dõi unit) | Dùng số liệu đã có, không cần bảng mới |
+| 2026-12-30 | "Từ của tôi" lưu như từ vựng IMPORTED (topic `mine`, id `my_<millis>`) nên sao lưu và nạp lại nội dung đều giữ; từ đã có trong kho thì chỉ thêm thẻ. Web lưu trong `S.myWords` và nhắc sao lưu khi quá 7 ngày | Dùng lại đường dữ liệu từ nhập, không thêm bảng |
 
 ### 14.3 Tiến độ
 
@@ -879,3 +898,4 @@ Thứ tự đã thống nhất với chủ dự án (2026-12-06): #4 → #1 → 
 | GĐ11 Khắc phục 5 điểm yếu | ✅ Xong (2026-12-07) | #4 hiệu chỉnh điểm, #5 nhận xét S/W, #3 soát độ khó (88 nhóm viết lại, manifest v130) xong. #1 gói giọng Piper 12.357 câu (2 zip, 142 MB) nhập và phát được trên emulator. #2: 170 ảnh CC0 (Wikimedia Commons), 170 nhóm Part 1 viết lại theo ảnh, `toeic-photos.zip` 45 MB nhập trên emulator → 170 ảnh, bài luyện Part 1 hiện ảnh thật. Validator 0 lỗi/0 cảnh báo, unit test pass |
 | GĐ12 Cải thiện cách học | ✅ Xong (2026-12-08) | 6 mục ở 11/GĐ12; unit test pass sau mỗi mục, 41 instrumented test pass trên emulator (gồm ôn lỗi 1/3/7 ngày), app cài và mở được với DB v6; ảnh màu: gói `toeic-photos.zip` dựng lại (170 ảnh), manifest v138 |
 | GĐ13 Bám đề thật + số lượng + UI + cách học | ✅ Xong (2026-12-23) | 20 đề full đúng thành phần đề thật, kho luyện cân lại tỉ lệ; placement 52 câu và đề cuối unit theo tỉ lệ đề thật; 3.008 từ; Part 1 200 nhóm luyện tập, mọi nhóm Part 1 có ảnh (334 ảnh); ảnh + giọng neural nằm sẵn trong APK; tổng 9.022 câu, validator 0 lỗi / 0 cảnh báo, manifest v162; FSRS-6 (DB v7), Trang chủ mới, Lexend; unit test pass |
+| GĐ14 Theo app học tiếng Trung | ✅ Xong (2026-12-30) | 8 mục ở 11/GĐ14 trên Android và web: 66 nhóm từ dễ nhầm, 150 câu tìm chỗ sai, trắc nghiệm từ và ghép câu theo bài cố định, đóng vai Part 3, XP/huy hiệu/tỉ lệ nhớ/dự báo 14 ngày, mức ghi nhớ 80–95%, Từ của tôi, hướng dẫn sử dụng; DB v8; content-gen 0 lỗi / 0 cảnh báo, manifest v163; 165 unit test pass; web chạy hết các màn mới không lỗi console |

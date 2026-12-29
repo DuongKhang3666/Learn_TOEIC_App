@@ -14,6 +14,7 @@ import com.khang.toeic.core.model.DrillMode
 import com.khang.toeic.core.model.SwSkill
 import com.khang.toeic.core.database.entity.MistakeEntity
 import com.khang.toeic.core.database.entity.PlanTaskEntity
+import com.khang.toeic.core.database.entity.PracticeScoreEntity
 import com.khang.toeic.core.database.entity.StudyPlanEntity
 import com.khang.toeic.core.database.entity.SwResponseEntity
 import com.khang.toeic.core.database.entity.SwTestResultEntity
@@ -271,6 +272,18 @@ interface VocabCardDao {
 
     @Query("SELECT * FROM vocab_review_log WHERE vocabId = :vocabId ORDER BY reviewedAt")
     suspend fun getLogs(vocabId: String): List<VocabReviewLogEntity>
+
+    /** Reviews of cards that were already learnt (interval of a day or more) since [since]. */
+    @Query("SELECT COUNT(*) FROM vocab_review_log WHERE reviewedAt >= :since AND prevIntervalDays >= 1")
+    fun observeMatureReviewsSince(since: Long): Flow<Int>
+
+    /** The same reviews answered Hard, Good or Easy. */
+    @Query("SELECT COUNT(*) FROM vocab_review_log WHERE reviewedAt >= :since AND prevIntervalDays >= 1 AND rating > 1")
+    fun observeMatureRecallsSince(since: Long): Flow<Int>
+
+    /** Due times of every learnt card due before [until], for the review forecast. */
+    @Query("SELECT dueAt FROM vocab_card WHERE state != 'NEW' AND dueAt < :until")
+    fun observeDueTimesBefore(until: Long): Flow<List<Long>>
 }
 
 @Dao
@@ -406,4 +419,16 @@ interface DailyStatDao {
 
     @Query("SELECT * FROM daily_stat ORDER BY date")
     fun observeAll(): Flow<List<DailyStatEntity>>
+}
+
+@Dao
+interface PracticeScoreDao {
+
+    @Upsert suspend fun upsert(score: PracticeScoreEntity)
+
+    @Query("SELECT * FROM practice_score WHERE setId = :setId")
+    suspend fun get(setId: String): PracticeScoreEntity?
+
+    @Query("SELECT * FROM practice_score")
+    fun observeAll(): Flow<List<PracticeScoreEntity>>
 }

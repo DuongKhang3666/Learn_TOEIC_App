@@ -48,7 +48,29 @@ data class StatsUiState(
     val pace: List<ReadingPace.PartPace> = emptyList(),
     val startingSpot: WeakSpot? = null,
     val startedAttemptId: Long? = null,
+    val unitsDone: Int = 0,
+    val setsPassed: Int = 0,
+    /** Learnt-card reviews of the last 30 days: remembered, reviewed. */
+    val retention: Pair<Int, Int> = 0 to 0,
+    val retentionTarget: Float = 0.9f,
+    /** Learnt cards due on each of the next 14 days (0 = today, overdue included). */
+    val dueForecast: List<Int> = emptyList(),
 ) {
+    val xpLevel: XpLevel get() = XpLevel.of(totalXp)
+    val badges: List<Badge> get() = Achievements.badges(
+        AchievementInput(
+            knownWords = knownWords,
+            longestStreak = streak.longest,
+            fullTests = scores.count { it.kind == com.khang.toeic.core.model.AttemptKind.FULL },
+            questions = totalQuestions,
+            setsPassed = setsPassed,
+            unitsDone = unitsDone,
+            xp = totalXp,
+            bestScore = scores.maxOfOrNull { it.total.score } ?: 0,
+        ),
+    )
+    val retentionAdvice: RetentionAdvice get() = RetentionCheck.advice(retention.first, retention.second, retentionTarget)
+
     val totalQuestions: Int get() = days.sumOf { it.questions }
     val totalXp: Int get() = days.sumOf { it.xp }
     val totalMinutes: Long get() = days.sumOf { it.studyMs } / 60_000
@@ -61,6 +83,7 @@ class StatsViewModel @Inject constructor(
     vocab: VocabStudyRepository,
     practiceStats: PracticeStatsRepository,
     private val launcher: PracticeLauncher,
+    sets: com.khang.toeic.core.data.PracticeSets,
     clock: Clock,
 ) : ViewModel() {
 
@@ -84,7 +107,17 @@ class StatsViewModel @Inject constructor(
         preferences.userPreferences.map { it.targetScore },
     ) { results, current, target -> Triple(results, current, target) }
 
-    val state: StateFlow<StatsUiState> = combine(
+    private val memory = combine(
+        vocab.observeRetention(30),
+        vocab.observeForecast(14),
+        preferences.userPreferences.map { it.desiredRetention }.distinctUntilChanged(),
+        sets.observeScores().map { m -> m.values.count { it.passed } },
+        progress.observeUnitStates().map { l -> l.count { it.status == com.khang.toeic.core.model.UnitStatus.DONE } },
+    ) { r, f, target, passed, units -> Extra(r, f, target, passed, units) }
+
+    private data class Extra(val retention: Pair<Int, Int>, val forecast: List<Int>, val target: Float, val passed: Int, val units: Int)
+
+    private val base: kotlinx.coroutines.flow.Flow<StatsUiState> = combine(
         scores,
         progress.observePartAccuracy(),
         progress.observeDayStats(),
@@ -107,6 +140,16 @@ class StatsViewModel @Inject constructor(
             pace = extra.second,
             startingSpot = extra.third.first,
             startedAttemptId = extra.third.second,
+        )
+    }
+
+    val state: StateFlow<StatsUiState> = combine(base, memory) { s, m ->
+        s.copy(
+            retention = m.retention,
+            dueForecast = m.forecast,
+            retentionTarget = m.target,
+            setsPassed = m.passed,
+            unitsDone = m.units,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), StatsUiState())
 

@@ -47,8 +47,21 @@ export function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } c
 export function replaceStore(obj) { S = Object.assign(blank(), obj); save(); }
 export function resetStore() { S = blank(); save(); }
 export function logDay(questions = 0, correct = 0, ms = 0) {
-  const k = todayKey(); const d = S.days[k] || (S.days[k] = { q: 0, c: 0, ms: 0 });
-  d.q += questions; d.c += correct; d.ms += ms;
+  const d = today();
+  d.q += questions; d.c += correct; d.ms += ms; d.xp += correct;
+}
+/** Today's entry; xp starts from the day's correct answers for days saved before XP existed. */
+function today() {
+  const k = todayKey(); const d = S.days[k] || (S.days[k] = { q: 0, c: 0, ms: 0, xp: 0 });
+  if (d.xp == null) d.xp = d.c || 0;
+  return d;
+}
+/** XP like the Android app: 1 per correct answer and per card, 5 per finished practice set. */
+export function addXp(n) { today().xp += n; }
+/** Review log for the measured retention (Stats): time, previous interval in days, rating. Last 60 days kept. */
+export function logReview(prevIvl, rating, now = Date.now()) {
+  S.revlog = [...(S.revlog || []).filter((r) => r.t >= now - 60 * DAY), { t: now, p: prevIvl || 0, r: rating }];
+  addXp(1);
 }
 
 // ------------------------------------------------------------ mistakes: spaced 1/3/7 days, fixed after 3 due reviews
@@ -105,7 +118,9 @@ export function currentEstimate() {
 const MIN = 60000; const STEPS = [1, 10]; const RELEARN = [10];
 const W = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796,
   1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542];
-const DECAY = -W[20]; const FACTOR = 0.9 ** (1 / DECAY) - 1; const RETENTION = 0.9;
+const DECAY = -W[20]; const FACTOR = 0.9 ** (1 / DECAY) - 1;
+/** Desired retention from Settings (80–95 %, default 90 %). */
+const RETENTION = () => Math.min(0.95, Math.max(0.8, S.settings.retention || 0.9));
 export const LEECH_LAPSES = 3;
 export function newCard(now = Date.now()) { return { state: 'NEW', ease: 2.5, ivl: 0, step: 0, reps: 0, lapses: 0, due: now, addedAt: now, s: 0, d: 0 }; }
 const clampD = (x) => Math.min(10, Math.max(1, x));
@@ -116,7 +131,7 @@ const retr = (t, s) => (s <= 0 ? 0 : (1 + FACTOR * t / s) ** DECAY);
 const recallS = (d, s, r, g) => s * (1 + Math.exp(W[8]) * (11 - d) * s ** -W[9] * (Math.exp((1 - r) * W[10]) - 1) * (g === 2 ? W[15] : 1) * (g === 4 ? W[16] : 1));
 const forgetS = (d, s, r) => Math.min(W[11] * d ** -W[12] * ((s + 1) ** W[13] - 1) * Math.exp((1 - r) * W[14]), s / Math.exp(W[17] * W[18]));
 const shortS = (s, g) => { let inc = Math.exp(W[17] * (g - 3 + W[18])) * s ** -W[19]; if (g >= 3) inc = Math.max(inc, 1); return s * inc; };
-const interval = (s) => Math.min(36500, Math.max(1, s / FACTOR * (RETENTION ** (1 / DECAY) - 1)));
+const interval = (s) => Math.min(36500, Math.max(1, s / FACTOR * (RETENTION() ** (1 / DECAY) - 1)));
 function fuzz(days) {
   if (days < 2.5) return days;
   let delta = 1; for (const [a, b, f] of [[2.5, 7, 0.15], [7, 20, 0.1], [20, Infinity, 0.05]]) delta += f * Math.max(Math.min(days, b) - a, 0);

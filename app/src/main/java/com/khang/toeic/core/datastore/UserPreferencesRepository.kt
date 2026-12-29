@@ -52,6 +52,10 @@ class UserPreferencesRepository @Inject constructor(
         it[Keys.REMINDER_MINUTE] = minuteOfDay.coerceIn(0, 24 * 60 - 1)
     }
 
+    suspend fun setDesiredRetention(value: Float) = edit {
+        it[Keys.DESIRED_RETENTION] = value.coerceIn(UserPreferences.MIN_RETENTION, UserPreferences.MAX_RETENTION)
+    }
+
     suspend fun setCardLimits(newPerDay: Int, maxReviewsPerDay: Int) = edit {
         it[Keys.NEW_CARDS_PER_DAY] = newPerDay.coerceIn(0, 100)
         it[Keys.MAX_REVIEWS_PER_DAY] = maxReviewsPerDay.coerceIn(10, 1000)
@@ -100,6 +104,7 @@ class UserPreferencesRepository @Inject constructor(
         aiModel = this[Keys.AI_MODEL] ?: UserPreferences.DEFAULT_AI_MODEL,
         aiDailyLimit = this[Keys.AI_DAILY_LIMIT] ?: UserPreferences.DEFAULT_AI_DAILY_LIMIT,
         realScores = decodeScores(this[Keys.REAL_SCORES]),
+        desiredRetention = this[Keys.DESIRED_RETENTION] ?: UserPreferences.DEFAULT_RETENTION,
     )
 
     private inline fun <reified E : Enum<E>> enumOrDefault(name: String?, default: E): E =
@@ -127,5 +132,6 @@ class UserPreferencesRepository @Inject constructor(
         val AI_MODEL = stringPreferencesKey("ai_model")
         val AI_DAILY_LIMIT = intPreferencesKey("ai_daily_limit")
         val REAL_SCORES = stringPreferencesKey("real_scores")
+        val DESIRED_RETENTION = floatPreferencesKey("desired_retention")
     }
 }

@@ -15,7 +15,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
+import com.khang.toeic.core.designsystem.component.AnimatedProgressBar
+import kotlin.math.roundToInt
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -78,12 +84,150 @@ fun StatsScreen(onBack: () -> Unit, onStarted: (Long) -> Unit = {}, viewModel: S
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 ScoreCard(state)
+                LevelCard(state.xpLevel)
                 Counters(state)
+                Section(stringResource(R.string.stats_retention_title)) { RetentionBlock(state) }
+                Section(stringResource(R.string.stats_forecast_title)) { DueForecast(state.dueForecast, state.today) }
+                Section(stringResource(R.string.stats_badges_title)) { BadgeGrid(state.badges) }
                 Section(stringResource(R.string.stats_score_chart)) { ScoreChart(state.scores) }
                 Section(stringResource(R.string.stats_weak_title)) { WeakSpotList(state, viewModel::practice) }
                 Section(stringResource(R.string.stats_accuracy_chart)) { AccuracyChart(state.partAccuracy) }
                 Section(stringResource(R.string.stats_pace_title)) { PaceList(state.pace) }
                 Section(stringResource(R.string.stats_heatmap)) { Heatmap(state.days, state.today) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LevelCard(level: XpLevel) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Icon(painterResource(R.drawable.ic_trophy), null, tint = MaterialTheme.colorScheme.primary)
+                Text(stringResource(R.string.stats_level, level.level, stringResource(level.titleRes)), style = MaterialTheme.typography.titleMedium)
+            }
+            AnimatedProgressBar(progress = level.progress, modifier = Modifier.fillMaxWidth())
+            Text(
+                stringResource(R.string.stats_level_xp, level.xp, level.toNext),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun RetentionBlock(state: StatsUiState) {
+    val (ok, all) = state.retention
+    val target = (state.retentionTarget * 100).roundToInt()
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            when (state.retentionAdvice) {
+                RetentionAdvice.TOO_FEW -> Text(stringResource(R.string.stats_retention_few, all, target), style = MaterialTheme.typography.bodyMedium)
+                else -> {
+                    Text(
+                        stringResource(R.string.stats_retention_value, ok * 100 / all, target),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        stringResource(
+                            when (state.retentionAdvice) {
+                                RetentionAdvice.LOW -> R.string.stats_retention_low
+                                RetentionAdvice.HIGH -> R.string.stats_retention_high
+                                else -> R.string.stats_retention_ok
+                            },
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** 14 bars, one per day; the number above each is the cards coming due that day. */
+@Composable
+private fun DueForecast(days: List<Int>, today: LocalDate) {
+    if (days.isEmpty()) return
+    val max = (days.maxOrNull() ?: 0).coerceAtLeast(1)
+    val barColor = MaterialTheme.colorScheme.primary
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+                stringResource(R.string.stats_forecast_sum, days.sum(), days.first()),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (days.sum() == 0) {
+                Text(stringResource(R.string.stats_forecast_empty), style = MaterialTheme.typography.bodyMedium)
+                return@Column
+            }
+            Row(Modifier.fillMaxWidth().height(120.dp), horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.Bottom) {
+                days.forEachIndexed { i, n ->
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Bottom) {
+                        if (n > 0) Text("$n", style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                        Box(
+                            Modifier
+                                .fillMaxWidth()
+                                .height((84f * n / max).dp.coerceAtLeast(2.dp))
+                                .clip(RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp))
+                                .background(if (n == 0) MaterialTheme.colorScheme.surfaceContainerHighest else barColor.copy(alpha = if (i == 0) 1f else 0.7f)),
+                        )
+                        Text(today.plusDays(i.toLong()).dayOfMonth.toString(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BadgeGrid(badges: List<Badge>) {
+    val unlocked = badges.count { it.unlocked }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            stringResource(R.string.stats_badges_sub, unlocked, badges.size),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        badges.chunked(3).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { BadgeCell(it, Modifier.weight(1f)) }
+                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BadgeCell(badge: Badge, modifier: Modifier = Modifier) {
+    val on = badge.unlocked
+    Card(
+        modifier,
+        colors = CardDefaults.cardColors(
+            containerColor = if (on) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surfaceContainer,
+        ),
+    ) {
+        Column(Modifier.fillMaxWidth().padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Icon(
+                painterResource(badge.kind.icon),
+                null,
+                tint = if (on) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.outline,
+            )
+            Text(
+                stringResource(badge.kind.label, badge.goal),
+                style = MaterialTheme.typography.labelMedium,
+                textAlign = TextAlign.Center,
+                color = if (on) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (!on) {
+                Text(
+                    stringResource(R.string.badge_value, badge.value.coerceAtMost(badge.goal), badge.goal),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.outline,
+                )
             }
         }
     }

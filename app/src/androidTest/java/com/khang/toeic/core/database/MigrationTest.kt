@@ -112,6 +112,27 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun migrate7To8_addsPracticeScoreAndKeepsCards() {
+        helper.createDatabase(DB, 7).use { db ->
+            db.execSQL(
+                "INSERT INTO vocab_card (vocabId, state, ease, intervalDays, step, reps, lapses, dueAt, lastReviewAt, origin, addedAt, stability, difficulty) " +
+                    "VALUES ('voc_budget', 'REVIEW', 2.3, 12.0, 0, 5, 1, 1000, 900, 'SYSTEM', 100, 8.5, 5.0)",
+            )
+        }
+        helper.runMigrationsAndValidate(DB, 8, true).use { db ->
+            db.execSQL("INSERT INTO practice_score (setId, best, total, attempts, lastAt) VALUES ('vq:office:1', 8, 10, 1, 5)")
+            db.query("SELECT best FROM practice_score WHERE setId = 'vq:office:1'").use { c ->
+                c.moveToFirst()
+                assertEquals(8, c.getInt(0))
+            }
+            db.query("SELECT stability FROM vocab_card WHERE vocabId = 'voc_budget'").use { c ->
+                c.moveToFirst()
+                assertEquals(8.5, c.getDouble(0), 0.0)
+            }
+        }
+    }
+
     private companion object {
         const val DB = "migration-test.db"
     }

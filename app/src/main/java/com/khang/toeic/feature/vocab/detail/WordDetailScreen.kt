@@ -48,6 +48,7 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun WordDetailScreen(
     onBack: () -> Unit,
+    onOpenConfusable: (String) -> Unit = {},
     viewModel: WordDetailViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -88,6 +89,23 @@ fun WordDetailScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("• $ex", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                             SpeakButton { viewModel.speak(ex) }
+                        }
+                    }
+                }
+            }
+            if (state.confusables.isNotEmpty()) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stringResource(R.string.confusable_with), style = MaterialTheme.typography.titleSmall)
+                    state.confusables.forEach { g ->
+                        androidx.compose.material3.OutlinedCard(onClick = { onOpenConfusable(g.id) }, modifier = Modifier.fillMaxWidth()) {
+                            Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Icon(painterResource(R.drawable.ic_compare), null, tint = MaterialTheme.colorScheme.tertiary)
+                                Column(Modifier.weight(1f).padding(start = 10.dp)) {
+                                    Text(g.title, style = MaterialTheme.typography.titleSmall)
+                                    Text(g.summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                                Icon(painterResource(R.drawable.ic_chevron_right), null)
+                            }
                         }
                     }
                 }

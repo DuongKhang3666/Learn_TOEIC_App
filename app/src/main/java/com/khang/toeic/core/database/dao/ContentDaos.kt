@@ -184,6 +184,14 @@ interface TestDao {
 @Dao
 interface VocabDao {
 
+    @Upsert suspend fun upsertVocab(items: List<VocabEntity>)
+
+    @Query("DELETE FROM vocab WHERE id = :id")
+    suspend fun deleteById(id: String)
+
+    @Query("SELECT * FROM vocab WHERE word = :word COLLATE NOCASE ORDER BY level")
+    suspend fun getByWord(word: String): List<VocabEntity>
+
     @Query("SELECT * FROM vocab WHERE id = :id")
     suspend fun getById(id: String): VocabEntity?
 

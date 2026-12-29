@@ -40,6 +40,8 @@ fun topicNameRes(topic: String): Int? = when (topic) {
     "housing" -> R.string.topic_housing
     "events" -> R.string.topic_events
     "retail" -> R.string.topic_retail
+    "mine" -> R.string.topic_mine
+    "other" -> R.string.topic_other
     else -> null
 }
 

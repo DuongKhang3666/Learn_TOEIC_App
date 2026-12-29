@@ -25,6 +25,9 @@ class FsrsScheduler(
     private val desiredRetention: Double = DESIRED_RETENTION,
 ) : Scheduler {
 
+    /** The target recall these intervals aim for. */
+    val retention: Double get() = desiredRetention
+
     private val w = DEFAULT_WEIGHTS
     private val decay = -w[20]
     private val factor = 0.9.pow(1 / decay) - 1

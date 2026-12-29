@@ -35,4 +35,5 @@ object DatabaseModule {
     @Provides fun unitProgressDao(db: AppDatabase) = db.unitProgressDao()
     @Provides fun planDao(db: AppDatabase) = db.planDao()
     @Provides fun dailyStatDao(db: AppDatabase) = db.dailyStatDao()
+    @Provides fun practiceScoreDao(db: AppDatabase) = db.practiceScoreDao()
 }

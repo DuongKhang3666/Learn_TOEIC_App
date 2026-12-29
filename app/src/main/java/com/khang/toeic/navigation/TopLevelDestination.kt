@@ -65,6 +65,19 @@ data class TestSessionRoute(
 @Serializable data class SwTestRoute(val testId: String)
 @Serializable data class SwReviewRoute(val resultId: Long)
 
+// Extra practice (GĐ14)
+@Serializable data object ConfusablesRoute
+@Serializable data class ConfusableRoute(val id: String)
+@Serializable data object ErrorsRoute
+@Serializable data class ErrorSetRoute(val topic: String)
+@Serializable data class LessonsRoute(val kind: String)
+@Serializable data class VocabQuizRoute(val topic: String, val level: Int, val index: Int, val mode: String)
+@Serializable data class BuilderRoute(val topic: String, val level: Int, val index: Int)
+@Serializable data object RoleplayListRoute
+@Serializable data class RoleplayRoute(val groupId: String)
+@Serializable data object MyWordsRoute
+@Serializable data object GuideRoute
+
 enum class TopLevelDestination(
     val route: Any,
     val routeClass: KClass<*>,

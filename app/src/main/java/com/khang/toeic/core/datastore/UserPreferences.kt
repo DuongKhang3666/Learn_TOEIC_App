@@ -28,6 +28,8 @@ data class UserPreferences(
     val aiDailyLimit: Int = DEFAULT_AI_DAILY_LIMIT,
     /** Real scores entered for calibration (weakness #4), oldest first. */
     val realScores: List<RealScore> = emptyList(),
+    /** FSRS target recall, 0.80–0.95: higher means more reviews and firmer memory. */
+    val desiredRetention: Float = DEFAULT_RETENTION,
 ) {
     companion object {
         const val DEFAULT_DAILY_MINUTES = 30
@@ -36,5 +38,8 @@ data class UserPreferences(
         const val DEFAULT_MAX_REVIEWS = 200
         const val DEFAULT_AI_MODEL = "claude-sonnet-5-5"
         const val DEFAULT_AI_DAILY_LIMIT = 30
+        const val DEFAULT_RETENTION = 0.9f
+        const val MIN_RETENTION = 0.8f
+        const val MAX_RETENTION = 0.95f
     }
 }

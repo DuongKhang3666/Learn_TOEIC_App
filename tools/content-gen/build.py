@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from contentgen import formats, schema  # noqa: E402
+from contentgen import extras, formats, schema  # noqa: E402
 from contentgen.validate import validate  # noqa: E402
 
 SRC = ROOT / "src"
@@ -38,6 +38,8 @@ MVP = {  # spec 8.2, practice bank
     "Ngữ pháp (chủ đề)": (lambda c: c["grammar"], 30),
     "Bộ Speaking": (lambda c: c["sp_sets"], 5),
     "Bộ Writing": (lambda c: c["wr_sets"], 5),
+    "Nhóm từ dễ nhầm": (lambda c: c["confusables"], 60),
+    "Câu tìm chỗ sai": (lambda c: c["errors"], 150),
 }
 
 
@@ -70,6 +72,9 @@ def collect() -> tuple[dict, set[str]]:
         bundle["tests"] += formats.load_json(path)
     for path in sorted((SRC / "roadmap").rglob("*.json")):
         bundle["roadmap"] += formats.load_json(path)
+    bundle["confusables"] = extras.parse_confusables(SRC / "extras" / "confusables.txt")
+    bundle["errors"] = extras.parse_errors(SRC / "extras" / "errors.txt")
+    bundle["guide"] = formats.load_json(SRC / "extras" / "guide.json")
     _resolve_tests(bundle)
     return bundle, generated
 
@@ -94,6 +99,36 @@ def schema_errors(bundle: dict) -> list[str]:
     return errs
 
 
+def extra_errors(bundle: dict) -> list[str]:
+    errs = []
+    grammar = {t["id"] for t in bundle["grammar"]}
+    for g in bundle["confusables"]:
+        if len(g["notes"]) != len(g["words"]):
+            errs.append(f"{g['id']}: every word needs one = usage line")
+        if any(not n["examples"] for n in g["notes"]):
+            errs.append(f"{g['id']}: every word needs an example")
+        if len(g["fills"]) < 3:
+            errs.append(f"{g['id']}: needs at least 3 fill-ins")
+        if g["grammarId"] and g["grammarId"] not in grammar:
+            errs.append(f"{g['id']}: unknown grammar {g['grammarId']}")
+    if len({g["id"] for g in bundle["confusables"]}) != len(bundle["confusables"]):
+        errs.append("confusables: duplicate id")
+    for e in bundle["errors"]:
+        if e["grammarId"] not in grammar:
+            errs.append(f"{e['id']}: unknown grammar {e['grammarId']}")
+        if " ".join(e["tokens"]) == e["correct"]:
+            errs.append(f"{e['id']}: the wrong sentence equals the correct one")
+    for sec in bundle["guide"]:
+        for b in sec["blocks"]:
+            for go in b.get("go", []):
+                if go[2] not in GUIDE_TARGETS:
+                    errs.append(f"guide {sec['id']}: unknown target {go[2]}")
+    return errs
+
+
+GUIDE_TARGETS = {"roadmap", "tests", "vocab", "settings", "vocab_quiz", "confusables", "errors", "builder", "roleplay", "stats", "mistakes"}
+
+
 def counts(bundle: dict) -> dict:
     practice = [g for g in bundle["groups"] if g.get("usage", "PRACTICE") == "PRACTICE"]
     groups = Counter(g["part"] for g in practice)
@@ -112,6 +147,8 @@ def counts(bundle: dict) -> dict:
         "sp_sets": sum(1 for s in sw if s[1] == "SPEAKING"),
         "wr_sets": sum(1 for s in sw if s[1] == "WRITING"),
         "all_questions": sum(len(g["questions"]) for g in bundle["groups"]),
+        "confusables": len(bundle["confusables"]),
+        "errors": len(bundle["errors"]),
     }
 
 
@@ -131,6 +168,10 @@ def outputs(bundle: dict) -> dict[str, str]:
     files["sw.json"] = dump(bundle["swTasks"])
     files["tests.json"] = dump(bundle["tests"])
     files["roadmap.json"] = dump(bundle["roadmap"])
+    # Extra practice, read straight from assets by the app (not in the manifest, never in the database).
+    files["confusables.json"] = dump(bundle["confusables"])
+    files["errors.json"] = dump(bundle["errors"])
+    files["guide.json"] = dump(bundle["guide"])
     return files
 
 
@@ -153,6 +194,7 @@ def main() -> int:
         return 1
 
     errors = schema_errors(bundle)
+    errors += extra_errors(bundle)
     report = validate(bundle, generated)
     errors += report.errors
     c = counts(bundle)

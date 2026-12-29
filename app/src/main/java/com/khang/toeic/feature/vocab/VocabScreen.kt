@@ -40,6 +40,7 @@ fun VocabScreen(
     onStudy: (StudyKind, StudyMode) -> Unit,
     onOpenList: (topic: String?) -> Unit,
     onOpenLeeches: () -> Unit,
+    onOpenMyWords: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: VocabViewModel = hiltViewModel(),
 ) {
@@ -108,6 +109,18 @@ fun VocabScreen(
                             stringResource(R.string.vocab_notebook_body, s.notebookCount, s.totalWords),
                             style = MaterialTheme.typography.bodyMedium,
                         )
+                    }
+                    Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null)
+                }
+            }
+        }
+        item {
+            Card(onClick = onOpenMyWords, modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(painterResource(R.drawable.ic_playlist_add), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                        Text(stringResource(R.string.mywords_title), style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.mywords_sub), style = MaterialTheme.typography.bodyMedium)
                     }
                     Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null)
                 }

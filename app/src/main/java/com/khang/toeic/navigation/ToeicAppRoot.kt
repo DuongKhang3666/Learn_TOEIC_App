@@ -77,6 +77,18 @@ import com.khang.toeic.feature.vocab.VocabScreen
 import com.khang.toeic.feature.roadmap.RoadmapScreen
 import com.khang.toeic.feature.roadmap.UnitScreen
 import com.khang.toeic.feature.stats.StatsScreen
+import com.khang.toeic.feature.extras.BuilderScreen
+import com.khang.toeic.feature.extras.ConfusableScreen
+import com.khang.toeic.feature.extras.ConfusablesScreen
+import com.khang.toeic.feature.extras.ErrorSetScreen
+import com.khang.toeic.feature.extras.ErrorsScreen
+import com.khang.toeic.feature.extras.GuideScreen
+import com.khang.toeic.feature.extras.LessonKind
+import com.khang.toeic.feature.extras.LessonsScreen
+import com.khang.toeic.feature.extras.MyWordsScreen
+import com.khang.toeic.feature.extras.RoleplayListScreen
+import com.khang.toeic.feature.extras.RoleplayScreen
+import com.khang.toeic.feature.extras.VocabQuizScreen
 import com.khang.toeic.feature.vocab.detail.WordDetailScreen
 import com.khang.toeic.feature.vocab.list.VocabListScreen
 import com.khang.toeic.feature.vocab.study.StudyMode
@@ -273,6 +285,7 @@ fun ToeicAppRoot(startDestination: Any) {
                     onOpenDrills = { navController.navigate(DrillListRoute(it)) },
                     onOpenSw = { navController.navigate(SwHubRoute(it)) },
                     onResume = { navController.navigate(TestSessionRoute(attemptId = it)) },
+                    onOpenExtra = { navController.openTarget(it) },
                 )
             }
             composable<PracticeSetupRoute> {
@@ -309,6 +322,7 @@ fun ToeicAppRoot(startDestination: Any) {
                     onStudy = { kind, mode -> navController.navigate(VocabStudyRoute(kind, mode)) },
                     onOpenList = { navController.navigate(VocabListRoute(it)) },
                     onOpenLeeches = { navController.navigate(VocabListRoute(leeches = true)) },
+                    onOpenMyWords = { navController.navigate(MyWordsRoute) },
                 )
             }
             composable<VocabStudyRoute> { VocabStudyScreen(onBack = { navController.popIfResumed() }) }
@@ -330,16 +344,72 @@ fun ToeicAppRoot(startDestination: Any) {
                     onStarted = { navController.navigate(TestSessionRoute(attemptId = it)) },
                 )
             }
-            composable<WordDetailRoute> { WordDetailScreen(onBack = { navController.popIfResumed() }) }
+            composable<WordDetailRoute> {
+                WordDetailScreen(onBack = { navController.popIfResumed() }, onOpenConfusable = { navController.navigate(ConfusableRoute(it)) })
+            }
             composable<ProfileRoute> {
                 ProfileScreen(
                     onOpenDebugData = { navController.navigate(DebugDataRoute) },
                     onOpenStats = { navController.navigate(StatsRoute) },
                     onOpenRoadmap = { navController.navigate(RoadmapRoute) },
                     onOpenSettings = { navController.navigate(SettingsRoute) },
+                    onOpenGuide = { navController.navigate(GuideRoute) },
                 )
             }
             composable<DebugDataRoute> { DebugDataScreen() }
+
+            // Extra practice (GĐ14)
+            composable<ConfusablesRoute> {
+                ConfusablesScreen(onBack = { navController.popIfResumed() }, onOpen = { navController.navigate(ConfusableRoute(it)) })
+            }
+            composable<ConfusableRoute> {
+                ConfusableScreen(
+                    onBack = { navController.popIfResumed() },
+                    onOpenGroup = { navController.replaceTop(ConfusableRoute(it)) },
+                    onOpenGrammar = { navController.navigate(GrammarLessonRoute(it)) },
+                )
+            }
+            composable<ErrorsRoute> {
+                ErrorsScreen(onBack = { navController.popIfResumed() }, onOpen = { navController.navigate(ErrorSetRoute(it)) })
+            }
+            composable<ErrorSetRoute> {
+                ErrorSetScreen(
+                    onBack = { navController.popIfResumed() },
+                    onOpenTopic = { navController.replaceTop(ErrorSetRoute(it)) },
+                    onOpenGrammar = { navController.navigate(GrammarLessonRoute(it)) },
+                )
+            }
+            composable<LessonsRoute> {
+                LessonsScreen(
+                    onBack = { navController.popIfResumed() },
+                    onOpenQuiz = { topic, level, index, mode -> navController.navigate(VocabQuizRoute(topic, level, index, mode.name)) },
+                    onOpenBuilder = { topic, level, index -> navController.navigate(BuilderRoute(topic, level, index)) },
+                )
+            }
+            composable<VocabQuizRoute> { entry ->
+                val r = entry.toRoute<VocabQuizRoute>()
+                VocabQuizScreen(
+                    onBack = { navController.popIfResumed() },
+                    onNextLesson = { navController.replaceTop(r.copy(index = r.index + 1)) },
+                )
+            }
+            composable<BuilderRoute> { entry ->
+                val r = entry.toRoute<BuilderRoute>()
+                BuilderScreen(
+                    onBack = { navController.popIfResumed() },
+                    onNextLesson = { navController.replaceTop(r.copy(index = r.index + 1)) },
+                )
+            }
+            composable<RoleplayListRoute> {
+                RoleplayListScreen(onBack = { navController.popIfResumed() }, onOpen = { navController.navigate(RoleplayRoute(it)) })
+            }
+            composable<RoleplayRoute> { RoleplayScreen(onBack = { navController.popIfResumed() }) }
+            composable<MyWordsRoute> {
+                MyWordsScreen(onBack = { navController.popIfResumed() }, onOpenWord = { navController.navigate(WordDetailRoute(it)) })
+            }
+            composable<GuideRoute> {
+                GuideScreen(onBack = { navController.popIfResumed() }, onGo = { navController.openTarget(it) })
+            }
 
             composable<OnboardingRoute> {
                 OnboardingScreen(
@@ -379,6 +449,33 @@ fun ToeicAppRoot(startDestination: Any) {
             }
             composable<ReviewRoute> { ReviewScreen(onBack = { navController.popIfResumed() }) }
         }
+    }
+}
+
+/** Opens a screen by the target keys used in guide.json (shared with the web version). */
+private fun NavHostController.openTarget(target: String) {
+    when (target) {
+        "roadmap" -> navigate(RoadmapRoute)
+        "tests" -> navigateToTab(ExamRoute)
+        "vocab" -> navigateToTab(VocabRoute)
+        "settings" -> navigate(SettingsRoute)
+        "stats" -> navigate(StatsRoute)
+        "mistakes" -> navigate(MistakesRoute)
+        "vocab_quiz" -> navigate(LessonsRoute(LessonKind.QUIZ.key))
+        "builder" -> navigate(LessonsRoute(LessonKind.BUILDER.key))
+        "confusables" -> navigate(ConfusablesRoute)
+        "errors" -> navigate(ErrorsRoute)
+        "roleplay" -> navigate(RoleplayListRoute)
+        "mywords" -> navigate(MyWordsRoute)
+        "guide" -> navigate(GuideRoute)
+    }
+}
+
+/** "Next lesson": swap the finished screen for the next one so Back still goes to the list. */
+private fun NavHostController.replaceTop(route: Any) {
+    val current = currentBackStackEntry?.destination?.id ?: return navigate(route)
+    navigate(route) {
+        popUpTo(current) { inclusive = true }
     }
 }
 

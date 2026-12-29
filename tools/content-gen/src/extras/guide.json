@@ -1,0 +1,37 @@
+[
+{"id":"day","title":"Mỗi ngày học gì","sub":"Ba bước, khoảng 30 phút","blocks":[
+  {"p":"Bạn không phải tự nghĩ hôm nay học gì: Trang chủ đã có sẵn kế hoạch theo điểm mục tiêu và ngày thi."},
+  {"steps":["Bấm Học tiếp ở Trang chủ. App đưa bạn đến việc kế tiếp trong kế hoạch: thẻ từ đến hạn, câu sai cần ôn, rồi bài luyện của unit đang học.","Làm hết thẻ từ đến hạn. Từ nào sắp quên thì app hỏi đúng lúc đó.","Còn thời gian thì vào tab Luyện, làm bài kế tiếp của Trắc nghiệm từ, Từ dễ nhầm hoặc Tìm chỗ sai."]},
+  {"p":"Khoảng hai tuần một lần, làm một đề full ở tab Thi thử để xem điểm ước tính thay đổi thế nào."},
+  {"go":[["Lộ trình","22 unit theo mốc điểm","roadmap"],["Thi thử","20 đề full 200 câu","tests"]]}
+]},
+{"id":"cards","title":"Chấm thẻ từ: Quên, Khó, Được, Dễ","sub":"Chọn đúng mức để app hỏi đúng lúc","blocks":[
+  {"list":[["Quên","Không nhớ ra hoặc nhớ sai. Thẻ quay lại sau vài phút."],["Khó","Nhớ ra nhưng phải nghĩ lâu. Lần sau gặp lại sớm hơn bình thường."],["Được","Nhớ ra sau một chút. Đây là mức nên chọn nhiều nhất."],["Dễ","Nhớ ngay, không phải nghĩ. Lần sau cách xa hơn."]]},
+  {"p":"Chọn nhầm thì bấm Hoàn tác. Từ quên từ 3 lần trở lên vào danh sách Từ hay quên, nên mở danh sách này thỉnh thoảng để đọc ví dụ."},
+  {"p":"Trong Cài đặt có Mức ghi nhớ mong muốn (mặc định 90%). Đặt cao thì nhớ chắc hơn nhưng phải ôn nhiều thẻ hơn mỗi ngày."},
+  {"go":[["Từ vựng","Học thẻ, xem chủ đề","vocab"],["Cài đặt","Mức ghi nhớ, số từ mới mỗi ngày","settings"]]}
+]},
+{"id":"practice","title":"Nên luyện mục nào","sub":"Theo điểm yếu của bạn","blocks":[
+  {"list":[["Luyện theo Part","Làm quen dạng câu của từng Part, xem giải thích tiếng Việt ngay."],["Trắc nghiệm từ","Mỗi chủ đề chia thành bài 10 từ. Từ 70% là đạt, app chỉ bài nên làm tiếp."],["Từ dễ nhầm","affect hay effect, rise hay raise… Đọc cách phân biệt rồi làm câu điền từ."],["Tìm chỗ sai","Chạm vào từ dùng sai trong câu. Luyện mắt bắt lỗi ngữ pháp cho Part 5 và 6."],["Ghép câu","Xem nghĩa tiếng Việt, chạm các từ để ghép lại câu tiếng Anh."],["Nghe chép, Nghe nhại","Nghe từng câu Part 2, 3, 4 rồi gõ lại hoặc nói theo."],["Đóng vai","Chọn một người trong hội thoại Part 3; app nói phần người kia, bạn nói phần của mình."]]},
+  {"p":"Trang Thống kê liệt kê các dạng câu bạn sai nhiều nhất, mỗi dạng có nút Luyện tạo bài đúng dạng đó."},
+  {"go":[["Trắc nghiệm từ","Bài 10 từ theo chủ đề","vocab_quiz"],["Từ dễ nhầm","66 nhóm từ","confusables"],["Tìm chỗ sai","150 câu, 15 chủ điểm","errors"],["Ghép câu","Câu ví dụ theo chủ đề","builder"],["Đóng vai","Hội thoại Part 3","roleplay"],["Thống kê","Điểm yếu, tỉ lệ nhớ","stats"]]}
+]},
+{"id":"tests","title":"Thi thử và điểm ước tính","sub":"Làm như thi thật","blocks":[
+  {"p":"Chế độ Làm bài thi tính giờ, mỗi đoạn nghe chỉ phát một lần và chỉ hiện đáp án khi nộp bài. Chế độ Luyện tập không tính giờ và hiện đáp án ngay."},
+  {"p":"Điểm quy đổi là ước tính. Lần làm lại một đề không tính vào điểm ước tính vì bạn đã biết đáp án. Có điểm thi thật thì nhập ở Cài đặt → Hiệu chỉnh điểm để app quy đổi sát hơn."},
+  {"go":[["Thi thử","Đề full, Listening, Reading, mini","tests"]]}
+]},
+{"id":"mistakes","title":"Sổ câu sai","sub":"Ôn lại sau 1, 3, 7 ngày","blocks":[
+  {"p":"Câu làm sai tự vào sổ. Câu đến hạn được hỏi lại sau 1, rồi 3, rồi 7 ngày. Trả lời đúng 3 lần đến hạn thì câu được đánh dấu đã sửa."},
+  {"go":[["Sổ câu sai","Ôn câu đến hạn","mistakes"]]}
+]},
+{"id":"tips","title":"Mẹo dùng nhanh","sub":"Những thứ dễ bỏ qua","blocks":[
+  {"list":[["Chạm vào từ","Trong câu hỏi luyện tập, chạm một từ để xem nghĩa và thêm vào flashcard."],["Nghe lại một câu","Ở transcript Part 3, 4, bấm nút phát cạnh từng câu thoại."],["Từ của tôi","Gặp từ mới ngoài đời thì thêm ở Từ vựng → Từ của tôi; app điền sẵn nghĩa nếu có trong kho."],["XP và huy hiệu","Mỗi việc học được cộng XP, xem ở Thống kê."]]}
+]},
+{"id":"backup","title":"Sao lưu và đổi máy","sub":"Đừng để mất tiến độ","blocks":[
+  {"p":"Tiến độ chỉ nằm trên máy của bạn. Vào Cài đặt → Sao lưu để lưu ra một file, gửi file đó sang máy mới rồi chọn Khôi phục."},
+  {"only":"android","p":"App Android tự sao lưu mỗi 7 ngày và giữ 4 bản gần nhất."},
+  {"only":"web","p":"Bản web lưu tiến độ trong trình duyệt. Safari có thể xoá dữ liệu của trang lâu không mở, nên sao lưu thường xuyên; Trang chủ sẽ nhắc khi đã quá 7 ngày chưa sao lưu."},
+  {"go":[["Cài đặt","Sao lưu, khôi phục","settings"]]}
+]}
+]
