@@ -944,7 +944,7 @@
     <string name="roleplay_speaker_m">Người nói nam</string>
     <string name="roleplay_speaker_n">Người nói %1$s</string>
     <string name="roleplay_your_turn">Đến lượt bạn. Nói câu có nghĩa:</string>
-    <string name="roleplay_show">Hiện câu tiếng Anh</string>
+    <string name="roleplay_show">Hiện câu mẫu</string>
     <string name="roleplay_listen">Nghe mẫu</string>
     <string name="roleplay_next">Tiếp</string>
     <string name="roleplay_again">Làm lại</string>

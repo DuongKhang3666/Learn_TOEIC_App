@@ -97,6 +97,14 @@ Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho ap
 - **Flashcard SRS** theo thuật toán FSRS-6 (thuật toán mặc định của Anki hiện nay), có hoàn tác lần chấm và danh sách "từ hay quên".
   - Bài học trộn nhiều dạng: thẻ lật, chọn nghĩa, điền từ, nghe rồi viết.
 - **Ngữ pháp:** 30 chủ đề, mỗi chủ đề có bài giảng và bài tập Part 5.
+- **Từ của tôi:** tự thêm từ gặp ngoài đời vào flashcard; nếu từ đã có trong kho, app điền sẵn nghĩa.
+
+### Bài luyện cố định (nhớ điểm cao nhất, từ 70% là đạt)
+- **Trắc nghiệm từ:** mỗi chủ đề và cấp chia thành bài 10 từ, 4 dạng (chọn nghĩa, chọn từ, nghe chọn từ, trộn); app chỉ ra bài nên làm tiếp.
+- **Từ dễ nhầm:** 66 nhóm hay gặp ở Part 5/6 (affect/effect, rise/raise, lie/lay…), mỗi nhóm có cách phân biệt, ví dụ có giọng đọc và câu luyện điền từ. Trang từ vựng có mục "Dễ nhầm với".
+- **Tìm chỗ sai:** 150 câu theo 15 chủ điểm ngữ pháp; chạm vào từ dùng sai để xem câu đúng, nghĩa và lý do.
+- **Ghép câu:** xem nghĩa tiếng Việt rồi chạm các từ để ghép lại câu tiếng Anh.
+- **Đóng vai Part 3:** chọn một người nói, app đọc phần người kia; đến lượt bạn chỉ hiện nghĩa tiếng Việt để bạn tự nói, rồi xem và nghe câu mẫu.
 
 ### Luyện nghe chuyên sâu
 - **Dictation (nghe chép):** nghe từng câu rồi gõ lại; chỗ sai được tô màu theo từng từ, có gợi ý.
@@ -122,11 +130,15 @@ Mọi câu hỏi, từ vựng và bài ngữ pháp được viết riêng cho ap
 - **Điểm yếu:** liệt kê tối đa 5 kỹ năng hoặc kiểu bẫy làm sai nhiều nhất, mỗi mục có nút **"Luyện"** tạo bài tập đúng dạng đó.
 - **Tốc độ đọc:** số giây mỗi câu của Part 5/6/7 theo tuần, so với mục tiêu.
 - **Chuỗi ngày học** và heatmap thời gian học.
+- **Cấp XP và huy hiệu:** XP từ thẻ ôn, câu đã làm và bài đạt; 27 huy hiệu theo từ đã thuộc, chuỗi ngày, đề full, unit, điểm ước tính.
+- **Tỉ lệ nhớ thực tế** của flashcard trong 30 ngày so với mục tiêu, và **dự báo số thẻ cần ôn** 14 ngày tới.
 
 ### Cài đặt và tiện ích
 - **Giao diện:** sáng, tối hoặc theo hệ thống; chỉnh cỡ chữ.
 - **Chuyển động:** chuyển màn trượt/mờ dần, thanh tiến độ và số điểm chạy lên, câu sai rung nhẹ; tự tắt khi máy bật chế độ giảm chuyển động.
 - **Audio:** chọn giọng và tốc độ đọc.
+- **Flashcard:** số thẻ mới, số lượt ôn tối đa mỗi ngày, mức ghi nhớ mong muốn 80–95%.
+- **Hướng dẫn sử dụng** ngay trong app, mỗi mục có nút mở thẳng màn liên quan.
 - **Sao lưu và khôi phục:**
   - Sao lưu thủ công ra một file JSON.
   - Tự động sao lưu mỗi 7 ngày, giữ 4 bản gần nhất.
@@ -167,9 +179,10 @@ Bản web dùng **cùng bộ nội dung** với app Android (đọc trực tiế
 - Nghe bằng giọng đọc có sẵn của máy (Web Speech), chọn giọng US/UK/AU/CA và tốc độ; transcript hiện sau khi trả lời, nghe lại từng câu thoại Part 3/4.
 - Thi thử: đề full, Listening, Reading, mini test, bài test đầu vào; bấm giờ, nghe 1 lần, chấm và quy đổi điểm, xem lại đáp án; lần làm lại không tính điểm.
 - Sổ tay câu sai ôn giãn cách 1 → 3 → 7 ngày, flashcard FSRS-6, ngữ pháp, lộ trình.
+- Các bài luyện mới: trắc nghiệm từ, từ dễ nhầm, tìm chỗ sai, ghép câu, đóng vai Part 3, từ của tôi, hướng dẫn sử dụng; cấp XP, huy hiệu, tỉ lệ nhớ, dự báo ôn 14 ngày, mức ghi nhớ chỉnh được.
 - Speaking (ghi âm bằng micro, nghe lại) và Writing (đếm từ), câu mẫu, tự chấm, lịch sử điểm.
 - Thống kê: điểm ước tính, tỉ lệ đúng theo Part, điểm yếu kèm nút "Luyện", số câu và phút học mỗi ngày.
-- Sao lưu/khôi phục ra file JSON.
+- Sao lưu/khôi phục ra file JSON; Trang chủ nhắc sao lưu khi đã quá 7 ngày.
 - Giao diện gọn cho điện thoại: icon Material cùng bộ với app Android, các trang dài (thi thử, từ vựng, ngữ pháp, lộ trình, Speaking/Writing, sổ câu sai, xem lại đáp án) chia theo loại bằng thanh chọn phía trên; giao diện sáng/tối theo máy.
 
 Khác với app Android: đọc bằng giọng có sẵn của máy (không có giọng neural), chưa có dictation/shadowing, chưa có nhận dạng giọng nói và nhận xét tự động S/W,

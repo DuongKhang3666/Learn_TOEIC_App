@@ -308,7 +308,7 @@ function roleplay(id) {
         ${hidden ? '' : `<div>${esc(l.en)}</div>`}<div class="small muted"><i>${esc(l.vi)}</i></div></div>`; }).join('')}</div>` +
       (finished ? `<p>Hết hội thoại. Bạn có thể đổi vai để luyện phần còn lại.</p><div class="pager"><button class="btn" id="again">${ic('replay')}Làm lại</button><button class="btn primary" id="swap">Đổi vai</button></div>`
         : myTurn ? `<p class="small" style="color:var(--brand)"><b>Đến lượt bạn. Nói câu có nghĩa trên bằng tiếng Anh.</b></p><div class="pager">
-          ${revealed ? `<button class="btn" id="listen" ${playing ? 'disabled' : ''}>${ic('volume')}Nghe mẫu</button>` : '<button class="btn" id="reveal">Hiện câu tiếng Anh</button>'}
+          ${revealed ? `<button class="btn" id="listen" ${playing ? 'disabled' : ''}>${ic('volume')}Nghe mẫu</button>` : '<button class="btn" id="reveal">Hiện câu mẫu</button>'}
           <button class="btn primary" id="next" ${playing ? 'disabled' : ''}>Tiếp${ic('chevron_right', 'after')}</button></div>` : '');
     V().lastElementChild?.scrollIntoView?.({ block: 'end', behavior: 'smooth' });
     V().querySelectorAll('[data-line]').forEach((b) => b.onclick = () => { const l = lines[+b.dataset.line]; speak([{ text: l.en, accent: l.accent, gender: genderOf(l.speaker) }]); });
